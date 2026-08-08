@@ -1,25 +1,20 @@
-const STEPS = [
-  { title: "Choose", body: "Select the document type that matches your business need." },
-  {
-    title: "Fill in",
-    body: "Complete the key information based on your activity and jurisdiction.",
-  },
-  { title: "Review", body: "Check the sensitive points, proposed clauses, and any alerts." },
-  { title: "Generate", body: "Download your document and request expert review if needed." },
-];
+import { useTranslation } from "react-i18next";
+
+type Step = { title: string; body: string };
 
 export function HowItWorksSection() {
+  const { t } = useTranslation();
+  const steps = t("home.howItWorks.steps", { returnObjects: true }) as Step[];
+
   return (
     <section className="jw-section" id="how-it-works">
       <div className="jw-container">
         <div className="jw-section-head fade-up">
-          <h2 className="jw-h2">A simple 4-step flow</h2>
-          <p className="jw-h2-sub">
-            The right user feeling here is clarity: choose, fill in, review, generate.
-          </p>
+          <h2 className="jw-h2">{t("home.howItWorks.title")}</h2>
+          <p className="jw-h2-sub">{t("home.howItWorks.subtitle")}</p>
         </div>
         <div className="jw-grid-4">
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <article
               className="jw-step-card fade-up"
               key={s.title}

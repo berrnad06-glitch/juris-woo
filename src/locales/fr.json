@@ -40,7 +40,239 @@
     }
   },
   "nav": {
-    "pricing": "Tarifs"
+    "documents": "Documents",
+    "why": "Pourquoi JurisWoo",
+    "how": "Comment ça marche",
+    "aiForm": "Formulaire IA",
+    "pricing": "Tarifs",
+    "international": "International",
+    "signIn": "Se connecter",
+    "createDocument": "Créer un document"
+  },
+  "home": {
+    "meta": {
+      "title": "JurisWoo — Documents juridiques par IA pour les PME",
+      "description": "Générez des contrats et documents juridiques courants en quelques étapes guidées, adaptés à vos juridictions et langues, avec révision optionnelle par un expert local."
+    },
+    "hero": {
+      "badge": "Legaltech moderne • Bleu profond + vert doux",
+      "title": "Générez vos documents juridiques en quelques étapes",
+      "subtitle": "JurisWoo aide les PME à créer des contrats et documents juridiques courants grâce à un parcours guidé adapté à leur activité, leurs juridictions et leurs langues de travail, avec révision optionnelle par un expert local.",
+      "createDocument": "Créer un document",
+      "exploreTemplates": "Explorer les modèles",
+      "card": {
+        "assistant": "Assistant de document IA",
+        "step": "Étape 2 sur 4",
+        "title": "Contrat de partenariat",
+        "subtitle": "Complétez les informations essentielles avant la génération.",
+        "jurisdiction": "Juridiction principale",
+        "language": "Langue du document",
+        "partyA": "Partie A",
+        "partyB": "Partie B",
+        "clauses": "Clauses à inclure",
+        "context": "Contexte de l'activité",
+        "outputs": "Formats : DOCX • PDF • résumé des risques",
+        "generate": "Générer"
+      }
+    },
+    "documents": {
+      "title": "Les documents les plus utiles pour les PME",
+      "subtitle": "Partez d'un modèle déjà adapté à la façon dont les PME commercent, recrutent et s'associent au-delà des frontières.",
+      "useTemplate": "Utiliser ce modèle",
+      "cards": [
+        {
+          "title": "Contrat de vente",
+          "desc": "Conditions de vente de biens, livraison, paiement et responsabilité."
+        },
+        {
+          "title": "Contrat de prestation",
+          "desc": "Périmètre, livrables, honoraires et durée pour une prestation."
+        },
+        {
+          "title": "Contrat de partenariat",
+          "desc": "Partage des revenus, gouvernance et sortie entre partenaires."
+        },
+        {
+          "title": "NDA – Confidentialité",
+          "desc": "Protégez les informations sensibles avant et pendant les échanges."
+        },
+        {
+          "title": "Conditions générales",
+          "desc": "Conditions de site ou de plateforme adaptées à votre marché."
+        },
+        {
+          "title": "Contrat freelance",
+          "desc": "Conditions du prestataire indépendant, PI et échéancier de paiement."
+        },
+        {
+          "title": "Contrat de distribution",
+          "desc": "Territoire, exclusivité et objectifs pour les revendeurs."
+        },
+        {
+          "title": "Mise en demeure",
+          "desc": "Lettre de mise en demeure structurée avec cadre juridique et délais."
+        }
+      ]
+    },
+    "why": {
+      "title": "Pourquoi JurisWoo",
+      "subtitle": "Rédaction guidée, vision transfrontalière et filet de sécurité humain quand les enjeux augmentent.",
+      "panels": [
+        {
+          "title": "Questionnaire intelligent",
+          "body": "Les champs s'adaptent selon le type de document, la langue, la relation B2B/B2C et la juridiction visée."
+        },
+        {
+          "title": "Logique transfrontalière",
+          "body": "Une seule expérience pour plusieurs marchés, plusieurs langues et de nombreux besoins juridiques courants."
+        },
+        {
+          "title": "Escalade vers un expert",
+          "body": "Lorsqu'un cas dépasse le self-service, le client peut demander une révision humaine ou une adaptation locale."
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Un parcours simple en 4 étapes",
+      "subtitle": "Le ressenti recherché ici est la clarté : choisir, compléter, vérifier, générer.",
+      "steps": [
+        {
+          "title": "Choisir",
+          "body": "Sélectionnez le type de document adapté à votre besoin."
+        },
+        {
+          "title": "Compléter",
+          "body": "Renseignez les informations clés selon votre activité et votre juridiction."
+        },
+        {
+          "title": "Vérifier",
+          "body": "Contrôlez les points sensibles, les clauses proposées et les éventuelles alertes."
+        },
+        {
+          "title": "Générer",
+          "body": "Téléchargez votre document et demandez une révision experte si besoin."
+        }
+      ]
+    },
+    "international": {
+      "title": "Conçu pour les opérations transfrontalières",
+      "body": "JurisWoo peut devenir une véritable couche opérationnelle entre la génération de documents en self-service et un réseau d'experts locaux. C'est selon moi ce qui peut vous différencier durablement."
+    },
+    "cta": {
+      "title": "Besoin d'une révision juridique locale ?",
+      "body": "Pour les sujets plus sensibles, le client peut passer à une révision humaine par un partenaire juridique adapté à la juridiction concernée.",
+      "talkToExpert": "Parler à un expert"
+    },
+    "footer": {
+      "tagline": "Legaltech • Documents • International • Experts",
+      "contact": "Contact : global@juriswoo.com",
+      "rights": "© JurisWoo. Tous droits réservés."
+    }
+  },
+  "wizard": {
+    "sectionTitle": "Complétez le formulaire pour générer votre document",
+    "sectionSubtitle": "Cet assistant recueille toutes les informations nécessaires. Aucune vérification de compte avant l'étape finale de génération — explorez librement.",
+    "aside": {
+      "title": "Créer un document",
+      "subtitle": "Un parcours court, clair et rassurant pour les PME."
+    },
+    "card": {
+      "title": "Générateur JurisWoo",
+      "subtitle": "Complétez les informations essentielles avant de générer le document."
+    },
+    "select": "Sélectionner…",
+    "step1": {
+      "title": "Contexte principal",
+      "subtitle": "Définissez le cadre du document afin que la rédaction s'adapte correctement.",
+      "documentType": "Type de document",
+      "jurisdiction": "Juridiction principale",
+      "language": "Langue du document",
+      "relationshipType": "Type de relation",
+      "businessContext": "Contexte de l'activité",
+      "businessContextPlaceholder": "Exemple : mission de conseil, vente de biens, partenariat commercial, distribution, etc."
+    },
+    "step2": {
+      "title": "Parties concernées",
+      "subtitle": "Saisissez les informations clés sur les entités signataires.",
+      "partyAName": "Nom de la partie A",
+      "partyBName": "Nom de la partie B",
+      "partyACountry": "Pays de la partie A",
+      "partyBCountry": "Pays de la partie B",
+      "effectiveDate": "Date d'effet",
+      "duration": "Durée",
+      "durationPlaceholder": "ex. 12 mois"
+    },
+    "step3": {
+      "title": "Clauses et paramètres",
+      "subtitle": "Choisissez les éléments clés qui doivent figurer dans le document.",
+      "amount": "Montant / valeur",
+      "amountPlaceholder": "ex. 12 000 EUR",
+      "paymentTerms": "Modalités de paiement",
+      "paymentTermsPlaceholder": "ex. 30 jours fin de mois",
+      "clauses": "Clauses à inclure",
+      "notes": "Remarques particulières",
+      "notesPlaceholder": "Ajoutez ici toute contrainte spécifique, précision de périmètre, territoire ou contexte utile."
+    },
+    "step4": {
+      "submittedTitle": "Demande envoyée avec succès",
+      "submittedBody": "Votre document est en cours de révision par notre équipe juridique. Vous recevrez le document final prêt à l'emploi par email une fois approuvé.",
+      "estimatedDeliveryLabel": "Délai estimé",
+      "estimatedDeliveryValue": "Sous 48 heures ouvrées",
+      "nextStepsLabel": "Prochaines étapes",
+      "nextStepsValue": "Révision juridique → document final → envoi par email",
+      "startNew": "← Créer un nouveau document",
+      "reviewTitle": "Vérification avant génération",
+      "reviewSubtitle": "Vérifiez les informations résumées ci-dessous, puis générez un aperçu du document.",
+      "previewTitle": "Aperçu du document",
+      "previewSubtitle": "Ceci est un brouillon généré par IA. Vérifiez-le, puis soumettez-le — notre équipe juridique le contrôlera avant de vous livrer le document final.",
+      "draftGenerated": "Brouillon généré — soumettez-le ci-dessous pour lancer la révision juridique.",
+      "editRegenerate": "← Modifier et régénérer"
+    },
+    "summary": {
+      "documentType": "Type de document",
+      "jurisdiction": "Juridiction",
+      "language": "Langue",
+      "parties": "Parties",
+      "durationAndDate": "Durée et date d'effet",
+      "clauses": "Clauses sélectionnées",
+      "context": "Contexte"
+    },
+    "gate": {
+      "loginTitle": "Vous devez être connecté.",
+      "loginBody": "Connectez-vous à votre compte JurisWoo pour générer ce document.",
+      "loginCta": "Se connecter à JurisWoo",
+      "noPlanTitle": "Aucun forfait actif.",
+      "noPlanBody": "La génération de documents est incluse dans les forfaits payants de JurisWoo. Choisissez un forfait pour continuer.",
+      "noPlanCta": "Voir les forfaits",
+      "quotaTitle": "Quota mensuel atteint.",
+      "quotaBody": "Vous avez utilisé {{used}} document(s) sur {{quota}} ce mois-ci. Ajoutez un document supplémentaire pour continuer.",
+      "quotaCta": "Acheter un document supplémentaire"
+    },
+    "actions": {
+      "stepsNote": "Étapes : contexte • parties • clauses • révision",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "checking": "Vérification…",
+      "building": "Génération de votre brouillon…",
+      "previewDraft": "Aperçu du brouillon",
+      "submitForReview": "Soumettre pour révision"
+    },
+    "preview": {
+      "document": "Document",
+      "between": "Entre :",
+      "mainJurisdiction": "Juridiction principale",
+      "documentLanguage": "Langue du document",
+      "relationshipType": "Type de relation",
+      "context": "Contexte :",
+      "mainParameters": "Paramètres principaux :",
+      "effectiveDate": "Date d'effet",
+      "duration": "Durée",
+      "amount": "Montant / valeur",
+      "paymentTerms": "Modalités de paiement",
+      "plannedClauses": "Clauses prévues :",
+      "draftHeader": "Brouillon JurisWoo (généré par IA) :",
+      "draftFooter": "Ce brouillon a été préparé à partir des informations fournies ci-dessus. Il sera révisé par l'équipe juridique de JurisWoo avant livraison — aucun brouillon IA ne vous parvient sans vérification."
+    }
   },
   "pricing": {
     "hero": {
@@ -386,6 +618,31 @@
     "meta": {
       "title": "Tarifs — Formules JurisWoo pour PME",
       "description": "Comparez les abonnements JurisWoo : surveillance juridique, alertes, audits et quotas mensuels de documents générés par IA, dès 49€/mois."
+    }
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "queue": "File de révision",
+      "clients": "Clients",
+      "escalations": "Escalades",
+      "back": "Retour au site"
+    },
+    "status": {
+      "pending_review": "En attente de révision",
+      "in_review": "En cours de révision",
+      "approved": "Approuvé",
+      "rejected": "Rejeté",
+      "escalated": "Escaladé",
+      "delivered": "Livré"
+    },
+    "actions": {
+      "approve": "Approuver le document",
+      "reject": "Rejeter",
+      "escalate": "Escalader vers un partenaire",
+      "deliver": "Livrer au client",
+      "start_review": "Commencer la révision",
+      "assign": "Assigner"
     }
   }
 }

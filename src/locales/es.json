@@ -1,0 +1,648 @@
+{
+  "auth": {
+    "brand": "JurisWoo",
+    "login": {
+      "title": "Bienvenido de nuevo",
+      "subtitle": "Inicia sesión en tu cuenta",
+      "submit": "Iniciar sesión",
+      "loading": "Iniciando sesión…",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "or": "o",
+      "createAccount": "Crear una cuenta",
+      "successTitle": "¡Has entrado!",
+      "successSubtitle": "Redirigiendo…"
+    },
+    "signup": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Empieza a generar tus documentos legales",
+      "submit": "Crear cuenta",
+      "loading": "Creando cuenta…",
+      "haveAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Iniciar sesión",
+      "successTitle": "¡Cuenta creada!",
+      "successSubtitle": "Revisa tu correo para confirmar."
+    },
+    "fields": {
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
+    "errors": {
+      "invalidCredentials": "Correo electrónico o contraseña incorrectos.",
+      "email": "Introduce una dirección de correo válida.",
+      "password": "La contraseña debe tener al menos 8 caracteres.",
+      "confirmPassword": "Las contraseñas no coinciden.",
+      "required": "Este campo es obligatorio."
+    }
+  },
+  "nav": {
+    "documents": "Documentos",
+    "why": "Por qué JurisWoo",
+    "how": "Cómo funciona",
+    "aiForm": "Formulario IA",
+    "pricing": "Precios",
+    "international": "Internacional",
+    "signIn": "Iniciar sesión",
+    "createDocument": "Crear un documento"
+  },
+  "home": {
+    "meta": {
+      "title": "JurisWoo — Documentos legales con IA para pymes",
+      "description": "Genera contratos y documentos legales habituales en unos pocos pasos guiados, adaptados a tus jurisdicciones e idiomas, con revisión opcional de un experto local."
+    },
+    "hero": {
+      "badge": "Legaltech moderna • Azul profundo + verde suave",
+      "title": "Genera tus documentos legales en solo unos pasos",
+      "subtitle": "JurisWoo ayuda a las pymes a crear contratos y documentos legales habituales mediante un proceso guiado adaptado a su negocio, jurisdicciones e idiomas de trabajo, con revisión opcional de un experto local.",
+      "createDocument": "Crear un documento",
+      "exploreTemplates": "Explorar plantillas",
+      "card": {
+        "assistant": "Asistente de documentos IA",
+        "step": "Paso 2 de 4",
+        "title": "Acuerdo de colaboración",
+        "subtitle": "Completa la información esencial antes de la generación.",
+        "jurisdiction": "Jurisdicción principal",
+        "language": "Idioma del documento",
+        "partyA": "Parte A",
+        "partyB": "Parte B",
+        "clauses": "Cláusulas a incluir",
+        "context": "Contexto del negocio",
+        "outputs": "Formatos: DOCX • PDF • resumen de riesgos",
+        "generate": "Generar"
+      }
+    },
+    "documents": {
+      "title": "Los documentos más útiles para pymes",
+      "subtitle": "Empieza con una plantilla ya adaptada a cómo las pymes comercian, contratan y se asocian más allá de las fronteras.",
+      "useTemplate": "Usar esta plantilla",
+      "cards": [
+        {
+          "title": "Contrato de compraventa",
+          "desc": "Condiciones de venta de bienes, entrega, pago y responsabilidad."
+        },
+        {
+          "title": "Contrato de servicios",
+          "desc": "Alcance, entregables, honorarios y duración de la prestación."
+        },
+        {
+          "title": "Acuerdo de colaboración",
+          "desc": "Reparto de ingresos, gobernanza y salida entre socios."
+        },
+        {
+          "title": "NDA – Confidencialidad",
+          "desc": "Protege información sensible antes y durante las negociaciones."
+        },
+        {
+          "title": "Términos y condiciones",
+          "desc": "Términos de sitio web o plataforma adaptados a tu mercado."
+        },
+        {
+          "title": "Contrato freelance",
+          "desc": "Condiciones del contratista independiente, PI y calendario de pago."
+        },
+        {
+          "title": "Contrato de distribución",
+          "desc": "Territorio, exclusividad y objetivos para los distribuidores."
+        },
+        {
+          "title": "Carta de requerimiento",
+          "desc": "Carta de reclamación estructurada con marco legal y plazos."
+        }
+      ]
+    },
+    "why": {
+      "title": "Por qué JurisWoo",
+      "subtitle": "Redacción guiada, visión transfronteriza y una red de seguridad humana cuando aumenta lo que está en juego.",
+      "panels": [
+        {
+          "title": "Cuestionario inteligente",
+          "body": "Los campos se adaptan según el tipo de documento, el idioma, la relación B2B/B2C y la jurisdicción de destino."
+        },
+        {
+          "title": "Lógica transfronteriza",
+          "body": "Una única experiencia para varios mercados, varios idiomas y numerosas necesidades legales habituales."
+        },
+        {
+          "title": "Escalado a un experto",
+          "body": "Cuando un caso supera el autoservicio, el cliente puede solicitar revisión humana o adaptación local."
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Un proceso simple de 4 pasos",
+      "subtitle": "La sensación que buscamos aquí es claridad: elegir, completar, revisar, generar.",
+      "steps": [
+        {
+          "title": "Elegir",
+          "body": "Selecciona el tipo de documento que se ajusta a tu necesidad."
+        },
+        {
+          "title": "Completar",
+          "body": "Rellena la información clave según tu actividad y jurisdicción."
+        },
+        {
+          "title": "Revisar",
+          "body": "Comprueba los puntos sensibles, las cláusulas propuestas y las posibles alertas."
+        },
+        {
+          "title": "Generar",
+          "body": "Descarga tu documento y solicita revisión de un experto si lo necesitas."
+        }
+      ]
+    },
+    "international": {
+      "title": "Diseñado para operaciones transfronterizas",
+      "body": "JurisWoo puede convertirse en una capa operativa real entre la generación de documentos en autoservicio y una red de expertos locales. En mi opinión, eso es lo que puede diferenciarte de forma duradera."
+    },
+    "cta": {
+      "title": "¿Necesitas una revisión legal local?",
+      "body": "Para asuntos más sensibles, el cliente puede pasar a una revisión humana por un socio legal adecuado a la jurisdicción correspondiente.",
+      "talkToExpert": "Hablar con un experto"
+    },
+    "footer": {
+      "tagline": "Legaltech • Documentos • Internacional • Expertos",
+      "contact": "Contacto: global@juriswoo.com",
+      "rights": "© JurisWoo. Todos los derechos reservados."
+    }
+  },
+  "wizard": {
+    "sectionTitle": "Completa el formulario para generar tu documento",
+    "sectionSubtitle": "Este asistente recopila todo lo necesario. No hay verificación de cuenta hasta el paso final de generación — explora libremente.",
+    "aside": {
+      "title": "Crear un documento",
+      "subtitle": "Un recorrido breve, claro y tranquilizador para pymes."
+    },
+    "card": {
+      "title": "Generador JurisWoo",
+      "subtitle": "Completa la información esencial antes de generar el documento."
+    },
+    "select": "Seleccionar…",
+    "step1": {
+      "title": "Contexto principal",
+      "subtitle": "Define el marco del documento para que la redacción se adapte correctamente.",
+      "documentType": "Tipo de documento",
+      "jurisdiction": "Jurisdicción principal",
+      "language": "Idioma del documento",
+      "relationshipType": "Tipo de relación",
+      "businessContext": "Contexto del negocio",
+      "businessContextPlaceholder": "Ejemplo: encargo de consultoría, venta de bienes, asociación comercial, distribución, etc."
+    },
+    "step2": {
+      "title": "Partes involucradas",
+      "subtitle": "Introduce la información clave sobre las entidades firmantes.",
+      "partyAName": "Nombre de la parte A",
+      "partyBName": "Nombre de la parte B",
+      "partyACountry": "País de la parte A",
+      "partyBCountry": "País de la parte B",
+      "effectiveDate": "Fecha de entrada en vigor",
+      "duration": "Duración",
+      "durationPlaceholder": "p. ej. 12 meses"
+    },
+    "step3": {
+      "title": "Cláusulas y parámetros",
+      "subtitle": "Elige los elementos clave que debe incluir el documento.",
+      "amount": "Importe / valor",
+      "amountPlaceholder": "p. ej. 12.000 EUR",
+      "paymentTerms": "Condiciones de pago",
+      "paymentTermsPlaceholder": "p. ej. 30 días fin de mes",
+      "clauses": "Cláusulas a incluir",
+      "notes": "Notas especiales",
+      "notesPlaceholder": "Añade aquí cualquier restricción específica, detalle de alcance, territorio o contexto útil."
+    },
+    "step4": {
+      "submittedTitle": "Solicitud enviada correctamente",
+      "submittedBody": "Tu documento está siendo revisado por nuestro equipo legal. Recibirás el documento final listo para usar por correo electrónico una vez aprobado.",
+      "estimatedDeliveryLabel": "Entrega estimada",
+      "estimatedDeliveryValue": "En un plazo de 48 horas hábiles",
+      "nextStepsLabel": "Qué ocurre después",
+      "nextStepsValue": "Revisión legal → documento final → envío por correo",
+      "startNew": "← Crear un nuevo documento",
+      "reviewTitle": "Revisión antes de generar",
+      "reviewSubtitle": "Comprueba la información resumida a continuación y luego genera una vista previa del borrador.",
+      "previewTitle": "Vista previa del borrador",
+      "previewSubtitle": "Esto es un borrador generado por IA. Revísalo y luego envíalo — nuestro equipo legal lo comprobará antes de entregarte el documento final.",
+      "draftGenerated": "Borrador generado — envíalo a continuación para iniciar la revisión legal.",
+      "editRegenerate": "← Editar y regenerar"
+    },
+    "summary": {
+      "documentType": "Tipo de documento",
+      "jurisdiction": "Jurisdicción",
+      "language": "Idioma",
+      "parties": "Partes",
+      "durationAndDate": "Duración y fecha de entrada en vigor",
+      "clauses": "Cláusulas seleccionadas",
+      "context": "Contexto"
+    },
+    "gate": {
+      "loginTitle": "Debes iniciar sesión.",
+      "loginBody": "Inicia sesión en tu cuenta de JurisWoo para generar este documento.",
+      "loginCta": "Iniciar sesión en JurisWoo",
+      "noPlanTitle": "Sin plan activo.",
+      "noPlanBody": "La generación de documentos está incluida en los planes de pago de JurisWoo. Elige un plan para continuar.",
+      "noPlanCta": "Ver planes",
+      "quotaTitle": "Cuota mensual alcanzada.",
+      "quotaBody": "Has usado {{used}} de {{quota}} documentos este mes. Añade un documento adicional para continuar.",
+      "quotaCta": "Comprar un documento adicional"
+    },
+    "actions": {
+      "stepsNote": "Pasos: contexto • partes • cláusulas • revisión",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "checking": "Comprobando…",
+      "building": "Generando tu borrador…",
+      "previewDraft": "Vista previa del borrador",
+      "submitForReview": "Enviar para revisión"
+    },
+    "preview": {
+      "document": "Documento",
+      "between": "Entre:",
+      "mainJurisdiction": "Jurisdicción principal",
+      "documentLanguage": "Idioma del documento",
+      "relationshipType": "Tipo de relación",
+      "context": "Contexto:",
+      "mainParameters": "Parámetros principales:",
+      "effectiveDate": "Fecha de entrada en vigor",
+      "duration": "Duración",
+      "amount": "Importe / valor",
+      "paymentTerms": "Condiciones de pago",
+      "plannedClauses": "Cláusulas previstas:",
+      "draftHeader": "Borrador JurisWoo (generado por IA):",
+      "draftFooter": "Este borrador se preparó a partir de la información proporcionada anteriormente. Será revisado por el equipo legal de JurisWoo antes de la entrega — ningún borrador de IA llega a ti sin verificar."
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Suscripciones con cuotas incluidas",
+      "title": "Planes pensados para pymes que quieren proteger sus documentos legales más rápido",
+      "subtitle": "Cada plan incluye vigilancia legal, alertas, auditorías y una cuota mensual de generación de documentos por IA.",
+      "note": "14 días de prueba gratuita, sin compromiso."
+    },
+    "recommended": "★ RECOMENDADO",
+    "groups": {
+      "monitoring": "VIGILANCIA Y ASESORÍA",
+      "ai": "GENERACIÓN DE DOCUMENTOS IA"
+    },
+    "plans": {
+      "essential": {
+        "badge": "Inicial",
+        "name": "Esencial",
+        "price": "49",
+        "period": "/mes",
+        "desc": "Para necesidades legales simples y puntuales.",
+        "g1": [
+          "Entrega: en 72 horas hábiles",
+          "2 alertas personalizadas / mes",
+          "Auditorías: 0 incluidas",
+          "1 consulta de 20 min / trimestre",
+          "Idioma: Francés",
+          "País: Francia"
+        ],
+        "g1x": [
+          "No incluido: procedimientos, representación, redacción compleja, trámites reservados"
+        ],
+        "g2": [
+          "2 documentos estándar / mes",
+          "0 documentos premium",
+          "Vista previa, edición y descarga"
+        ],
+        "cta": "Elegir"
+      },
+      "business": {
+        "badge": "El más equilibrado",
+        "name": "Business",
+        "price": "149",
+        "period": "/mes",
+        "desc": "Para pymes con necesidades legales regulares en varios países.",
+        "g1": [
+          "Entrega: en 48 horas hábiles",
+          "6 alertas personalizadas / mes",
+          "1 documento de auditoría / mes",
+          "1 cita de 30 min / mes",
+          "Idiomas: Francés, Inglés",
+          "Francia + 2 jurisdicciones a elegir"
+        ],
+        "g1x": [
+          "No incluido: litigios, alegatos, trámites reservados"
+        ],
+        "g2": [
+          "6 documentos estándar / mes",
+          "2 documentos premium / mes",
+          "Resumen de riesgos + historial de versiones",
+          "Exportación en DOCX y PDF"
+        ],
+        "cta": "Elegir Business"
+      },
+      "premium": {
+        "badge": "Transfronterizo",
+        "name": "Premium",
+        "price": "349",
+        "period": "/mes",
+        "desc": "Para empresas activas en varios mercados y jurisdicciones.",
+        "g1": [
+          "Entrega: en 24 horas hábiles",
+          "12 alertas personalizadas / mes",
+          "3 auditorías de documentos / mes",
+          "2 citas de 45 min / mes",
+          "Idiomas: Francés, Inglés, Árabe",
+          "Francia, España, Argelia, Túnez, EAU, Reino Unido, EE. UU."
+        ],
+        "g1x": [
+          "No incluido: representación, litigios, procedimientos locales sin socio autorizado"
+        ],
+        "g2": [
+          "12 documentos estándar / mes",
+          "8 documentos premium / mes",
+          "Hasta 3 idiomas + exportación bilingüe",
+          "1 revisión de experto incluida / mes"
+        ],
+        "cta": "Elegir Premium"
+      },
+      "enterprise": {
+        "badge": "A medida",
+        "name": "Enterprise",
+        "price": "Precio a medida",
+        "period": "",
+        "desc": "Para equipos que necesitan grandes volúmenes y un marco operativo a medida.",
+        "g1": [
+          "Plazo: SLA prioritario / contractual",
+          "Alertas: volumen definido en el contrato",
+          "Auditorías: volumen definido en el contrato",
+          "Revisión mensual + coordinación dedicada",
+          "Idiomas: Francés, Inglés, Árabe",
+          "País: alcance personalizado"
+        ],
+        "g1x": [
+          "No incluido: intervención regulada sin socio autorizado"
+        ],
+        "g2": [
+          "Volumen mensual personalizado",
+          "Múltiples usuarios",
+          "Flujo de trabajo y aprobación interna",
+          "Informes + SLA",
+          "Marca blanca disponible"
+        ],
+        "cta": "Solicitar presupuesto"
+      }
+    },
+    "comparison": {
+      "title": "Comparar planes",
+      "subtitle": "Volumen, complejidad, jurisdicciones y acceso a experiencia humana.",
+      "feature": "Característica",
+      "rows": [
+        {
+          "group": "VIGILANCIA Y ASESORÍA"
+        },
+        {
+          "label": "Entrega",
+          "values": [
+            "72h",
+            "48h",
+            "24h",
+            "SLA"
+          ]
+        },
+        {
+          "label": "Alertas/mes",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "A medida"
+          ]
+        },
+        {
+          "label": "Auditorías/mes",
+          "values": [
+            "0",
+            "1",
+            "3",
+            "A medida"
+          ]
+        },
+        {
+          "label": "Citas",
+          "values": [
+            "1×20min/trim",
+            "1×30min/mes",
+            "2×45min/mes",
+            "A medida"
+          ]
+        },
+        {
+          "label": "Idiomas",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "A medida"
+          ]
+        },
+        {
+          "label": "Jurisdicciones",
+          "values": [
+            "1",
+            "3",
+            "7",
+            "A medida"
+          ]
+        },
+        {
+          "group": "GENERACIÓN DE DOCUMENTOS IA"
+        },
+        {
+          "label": "Docs estándar/mes",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "A medida"
+          ]
+        },
+        {
+          "label": "Docs premium/mes",
+          "values": [
+            "0",
+            "2",
+            "8",
+            "A medida"
+          ]
+        },
+        {
+          "label": "Exportación bilingüe",
+          "values": [
+            "✕",
+            "1/mes",
+            "✓",
+            "✓"
+          ]
+        },
+        {
+          "label": "Resumen de riesgos",
+          "values": [
+            "Básico",
+            "✓",
+            "Avanzado",
+            "Avanzado"
+          ]
+        },
+        {
+          "label": "Revisión de experto",
+          "values": [
+            "Opcional",
+            "Opcional",
+            "1/mes incluida",
+            "Incluida"
+          ]
+        },
+        {
+          "label": "Precio mensual",
+          "values": [
+            "€49",
+            "€149",
+            "€349",
+            "A medida"
+          ]
+        }
+      ]
+    },
+    "addons": {
+      "title": "Complementos",
+      "subtitle": "Excesos de cuota, complejidad y experiencia humana — disponibles a la carta.",
+      "cards": [
+        {
+          "title": "Documentos adicionales",
+          "items": [
+            [
+              "Documento estándar adicional",
+              "€19"
+            ],
+            [
+              "Documento premium adicional",
+              "€49"
+            ],
+            [
+              "Paquete de 5 documentos estándar",
+              "€79"
+            ],
+            [
+              "Paquete de 3 documentos premium",
+              "€129"
+            ]
+          ]
+        },
+        {
+          "title": "Opciones de documentos",
+          "items": [
+            [
+              "Versión bilingüe adicional",
+              "€15"
+            ],
+            [
+              "Jurisdicción adicional",
+              "€25"
+            ],
+            [
+              "Personalización avanzada de cláusulas",
+              "€29"
+            ],
+            [
+              "Procesamiento exprés",
+              "€39"
+            ]
+          ]
+        },
+        {
+          "title": "Experiencia humana",
+          "items": [
+            [
+              "Revisión de experto estándar",
+              "€90"
+            ],
+            [
+              "Revisión de experto transfronteriza",
+              "€190"
+            ],
+            [
+              "Adaptación local completa",
+              "Desde €250"
+            ],
+            [
+              "Llamada de 30 min con un experto",
+              "€120"
+            ]
+          ]
+        }
+      ],
+      "never": {
+        "title": "Lo que nunca está incluido",
+        "items": [
+          "Litigios y procedimientos judiciales",
+          "Representación ante los tribunales",
+          "Trámites regulados por ley",
+          "Alegatos y actos reservados a abogados"
+        ],
+        "caption": "Estos asuntos se derivan a un socio legal cualificado."
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        [
+          "¿Los documentos generados por IA están incluidos en la suscripción?",
+          "Sí. Cada plan incluye una cuota mensual de documentos generados por IA, además de los servicios de vigilancia y asesoría."
+        ],
+        [
+          "¿Qué ocurre si supero mi cuota?",
+          "Puedes comprar documentos adicionales de forma individual o en paquete, sin cambiar de plan."
+        ],
+        [
+          "¿Cuál es la diferencia entre un documento estándar y uno premium?",
+          "Los documentos estándar cubren casos simples y recurrentes. Los documentos premium abordan asuntos complejos, sensibles o multijurisdiccionales."
+        ],
+        [
+          "¿La revisión de un experto está incluida?",
+          "Está incluida en el plan Premium (1 al mes) y disponible como complemento de pago en los demás planes."
+        ]
+      ]
+    },
+    "bottom": {
+      "title": "Empieza con 14 días gratis",
+      "text": "No se requiere tarjeta de crédito. Elige tu plan, genera tus primeros documentos y escala cuando lo necesites.",
+      "primary": "Elegir un plan",
+      "ghost": "Hablar con el equipo"
+    },
+    "meta": {
+      "title": "Precios — Planes JurisWoo para pymes",
+      "description": "Compara las suscripciones de JurisWoo: vigilancia legal, alertas, auditorías y cuotas mensuales de documentos generados por IA, desde 49€/mes."
+    }
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Panel de control",
+      "queue": "Cola de revisión",
+      "clients": "Clientes",
+      "escalations": "Escalaciones",
+      "back": "Volver al sitio"
+    },
+    "status": {
+      "pending_review": "Pendiente de revisión",
+      "in_review": "En revisión",
+      "approved": "Aprobado",
+      "rejected": "Rechazado",
+      "escalated": "Escalado",
+      "delivered": "Entregado"
+    },
+    "actions": {
+      "approve": "Aprobar documento",
+      "reject": "Rechazar",
+      "escalate": "Escalar a socio",
+      "deliver": "Entregar al cliente",
+      "start_review": "Iniciar revisión",
+      "assign": "Asignar"
+    }
+  }
+}

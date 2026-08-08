@@ -9,22 +9,23 @@ import { InternationalSection } from "../components/InternationalSection";
 import { CTASection } from "../components/CTASection";
 import { Footer } from "../components/Footer";
 import { useFadeUp } from "../hooks/useFadeUp";
-
-const title = "JurisWoo — AI legal documents for SMEs";
-const description =
-  "Generate contracts and everyday legal documents in a few guided steps, adapted to your jurisdictions and languages, with optional local expert review.";
+import i18n from "../i18n";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const title = i18n.t("home.meta.title");
+    const description = i18n.t("home.meta.description");
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: Index,
 });
 

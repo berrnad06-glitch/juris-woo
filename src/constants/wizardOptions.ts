@@ -57,14 +57,3 @@ export const COUNTRY_TAGS_LONG = [
   "United Kingdom",
   "United States",
 ];
-
-export const DOC_CARDS = [
-  { title: "Sales agreement", desc: "Goods sale terms, delivery, payment and liability essentials." },
-  { title: "Service agreement", desc: "Scope, deliverables, fees and duration for service work." },
-  { title: "Partnership agreement", desc: "Revenue sharing, governance and exit between partners." },
-  { title: "NDA – Confidentiality", desc: "Protect sensitive information before and during talks." },
-  { title: "Terms & Conditions", desc: "Website or platform terms adapted to your market." },
-  { title: "Freelance agreement", desc: "Independent contractor terms, IP and payment schedule." },
-  { title: "Distribution agreement", desc: "Territory, exclusivity and targets for resellers." },
-  { title: "Formal notice", desc: "Structured demand letter with legal framing and deadlines." },
-];

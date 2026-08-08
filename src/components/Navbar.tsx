@@ -1,16 +1,58 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { scrollToId } from "../hooks/useFadeUp";
-import "../i18n";
+import i18n, {
+  applyDocumentDirection,
+  DEFAULT_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+  SUPPORTED_LANGUAGES,
+  type LanguageCode,
+} from "../i18n";
+
+function LanguageSwitcher() {
+  const { i18n: instance } = useTranslation();
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY) as LanguageCode | null;
+    if (saved && saved !== instance.language && SUPPORTED_LANGUAGES.some((l) => l.code === saved)) {
+      void instance.changeLanguage(saved);
+    } else {
+      applyDocumentDirection(instance.language || DEFAULT_LANGUAGE);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const changeLanguage = (code: LanguageCode) => {
+    void i18n.changeLanguage(code);
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+  };
+
+  return (
+    <div className="jw-lang-switch" role="group" aria-label="Language">
+      {SUPPORTED_LANGUAGES.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          className={`jw-lang-pill${instance.language === l.code ? " on" : ""}`}
+          aria-pressed={instance.language === l.code}
+          title={l.label}
+          onClick={() => changeLanguage(l.code)}
+        >
+          {l.short}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 const LINKS = [
-  { label: "Documents", id: "documents" },
-  { label: "Why JurisWoo", id: "why" },
-  { label: "How it works", id: "how-it-works" },
-  { label: "AI Form", id: "wizard" },
-  { label: "International", id: "international" },
-];
+  { key: "nav.documents", id: "documents" },
+  { key: "nav.why", id: "why" },
+  { key: "nav.how", id: "how-it-works" },
+  { key: "nav.aiForm", id: "wizard" },
+  { key: "nav.international", id: "international" },
+] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -28,7 +70,7 @@ export function Navbar() {
   const navItems = LINKS.slice(0, 4);
   const lastItem = LINKS[4]!;
 
-  const hashLink = (l: { label: string; id: string }) => (
+  const hashLink = (l: { key: string; id: string }) => (
     <a
       key={l.id}
       href={`/#${l.id}`}
@@ -37,7 +79,7 @@ export function Navbar() {
         go(l.id);
       }}
     >
-      {l.label}
+      {t(l.key)}
     </a>
   );
 
@@ -65,11 +107,12 @@ export function Navbar() {
           </nav>
 
           <div className="jw-nav-actions">
+            <LanguageSwitcher />
             <Link className="jw-btn jw-btn-ghost" to="/login">
-              Sign in
+              {t("nav.signIn")}
             </Link>
             <button className="jw-btn jw-btn-primary" onClick={() => go("wizard")}>
-              Create a document
+              {t("nav.createDocument")}
             </button>
           </div>
 
@@ -88,18 +131,19 @@ export function Navbar() {
         <div className={`jw-mobile-menu${open ? " open" : ""}`}>
           {navItems.map((l) => (
             <button key={l.id} className="jw-btn jw-btn-outline" onClick={() => go(l.id)}>
-              {l.label}
+              {t(l.key)}
             </button>
           ))}
           <Link className="jw-btn jw-btn-outline" to="/pricing" onClick={() => setOpen(false)}>
             {t("nav.pricing")}
           </Link>
           <button className="jw-btn jw-btn-outline" onClick={() => go(lastItem.id)}>
-            {lastItem.label}
+            {t(lastItem.key)}
           </button>
           <button className="jw-btn jw-btn-primary" onClick={() => go("wizard")}>
-            Create a document
+            {t("nav.createDocument")}
           </button>
+          <LanguageSwitcher />
         </div>
       </div>
     </header>

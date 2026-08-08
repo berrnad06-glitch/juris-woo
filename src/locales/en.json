@@ -40,7 +40,239 @@
     }
   },
   "nav": {
-    "pricing": "Pricing"
+    "documents": "Documents",
+    "why": "Why JurisWoo",
+    "how": "How it works",
+    "aiForm": "AI Form",
+    "pricing": "Pricing",
+    "international": "International",
+    "signIn": "Sign in",
+    "createDocument": "Create a document"
+  },
+  "home": {
+    "meta": {
+      "title": "JurisWoo — AI legal documents for SMEs",
+      "description": "Generate contracts and everyday legal documents in a few guided steps, adapted to your jurisdictions and languages, with optional local expert review."
+    },
+    "hero": {
+      "badge": "Modern legaltech • Deep blue + soft green",
+      "title": "Generate your legal documents in just a few steps",
+      "subtitle": "JurisWoo helps SMEs create contracts and everyday legal documents through a guided flow tailored to their business, jurisdictions, and working languages, with optional review by a local expert.",
+      "createDocument": "Create a document",
+      "exploreTemplates": "Explore templates",
+      "card": {
+        "assistant": "AI document assistant",
+        "step": "Step 2 of 4",
+        "title": "Partnership agreement",
+        "subtitle": "Fill in the essential information before generation.",
+        "jurisdiction": "Main jurisdiction",
+        "language": "Document language",
+        "partyA": "Party A",
+        "partyB": "Party B",
+        "clauses": "Clauses to include",
+        "context": "Business context",
+        "outputs": "Outputs: DOCX • PDF • risk summary",
+        "generate": "Generate"
+      }
+    },
+    "documents": {
+      "title": "The most useful documents for SMEs",
+      "subtitle": "Start from a template that already matches how small and mid-sized businesses actually trade, hire, and partner across borders.",
+      "useTemplate": "Use this template",
+      "cards": [
+        {
+          "title": "Sales agreement",
+          "desc": "Goods sale terms, delivery, payment and liability essentials."
+        },
+        {
+          "title": "Service agreement",
+          "desc": "Scope, deliverables, fees and duration for service work."
+        },
+        {
+          "title": "Partnership agreement",
+          "desc": "Revenue sharing, governance and exit between partners."
+        },
+        {
+          "title": "NDA – Confidentiality",
+          "desc": "Protect sensitive information before and during talks."
+        },
+        {
+          "title": "Terms & Conditions",
+          "desc": "Website or platform terms adapted to your market."
+        },
+        {
+          "title": "Freelance agreement",
+          "desc": "Independent contractor terms, IP and payment schedule."
+        },
+        {
+          "title": "Distribution agreement",
+          "desc": "Territory, exclusivity and targets for resellers."
+        },
+        {
+          "title": "Formal notice",
+          "desc": "Structured demand letter with legal framing and deadlines."
+        }
+      ]
+    },
+    "why": {
+      "title": "Why JurisWoo",
+      "subtitle": "Guided drafting, cross-border awareness, and a human safety net when the stakes rise.",
+      "panels": [
+        {
+          "title": "Smart questionnaire",
+          "body": "Fields adapt based on the document type, language, B2B/B2C relationship, and target jurisdiction."
+        },
+        {
+          "title": "Cross-border logic",
+          "body": "A single experience for multiple markets, multiple languages, and multiple everyday legal needs."
+        },
+        {
+          "title": "Expert escalation",
+          "body": "When a case goes beyond self-service, the client can request human review or local adaptation."
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "A simple 4-step flow",
+      "subtitle": "The right user feeling here is clarity: choose, fill in, review, generate.",
+      "steps": [
+        {
+          "title": "Choose",
+          "body": "Select the document type that matches your business need."
+        },
+        {
+          "title": "Fill in",
+          "body": "Complete the key information based on your activity and jurisdiction."
+        },
+        {
+          "title": "Review",
+          "body": "Check the sensitive points, proposed clauses, and any alerts."
+        },
+        {
+          "title": "Generate",
+          "body": "Download your document and request expert review if needed."
+        }
+      ]
+    },
+    "international": {
+      "title": "Built for cross-border operations",
+      "body": "JurisWoo can become a real operational layer between self-service document generation and a network of local experts. In my view, that is what can differentiate you in a lasting way."
+    },
+    "cta": {
+      "title": "Need local legal review?",
+      "body": "For more sensitive matters, the client can move to a human review by a legal partner suited to the relevant jurisdiction.",
+      "talkToExpert": "Talk to an expert"
+    },
+    "footer": {
+      "tagline": "Legaltech • Documents • International • Experts",
+      "contact": "Contact: global@juriswoo.com",
+      "rights": "© JurisWoo. All rights reserved."
+    }
+  },
+  "wizard": {
+    "sectionTitle": "Complete the form to generate your document",
+    "sectionSubtitle": "This wizard collects everything needed. No account check until the final Generate step — explore freely.",
+    "aside": {
+      "title": "Create a document",
+      "subtitle": "A short, readable, reassuring flow for SMEs."
+    },
+    "card": {
+      "title": "JurisWoo Generator",
+      "subtitle": "Complete the essential information before generating the document."
+    },
+    "select": "Select…",
+    "step1": {
+      "title": "Main context",
+      "subtitle": "Define the document framework so the drafting can adapt correctly.",
+      "documentType": "Document type",
+      "jurisdiction": "Main jurisdiction",
+      "language": "Document language",
+      "relationshipType": "Relationship type",
+      "businessContext": "Business context",
+      "businessContextPlaceholder": "Example: consulting assignment, goods sale, commercial partnership, distribution, etc."
+    },
+    "step2": {
+      "title": "Parties involved",
+      "subtitle": "Enter the key information about the signing entities.",
+      "partyAName": "Party A name",
+      "partyBName": "Party B name",
+      "partyACountry": "Party A country",
+      "partyBCountry": "Party B country",
+      "effectiveDate": "Effective date",
+      "duration": "Duration",
+      "durationPlaceholder": "e.g. 12 months"
+    },
+    "step3": {
+      "title": "Clauses and parameters",
+      "subtitle": "Choose the key elements that should appear in the document.",
+      "amount": "Amount / value",
+      "amountPlaceholder": "e.g. EUR 12,000",
+      "paymentTerms": "Payment terms",
+      "paymentTermsPlaceholder": "e.g. 30 days end of month",
+      "clauses": "Clauses to include",
+      "notes": "Special notes",
+      "notesPlaceholder": "Add any specific constraints, scope details, territory, or useful context here."
+    },
+    "step4": {
+      "submittedTitle": "Request submitted successfully",
+      "submittedBody": "Your document is being reviewed by our legal team. You will receive the final, ready-to-use document by email once approved.",
+      "estimatedDeliveryLabel": "Estimated delivery",
+      "estimatedDeliveryValue": "Within 48 business hours",
+      "nextStepsLabel": "What happens next",
+      "nextStepsValue": "Legal review → final document → email delivery",
+      "startNew": "← Start a new document",
+      "reviewTitle": "Review before generation",
+      "reviewSubtitle": "Check the summarized information below, then generate a draft preview.",
+      "previewTitle": "Draft preview",
+      "previewSubtitle": "This is an AI-generated draft. Review it, then submit — our legal team will check it before delivering the final document to you.",
+      "draftGenerated": "Draft generated — submit below to start the legal review.",
+      "editRegenerate": "← Edit and regenerate"
+    },
+    "summary": {
+      "documentType": "Document type",
+      "jurisdiction": "Jurisdiction",
+      "language": "Language",
+      "parties": "Parties",
+      "durationAndDate": "Duration and effective date",
+      "clauses": "Selected clauses",
+      "context": "Context"
+    },
+    "gate": {
+      "loginTitle": "You need to be logged in.",
+      "loginBody": "Log in to your JurisWoo account to generate this document.",
+      "loginCta": "Log in to JurisWoo",
+      "noPlanTitle": "No active plan.",
+      "noPlanBody": "Document generation is included in JurisWoo's paid packages. Choose a plan to continue.",
+      "noPlanCta": "View packages",
+      "quotaTitle": "Monthly quota reached.",
+      "quotaBody": "You've used {{used}} of {{quota}} documents this month. Add an extra document to continue.",
+      "quotaCta": "Buy an additional document"
+    },
+    "actions": {
+      "stepsNote": "Steps: context • parties • clauses • review",
+      "previous": "Previous",
+      "next": "Next",
+      "checking": "Checking…",
+      "building": "Building your draft…",
+      "previewDraft": "Preview draft",
+      "submitForReview": "Submit for review"
+    },
+    "preview": {
+      "document": "Document",
+      "between": "Between:",
+      "mainJurisdiction": "Main jurisdiction",
+      "documentLanguage": "Document language",
+      "relationshipType": "Relationship type",
+      "context": "Context:",
+      "mainParameters": "Main parameters:",
+      "effectiveDate": "Effective date",
+      "duration": "Duration",
+      "amount": "Amount / value",
+      "paymentTerms": "Payment terms",
+      "plannedClauses": "Planned clauses:",
+      "draftHeader": "JurisWoo draft (AI-generated):",
+      "draftFooter": "This draft was prepared from the information provided above. It will be reviewed by JurisWoo's legal team before delivery — no AI draft reaches you unchecked."
+    }
   },
   "pricing": {
     "hero": {

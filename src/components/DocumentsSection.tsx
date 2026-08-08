@@ -1,19 +1,21 @@
-import { DOC_CARDS } from "../constants/wizardOptions";
+import { useTranslation } from "react-i18next";
 import { scrollToId } from "../hooks/useFadeUp";
 
+type Card = { title: string; desc: string };
+
 export function DocumentsSection() {
+  const { t } = useTranslation();
+  const cards = t("home.documents.cards", { returnObjects: true }) as Card[];
+
   return (
     <section className="jw-section" id="documents">
       <div className="jw-container">
         <div className="jw-section-head fade-up">
-          <h2 className="jw-h2">The most useful documents for SMEs</h2>
-          <p className="jw-h2-sub">
-            Start from a template that already matches how small and mid-sized businesses actually
-            trade, hire, and partner across borders.
-          </p>
+          <h2 className="jw-h2">{t("home.documents.title")}</h2>
+          <p className="jw-h2-sub">{t("home.documents.subtitle")}</p>
         </div>
         <div className="jw-grid-4">
-          {DOC_CARDS.map((card, i) => (
+          {cards.map((card, i) => (
             <article
               className="jw-doc-card fade-up"
               key={card.title}
@@ -29,7 +31,7 @@ export function DocumentsSection() {
                   scrollToId("wizard");
                 }}
               >
-                Use this template
+                {t("home.documents.useTemplate")}
               </a>
             </article>
           ))}

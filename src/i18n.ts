@@ -3,19 +3,44 @@ import { initReactI18next } from "react-i18next";
 
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+import es from "./locales/es.json";
+import ar from "./locales/ar.json";
+
+export const SUPPORTED_LANGUAGES = [
+  { code: "ar", label: "العربية", short: "AR" },
+  { code: "en", label: "English", short: "EN" },
+  { code: "fr", label: "Français", short: "FR" },
+  { code: "es", label: "Español", short: "ES" },
+] as const;
+
+export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
+
+const RTL_LANGUAGES = new Set<LanguageCode>(["ar"]);
+
+export const LANGUAGE_STORAGE_KEY = "jw-lang";
+export const DEFAULT_LANGUAGE: LanguageCode = "fr";
+
+export function applyDocumentDirection(lng: string) {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = lng;
+  document.documentElement.dir = RTL_LANGUAGES.has(lng as LanguageCode) ? "rtl" : "ltr";
+}
 
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
     resources: {
       en: { translation: en },
       fr: { translation: fr },
+      es: { translation: es },
+      ar: { translation: ar },
     },
-    lng: "en",
-    fallbackLng: "en",
+    lng: DEFAULT_LANGUAGE,
+    fallbackLng: DEFAULT_LANGUAGE,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
-    initImmediate: false,
   });
+
+  i18n.on("languageChanged", applyDocumentDirection);
 }
 
 export default i18n;

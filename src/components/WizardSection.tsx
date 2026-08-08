@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import {
   CLAUSES,
   DEFAULT_CLAUSES,
@@ -70,35 +72,36 @@ function checkAccess(): AccessResult {
   return { status: "ok", plan: "Business", docsUsed: 3, docsQuota: 6 };
 }
 
-function buildPreview(form: Form, selectedClauses: string[]) {
+function buildPreview(form: Form, selectedClauses: string[], t: TFunction) {
   const dash = (v: string) => v || "—";
-  return `${(form.documentType || "Document").toUpperCase()}
+  return `${(form.documentType || t("wizard.preview.document")).toUpperCase()}
 
-Between:
+${t("wizard.preview.between")}
 - ${dash(form.partyA)} (${dash(form.partyACountry)})
 - ${dash(form.partyB)} (${dash(form.partyBCountry)})
 
-Main jurisdiction: ${dash(form.jurisdiction)}
-Document language: ${dash(form.language)}
-Relationship type: ${dash(form.relationshipType)}
+${t("wizard.preview.mainJurisdiction")}: ${dash(form.jurisdiction)}
+${t("wizard.preview.documentLanguage")}: ${dash(form.language)}
+${t("wizard.preview.relationshipType")}: ${dash(form.relationshipType)}
 
-Context:
+${t("wizard.preview.context")}
 ${dash(form.businessContext)}
 
-Main parameters:
-- Effective date: ${dash(form.effectiveDate)}
-- Duration: ${dash(form.duration)}
-- Amount / value: ${dash(form.amount)}
-- Payment terms: ${dash(form.paymentTerms)}
+${t("wizard.preview.mainParameters")}
+- ${t("wizard.preview.effectiveDate")}: ${dash(form.effectiveDate)}
+- ${t("wizard.preview.duration")}: ${dash(form.duration)}
+- ${t("wizard.preview.amount")}: ${dash(form.amount)}
+- ${t("wizard.preview.paymentTerms")}: ${dash(form.paymentTerms)}
 
-Planned clauses:
+${t("wizard.preview.plannedClauses")}
 ${selectedClauses.map((c) => "- " + c).join("\n")}
 
-JurisWoo draft (AI-generated):
-This draft was prepared from the information provided above. It will be reviewed by JurisWoo's legal team before delivery — no AI draft reaches you unchecked.`;
+${t("wizard.preview.draftHeader")}
+${t("wizard.preview.draftFooter")}`;
 }
 
 export function WizardSection() {
+  const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [selectedClauses, setSelectedClauses] = useState<string[]>(DEFAULT_CLAUSES);
@@ -124,23 +127,20 @@ export function WizardSection() {
       if (result.status === "quota_exceeded") return setGenState("gate_quota");
       setGenState("generating");
       window.setTimeout(() => {
-        setGeneratedPreview(buildPreview(form, selectedClauses));
+        setGeneratedPreview(buildPreview(form, selectedClauses, t));
         setGenState("preview");
       }, 1100);
     }, 500);
   };
 
   const summary: Array<[string, string]> = [
-    ["Document type", form.documentType || "—"],
-    ["Jurisdiction", form.jurisdiction || "—"],
-    ["Language", form.language || "—"],
-    ["Parties", `${form.partyA || "—"} ↔ ${form.partyB || "—"}`],
-    [
-      "Duration and effective date",
-      `${form.duration || "—"} · ${form.effectiveDate || "—"}`,
-    ],
-    ["Selected clauses", selectedClauses.length ? selectedClauses.join(", ") : "—"],
-    ["Context", form.businessContext || "—"],
+    [t("wizard.summary.documentType"), form.documentType || "—"],
+    [t("wizard.summary.jurisdiction"), form.jurisdiction || "—"],
+    [t("wizard.summary.language"), form.language || "—"],
+    [t("wizard.summary.parties"), `${form.partyA || "—"} ↔ ${form.partyB || "—"}`],
+    [t("wizard.summary.durationAndDate"), `${form.duration || "—"} · ${form.effectiveDate || "—"}`],
+    [t("wizard.summary.clauses"), selectedClauses.length ? selectedClauses.join(", ") : "—"],
+    [t("wizard.summary.context"), form.businessContext || "—"],
   ];
 
   const busy = genState === "checking" || genState === "generating";
@@ -150,17 +150,14 @@ export function WizardSection() {
     <section className="jw-section" id="wizard" style={{ padding: "40px 0" }}>
       <div className="jw-container">
         <div className="jw-section-head fade-up">
-          <h2 className="jw-h2">Complete the form to generate your document</h2>
-          <p className="jw-h2-sub">
-            This wizard collects everything needed. No account check until the final Generate step —
-            explore freely.
-          </p>
+          <h2 className="jw-h2">{t("wizard.sectionTitle")}</h2>
+          <p className="jw-h2-sub">{t("wizard.sectionSubtitle")}</p>
         </div>
 
         <div className="jw-wizard-layout">
           <aside className="jw-aside fade-up">
-            <h3>Create a document</h3>
-            <p>A short, readable, reassuring flow for SMEs.</p>
+            <h3>{t("wizard.aside.title")}</h3>
+            <p>{t("wizard.aside.subtitle")}</p>
             <div className="jw-step-pills">
               {WIZARD_STEPS.map((label, i) => (
                 <button
@@ -176,10 +173,8 @@ export function WizardSection() {
           </aside>
 
           <div className="jw-wizard-card fade-up" style={{ transitionDelay: "0.1s" }}>
-            <h2>JurisWoo Generator</h2>
-            <p className="jw-note-md">
-              Complete the essential information before generating the document.
-            </p>
+            <h2>{t("wizard.card.title")}</h2>
+            <p className="jw-note-md">{t("wizard.card.subtitle")}</p>
             <div className="jw-progress lg" style={{ margin: "16px 0 20px" }}>
               {[0, 1, 2, 3].map((i) => (
                 <i key={i} className={i <= currentStep ? "on" : ""} />
@@ -188,39 +183,37 @@ export function WizardSection() {
 
             {currentStep === 0 && (
               <div className="jw-pane" key="s1">
-                <h4 className="jw-h4">Main context</h4>
-                <p className="jw-subcopy">
-                  Define the document framework so the drafting can adapt correctly.
-                </p>
+                <h4 className="jw-h4">{t("wizard.step1.title")}</h4>
+                <p className="jw-subcopy">{t("wizard.step1.subtitle")}</p>
                 <div className="jw-form-grid">
                   <div className="jw-field">
-                    <label className="jw-label">Document type</label>
+                    <label className="jw-label">{t("wizard.step1.documentType")}</label>
                     <select
                       className="jw-select"
                       value={form.documentType}
                       onChange={(e) => set("documentType", e.target.value)}
                     >
-                      <option value="">Select…</option>
+                      <option value="">{t("wizard.select")}</option>
                       {DOCUMENT_TYPES.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Main jurisdiction</label>
+                    <label className="jw-label">{t("wizard.step1.jurisdiction")}</label>
                     <select
                       className="jw-select"
                       value={form.jurisdiction}
                       onChange={(e) => set("jurisdiction", e.target.value)}
                     >
-                      <option value="">Select…</option>
+                      <option value="">{t("wizard.select")}</option>
                       {JURISDICTIONS.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Document language</label>
+                    <label className="jw-label">{t("wizard.step1.language")}</label>
                     <select
                       className="jw-select"
                       value={form.language}
@@ -232,23 +225,23 @@ export function WizardSection() {
                     </select>
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Relationship type</label>
+                    <label className="jw-label">{t("wizard.step1.relationshipType")}</label>
                     <select
                       className="jw-select"
                       value={form.relationshipType}
                       onChange={(e) => set("relationshipType", e.target.value)}
                     >
-                      <option value="">Select…</option>
+                      <option value="">{t("wizard.select")}</option>
                       {RELATIONSHIP_TYPES.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
                   </div>
                   <div className="jw-field full">
-                    <label className="jw-label">Business context</label>
+                    <label className="jw-label">{t("wizard.step1.businessContext")}</label>
                     <textarea
                       className="jw-textarea"
-                      placeholder="Example: consulting assignment, goods sale, commercial partnership, distribution, etc."
+                      placeholder={t("wizard.step1.businessContextPlaceholder")}
                       value={form.businessContext}
                       onChange={(e) => set("businessContext", e.target.value)}
                     />
@@ -259,11 +252,11 @@ export function WizardSection() {
 
             {currentStep === 1 && (
               <div className="jw-pane" key="s2">
-                <h4 className="jw-h4">Parties involved</h4>
-                <p className="jw-subcopy">Enter the key information about the signing entities.</p>
+                <h4 className="jw-h4">{t("wizard.step2.title")}</h4>
+                <p className="jw-subcopy">{t("wizard.step2.subtitle")}</p>
                 <div className="jw-form-grid">
                   <div className="jw-field">
-                    <label className="jw-label">Party A name</label>
+                    <label className="jw-label">{t("wizard.step2.partyAName")}</label>
                     <input
                       className="jw-input"
                       value={form.partyA}
@@ -271,7 +264,7 @@ export function WizardSection() {
                     />
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Party B name</label>
+                    <label className="jw-label">{t("wizard.step2.partyBName")}</label>
                     <input
                       className="jw-input"
                       value={form.partyB}
@@ -279,7 +272,7 @@ export function WizardSection() {
                     />
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Party A country</label>
+                    <label className="jw-label">{t("wizard.step2.partyACountry")}</label>
                     <input
                       className="jw-input"
                       value={form.partyACountry}
@@ -287,7 +280,7 @@ export function WizardSection() {
                     />
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Party B country</label>
+                    <label className="jw-label">{t("wizard.step2.partyBCountry")}</label>
                     <input
                       className="jw-input"
                       value={form.partyBCountry}
@@ -295,7 +288,7 @@ export function WizardSection() {
                     />
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Effective date</label>
+                    <label className="jw-label">{t("wizard.step2.effectiveDate")}</label>
                     <input
                       className="jw-input"
                       type="date"
@@ -304,10 +297,10 @@ export function WizardSection() {
                     />
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Duration</label>
+                    <label className="jw-label">{t("wizard.step2.duration")}</label>
                     <input
                       className="jw-input"
-                      placeholder="e.g. 12 months"
+                      placeholder={t("wizard.step2.durationPlaceholder")}
                       value={form.duration}
                       onChange={(e) => set("duration", e.target.value)}
                     />
@@ -318,31 +311,29 @@ export function WizardSection() {
 
             {currentStep === 2 && (
               <div className="jw-pane" key="s3">
-                <h4 className="jw-h4">Clauses and parameters</h4>
-                <p className="jw-subcopy">
-                  Choose the key elements that should appear in the document.
-                </p>
+                <h4 className="jw-h4">{t("wizard.step3.title")}</h4>
+                <p className="jw-subcopy">{t("wizard.step3.subtitle")}</p>
                 <div className="jw-form-grid">
                   <div className="jw-field">
-                    <label className="jw-label">Amount / value</label>
+                    <label className="jw-label">{t("wizard.step3.amount")}</label>
                     <input
                       className="jw-input"
-                      placeholder="e.g. EUR 12,000"
+                      placeholder={t("wizard.step3.amountPlaceholder")}
                       value={form.amount}
                       onChange={(e) => set("amount", e.target.value)}
                     />
                   </div>
                   <div className="jw-field">
-                    <label className="jw-label">Payment terms</label>
+                    <label className="jw-label">{t("wizard.step3.paymentTerms")}</label>
                     <input
                       className="jw-input"
-                      placeholder="e.g. 30 days end of month"
+                      placeholder={t("wizard.step3.paymentTermsPlaceholder")}
                       value={form.paymentTerms}
                       onChange={(e) => set("paymentTerms", e.target.value)}
                     />
                   </div>
                   <div className="jw-field full">
-                    <label className="jw-label">Clauses to include</label>
+                    <label className="jw-label">{t("wizard.step3.clauses")}</label>
                     <div className="jw-check-list">
                       {CLAUSES.map((clause) => (
                         <label className="jw-check" key={clause}>
@@ -357,10 +348,10 @@ export function WizardSection() {
                     </div>
                   </div>
                   <div className="jw-field full">
-                    <label className="jw-label">Special notes</label>
+                    <label className="jw-label">{t("wizard.step3.notes")}</label>
                     <textarea
                       className="jw-textarea"
-                      placeholder="Add any specific constraints, scope details, territory, or useful context here."
+                      placeholder={t("wizard.step3.notesPlaceholder")}
                       value={form.notes}
                       onChange={(e) => set("notes", e.target.value)}
                     />
@@ -373,20 +364,19 @@ export function WizardSection() {
               <div className="jw-pane" key="s4">
                 {genState === "submitted" ? (
                   <div className="jw-submitted">
-                    <div className="jw-submitted-icon" aria-hidden="true">✓</div>
-                    <h4 className="jw-h4">Request submitted successfully</h4>
-                    <p className="jw-subcopy">
-                      Your document is being reviewed by our legal team. You will receive the
-                      final, ready-to-use document by email once approved.
-                    </p>
+                    <div className="jw-submitted-icon" aria-hidden="true">
+                      ✓
+                    </div>
+                    <h4 className="jw-h4">{t("wizard.step4.submittedTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.step4.submittedBody")}</p>
                     <div className="jw-submitted-meta">
                       <div className="jw-submitted-row">
-                        <span>Estimated delivery</span>
-                        <b>Within 48 business hours</b>
+                        <span>{t("wizard.step4.estimatedDeliveryLabel")}</span>
+                        <b>{t("wizard.step4.estimatedDeliveryValue")}</b>
                       </div>
                       <div className="jw-submitted-row">
-                        <span>What happens next</span>
-                        <b>Legal review → final document → email delivery</b>
+                        <span>{t("wizard.step4.nextStepsLabel")}</span>
+                        <b>{t("wizard.step4.nextStepsValue")}</b>
                       </div>
                     </div>
                     <button
@@ -397,15 +387,13 @@ export function WizardSection() {
                         setGeneratedPreview("");
                       }}
                     >
-                      ← Start a new document
+                      {t("wizard.step4.startNew")}
                     </button>
                   </div>
                 ) : genState !== "preview" ? (
                   <>
-                    <h4 className="jw-h4">Review before generation</h4>
-                    <p className="jw-subcopy">
-                      Check the summarized information below, then generate a draft preview.
-                    </p>
+                    <h4 className="jw-h4">{t("wizard.step4.reviewTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.step4.reviewSubtitle")}</p>
                     <div className="jw-summary">
                       {summary.map(([label, value]) => (
                         <div className="jw-summary-row" key={label}>
@@ -417,14 +405,11 @@ export function WizardSection() {
                   </>
                 ) : (
                   <>
-                    <h4 className="jw-h4">Draft preview</h4>
-                    <p className="jw-subcopy">
-                      This is an AI-generated draft. Review it, then submit — our legal team
-                      will check it before delivering the final document to you.
-                    </p>
+                    <h4 className="jw-h4">{t("wizard.step4.previewTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.step4.previewSubtitle")}</p>
                     <div className="jw-success">
                       <span aria-hidden="true">✓</span>
-                      Draft generated — submit below to start the legal review.
+                      {t("wizard.step4.draftGenerated")}
                     </div>
                     <textarea className="jw-preview" readOnly value={generatedPreview} />
                     <button
@@ -435,7 +420,7 @@ export function WizardSection() {
                         setGeneratedPreview("");
                       }}
                     >
-                      ← Edit and regenerate
+                      {t("wizard.step4.editRegenerate")}
                     </button>
                   </>
                 )}
@@ -444,10 +429,10 @@ export function WizardSection() {
                   <div className="jw-gate">
                     <span aria-hidden="true">🔒</span>
                     <div>
-                      <b>You need to be logged in.</b>
-                      <p>Log in to your JurisWoo account to generate this document.</p>
+                      <b>{t("wizard.gate.loginTitle")}</b>
+                      <p>{t("wizard.gate.loginBody")}</p>
                       <Link className="jw-btn jw-btn-primary jw-btn-sm" to="/login">
-                        Log in to JurisWoo
+                        {t("wizard.gate.loginCta")}
                       </Link>
                     </div>
                   </div>
@@ -457,13 +442,10 @@ export function WizardSection() {
                   <div className="jw-gate">
                     <span aria-hidden="true">💳</span>
                     <div>
-                      <b>No active plan.</b>
-                      <p>
-                        Document generation is included in JurisWoo's paid packages. Choose a plan
-                        to continue.
-                      </p>
+                      <b>{t("wizard.gate.noPlanTitle")}</b>
+                      <p>{t("wizard.gate.noPlanBody")}</p>
                       <Link className="jw-btn jw-btn-primary jw-btn-sm" to="/pricing">
-                        View packages
+                        {t("wizard.gate.noPlanCta")}
                       </Link>
                     </div>
                   </div>
@@ -473,13 +455,15 @@ export function WizardSection() {
                   <div className="jw-gate">
                     <span aria-hidden="true">⚠️</span>
                     <div>
-                      <b>Monthly quota reached.</b>
+                      <b>{t("wizard.gate.quotaTitle")}</b>
                       <p>
-                        You've used {access?.docsUsed} of {access?.docsQuota} documents this month.
-                        Add an extra document to continue.
+                        {t("wizard.gate.quotaBody", {
+                          used: access?.docsUsed,
+                          quota: access?.docsQuota,
+                        })}
                       </p>
                       <a className="jw-btn jw-btn-primary jw-btn-sm" href={WP_LINKS.addOn}>
-                        Buy an additional document
+                        {t("wizard.gate.quotaCta")}
                       </a>
                     </div>
                   </div>
@@ -489,9 +473,7 @@ export function WizardSection() {
 
             <div className="jw-actions">
               <span className="jw-note">
-                {currentStep === 3 && genState !== "idle"
-                  ? ""
-                  : "Steps: context • parties • clauses • review"}
+                {currentStep === 3 && genState !== "idle" ? "" : t("wizard.actions.stepsNote")}
               </span>
               <div className="jw-actions-group">
                 {!submitted && (
@@ -506,7 +488,7 @@ export function WizardSection() {
                       }
                     }}
                   >
-                    Previous
+                    {t("wizard.actions.previous")}
                   </button>
                 )}
                 {currentStep < 3 && (
@@ -514,7 +496,7 @@ export function WizardSection() {
                     className="jw-btn jw-btn-primary"
                     onClick={() => setCurrentStep((s) => Math.min(3, s + 1))}
                   >
-                    Next
+                    {t("wizard.actions.next")}
                   </button>
                 )}
                 {currentStep === 3 && genState !== "preview" && !submitted && (
@@ -525,15 +507,15 @@ export function WizardSection() {
                   >
                     {genState === "checking" && (
                       <>
-                        <span className="jw-spinner" /> Checking…
+                        <span className="jw-spinner" /> {t("wizard.actions.checking")}
                       </>
                     )}
                     {genState === "generating" && (
                       <>
-                        <span className="jw-spinner" /> Building your draft…
+                        <span className="jw-spinner" /> {t("wizard.actions.building")}
                       </>
                     )}
-                    {!busy && "Preview draft"}
+                    {!busy && t("wizard.actions.previewDraft")}
                   </button>
                 )}
                 {currentStep === 3 && genState === "preview" && (
@@ -541,7 +523,7 @@ export function WizardSection() {
                     className="jw-btn jw-btn-primary"
                     onClick={() => setGenState("submitted")}
                   >
-                    Submit for review
+                    {t("wizard.actions.submitForReview")}
                   </button>
                 )}
               </div>
