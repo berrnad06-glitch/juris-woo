@@ -21,8 +21,6 @@ type GenState =
   | "preview"
   | "submitted";
 
-type DevAuth = "active" | "quota_exceeded" | "no_plan" | "not_logged_in";
-
 type Form = {
   documentType: string;
   jurisdiction: string;
@@ -68,17 +66,8 @@ type AccessResult = {
  * STUB — TODO: replace with Supabase Auth session check
  * Returns: { status: 'ok'|'not_logged_in'|'no_plan'|'quota_exceeded', plan?, docsUsed?, docsQuota? }
  */
-function checkAccess(devAuthSimulator: DevAuth): AccessResult {
-  switch (devAuthSimulator) {
-    case "not_logged_in":
-      return { status: "not_logged_in" };
-    case "no_plan":
-      return { status: "no_plan" };
-    case "quota_exceeded":
-      return { status: "quota_exceeded", plan: "Business", docsUsed: 6, docsQuota: 6 };
-    default:
-      return { status: "ok", plan: "Business", docsUsed: 3, docsQuota: 6 };
-  }
+function checkAccess(): AccessResult {
+  return { status: "ok", plan: "Business", docsUsed: 3, docsQuota: 6 };
 }
 
 function buildPreview(form: Form, selectedClauses: string[]) {
@@ -116,8 +105,6 @@ export function WizardSection() {
   const [genState, setGenState] = useState<GenState>("idle");
   const [generatedPreview, setGeneratedPreview] = useState("");
   const [access, setAccess] = useState<AccessResult | null>(null);
-  // DEV ONLY
-  const [devAuthSimulator, setDevAuthSimulator] = useState<DevAuth>("active");
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -130,7 +117,7 @@ export function WizardSection() {
   const handleGenerate = () => {
     setGenState("checking");
     window.setTimeout(() => {
-      const result = checkAccess(devAuthSimulator);
+      const result = checkAccess();
       setAccess(result);
       if (result.status === "not_logged_in") return setGenState("gate_login");
       if (result.status === "no_plan") return setGenState("gate_no_plan");
@@ -189,21 +176,6 @@ export function WizardSection() {
           </aside>
 
           <div className="jw-wizard-card fade-up" style={{ transitionDelay: "0.1s" }}>
-            {/* DEV ONLY — remove before production (Asher). Controls checkAccess() stub result. */}
-            <details className="jw-dev">
-              <summary>DEV: Simulate WP auth state</summary>
-              <select
-                className="jw-select"
-                value={devAuthSimulator}
-                onChange={(e) => setDevAuthSimulator(e.target.value as DevAuth)}
-              >
-                <option value="active">active plan</option>
-                <option value="quota_exceeded">quota exceeded</option>
-                <option value="no_plan">no plan</option>
-                <option value="not_logged_in">not logged in</option>
-              </select>
-            </details>
-
             <h2>JurisWoo Generator</h2>
             <p className="jw-note-md">
               Complete the essential information before generating the document.

@@ -834,21 +834,6 @@
     transform: rotate(360deg);
   }
 }
-.jw-dev {
-  border: 1px dashed #c8ddd7;
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  color: var(--jw-muted);
-}
-.jw-dev summary {
-  cursor: pointer;
-  font-weight: 800;
-}
-.jw-dev select {
-  margin-top: 10px;
-}
 
 /* gradient boxes */
 .jw-gradient-box {
