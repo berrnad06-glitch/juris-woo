@@ -1,0 +1,175 @@
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
+import {
+  AuthShell,
+  PasswordField,
+  SuccessPane,
+  isValidEmail,
+  passwordScore,
+} from "../components/auth/AuthShell";
+import "../i18n";
+
+const title = "Create your account — JurisWoo";
+const description =
+  "Create a JurisWoo account and start generating contracts and legal documents for your business.";
+
+const STRENGTH_COLORS = ["#dc2626", "#f97316", "#eab308", "#22b388"];
+
+export const Route = createFileRoute("/signup")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: SignupPage,
+});
+
+function SignupPage() {
+  const { t } = useTranslation();
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [showPw, setShowPw] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [errors, setErrors] = useState<{
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+    password?: string;
+    confirm?: string;
+  }>({});
+  const [formError, setFormError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const score = passwordScore(password);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const next: typeof errors = {};
+    if (!firstName.trim()) next.firstName = t("auth.errors.required");
+    if (!lastName.trim()) next.lastName = t("auth.errors.required");
+    if (!isValidEmail(email)) next.email = t("auth.errors.email");
+    if (password.length < 8) next.password = t("auth.errors.password");
+    if (confirm !== password) next.confirm = t("auth.errors.confirmPassword");
+    setErrors(next);
+    setFormError("");
+    if (Object.keys(next).length > 0) return;
+
+    setLoading(true);
+    window.setTimeout(() => {
+      setLoading(false);
+      setDone(true);
+    }, 1200);
+  };
+
+  if (done) {
+    return (
+      <AuthShell>
+        <SuccessPane
+          title={t("auth.signup.successTitle")}
+          subtitle={t("auth.signup.successSubtitle")}
+        />
+      </AuthShell>
+    );
+  }
+
+  return (
+    <AuthShell>
+      <h1 className="jw-auth-title">{t("auth.signup.title")}</h1>
+      <p className="jw-auth-sub">{t("auth.signup.subtitle")}</p>
+
+      <form className="jw-auth-form" onSubmit={submit} noValidate>
+        <div className="jw-auth-row">
+          <div className="jw-field">
+            <label className="jw-label">{t("auth.fields.firstName")}</label>
+            <input
+              className="jw-input"
+              value={firstName}
+              autoComplete="given-name"
+              onChange={(e) => setFirstName(e.target.value)}
+            />
+            {errors.firstName && <div className="jw-field-error">{errors.firstName}</div>}
+          </div>
+          <div className="jw-field">
+            <label className="jw-label">{t("auth.fields.lastName")}</label>
+            <input
+              className="jw-input"
+              value={lastName}
+              autoComplete="family-name"
+              onChange={(e) => setLastName(e.target.value)}
+            />
+            {errors.lastName && <div className="jw-field-error">{errors.lastName}</div>}
+          </div>
+        </div>
+
+        <div className="jw-field">
+          <label className="jw-label">{t("auth.fields.email")}</label>
+          <input
+            className="jw-input"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          {errors.email && <div className="jw-field-error">{errors.email}</div>}
+        </div>
+
+        <div>
+          <PasswordField
+            label={t("auth.fields.password")}
+            value={password}
+            onChange={setPassword}
+            error={errors.password}
+            visible={showPw}
+            onToggle={() => setShowPw((v) => !v)}
+            autoComplete="new-password"
+          />
+          <div className="jw-strength" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <i
+                key={i}
+                style={i < score ? { background: STRENGTH_COLORS[score - 1] } : undefined}
+              />
+            ))}
+          </div>
+        </div>
+
+        <PasswordField
+          label={t("auth.fields.confirmPassword")}
+          value={confirm}
+          onChange={setConfirm}
+          error={errors.confirm}
+          visible={showConfirm}
+          onToggle={() => setShowConfirm((v) => !v)}
+          autoComplete="new-password"
+        />
+
+        <button className="jw-btn jw-btn-primary jw-btn-full" type="submit" disabled={loading}>
+          {loading ? (
+            <>
+              <span className="jw-spinner" /> {t("auth.signup.loading")}
+            </>
+          ) : (
+            t("auth.signup.submit")
+          )}
+        </button>
+
+        {formError && <div className="jw-auth-error">{formError}</div>}
+
+        <p className="jw-auth-foot">
+          {t("auth.signup.haveAccount")} <Link to="/login">{t("auth.signup.signIn")}</Link>
+        </p>
+      </form>
+    </AuthShell>
+  );
+}

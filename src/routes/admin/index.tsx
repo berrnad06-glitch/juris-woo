@@ -1,0 +1,90 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useAdmin } from '../../admin/context/AdminContext';
+import { StatCard } from '../../admin/components/StatCard';
+import { StatusBadge } from '../../admin/components/StatusBadge';
+
+export const Route = createFileRoute('/admin/')({
+  component: Dashboard,
+});
+
+function Dashboard() {
+  const { documents, lawyers } = useAdmin();
+
+  const pending = documents.filter(d => d.status === 'pending_review').length;
+  const inReview = documents.filter(d => d.status === 'in_review').length;
+  const escalated = documents.filter(d => d.status === 'escalated').length;
+  const delivered = documents.filter(d => d.status === 'delivered').length;
+
+  const recent = [...documents]
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .slice(0, 5);
+
+  return (
+    <div className="adm-dashboard">
+      <div className="adm-stats-grid">
+        <StatCard label="Pending review" value={pending} icon="⏳" variant="pending" />
+        <StatCard label="In review" value={inReview} icon="🔍" variant="review" />
+        <StatCard label="Escalated" value={escalated} icon="⚠" variant="escalated" />
+        <StatCard label="Delivered" value={delivered} icon="✅" variant="delivered" />
+      </div>
+
+      <section className="adm-section">
+        <div className="adm-section-header">
+          <h2>Recent requests</h2>
+          <Link to="/admin/queue" className="adm-link">View all →</Link>
+        </div>
+        <div className="adm-table-wrap">
+          <table className="adm-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Document type</th>
+                <th>Jurisdiction</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {recent.map(doc => (
+                <tr key={doc.id}>
+                  <td>
+                    <div className="adm-client-cell">
+                      <span className="adm-client-name">{doc.client.name}</span>
+                      <span className="adm-client-email">{doc.client.email}</span>
+                    </div>
+                  </td>
+                  <td>{doc.document_type}</td>
+                  <td>{doc.jurisdiction}</td>
+                  <td><StatusBadge status={doc.status} /></td>
+                  <td>{new Date(doc.created_at).toLocaleDateString()}</td>
+                  <td>
+                    <Link to="/admin/queue/$id" params={{ id: doc.id }} className="adm-link">
+                      Review →
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="adm-section">
+        <h2>Legal team</h2>
+        <div className="adm-lawyers-grid">
+          {lawyers.map(l => (
+            <div key={l.id} className="adm-lawyer-card">
+              <div className="adm-lawyer-avatar">{l.avatar_initials}</div>
+              <div className="adm-lawyer-info">
+                <strong>{l.name}</strong>
+                <span>{l.specialization.join(', ')}</span>
+                <span className="adm-muted">{l.active_cases} active</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

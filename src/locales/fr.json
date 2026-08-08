@@ -1,0 +1,391 @@
+{
+  "auth": {
+    "brand": "JurisWoo",
+    "login": {
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous à votre compte",
+      "submit": "Se connecter",
+      "loading": "Connexion…",
+      "forgot": "Mot de passe oublié ?",
+      "or": "ou",
+      "createAccount": "Créer un compte",
+      "successTitle": "Connexion réussie !",
+      "successSubtitle": "Redirection…"
+    },
+    "signup": {
+      "title": "Créer votre compte",
+      "subtitle": "Commencez à générer vos documents juridiques",
+      "submit": "Créer mon compte",
+      "loading": "Création du compte…",
+      "haveAccount": "Déjà un compte ?",
+      "signIn": "Se connecter",
+      "successTitle": "Compte créé !",
+      "successSubtitle": "Vérifiez votre email pour confirmer."
+    },
+    "fields": {
+      "email": "Adresse email",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe"
+    },
+    "errors": {
+      "invalidCredentials": "Email ou mot de passe incorrect.",
+      "email": "Veuillez saisir une adresse email valide.",
+      "password": "Le mot de passe doit contenir au moins 8 caractères.",
+      "confirmPassword": "Les mots de passe ne correspondent pas.",
+      "required": "Ce champ est obligatoire."
+    }
+  },
+  "nav": {
+    "pricing": "Tarifs"
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Abonnements avec quotas inclus",
+      "title": "Des abonnements pensés pour les PME qui veulent sécuriser leurs documents juridiques plus vite",
+      "subtitle": "Chaque formule inclut la surveillance juridique, les alertes, les audits et un quota mensuel de génération de documents par IA.",
+      "note": "14 jours d'essai gratuit, sans engagement."
+    },
+    "recommended": "★ RECOMMANDÉ",
+    "groups": {
+      "monitoring": "SURVEILLANCE & CONSEIL",
+      "ai": "GÉNÉRATION DOCUMENTS IA"
+    },
+    "plans": {
+      "essential": {
+        "badge": "Découverte",
+        "name": "Essentiel",
+        "price": "49",
+        "period": "/mois",
+        "desc": "Pour les besoins juridiques simples et ponctuels.",
+        "g1": [
+          "Délai : sous 72h ouvrées",
+          "2 alertes personnalisées / mois",
+          "Audits : 0 inclus",
+          "1 échange de 20 min / trimestre",
+          "Langue : Français",
+          "Pays : France"
+        ],
+        "g1x": [
+          "Non inclus : procédure, représentation, rédaction complexe, formalités réservées"
+        ],
+        "g2": [
+          "2 documents standard / mois",
+          "0 document premium",
+          "Aperçu, édition et téléchargement"
+        ],
+        "cta": "Choisir"
+      },
+      "business": {
+        "badge": "Le plus équilibré",
+        "name": "Business",
+        "price": "149",
+        "period": "/mois",
+        "desc": "Pour les PME avec des besoins juridiques réguliers sur plusieurs pays.",
+        "g1": [
+          "Délai : sous 48h ouvrées",
+          "6 alertes personnalisées / mois",
+          "1 audit documentaire / mois",
+          "1 rendez-vous 30 min / mois",
+          "Langues : Français, Anglais",
+          "France + 2 juridictions au choix"
+        ],
+        "g1x": [
+          "Non inclus : contentieux, plaidoiries, formalités réservées"
+        ],
+        "g2": [
+          "6 documents standard / mois",
+          "2 documents premium / mois",
+          "Résumé des risques + historique",
+          "Export DOCX et PDF"
+        ],
+        "cta": "Choisir Business"
+      },
+      "premium": {
+        "badge": "Transfrontalier",
+        "name": "Premium",
+        "price": "349",
+        "period": "/mois",
+        "desc": "Pour les entreprises actives sur plusieurs marchés et juridictions.",
+        "g1": [
+          "Délai : sous 24h ouvrées",
+          "12 alertes personnalisées / mois",
+          "3 audits documentaires / mois",
+          "2 rendez-vous de 45 min / mois",
+          "Langues : Français, Anglais, Arabe",
+          "France, Espagne, Algérie, Tunisie, Émirats, UK, USA"
+        ],
+        "g1x": [
+          "Non inclus : représentation, contentieux, procédures locales sans partenaire agréé"
+        ],
+        "g2": [
+          "12 documents standard / mois",
+          "8 documents premium / mois",
+          "Jusqu'à 3 langues + export bilingue",
+          "1 relecture expert incluse / mois"
+        ],
+        "cta": "Choisir Premium"
+      },
+      "enterprise": {
+        "badge": "Sur mesure",
+        "name": "Enterprise",
+        "price": "Sur devis",
+        "period": "",
+        "desc": "Pour les équipes avec des volumes élevés et un cadre opérationnel sur mesure.",
+        "g1": [
+          "Délai : SLA prioritaire / contractuel",
+          "Alertes : volume défini au contrat",
+          "Audits : volume défini au contrat",
+          "Revue mensuelle + coordination dédiée",
+          "Langues : Français, Anglais, Arabe",
+          "Périmètre géographique personnalisé"
+        ],
+        "g1x": [
+          "Non inclus : intervention réglementée sans mandataire"
+        ],
+        "g2": [
+          "Volume mensuel personnalisé",
+          "Utilisateurs multiples",
+          "Workflow et validation interne",
+          "Reporting + SLA",
+          "Marque blanche possible"
+        ],
+        "cta": "Demander un devis"
+      }
+    },
+    "comparison": {
+      "title": "Comparer les formules",
+      "subtitle": "Volume, complexité, juridictions et accès à l'expertise humaine.",
+      "feature": "Critère",
+      "rows": [
+        {
+          "group": "SURVEILLANCE & CONSEIL"
+        },
+        {
+          "label": "Délai",
+          "values": [
+            "72h",
+            "48h",
+            "24h",
+            "SLA"
+          ]
+        },
+        {
+          "label": "Alertes/mois",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Audits/mois",
+          "values": [
+            "0",
+            "1",
+            "3",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Rendez-vous",
+          "values": [
+            "1×20min/trim",
+            "1×30min/mois",
+            "2×45min/mois",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Langues",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Juridictions",
+          "values": [
+            "1",
+            "3",
+            "7",
+            "Custom"
+          ]
+        },
+        {
+          "group": "GÉNÉRATION DOCUMENTS IA"
+        },
+        {
+          "label": "Docs standard/mois",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Docs premium/mois",
+          "values": [
+            "0",
+            "2",
+            "8",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Export bilingue",
+          "values": [
+            "✕",
+            "1/mois",
+            "✓",
+            "✓"
+          ]
+        },
+        {
+          "label": "Résumé des risques",
+          "values": [
+            "Basique",
+            "✓",
+            "Avancé",
+            "Avancé"
+          ]
+        },
+        {
+          "label": "Relecture expert",
+          "values": [
+            "En option",
+            "En option",
+            "1/mois incluse",
+            "Packagé"
+          ]
+        },
+        {
+          "label": "Prix mensuel",
+          "values": [
+            "€49",
+            "€149",
+            "€349",
+            "Sur devis"
+          ]
+        }
+      ]
+    },
+    "addons": {
+      "title": "Options supplémentaires",
+      "subtitle": "Dépassement de quota, complexité et expertise humaine — disponibles à la carte.",
+      "cards": [
+        {
+          "title": "Documents supplémentaires",
+          "items": [
+            [
+              "Document standard supplémentaire",
+              "€19"
+            ],
+            [
+              "Document premium supplémentaire",
+              "€49"
+            ],
+            [
+              "Pack 5 documents standard",
+              "€79"
+            ],
+            [
+              "Pack 3 documents premium",
+              "€129"
+            ]
+          ]
+        },
+        {
+          "title": "Options documentaires",
+          "items": [
+            [
+              "Version bilingue supplémentaire",
+              "€15"
+            ],
+            [
+              "Juridiction additionnelle",
+              "€25"
+            ],
+            [
+              "Personnalisation clause avancée",
+              "€29"
+            ],
+            [
+              "Traitement express",
+              "€39"
+            ]
+          ]
+        },
+        {
+          "title": "Expertise humaine",
+          "items": [
+            [
+              "Relecture expert standard",
+              "€90"
+            ],
+            [
+              "Relecture expert cross-border",
+              "€190"
+            ],
+            [
+              "Adaptation locale complète",
+              "À partir de 250€"
+            ],
+            [
+              "Échange 30 min avec expert",
+              "€120"
+            ]
+          ]
+        }
+      ],
+      "never": {
+        "title": "Ce qui n'est jamais inclus",
+        "items": [
+          "Contentieux et procédures judiciaires",
+          "Représentation devant les juridictions",
+          "Formalités réglementées par la loi",
+          "Plaidoiries et actes réservés aux avocats"
+        ],
+        "caption": "Ces prestations font l'objet d'une orientation vers un partenaire juridique qualifié."
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        [
+          "Les documents générés sont-ils inclus dans l'abonnement ?",
+          "Oui. Chaque formule inclut un quota mensuel de génération de documents par IA, en plus des services de surveillance et de conseil."
+        ],
+        [
+          "Que se passe-t-il si je dépasse mon quota ?",
+          "Vous pouvez acheter des documents supplémentaires à l'unité ou en pack, sans changer de formule."
+        ],
+        [
+          "Quelle est la différence entre document standard et premium ?",
+          "Les documents standard couvrent les cas simples et récurrents. Les documents premium concernent les cas complexes, sensibles ou multi-juridictionnels."
+        ],
+        [
+          "La relecture par un expert est-elle incluse ?",
+          "Elle est incluse dans le forfait Premium (1 par mois) et disponible en option dans les autres formules."
+        ]
+      ]
+    },
+    "bottom": {
+      "title": "Commencez avec 14 jours gratuits",
+      "text": "Aucune carte bancaire requise. Choisissez votre formule, générez vos premiers documents et passez à l'échelle quand vous en avez besoin.",
+      "primary": "Choisir un forfait",
+      "ghost": "Parler à l'équipe"
+    },
+    "meta": {
+      "title": "Tarifs — Formules JurisWoo pour PME",
+      "description": "Comparez les abonnements JurisWoo : surveillance juridique, alertes, audits et quotas mensuels de documents générés par IA, dès 49€/mois."
+    }
+  }
+}

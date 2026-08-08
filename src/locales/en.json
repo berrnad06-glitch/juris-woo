@@ -1,0 +1,416 @@
+{
+  "auth": {
+    "brand": "JurisWoo",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your account",
+      "submit": "Sign in",
+      "loading": "Signing in…",
+      "forgot": "Forgot your password?",
+      "or": "or",
+      "createAccount": "Create an account",
+      "successTitle": "You're in!",
+      "successSubtitle": "Redirecting…"
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "Start generating legal documents",
+      "submit": "Create account",
+      "loading": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "successTitle": "Account created!",
+      "successSubtitle": "Check your email to confirm."
+    },
+    "fields": {
+      "email": "Email address",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password.",
+      "email": "Please enter a valid email address.",
+      "password": "Password must be at least 8 characters.",
+      "confirmPassword": "Passwords do not match.",
+      "required": "This field is required."
+    }
+  },
+  "nav": {
+    "pricing": "Pricing"
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Subscriptions with included quotas",
+      "title": "Plans designed for SMEs that want to secure their legal documents faster",
+      "subtitle": "Each plan includes legal monitoring, alerts, audits, and a monthly AI document generation quota.",
+      "note": "14-day free trial, no commitment required."
+    },
+    "recommended": "★ RECOMMENDED",
+    "groups": {
+      "monitoring": "MONITORING & ADVISORY",
+      "ai": "AI DOCUMENT GENERATION"
+    },
+    "plans": {
+      "essential": {
+        "badge": "Starter",
+        "name": "Essentiel",
+        "price": "49",
+        "period": "/month",
+        "desc": "For simple and occasional legal needs.",
+        "g1": [
+          "Delivery: within 72 business hours",
+          "2 personalized alerts / month",
+          "Audits: 0 included",
+          "1 × 20-min exchange / quarter",
+          "Language: French",
+          "Country: France"
+        ],
+        "g1x": [
+          "Not included: procedure, representation, complex drafting, regulated formalities"
+        ],
+        "g2": [
+          "2 standard documents / month",
+          "0 premium documents",
+          "Preview, edit and download"
+        ],
+        "cta": "Choose"
+      },
+      "business": {
+        "badge": "Most balanced",
+        "name": "Business",
+        "price": "149",
+        "period": "/month",
+        "desc": "For SMEs with regular legal needs across multiple countries.",
+        "g1": [
+          "Delivery: within 48 business hours",
+          "6 personalized alerts / month",
+          "1 audit document / month",
+          "1 × 30-min appointment / month",
+          "Languages: French, English",
+          "France + 2 jurisdictions of your choice"
+        ],
+        "g1x": [
+          "Not included: litigation, pleadings, reserved formalities"
+        ],
+        "g2": [
+          "6 standard documents / month",
+          "2 premium documents / month",
+          "Risk summary + version history",
+          "DOCX and PDF export"
+        ],
+        "cta": "Choose Business"
+      },
+      "premium": {
+        "badge": "Cross-border",
+        "name": "Premium",
+        "price": "349",
+        "period": "/month",
+        "desc": "For companies active across multiple markets and jurisdictions.",
+        "g1": [
+          "Delivery: within 24 business hours",
+          "12 personalized alerts / month",
+          "3 document audits / month",
+          "2 appointments of 45 min / month",
+          "Languages: French, English, Arabic",
+          "France, Spain, Algeria, Tunisia, UAE, UK, USA"
+        ],
+        "g1x": [
+          "Not included: representation, litigation, local proceedings without authorized partner"
+        ],
+        "g2": [
+          "12 standard documents / month",
+          "8 premium documents / month",
+          "Up to 3 languages + bilingual export",
+          "1 expert review included / month"
+        ],
+        "cta": "Choose Premium"
+      },
+      "enterprise": {
+        "badge": "Custom",
+        "name": "Enterprise",
+        "price": "Custom pricing",
+        "period": "",
+        "desc": "For teams needing high volumes and a custom operational framework.",
+        "g1": [
+          "Deadline: Priority / contractual SLA",
+          "Alerts: volume defined in the contract",
+          "Audits: volume defined in the contract",
+          "Monthly review + dedicated coordination",
+          "Languages: French, English, Arabic",
+          "Country: custom scope"
+        ],
+        "g1x": [
+          "Not included: regulated intervention without a mandated partner"
+        ],
+        "g2": [
+          "Custom monthly volume",
+          "Multiple users",
+          "Internal workflow and approval",
+          "Reporting + SLA",
+          "White-label available"
+        ],
+        "cta": "Request a quote"
+      }
+    },
+    "comparison": {
+      "title": "Compare plans",
+      "subtitle": "Volume, complexity, jurisdictions, and access to human expertise.",
+      "feature": "Feature",
+      "rows": [
+        {
+          "group": "MONITORING & ADVISORY"
+        },
+        {
+          "label": "Delivery",
+          "values": [
+            "72h",
+            "48h",
+            "24h",
+            "SLA"
+          ]
+        },
+        {
+          "label": "Alerts/month",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Audits/month",
+          "values": [
+            "0",
+            "1",
+            "3",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Appointments",
+          "values": [
+            "1×20min/qtr",
+            "1×30min/mo",
+            "2×45min/mo",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Languages",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Jurisdictions",
+          "values": [
+            "1",
+            "3",
+            "7",
+            "Custom"
+          ]
+        },
+        {
+          "group": "AI DOCUMENT GENERATION"
+        },
+        {
+          "label": "Standard docs/month",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Premium docs/month",
+          "values": [
+            "0",
+            "2",
+            "8",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Bilingual export",
+          "values": [
+            "✕",
+            "1/month",
+            "✓",
+            "✓"
+          ]
+        },
+        {
+          "label": "Risk summary",
+          "values": [
+            "Basic",
+            "✓",
+            "Advanced",
+            "Advanced"
+          ]
+        },
+        {
+          "label": "Expert review",
+          "values": [
+            "Add-on",
+            "Add-on",
+            "1/month included",
+            "Packaged"
+          ]
+        },
+        {
+          "label": "Monthly price",
+          "values": [
+            "€49",
+            "€149",
+            "€349",
+            "Custom"
+          ]
+        }
+      ]
+    },
+    "addons": {
+      "title": "Add-ons",
+      "subtitle": "Quota overages, complexity, and human expertise — available à la carte.",
+      "cards": [
+        {
+          "title": "Additional documents",
+          "items": [
+            [
+              "Additional standard document",
+              "€19"
+            ],
+            [
+              "Additional premium document",
+              "€49"
+            ],
+            [
+              "5 standard documents pack",
+              "€79"
+            ],
+            [
+              "3 premium documents pack",
+              "€129"
+            ]
+          ]
+        },
+        {
+          "title": "Document options",
+          "items": [
+            [
+              "Additional bilingual version",
+              "€15"
+            ],
+            [
+              "Additional jurisdiction",
+              "€25"
+            ],
+            [
+              "Advanced clause customization",
+              "€29"
+            ],
+            [
+              "Express processing",
+              "€39"
+            ]
+          ]
+        },
+        {
+          "title": "Human expertise",
+          "items": [
+            [
+              "Standard expert review",
+              "€90"
+            ],
+            [
+              "Cross-border expert review",
+              "€190"
+            ],
+            [
+              "Full local adaptation",
+              "From €250"
+            ],
+            [
+              "30-minute expert call",
+              "€120"
+            ]
+          ]
+        }
+      ],
+      "never": {
+        "title": "What is never included",
+        "items": [
+          "Litigation and court proceedings",
+          "Representation before courts",
+          "Legally regulated filings",
+          "Pleadings and lawyer-reserved acts"
+        ],
+        "caption": "These matters are referred to a qualified legal partner."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        [
+          "Are AI-generated documents included in the subscription?",
+          "Yes. Every plan includes a monthly quota of AI-generated documents, alongside monitoring and advisory services."
+        ],
+        [
+          "What happens when I exceed my quota?",
+          "You can purchase additional documents individually or as a pack, without changing your plan."
+        ],
+        [
+          "What is the difference between a standard and premium document?",
+          "Standard documents cover simple recurring cases. Premium documents address complex, sensitive, or multi-jurisdiction matters."
+        ],
+        [
+          "Is expert review included?",
+          "It is included in the Premium plan (1 per month) and available as a paid add-on in other plans."
+        ]
+      ]
+    },
+    "bottom": {
+      "title": "Start with 14 days free",
+      "text": "No credit card required. Choose your plan, generate your first documents, and scale when you need to.",
+      "primary": "Choose a plan",
+      "ghost": "Talk to the team"
+    },
+    "meta": {
+      "title": "Pricing — JurisWoo plans for SMEs",
+      "description": "Compare JurisWoo subscriptions: legal monitoring, alerts, audits and monthly AI document generation quotas, from €49/month."
+    }
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "queue": "Review Queue",
+      "clients": "Clients",
+      "escalations": "Escalations",
+      "back": "Back to site"
+    },
+    "status": {
+      "pending_review": "Pending review",
+      "in_review": "In review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "escalated": "Escalated",
+      "delivered": "Delivered"
+    },
+    "actions": {
+      "approve": "Approve document",
+      "reject": "Reject",
+      "escalate": "Escalate to partner",
+      "deliver": "Deliver to client",
+      "start_review": "Start review",
+      "assign": "Assign"
+    }
+  }
+}
