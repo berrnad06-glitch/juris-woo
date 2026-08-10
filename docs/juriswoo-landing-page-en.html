@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JurisWoo — Legal Document Generator</title>
+  <meta
+    name="description"
+    content="JurisWoo helps SMEs generate legal documents in a few steps, with cross-border logic and optional review by local experts."
+  />
+  <style>
+    :root {
+      --bg: #f5fbf9;
+      --bg-soft: #eef7f4;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #d9e5e1;
+      --primary: #0d3b5a;
+      --primary-2: #135376;
+      --accent: #22b388;
+      --accent-2: #6ed2b7;
+      --accent-soft: #dff7ef;
+      --success-soft: #e8fbf5;
+      --shadow-sm: 0 8px 24px rgba(13, 59, 90, 0.06);
+      --shadow-md: 0 18px 44px rgba(13, 59, 90, 0.10);
+      --radius: 22px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #fbfffe 0%, var(--bg) 42%, #edf8f4 100%);
+      line-height: 1.55;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.84); border-bottom: 1px solid rgba(217, 229, 225, 0.85);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: 0.02em; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--accent)); box-shadow: 0 0 0 6px rgba(34, 179, 136, 0.10); }
+    .nav-center { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 15px; }
+    .nav-center a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px;
+      padding: 13px 18px; border: 1px solid transparent; font-size: 14px; font-weight: 700;
+      transition: 0.22s ease; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-outline { background: var(--white); border-color: var(--border); color: var(--primary); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 50%, var(--accent) 130%); box-shadow: var(--shadow-sm); }
+    .btn-ghost { background: transparent; color: var(--primary); border-color: transparent; }
+    .burger {
+      display: none; width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--white); align-items: center; justify-content: center; cursor: pointer;
+    }
+    .burger span, .burger span::before, .burger span::after {
+      display: block; width: 18px; height: 2px; background: var(--primary); border-radius: 999px;
+      position: relative; transition: 0.25s ease;
+    }
+    .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+    .burger span::before { top: -6px; }
+    .burger span::after { top: 6px; }
+    .burger.active span { background: transparent; }
+    .burger.active span::before { top: 0; transform: rotate(45deg); }
+    .burger.active span::after { top: 0; transform: rotate(-45deg); }
+    .mobile-menu { display: none; padding: 0 0 18px; }
+    .mobile-panel { display: grid; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); }
+    .mobile-panel a, .mobile-panel button { width: 100%; }
+    .hero { position: relative; overflow: hidden; padding: 78px 0 36px; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 999px; filter: blur(50px); opacity: 0.45; pointer-events: none; }
+    .hero::before { width: 320px; height: 320px; right: -60px; top: 10px; background: rgba(110, 210, 183, 0.35); }
+    .hero::after { width: 260px; height: 260px; left: -80px; top: 60px; background: rgba(13, 59, 90, 0.10); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); border: 1px solid #c5eadf;
+      color: #0d7b61; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 800; margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 0 16px; font-size: clamp(38px, 5vw, 64px); line-height: 1.03; letter-spacing: -0.035em; color: var(--primary); max-width: 720px; }
+    .hero p { margin: 0 0 28px; color: var(--muted); font-size: 18px; max-width: 650px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,0.82); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 700; }
+    .hero-card {
+      background: rgba(255,255,255,0.86); border: 1px solid rgba(217,229,225,0.92); border-radius: 28px;
+      box-shadow: var(--shadow-md); overflow: hidden; backdrop-filter: blur(8px);
+    }
+    .hero-card-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #fcfffe 0%, #f1faf6 100%); }
+    .hero-card-top strong { color: var(--primary); font-size: 14px; }
+    .mini-chip { padding: 8px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--muted); background: #fff; font-weight: 700; }
+    .hero-card-body { padding: 20px; }
+    .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+    .progress span { height: 8px; border-radius: 999px; background: #e7f0ec; border: 1px solid #d8e4df; }
+    .progress span.on { border-color: transparent; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+    .card-title { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .card-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .form-grid, .wizard-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
+    .input, .select, .textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 13px; padding: 13px 14px;
+      background: #fbfefd; color: var(--text); font: inherit; outline: none; transition: 0.2s ease;
+    }
+    .textarea { resize: vertical; min-height: 88px; }
+    .input:focus, .select:focus, .textarea:focus { border-color: #7fcab1; box-shadow: 0 0 0 4px rgba(34, 179, 136, 0.10); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 9px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: #f9fdfb; font-size: 12px; font-weight: 700; }
+    .chip.active { background: var(--success-soft); color: #0f7f63; border-color: #bfe9da; }
+    .card-bottom {
+      margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    .tiny { font-size: 12px; color: var(--muted); }
+    section { padding: 40px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-title { margin: 0 0 10px; color: var(--primary); font-size: clamp(28px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -0.025em; }
+    .section-text { margin: 0; color: var(--muted); font-size: 16px; max-width: 760px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .panel {
+      background: rgba(255,255,255,0.88); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .panel-icon {
+      width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 14px;
+      font-size: 20px; font-weight: 800; color: var(--primary);
+      background: linear-gradient(135deg, rgba(13,59,90,0.10), rgba(34,179,136,0.14));
+    }
+    .panel h3 { margin: 0 0 8px; font-size: 20px; color: var(--primary); }
+    .panel p { margin: 0; color: var(--muted); font-size: 15px; }
+    .doc-card {
+      background: rgba(255,255,255,0.9); border: 1px solid var(--border); border-radius: 18px; padding: 18px; transition: 0.22s ease;
+    }
+    .doc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); border-color: #c8ddd7; }
+    .doc-card strong { display: block; font-size: 17px; color: var(--primary); margin-bottom: 8px; }
+    .doc-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .doc-card a { color: #0d7b61; font-weight: 800; font-size: 14px; }
+    .step-card {
+      position: relative; background: rgba(255,255,255,0.9); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-weight: 800; margin-bottom: 14px;
+    }
+    .step-card h3 { margin: 0 0 8px; color: var(--primary); font-size: 19px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .intl-box, .cta-box {
+      background: linear-gradient(135deg, rgba(13,59,90,0.06), rgba(34,179,136,0.08));
+      border: 1px solid var(--border); border-radius: 26px; padding: 28px; box-shadow: var(--shadow-sm);
+    }
+    .intl-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .intl-tags span {
+      padding: 10px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--border);
+      color: var(--primary); font-size: 13px; font-weight: 800;
+    }
+    .wizard-shell { display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start; }
+    .wizard-aside {
+      position: sticky; top: 96px; background: rgba(255,255,255,0.9); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .wizard-aside h3 { margin: 0 0 8px; color: var(--primary); font-size: 20px; }
+    .wizard-aside p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .wizard-steps { display: grid; gap: 10px; }
+    .wizard-step-pill {
+      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: #fbfefd;
+      color: var(--muted); font-size: 14px; font-weight: 700; transition: 0.2s ease;
+    }
+    .wizard-step-pill.active {
+      color: var(--primary); border-color: #bfe4d7;
+      background: linear-gradient(135deg, rgba(13,59,90,0.06), rgba(34,179,136,0.08));
+    }
+    .wizard-card {
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 26px;
+      padding: 24px; box-shadow: var(--shadow-md);
+    }
+    .wizard-top { margin-bottom: 22px; }
+    .wizard-top h2 { margin: 0 0 8px; color: var(--primary); font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.02em; }
+    .wizard-top p { margin: 0; color: var(--muted); }
+    .wizard-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 0; }
+    .wizard-progress span { height: 10px; border-radius: 999px; background: #e7f0ec; border: 1px solid #d8e4df; }
+    .wizard-progress span.active { background: linear-gradient(90deg, var(--primary), var(--accent)); border-color: transparent; }
+    .step-pane { display: none; animation: fadeUp 0.35s ease; }
+    .step-pane.active { display: block; }
+    .step-pane h4 { margin: 0 0 8px; font-size: 24px; color: var(--primary); }
+    .step-pane .subcopy { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .check-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .check {
+      display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; background: #fbfefd; color: var(--text); font-size: 14px; font-weight: 600;
+    }
+    .check input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+    .summary-box {
+      border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(180deg, #fbfffd 0%, #f4fbf8 100%);
+      padding: 18px; display: grid; gap: 12px;
+    }
+    .summary-row {
+      display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: start;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(217,229,225,0.7);
+    }
+    .summary-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-label { color: var(--muted); font-size: 13px; font-weight: 800; }
+    .summary-value { color: var(--text); font-size: 14px; }
+    .generated-preview {
+      width: 100%; border: 1px solid var(--border); border-radius: 16px; background: #fcfffe; padding: 16px;
+      color: var(--text); font-family: inherit; min-height: 220px; resize: vertical; line-height: 1.6;
+    }
+    .wizard-actions {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 22px;
+      border-top: 1px solid var(--border); padding-top: 18px; flex-wrap: wrap;
+    }
+    .wizard-actions-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer { padding: 40px 0 54px; border-top: 1px solid var(--border); color: var(--muted); margin-top: 24px; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer small { font-size: 14px; }
+    .fade-up { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 1080px) {
+      .hero-grid, .grid-4, .grid-3, .wizard-shell { grid-template-columns: 1fr 1fr; }
+      .wizard-shell { align-items: stretch; }
+      .wizard-aside { position: static; }
+    }
+    @media (max-width: 820px) {
+      .nav-center, .nav-actions { display: none; }
+      .burger { display: inline-flex; }
+      .mobile-menu.open { display: block; }
+      .hero { padding-top: 44px; }
+      .hero-grid, .grid-4, .grid-3, .wizard-shell, .form-grid, .wizard-form-grid, .check-list { grid-template-columns: 1fr; }
+      .card-bottom, .wizard-actions, .footer-grid { align-items: flex-start; }
+      .summary-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-dot"></span><span>JurisWoo</span></a>
+      <nav class="nav-center">
+        <a href="#documents">Documents</a>
+        <a href="#why">Why JurisWoo</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#wizard">AI Form</a>
+        <a href="#international">International</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost">Sign in</a>
+        <a href="#wizard" class="btn btn-primary">Create a document</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+    </div>
+    <div class="container mobile-menu" id="mobileMenu">
+      <div class="mobile-panel">
+        <a href="#documents" class="btn btn-outline mobile-link">Documents</a>
+        <a href="#why" class="btn btn-outline mobile-link">Why JurisWoo</a>
+        <a href="#how-it-works" class="btn btn-outline mobile-link">How it works</a>
+        <a href="#wizard" class="btn btn-outline mobile-link">AI Form</a>
+        <a href="#international" class="btn btn-outline mobile-link">International</a>
+        <a href="#wizard" class="btn btn-primary mobile-link">Create a document</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="fade-up">
+          <div class="badge">Modern legaltech • Deep blue + soft green</div>
+          <h1>Generate your legal documents in just a few steps</h1>
+          <p>JurisWoo helps SMEs create contracts and everyday legal documents through a guided flow tailored to their business, jurisdictions, and working languages, with optional review by a local expert.</p>
+          <div class="hero-cta">
+            <a href="#wizard" class="btn btn-primary">Create a document</a>
+            <a href="#documents" class="btn btn-outline">Explore templates</a>
+          </div>
+          <div class="hero-tags">
+            <span class="tag">France</span><span class="tag">Spain</span><span class="tag">Morocco</span><span class="tag">Algeria</span><span class="tag">Tunisia</span><span class="tag">UAE</span><span class="tag">UK</span><span class="tag">USA</span>
+          </div>
+        </div>
+
+        <div class="hero-card fade-up">
+          <div class="hero-card-top">
+            <strong>AI document assistant</strong>
+            <span class="mini-chip">Step 2 of 4</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+            <div class="card-title">Partnership agreement</div>
+            <div class="card-sub">Fill in the essential information before generation.</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Main jurisdiction</label>
+                <select class="select"><option>France</option><option>Morocco</option><option>Spain</option></select>
+              </div>
+              <div class="field">
+                <label>Document language</label>
+                <select class="select"><option>French + English</option><option>French</option><option>English</option></select>
+              </div>
+              <div class="field"><label>Party A</label><input class="input" value="Alpha SAS" /></div>
+              <div class="field"><label>Party B</label><input class="input" value="Beta Trading LLC" /></div>
+              <div class="field full">
+                <label>Clauses to include</label>
+                <div class="chips"><span class="chip active">Confidentiality</span><span class="chip active">Termination</span><span class="chip">Arbitration</span><span class="chip active">GDPR</span><span class="chip">Exclusivity</span></div>
+              </div>
+              <div class="field full"><label>Business context</label><textarea class="textarea">B2B partnership with revenue sharing between France and Morocco.</textarea></div>
+            </div>
+            <div class="card-bottom"><div class="tiny">Outputs: DOCX • PDF • risk summary</div><a href="#wizard" class="btn btn-primary">Generate</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="documents">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 class="section-title">The most useful documents for SMEs</h2>
+          <p class="section-text">Start with the most requested templates, then expand your document library one use case at a time without overwhelming users from day one.</p>
+        </div>
+        <div class="grid-4">
+          <div class="doc-card fade-up"><strong>Sales agreement</strong><p>Cover goods sales, warranties, delivery terms, and transfer of risk.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>Service agreement</strong><p>Define the scope, deliverables, timeline, and responsibilities.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>Partnership agreement</strong><p>Set the framework, territory, duration, and mutual obligations.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>NDA / Confidentiality</strong><p>Protect sensitive discussions and confidential business exchanges.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>Terms & Conditions</strong><p>Create a clear contractual basis for sales and service operations.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>Freelance agreement</strong><p>Structure independent work, fees, timelines, and rights.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>Distribution agreement</strong><p>Define territory, exclusivity, business obligations, and termination.</p><a href="#wizard">Use this template</a></div>
+          <div class="doc-card fade-up"><strong>Formal notice</strong><p>Generate a clear base to frame and document legal demands.</p><a href="#wizard">Use this template</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 class="section-title">Why JurisWoo</h2>
+          <p class="section-text">You are not just offering templates. You are offering a guided legal workflow that is fast for simple cases, smarter for cross-border matters, and able to escalate to a local expert when a case becomes sensitive.</p>
+        </div>
+        <div class="grid-3">
+          <div class="panel fade-up"><div class="panel-icon">AI</div><h3>Smart questionnaire</h3><p>Fields adapt based on the document type, language, B2B/B2C relationship, and target jurisdiction.</p></div>
+          <div class="panel fade-up"><div class="panel-icon">🌍</div><h3>Cross-border logic</h3><p>A single experience for multiple markets, multiple languages, and multiple everyday legal needs.</p></div>
+          <div class="panel fade-up"><div class="panel-icon">✓</div><h3>Expert escalation</h3><p>When a case goes beyond self-service, the client can request human review or local adaptation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 class="section-title">A simple 4-step flow</h2>
+          <p class="section-text">The right user feeling here is clarity: choose, fill in, review, generate.</p>
+        </div>
+        <div class="grid-4">
+          <div class="step-card fade-up"><div class="step-num">1</div><h3>Choose</h3><p>Select the document type that matches your business need.</p></div>
+          <div class="step-card fade-up"><div class="step-num">2</div><h3>Fill in</h3><p>Complete the key information based on your activity and jurisdiction.</p></div>
+          <div class="step-card fade-up"><div class="step-num">3</div><h3>Review</h3><p>Check the sensitive points, proposed clauses, and any alerts.</p></div>
+          <div class="step-card fade-up"><div class="step-num">4</div><h3>Generate</h3><p>Download your document and request expert review if needed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wizard">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 class="section-title">Complete HTML wizard for the legal form</h2>
+          <p class="section-text">This version includes a real front-end multi-step flow. The next step is simply connecting your AI backend to generate the final document.</p>
+        </div>
+        <div class="wizard-shell">
+          <aside class="wizard-aside fade-up">
+            <h3>Create a document</h3>
+            <p>A short, readable, reassuring flow for SMEs.</p>
+            <div class="wizard-steps">
+              <div class="wizard-step-pill active" data-pill="0">1. Context</div>
+              <div class="wizard-step-pill" data-pill="1">2. Parties</div>
+              <div class="wizard-step-pill" data-pill="2">3. Clauses</div>
+              <div class="wizard-step-pill" data-pill="3">4. Review</div>
+            </div>
+          </aside>
+          <div class="wizard-card fade-up">
+            <div class="wizard-top">
+              <h2>JurisWoo Generator</h2>
+              <p>Complete the essential information before generating the document.</p>
+              <div class="wizard-progress">
+                <span class="active" data-progress="0"></span>
+                <span data-progress="1"></span>
+                <span data-progress="2"></span>
+                <span data-progress="3"></span>
+              </div>
+            </div>
+            <form id="wizardForm">
+              <div class="step-pane active" data-step="0">
+                <h4>Main context</h4>
+                <p class="subcopy">Define the document framework so the drafting can adapt correctly.</p>
+                <div class="wizard-form-grid">
+                  <div class="field"><label for="documentType">Document type</label><select id="documentType" class="select"><option value="Service agreement">Service agreement</option><option value="Sales agreement">Sales agreement</option><option value="Partnership agreement">Partnership agreement</option><option value="NDA / Confidentiality">NDA / Confidentiality</option><option value="Terms & Conditions">Terms & Conditions</option></select></div>
+                  <div class="field"><label for="jurisdiction">Main jurisdiction</label><select id="jurisdiction" class="select"><option value="France">France</option><option value="Morocco">Morocco</option><option value="Spain">Spain</option><option value="Tunisia">Tunisia</option><option value="UAE">UAE</option></select></div>
+                  <div class="field"><label for="language">Document language</label><select id="language" class="select"><option value="English">English</option><option value="French">French</option><option value="French + English">French + English</option><option value="French + Arabic">French + Arabic</option></select></div>
+                  <div class="field"><label for="relationship">Relationship type</label><select id="relationship" class="select"><option value="B2B">B2B</option><option value="B2C">B2C</option><option value="Mixed partnership">Mixed partnership</option></select></div>
+                  <div class="field full"><label for="businessContext">Business context</label><textarea id="businessContext" class="textarea" placeholder="Example: consulting assignment, goods sale, commercial partnership, distribution, etc."></textarea></div>
+                </div>
+              </div>
+
+              <div class="step-pane" data-step="1">
+                <h4>Parties involved</h4>
+                <p class="subcopy">Enter the key information about the signing entities.</p>
+                <div class="wizard-form-grid">
+                  <div class="field"><label for="partyA">Party A</label><input id="partyA" class="input" placeholder="e.g. Alpha SAS" /></div>
+                  <div class="field"><label for="partyB">Party B</label><input id="partyB" class="input" placeholder="e.g. Beta Trading LLC" /></div>
+                  <div class="field"><label for="partyACountry">Party A country</label><input id="partyACountry" class="input" placeholder="e.g. France" /></div>
+                  <div class="field"><label for="partyBCountry">Party B country</label><input id="partyBCountry" class="input" placeholder="e.g. Morocco" /></div>
+                  <div class="field"><label for="startDate">Effective date</label><input id="startDate" type="date" class="input" /></div>
+                  <div class="field"><label for="duration">Duration</label><input id="duration" class="input" placeholder="e.g. 12 months" /></div>
+                </div>
+              </div>
+
+              <div class="step-pane" data-step="2">
+                <h4>Clauses and parameters</h4>
+                <p class="subcopy">Choose the key elements that should appear in the document.</p>
+                <div class="wizard-form-grid">
+                  <div class="field"><label for="amount">Amount / value</label><input id="amount" class="input" placeholder="e.g. EUR 12,000" /></div>
+                  <div class="field"><label for="paymentTerms">Payment terms</label><input id="paymentTerms" class="input" placeholder="e.g. 30 days end of month" /></div>
+                  <div class="field full">
+                    <label>Clauses to include</label>
+                    <div class="check-list">
+                      <label class="check"><input type="checkbox" value="Confidentiality" checked /> Confidentiality</label>
+                      <label class="check"><input type="checkbox" value="Termination" checked /> Termination</label>
+                      <label class="check"><input type="checkbox" value="Intellectual property" /> Intellectual property</label>
+                      <label class="check"><input type="checkbox" value="Arbitration" /> Arbitration</label>
+                      <label class="check"><input type="checkbox" value="Exclusivity" /> Exclusivity</label>
+                      <label class="check"><input type="checkbox" value="GDPR" checked /> GDPR</label>
+                    </div>
+                  </div>
+                  <div class="field full"><label for="specialNotes">Special notes or requirements</label><textarea id="specialNotes" class="textarea" placeholder="Add any specific constraints, scope details, territory, or useful context here."></textarea></div>
+                </div>
+              </div>
+
+              <div class="step-pane" data-step="3">
+                <h4>Review before generation</h4>
+                <p class="subcopy">Check the summarized information below before generating the document.</p>
+                <div class="summary-box" id="summaryBox">
+                  <div class="summary-row"><div class="summary-label">Document type</div><div class="summary-value" id="summaryDocument">—</div></div>
+                  <div class="summary-row"><div class="summary-label">Jurisdiction</div><div class="summary-value" id="summaryJurisdiction">—</div></div>
+                  <div class="summary-row"><div class="summary-label">Language</div><div class="summary-value" id="summaryLanguage">—</div></div>
+                  <div class="summary-row"><div class="summary-label">Parties</div><div class="summary-value" id="summaryParties">—</div></div>
+                  <div class="summary-row"><div class="summary-label">Duration and effective date</div><div class="summary-value" id="summaryDates">—</div></div>
+                  <div class="summary-row"><div class="summary-label">Selected clauses</div><div class="summary-value" id="summaryClauses">—</div></div>
+                  <div class="summary-row"><div class="summary-label">Context</div><div class="summary-value" id="summaryContext">—</div></div>
+                </div>
+                <div style="margin-top:18px;">
+                  <label for="generatedText" style="display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--muted);">Generated text preview</label>
+                  <textarea id="generatedText" class="generated-preview" readonly></textarea>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <div class="tiny">Steps: context • parties • clauses • review</div>
+                <div class="wizard-actions-group">
+                  <button type="button" class="btn btn-outline" id="prevBtn">Previous</button>
+                  <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+                  <button type="submit" class="btn btn-primary" id="generateBtn" style="display:none;">Generate document</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="international">
+      <div class="container">
+        <div class="intl-box fade-up">
+          <div class="section-head" style="margin-bottom:0;">
+            <h2 class="section-title">Built for cross-border operations</h2>
+            <p class="section-text">JurisWoo can become a real operational layer between self-service document generation and a network of local experts. In my view, that is what can differentiate you in a lasting way.</p>
+          </div>
+          <div class="intl-tags"><span>France</span><span>Spain</span><span>Morocco</span><span>Algeria</span><span>Tunisia</span><span>UAE</span><span>United Kingdom</span><span>United States</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box fade-up" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:8px;">Need local legal review?</h2>
+            <p class="section-text" style="margin:0;max-width:760px;">For more sensitive matters, the client can move to a human review by a legal partner suited to the relevant jurisdiction.</p>
+          </div>
+          <a href="#" class="btn btn-primary">Talk to an expert</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><div class="brand" style="font-size:22px;"><span class="brand-dot"></span><span>JurisWoo</span></div><small>Legaltech • Documents • International • Experts</small></div>
+      <div><small>Contact: global@juriswoo.com</small><br /><small>© JurisWoo. All rights reserved.</small></div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    const fades = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    fades.forEach(el => observer.observe(el));
+
+    const steps = document.querySelectorAll('.step-pane');
+    const progress = document.querySelectorAll('[data-progress]');
+    const pills = document.querySelectorAll('[data-pill]');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const form = document.getElementById('wizardForm');
+    let currentStep = 0;
+
+    function updateWizard() {
+      steps.forEach((step, index) => step.classList.toggle('active', index === currentStep));
+      progress.forEach((item, index) => item.classList.toggle('active', index <= currentStep));
+      pills.forEach((pill, index) => pill.classList.toggle('active', index === currentStep));
+      prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      nextBtn.style.display = currentStep === steps.length - 1 ? 'none' : 'inline-flex';
+      generateBtn.style.display = currentStep === steps.length - 1 ? 'inline-flex' : 'none';
+      if (currentStep === 3) {
+        fillSummary();
+        generatePreview();
+      }
+    }
+
+    function getCheckedClauses() {
+      return Array.from(document.querySelectorAll('.check input:checked')).map(el => el.value);
+    }
+
+    function fillSummary() {
+      const documentType = document.getElementById('documentType').value || '—';
+      const jurisdiction = document.getElementById('jurisdiction').value || '—';
+      const language = document.getElementById('language').value || '—';
+      const partyA = document.getElementById('partyA').value || '—';
+      const partyB = document.getElementById('partyB').value || '—';
+      const startDate = document.getElementById('startDate').value || '—';
+      const duration = document.getElementById('duration').value || '—';
+      const businessContext = document.getElementById('businessContext').value || '—';
+      const specialNotes = document.getElementById('specialNotes').value || '';
+      const clauses = getCheckedClauses();
+      document.getElementById('summaryDocument').textContent = documentType;
+      document.getElementById('summaryJurisdiction').textContent = jurisdiction;
+      document.getElementById('summaryLanguage').textContent = language;
+      document.getElementById('summaryParties').textContent = partyA + ' / ' + partyB;
+      document.getElementById('summaryDates').textContent = 'Effective date: ' + startDate + ' • Duration: ' + duration;
+      document.getElementById('summaryClauses').textContent = clauses.length ? clauses.join(', ') : 'No clauses selected';
+      document.getElementById('summaryContext').textContent = businessContext + (specialNotes ? ' • Notes: ' + specialNotes : '');
+    }
+
+    function generatePreview() {
+      const documentType = document.getElementById('documentType').value || 'Legal document';
+      const jurisdiction = document.getElementById('jurisdiction').value || 'selected jurisdiction';
+      const language = document.getElementById('language').value || 'selected language';
+      const relationship = document.getElementById('relationship').value || 'selected relationship';
+      const businessContext = document.getElementById('businessContext').value || 'provided context';
+      const partyA = document.getElementById('partyA').value || 'Party A';
+      const partyB = document.getElementById('partyB').value || 'Party B';
+      const amount = document.getElementById('amount').value || 'not specified';
+      const paymentTerms = document.getElementById('paymentTerms').value || 'not specified';
+      const duration = document.getElementById('duration').value || 'not specified';
+      const clauses = getCheckedClauses();
+      const preview = `${documentType.toUpperCase()}\n\nBetween:\n- ${partyA}\n- ${partyB}\n\nMain jurisdiction: ${jurisdiction}\nDocument language: ${language}\nRelationship type: ${relationship}\n\nContext:\n${businessContext}\n\nMain parameters:\n- Duration: ${duration}\n- Amount / value: ${amount}\n- Payment terms: ${paymentTerms}\n\nPlanned clauses:\n${clauses.length ? clauses.map(c => '- ' + c).join('\n') : '- No specific clauses selected'}\n\nJurisWoo preview:\nThis document has been prepared based on the information provided by the user. Further adaptation may be recommended when the matter involves cross-border, regulatory, or dispute-related issues.`.trim();
+      document.getElementById('generatedText').value = preview;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < steps.length - 1) { currentStep += 1; updateWizard(); }
+    });
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 0) { currentStep -= 1; updateWizard(); }
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      fillSummary();
+      generatePreview();
+      alert("Front-end demo: connect your AI backend here to generate the final DOCX/PDF.");
+    });
+    updateWizard();
+  </script>
+</body>
+</html>

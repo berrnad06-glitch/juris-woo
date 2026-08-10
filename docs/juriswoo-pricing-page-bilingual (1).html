@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JurisWoo Pricing — FR / EN</title>
+  <meta name="description" content="JurisWoo pricing page with included document-generation quotas, premium add-ons, comparison table, and bilingual copy." />
+  <style>
+    :root {
+      --bg: #f4fbf8;
+      --bg-soft: #edf7f3;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #d8e4de;
+      --primary: #0d3b5a;
+      --primary-2: #14557a;
+      --accent: #23b48a;
+      --accent-soft: #def7ee;
+      --gold: #d7b56d;
+      --shadow: 0 18px 40px rgba(13, 59, 90, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --container: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #fbfffe 0%, var(--bg) 45%, #ebf8f2 100%);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(216, 228, 222, .9);
+    }
+    .nav {
+      min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--primary); font-size: 24px;
+    }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 0 6px rgba(35,180,138,.10);
+    }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-switch {
+      display: inline-flex; gap: 6px; padding: 6px; background: var(--white); border: 1px solid var(--border); border-radius: 999px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 999px; cursor: pointer; font-weight: 700;
+    }
+    .lang-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+
+    .hero { padding: 76px 0 30px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; right: -80px; top: 20px; width: 320px; height: 320px; border-radius: 999px;
+      background: rgba(35,180,138,.20); filter: blur(60px); pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: #0d7c61; border: 1px solid #c5ebdd;
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 14px; color: var(--primary); font-size: clamp(38px, 5vw, 62px); line-height: 1.02; letter-spacing: -0.035em; max-width: 920px;
+    }
+    .hero p {
+      margin: 0; max-width: 860px; color: var(--muted); font-size: 18px;
+    }
+
+    section { padding: 34px 0; }
+    .section-title {
+      margin: 0 0 10px; color: var(--primary); font-size: clamp(28px, 3.5vw, 42px); line-height: 1.08; letter-spacing: -0.025em;
+    }
+    .section-text { margin: 0; color: var(--muted); font-size: 16px; max-width: 820px; }
+
+    .pricing-grid {
+      margin-top: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .plan {
+      background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .plan.recommended { border-color: rgba(35,180,138,.45); transform: translateY(-4px); }
+    .plan.enterprise { border-color: rgba(13,59,90,.25); }
+    .plan-badge {
+      display: inline-flex; align-self: flex-start; padding: 7px 11px; border-radius: 999px; background: #eef8f4; color: #0f7f64; font-size: 12px; font-weight: 800; margin-bottom: 14px;
+    }
+    .plan h3 { margin: 0 0 8px; color: var(--primary); font-size: 24px; }
+    .price { font-size: 40px; line-height: 1; color: var(--primary); font-weight: 800; margin: 0 0 8px; }
+    .price small { font-size: 15px; color: var(--muted); font-weight: 700; }
+    .plan p.desc { color: var(--muted); font-size: 14px; margin: 0 0 16px; min-height: 48px; }
+    .plan ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+    .plan li {
+      display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: 14px;
+    }
+    .tick {
+      flex: 0 0 auto; width: 20px; height: 20px; border-radius: 999px; display: inline-grid; place-items: center;
+      background: rgba(35,180,138,.12); color: #0f7f64; font-size: 12px; font-weight: 900; margin-top: 1px;
+    }
+    .cta {
+      margin-top: auto; display: inline-flex; justify-content: center; align-items: center; border-radius: 12px; padding: 13px 16px;
+      border: 1px solid transparent; background: linear-gradient(135deg, var(--primary), var(--primary-2) 55%, var(--accent)); color: #fff; font-weight: 800;
+    }
+    .cta.secondary { background: var(--white); color: var(--primary); border-color: var(--border); }
+
+    .table-wrap {
+      margin-top: 26px; overflow-x: auto; background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+    thead th { color: var(--primary); background: #f8fcfa; font-size: 15px; }
+    tbody tr:last-child td { border-bottom: none; }
+    td strong { color: var(--primary); }
+
+    .addon-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .addon-card {
+      background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .addon-card h3 { margin: 0 0 10px; color: var(--primary); font-size: 22px; }
+    .addon-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .addon-card li { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px dashed #d7e4df; padding-bottom: 10px; font-size: 14px; }
+    .addon-card li:last-child { border-bottom: none; padding-bottom: 0; }
+    .addon-price { color: var(--primary); font-weight: 800; white-space: nowrap; }
+
+    .note-box, .faq-wrap {
+      margin-top: 22px; background: linear-gradient(135deg, rgba(13,59,90,.05), rgba(35,180,138,.08)); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .note-box h3, .faq-wrap h3 { margin: 0 0 10px; color: var(--primary); font-size: 24px; }
+    .note-box p, .faq-wrap p { margin: 0; color: var(--muted); }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .faq-item { background: rgba(255,255,255,.88); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .faq-item h4 { margin: 0 0 8px; color: var(--primary); font-size: 17px; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .footer-cta {
+      margin-top: 24px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 52%, var(--accent) 130%);
+      color: #fff; border-radius: 28px; padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 18px; box-shadow: var(--shadow);
+    }
+    .footer-cta h3 { margin: 0 0 8px; font-size: 28px; line-height: 1.08; }
+    .footer-cta p { margin: 0; opacity: .92; max-width: 760px; }
+    .footer-btn { background: #fff; color: var(--primary); border-radius: 12px; padding: 13px 18px; font-weight: 800; }
+
+    .page-footer {
+      padding: 34px 0 52px; color: var(--muted); border-top: 1px solid rgba(216,228,222,.9); margin-top: 28px;
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+
+    @media (max-width: 1100px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .nav { flex-wrap: wrap; padding: 12px 0; }
+      .nav-links { width: 100%; order: 3; overflow: auto; }
+      .pricing-grid, .addon-grid, .faq-grid { grid-template-columns: 1fr; }
+      .footer-cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span><span>JurisWoo</span></div>
+      <nav class="nav-links">
+        <a href="#plans">Plans</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#addons">Add-ons</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language switcher">
+        <button class="lang-btn active" data-set-lang="fr">FR</button>
+        <button class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow" data-lang="fr">Abonnements avec quotas inclus</div>
+        <div class="eyebrow active" data-lang="en" style="display:none;">Subscriptions with included quotas</div>
+
+        <div data-lang="fr" class="active">
+          <h1>Des abonnements pensés pour les PME qui veulent produire leurs documents juridiques plus vite</h1>
+          <p>Chaque formule inclut un volume mensuel de génération de documents par IA. Lorsque vos besoins dépassent le volume inclus ou nécessitent une adaptation plus avancée, vous pouvez activer des options supplémentaires à la demande.</p>
+        </div>
+        <div data-lang="en">
+          <h1>Plans designed for SMEs that want to produce legal documents faster</h1>
+          <p>Each plan includes a monthly quota of AI-generated legal documents. When your needs go beyond the included volume or require more advanced adaptation, you can activate paid add-ons on demand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container">
+        <div data-lang="fr" class="active">
+          <h2 class="section-title">Version pricing page complète</h2>
+          <p class="section-text">Le générateur de documents est inclus dans l’écosystème JurisWoo. La différence entre les formules repose sur le volume, le niveau de complexité, les juridictions couvertes et l’accès à l’expertise humaine.</p>
+        </div>
+        <div data-lang="en">
+          <h2 class="section-title">Complete pricing page version</h2>
+          <p class="section-text">The document generator is included inside the JurisWoo ecosystem. The difference between plans comes from usage volume, document complexity, covered jurisdictions, and access to human expertise.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <div class="plan-badge" data-lang="fr" class="active">Découverte</div>
+            <div class="plan-badge" data-lang="en" style="display:none;">Starter</div>
+            <h3>Essentiel</h3>
+            <div class="price">49€ <small data-lang="fr" class="active">/ mois</small><small data-lang="en" style="display:none;">/ month</small></div>
+            <p class="desc" data-lang="fr" class="active">Pour les besoins juridiques simples et ponctuels.</p>
+            <p class="desc" data-lang="en">For simple and occasional legal needs.</p>
+            <ul data-lang="fr" class="active">
+              <li><span class="tick">✓</span><span>2 documents standard / mois</span></li>
+              <li><span class="tick">✓</span><span>1 juridiction</span></li>
+              <li><span class="tick">✓</span><span>1 langue</span></li>
+              <li><span class="tick">✓</span><span>Bibliothèque essentielle</span></li>
+              <li><span class="tick">✓</span><span>Aperçu, édition et téléchargement</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span class="tick">✓</span><span>2 standard documents / month</span></li>
+              <li><span class="tick">✓</span><span>1 jurisdiction</span></li>
+              <li><span class="tick">✓</span><span>1 language</span></li>
+              <li><span class="tick">✓</span><span>Essential template library</span></li>
+              <li><span class="tick">✓</span><span>Preview, editing, and download</span></li>
+            </ul>
+            <a class="cta secondary" href="#footer-cta" data-lang="fr" class="active">Commencer</a>
+            <a class="cta secondary" href="#footer-cta" data-lang="en">Get started</a>
+          </article>
+
+          <article class="plan recommended">
+            <div class="plan-badge" data-lang="fr" class="active">Le plus équilibré</div>
+            <div class="plan-badge" data-lang="en">Most balanced</div>
+            <h3>Business</h3>
+            <div class="price">149€ <small data-lang="fr" class="active">/ mois</small><small data-lang="en">/ month</small></div>
+            <p class="desc" data-lang="fr" class="active">Pour les PME qui produisent des documents juridiques de façon régulière.</p>
+            <p class="desc" data-lang="en">For SMEs that generate legal documents on a regular basis.</p>
+            <ul data-lang="fr" class="active">
+              <li><span class="tick">✓</span><span>6 documents standard / mois</span></li>
+              <li><span class="tick">✓</span><span>2 documents premium / mois</span></li>
+              <li><span class="tick">✓</span><span>Jusqu’à 2 juridictions</span></li>
+              <li><span class="tick">✓</span><span>Jusqu’à 2 langues</span></li>
+              <li><span class="tick">✓</span><span>Résumé des risques + historique</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span class="tick">✓</span><span>6 standard documents / month</span></li>
+              <li><span class="tick">✓</span><span>2 premium documents / month</span></li>
+              <li><span class="tick">✓</span><span>Up to 2 jurisdictions</span></li>
+              <li><span class="tick">✓</span><span>Up to 2 languages</span></li>
+              <li><span class="tick">✓</span><span>Risk summary + version history</span></li>
+            </ul>
+            <a class="cta" href="#footer-cta" data-lang="fr" class="active">Choisir Business</a>
+            <a class="cta" href="#footer-cta" data-lang="en">Choose Business</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-badge" data-lang="fr" class="active">Transfrontalier</div>
+            <div class="plan-badge" data-lang="en">Cross-border</div>
+            <h3>Premium</h3>
+            <div class="price">349€ <small data-lang="fr" class="active">/ mois</small><small data-lang="en">/ month</small></div>
+            <p class="desc" data-lang="fr" class="active">Pour les entreprises qui opèrent sur plusieurs marchés et veulent plus d’autonomie documentaire.</p>
+            <p class="desc" data-lang="en">For companies operating across multiple markets and requiring more document autonomy.</p>
+            <ul data-lang="fr" class="active">
+              <li><span class="tick">✓</span><span>12 documents standard / mois</span></li>
+              <li><span class="tick">✓</span><span>8 documents premium / mois</span></li>
+              <li><span class="tick">✓</span><span>Jusqu’à 6 juridictions</span></li>
+              <li><span class="tick">✓</span><span>Jusqu’à 3 langues + bilingue</span></li>
+              <li><span class="tick">✓</span><span>1 relecture expert incluse / mois</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span class="tick">✓</span><span>12 standard documents / month</span></li>
+              <li><span class="tick">✓</span><span>8 premium documents / month</span></li>
+              <li><span class="tick">✓</span><span>Up to 6 jurisdictions</span></li>
+              <li><span class="tick">✓</span><span>Up to 3 languages + bilingual output</span></li>
+              <li><span class="tick">✓</span><span>1 expert review included / month</span></li>
+            </ul>
+            <a class="cta secondary" href="#footer-cta" data-lang="fr" class="active">Passer à Premium</a>
+            <a class="cta secondary" href="#footer-cta" data-lang="en">Upgrade to Premium</a>
+          </article>
+
+          <article class="plan enterprise">
+            <div class="plan-badge" data-lang="fr" class="active">Sur mesure</div>
+            <div class="plan-badge" data-lang="en">Custom</div>
+            <h3>Enterprise</h3>
+            <div class="price" style="font-size:32px;">Sur devis <small data-lang="fr" class="active"></small><small data-lang="en">Custom</small></div>
+            <p class="desc" data-lang="fr" class="active">Pour les équipes qui ont besoin de volumes plus élevés, de workflows dédiés et d’un cadre opérationnel sur mesure.</p>
+            <p class="desc" data-lang="en">For teams that need higher volumes, dedicated workflows, and a custom operational framework.</p>
+            <ul data-lang="fr" class="active">
+              <li><span class="tick">✓</span><span>Volume personnalisé</span></li>
+              <li><span class="tick">✓</span><span>Utilisateurs multiples</span></li>
+              <li><span class="tick">✓</span><span>Workflow et validation interne</span></li>
+              <li><span class="tick">✓</span><span>Reporting + SLA</span></li>
+              <li><span class="tick">✓</span><span>Marque blanche possible</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span class="tick">✓</span><span>Custom monthly volume</span></li>
+              <li><span class="tick">✓</span><span>Multiple users</span></li>
+              <li><span class="tick">✓</span><span>Workflow and internal approval</span></li>
+              <li><span class="tick">✓</span><span>Reporting + SLA</span></li>
+              <li><span class="tick">✓</span><span>White-label possible</span></li>
+            </ul>
+            <a class="cta secondary" href="#footer-cta" data-lang="fr" class="active">Parler à l’équipe</a>
+            <a class="cta secondary" href="#footer-cta" data-lang="en">Talk to the team</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="container">
+        <div data-lang="fr" class="active">
+          <h2 class="section-title">Version tableau comparatif</h2>
+          <p class="section-text">Le tableau ci-dessous montre clairement ce qui change entre les formules : volume, complexité, juridictions et accès à l’humain.</p>
+        </div>
+        <div data-lang="en">
+          <h2 class="section-title">Comparison table version</h2>
+          <p class="section-text">The table below makes the differences between plans clear: volume, complexity, jurisdictions, and access to human review.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-lang="fr" class="active">Fonctionnalité</th>
+                <th data-lang="en">Feature</th>
+                <th>Essentiel</th>
+                <th>Business</th>
+                <th>Premium</th>
+                <th>Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-lang="fr" class="active">Prix mensuel</strong><strong data-lang="en">Monthly price</strong></td>
+                <td>49€</td><td>149€</td><td>349€</td><td data-lang="fr" class="active">Sur devis</td><td data-lang="en">Custom</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Documents standard / mois</strong><strong data-lang="en">Standard docs / month</strong></td>
+                <td>2</td><td>6</td><td>12</td><td data-lang="fr" class="active">Personnalisé</td><td data-lang="en">Custom</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Documents premium / mois</strong><strong data-lang="en">Premium docs / month</strong></td>
+                <td>0</td><td>2</td><td>8</td><td data-lang="fr" class="active">Personnalisé</td><td data-lang="en">Custom</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Juridictions incluses</strong><strong data-lang="en">Included jurisdictions</strong></td>
+                <td>1</td><td>2</td><td>6</td><td data-lang="fr" class="active">Personnalisé</td><td data-lang="en">Custom</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Langues incluses</strong><strong data-lang="en">Included languages</strong></td>
+                <td>1</td><td>2</td><td>3</td><td data-lang="fr" class="active">Personnalisé</td><td data-lang="en">Custom</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Génération bilingue</strong><strong data-lang="en">Bilingual generation</strong></td>
+                <td data-lang="fr" class="active">Non</td><td data-lang="en">No</td><td data-lang="fr" class="active">1 incluse / mois</td><td data-lang="en">1 included / month</td><td data-lang="fr" class="active">Oui</td><td data-lang="en">Yes</td><td data-lang="fr" class="active">Oui</td><td data-lang="en">Yes</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Résumé des risques</strong><strong data-lang="en">Risk summary</strong></td>
+                <td data-lang="fr" class="active">Basique</td><td data-lang="en">Basic</td><td data-lang="fr" class="active">Oui</td><td data-lang="en">Yes</td><td data-lang="fr" class="active">Avancé</td><td data-lang="en">Advanced</td><td data-lang="fr" class="active">Avancé</td><td data-lang="en">Advanced</td>
+              </tr>
+              <tr>
+                <td><strong data-lang="fr" class="active">Relecture expert</strong><strong data-lang="en">Expert review</strong></td>
+                <td data-lang="fr" class="active">En option</td><td data-lang="en">Optional</td><td data-lang="fr" class="active">En option</td><td data-lang="en">Optional</td><td data-lang="fr" class="active">1 / mois incluse</td><td data-lang="en">1 / month included</td><td data-lang="fr" class="active">Packagé</td><td data-lang="en">Packaged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="addons">
+      <div class="container">
+        <div data-lang="fr" class="active">
+          <h2 class="section-title">Version ultra business avec quotas exacts et upsells</h2>
+          <p class="section-text">Le moteur IA est inclus pour attirer et fidéliser. La complexité, le dépassement de volume et l’expertise humaine sont monétisés en add-ons.</p>
+        </div>
+        <div data-lang="en">
+          <h2 class="section-title">Ultra-business version with exact quotas and upsells</h2>
+          <p class="section-text">The AI engine is included to drive adoption and retention. Complexity, over-usage, and human expertise are monetized through add-ons.</p>
+        </div>
+
+        <div class="addon-grid">
+          <div class="addon-card">
+            <h3 data-lang="fr" class="active">Documents supplémentaires</h3>
+            <h3 data-lang="en">Additional documents</h3>
+            <ul data-lang="fr" class="active">
+              <li><span>Document standard supplémentaire</span><span class="addon-price">19€</span></li>
+              <li><span>Document premium supplémentaire</span><span class="addon-price">49€</span></li>
+              <li><span>Pack 5 documents standard</span><span class="addon-price">79€</span></li>
+              <li><span>Pack 3 documents premium</span><span class="addon-price">129€</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span>Additional standard document</span><span class="addon-price">€19</span></li>
+              <li><span>Additional premium document</span><span class="addon-price">€49</span></li>
+              <li><span>5 standard documents pack</span><span class="addon-price">€79</span></li>
+              <li><span>3 premium documents pack</span><span class="addon-price">€129</span></li>
+            </ul>
+          </div>
+
+          <div class="addon-card">
+            <h3 data-lang="fr" class="active">Options documentaires</h3>
+            <h3 data-lang="en">Document options</h3>
+            <ul data-lang="fr" class="active">
+              <li><span>Version bilingue supplémentaire</span><span class="addon-price">15€</span></li>
+              <li><span>Juridiction additionnelle</span><span class="addon-price">25€</span></li>
+              <li><span>Personnalisation clause avancée</span><span class="addon-price">29€</span></li>
+              <li><span>Traitement express</span><span class="addon-price">39€</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span>Additional bilingual version</span><span class="addon-price">€15</span></li>
+              <li><span>Additional jurisdiction</span><span class="addon-price">€25</span></li>
+              <li><span>Advanced clause customization</span><span class="addon-price">€29</span></li>
+              <li><span>Express processing</span><span class="addon-price">€39</span></li>
+            </ul>
+          </div>
+
+          <div class="addon-card">
+            <h3 data-lang="fr" class="active">Expertise humaine</h3>
+            <h3 data-lang="en">Human expertise</h3>
+            <ul data-lang="fr" class="active">
+              <li><span>Relecture expert standard</span><span class="addon-price">90€</span></li>
+              <li><span>Relecture expert cross-border</span><span class="addon-price">190€</span></li>
+              <li><span>Adaptation locale complète</span><span class="addon-price">À partir de 250€</span></li>
+              <li><span>Échange de 30 minutes avec expert</span><span class="addon-price">120€</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span>Standard expert review</span><span class="addon-price">€90</span></li>
+              <li><span>Cross-border expert review</span><span class="addon-price">€190</span></li>
+              <li><span>Full local adaptation</span><span class="addon-price">From €250</span></li>
+              <li><span>30-minute expert call</span><span class="addon-price">€120</span></li>
+            </ul>
+          </div>
+
+          <div class="addon-card">
+            <h3 data-lang="fr" class="active">Cadre de l’offre</h3>
+            <h3 data-lang="en">Offer framework</h3>
+            <ul data-lang="fr" class="active">
+              <li><span>Documents standard : cas simples et récurrents</span><span class="addon-price">Inclus</span></li>
+              <li><span>Documents premium : cas complexes ou multi-pays</span><span class="addon-price">Selon quota</span></li>
+              <li><span>Hors périmètre : contentieux, représentation, formalités réservées</span><span class="addon-price">Sur devis</span></li>
+              <li><span>Pas d’illimité sur petites formules</span><span class="addon-price">Recommandé</span></li>
+            </ul>
+            <ul data-lang="en">
+              <li><span>Standard documents: simple recurring use cases</span><span class="addon-price">Included</span></li>
+              <li><span>Premium documents: complex or multi-country matters</span><span class="addon-price">Quota-based</span></li>
+              <li><span>Outside scope: litigation, representation, regulated filings</span><span class="addon-price">Custom</span></li>
+              <li><span>No unlimited access on small plans</span><span class="addon-price">Recommended</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <h3 data-lang="fr" class="active">Note stratégique</h3>
+          <h3 data-lang="en">Strategic note</h3>
+          <p data-lang="fr" class="active">Le bon message n’est pas « illimité », mais « inclus dans votre abonnement, avec un volume adapté à votre usage ». C’est plus premium, plus contrôlé et plus rentable.</p>
+          <p data-lang="en">The right message is not “unlimited,” but “included in your subscription, with a volume adapted to your usage.” It feels more premium, more controlled, and more profitable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container faq-wrap">
+        <h3 data-lang="fr" class="active">FAQ prête à mettre sur le site</h3>
+        <h3 data-lang="en">FAQ ready to publish</h3>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4 data-lang="fr" class="active">Les documents générés sont-ils inclus dans l’abonnement ?</h4>
+            <h4 data-lang="en">Are generated documents included in the subscription?</h4>
+            <p data-lang="fr" class="active">Oui. Chaque formule inclut un volume mensuel de génération de documents par IA.</p>
+            <p data-lang="en">Yes. Each plan includes a monthly quota of AI-generated documents.</p>
+          </div>
+          <div class="faq-item">
+            <h4 data-lang="fr" class="active">Que se passe-t-il si je dépasse mon quota ?</h4>
+            <h4 data-lang="en">What happens if I exceed my quota?</h4>
+            <p data-lang="fr" class="active">Vous pouvez acheter des documents supplémentaires ou activer un pack adapté à vos besoins.</p>
+            <p data-lang="en">You can purchase additional documents or activate a pack suited to your needs.</p>
+          </div>
+          <div class="faq-item">
+            <h4 data-lang="fr" class="active">Quelle est la différence entre document standard et premium ?</h4>
+            <h4 data-lang="en">What is the difference between standard and premium documents?</h4>
+            <p data-lang="fr" class="active">Les documents standard couvrent les besoins simples et récurrents. Les documents premium concernent les cas plus complexes, plus sensibles ou multi-juridictionnels.</p>
+            <p data-lang="en">Standard documents cover simple recurring needs. Premium documents address more complex, more sensitive, or multi-jurisdiction matters.</p>
+          </div>
+          <div class="faq-item">
+            <h4 data-lang="fr" class="active">La relecture par un expert est-elle incluse ?</h4>
+            <h4 data-lang="en">Is expert review included?</h4>
+            <p data-lang="fr" class="active">Elle est incluse dans certaines formules avancées et disponible en option dans les autres.</p>
+            <p data-lang="en">It is included in some advanced plans and available as an add-on in the others.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="footer-cta" id="footer-cta">
+        <div data-lang="fr" class="active">
+          <h3>Abonnement = accès + volume inclus. Add-ons = complexité + dépassement + humain.</h3>
+          <p>C’est le modèle le plus solide pour JurisWoo : simple à comprendre, fort commercialement, et rentable à mesure que les besoins montent en complexité.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Subscription = access + included volume. Add-ons = complexity + overage + human expertise.</h3>
+          <p>This is the strongest model for JurisWoo: easy to understand, commercially strong, and more profitable as user needs become more complex.</p>
+        </div>
+        <a href="#plans" class="footer-btn" data-lang="fr" class="active">Construire cette page</a>
+        <a href="#plans" class="footer-btn" data-lang="en">Build this page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container footer-row">
+      <div>JurisWoo • Pricing strategy prototype</div>
+      <div>FR / EN pricing page HTML</div>
+    </div>
+  </footer>
+
+  <script>
+    const langButtons = document.querySelectorAll('[data-set-lang]');
+    const langBlocks = document.querySelectorAll('[data-lang]');
+
+    function setLanguage(lang) {
+      langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === lang));
+      langBlocks.forEach(block => {
+        if (block.dataset.lang === lang) {
+          block.classList.add('active');
+          block.style.display = '';
+        } else {
+          block.classList.remove('active');
+          block.style.display = 'none';
+        }
+      });
+    }
+
+    langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.setLang)));
+    setLanguage('fr');
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79"}' crossorigin="anonymous"></script>
+</body>
+</html>
