@@ -1,4 +1,5 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
+import { useState, useEffect } from 'react';
 import { AdminAuthProvider, useAdminAuth } from '../admin/context/AdminAuthContext';
 import { AdminProvider } from '../admin/context/AdminContext';
 import { AdminLogin } from '../admin/components/AdminLogin';
@@ -19,13 +20,21 @@ function AdminRoot() {
 
 function AdminGate() {
   const { isAuthed } = useAdminAuth();
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const pathname = useRouterState({ select: s => s.location.pathname });
+
+  // Close mobile nav on route change
+  useEffect(() => {
+    setIsMobileNavOpen(false);
+  }, [pathname]);
+
   if (!isAuthed) return <AdminLogin />;
   return (
     <AdminProvider>
       <div className="adm-shell">
-        <Sidebar />
+        <Sidebar isOpen={isMobileNavOpen} onClose={() => setIsMobileNavOpen(false)} />
         <div className="adm-main">
-          <TopBar />
+          <TopBar onMenuClick={() => setIsMobileNavOpen(o => !o)} />
           <div className="adm-content">
             <Outlet />
           </div>
