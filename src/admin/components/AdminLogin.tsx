@@ -26,11 +26,8 @@ export function AdminLogin() {
     <div className="adm-login-shell">
       <div className="adm-login-card">
         <div className="adm-login-brand">
-          <div className="adm-login-logo">JW</div>
-          <div>
-            <h1 className="adm-login-title">JurisWoo Admin</h1>
-            <p className="adm-login-sub">Internal portal — authorized personnel only</p>
-          </div>
+          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-login-logo-img" />
+          <p className="adm-login-sub">Internal portal — authorized personnel only</p>
         </div>
 
         <form className="adm-login-form" onSubmit={handleSubmit}>

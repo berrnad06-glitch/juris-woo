@@ -16,13 +16,8 @@ export function LawyerSidebar() {
   return (
     <aside className="adm-sidebar lwr-sidebar">
       <div className="adm-sidebar__brand">
-        <div className="adm-sidebar__logo-wrap lwr-logo-wrap">
-          <span className="adm-sidebar__logo">JW</span>
-        </div>
-        <div className="adm-sidebar__brand-text">
-          <span className="adm-sidebar__name">JurisWoo</span>
-          <span className="adm-sidebar__tag lwr-tag">{t('lawyer.brand.title')}</span>
-        </div>
+        <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
+        <span className="adm-sidebar__tag lwr-tag">{t('lawyer.brand.title')}</span>
       </div>
 
       <div className="adm-sidebar__section-label">{t('lawyer.nav.queue')}</div>

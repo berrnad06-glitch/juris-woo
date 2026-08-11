@@ -1664,9 +1664,10 @@
 
 .adm-sidebar__brand {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 22px 20px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 20px 14px;
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
@@ -2718,8 +2719,10 @@
 
 .adm-login-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  text-align: center;
 }
 
 .adm-login-logo {
@@ -2939,9 +2942,10 @@
 
 .clt-sidebar__brand {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 22px 20px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 20px 14px;
   border-bottom: 1px solid var(--jw-border);
 }
 
@@ -4029,4 +4033,44 @@
 .lwr-take-card {
   border-left: 3px solid #c57a00;
   background: rgba(197, 122, 0, 0.04);
+}
+
+/* ─── Brand logo image replacements ─── */
+.jw-nav-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.jw-auth-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.adm-login-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin: 0 auto 4px;
+}
+
+.adm-sidebar__logo-img {
+  height: 32px;
+  width: auto;
+  max-width: 140px;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.jw-footer-logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }

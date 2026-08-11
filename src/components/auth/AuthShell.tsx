@@ -11,8 +11,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
       <div className="jw-blob jw-blob-l" aria-hidden="true" />
       <div className="jw-auth-card">
         <Link to="/" className="jw-auth-brand">
-          <span className="jw-brand-dot" />
-          <span className="jw-brand-text">{t("auth.brand")}</span>
+          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-logo-img" />
         </Link>
         {children}
       </div>

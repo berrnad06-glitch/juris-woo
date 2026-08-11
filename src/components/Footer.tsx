@@ -8,10 +8,7 @@ export function Footer() {
       <div className="jw-container">
         <div className="jw-footer-inner">
           <div>
-            <span className="jw-brand">
-              <span className="jw-brand-dot" />
-              <span className="jw-brand-text sm">JurisWoo</span>
-            </span>
+            <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-footer-logo-img" />
             <small>{t("home.footer.tagline")}</small>
           </div>
           <div>

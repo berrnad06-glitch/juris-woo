@@ -32,11 +32,8 @@ export function ClientSidebar() {
   return (
     <aside className="clt-sidebar">
       <div className="clt-sidebar__brand">
-        <div className="clt-sidebar__logo">JW</div>
-        <div className="clt-sidebar__brand-text">
-          <span className="clt-sidebar__name">JurisWoo</span>
-          <span className="clt-sidebar__tag">{t('dashboard.sidebar.tag')}</span>
-        </div>
+        <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
+        <span className="clt-sidebar__tag">{t('dashboard.sidebar.tag')}</span>
       </div>
 
       <div className="clt-sidebar__section-label">Menu</div>

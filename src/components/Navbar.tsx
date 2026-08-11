@@ -94,8 +94,7 @@ export function Navbar() {
               if (onHome) window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            <span className="jw-brand-dot" />
-            <span className="jw-brand-text">JurisWoo</span>
+            <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-nav-logo-img" />
           </Link>
 
           <nav className="jw-nav-links">

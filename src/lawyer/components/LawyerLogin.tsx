@@ -32,11 +32,8 @@ export function LawyerLogin() {
     <div className="adm-login-shell lwr-login-shell">
       <div className="adm-login-card">
         <div className="adm-login-brand">
-          <div className="adm-login-logo lwr-login-logo">JW</div>
-          <div>
-            <h1 className="adm-login-title">{t('lawyer.brand.title')}</h1>
-            <p className="adm-login-sub">{t('lawyer.brand.subtitle')}</p>
-          </div>
+          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-login-logo-img" />
+          <p className="adm-login-sub">{t('lawyer.brand.subtitle')}</p>
         </div>
 
         <form className="adm-login-form" onSubmit={handleSubmit}>

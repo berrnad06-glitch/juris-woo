@@ -25,13 +25,8 @@ export function Sidebar() {
   return (
     <aside className="adm-sidebar">
       <div className="adm-sidebar__brand">
-        <div className="adm-sidebar__logo-wrap">
-          <span className="adm-sidebar__logo">JW</span>
-        </div>
-        <div className="adm-sidebar__brand-text">
-          <span className="adm-sidebar__name">JurisWoo</span>
-          <span className="adm-sidebar__tag">Admin Portal</span>
-        </div>
+        <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
+        <span className="adm-sidebar__tag">Admin Portal</span>
       </div>
 
       <div className="adm-sidebar__section-label">Navigation</div>
