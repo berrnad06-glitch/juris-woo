@@ -333,22 +333,22 @@
   margin-bottom: 16px;
   font-weight: 800;
 }
-.jw-sub {
+p.jw-sub {
   color: var(--jw-muted);
   font-size: 18px;
   max-width: 650px;
-  margin-bottom: 28px;
+  margin-bottom: 40px;
 }
 .jw-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 32px;
 }
 .jw-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 24px;
 }
 .jw-tag {
   padding: 10px 14px;
@@ -969,12 +969,51 @@
   .jw-hero {
     padding-top: 44px;
   }
+  .jw-hero-card {
+    display: none;
+  }
   .jw-summary-row {
     grid-template-columns: 1fr;
   }
   .jw-actions,
   .jw-footer-inner {
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .jw-hero {
+    padding: 28px 0 28px;
+  }
+  .jw-h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+  p.jw-sub {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .jw-badge {
+    font-size: 12px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+  }
+  .jw-cta-row {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .jw-cta-row .jw-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    justify-content: center;
+  }
+  .jw-tags {
+    gap: 8px;
+  }
+  .jw-tag {
+    padding: 7px 12px;
+    font-size: 12px;
   }
 }
 

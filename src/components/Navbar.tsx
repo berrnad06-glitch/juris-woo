@@ -133,6 +133,9 @@ export function Navbar() {
           <button className="jw-btn jw-btn-outline" onClick={() => go(lastItem.id)}>
             {t(lastItem.key)}
           </button>
+          <Link className="jw-btn jw-btn-ghost" to="/login" onClick={() => setOpen(false)}>
+            {t("nav.signIn")}
+          </Link>
           <button className="jw-btn jw-btn-primary" onClick={() => go("wizard")}>
             {t("nav.createDocument")}
           </button>
