@@ -8,15 +8,16 @@ interface AdminAuthContextValue {
 
 const AdminAuthContext = createContext<AdminAuthContextValue | null>(null);
 
-// Replace with real API auth in production
-const ADMIN_PASSWORD = 'juriswoo2026';
+// TODO: replace with Supabase Auth in production
+const ADMIN_PASSWORD = 'Password@123';
 
 export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthed, setIsAuthed] = useState(false);
 
-  function login(_password: string) {
-    setIsAuthed(true);
-    return true;
+  function login(password: string) {
+    const ok = password === ADMIN_PASSWORD;
+    if (ok) setIsAuthed(true);
+    return ok;
   }
 
   function logout() {

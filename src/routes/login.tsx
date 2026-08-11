@@ -44,7 +44,7 @@ function LoginPage() {
     setLoading(true);
     window.setTimeout(() => {
       setLoading(false);
-      void navigate({ to: "/" });
+      void navigate({ to: "/dashboard" });
     }, 1200);
   };
 

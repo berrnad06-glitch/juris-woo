@@ -644,5 +644,64 @@
       "start_review": "Commencer la révision",
       "assign": "Assigner"
     }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "Espace client",
+      "myDocuments": "Mes documents",
+      "newDocument": "Nouveau document",
+      "billing": "Facturation",
+      "account": "Mon compte",
+      "backToSite": "← Retour au site",
+      "signOut": "Déconnexion"
+    },
+    "topbar": {
+      "greeting": "Bonjour"
+    },
+    "quota": {
+      "title": "Quota mensuel",
+      "standard": "Documents standard",
+      "premium": "Documents premium",
+      "of": "sur"
+    },
+    "stats": {
+      "total": "Demandes totales",
+      "underReview": "En révision",
+      "approved": "Approuvés",
+      "rejected": "Rejetés"
+    },
+    "documents": {
+      "title": "Mes documents",
+      "newRequest": "Nouvelle demande",
+      "type": "Type de document",
+      "jurisdiction": "Juridiction",
+      "language": "Langue",
+      "submitted": "Soumis le",
+      "status": "Statut",
+      "actions": "Actions",
+      "download": "Télécharger PDF",
+      "empty": "Aucun document",
+      "emptySubtitle": "Créez votre premier document juridique pour commencer."
+    },
+    "status": {
+      "submitted": "Soumis",
+      "generating": "Génération",
+      "under_review": "En révision",
+      "specialist_review": "Révision spécialiste",
+      "approved": "Approuvé",
+      "rejected": "Rejeté",
+      "delivered": "Livré"
+    },
+    "billing": {
+      "title": "Facturation & Abonnement",
+      "currentPlan": "Abonnement actuel",
+      "usageThisCycle": "Utilisation ce cycle",
+      "changePlan": "Changer de plan",
+      "addons": "Options supplémentaires",
+      "invoices": "Historique des factures"
+    },
+    "new": {
+      "title": "Nouveau document"
+    }
   }
 }

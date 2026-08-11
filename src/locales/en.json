@@ -644,5 +644,64 @@
       "start_review": "Start review",
       "assign": "Assign"
     }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "Client Portal",
+      "myDocuments": "My documents",
+      "newDocument": "New document",
+      "billing": "Billing",
+      "account": "Account",
+      "backToSite": "← Back to site",
+      "signOut": "Sign out"
+    },
+    "topbar": {
+      "greeting": "Hello"
+    },
+    "quota": {
+      "title": "Monthly quota",
+      "standard": "Standard documents",
+      "premium": "Premium documents",
+      "of": "of"
+    },
+    "stats": {
+      "total": "Total requests",
+      "underReview": "Under review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "documents": {
+      "title": "My documents",
+      "newRequest": "New request",
+      "type": "Document type",
+      "jurisdiction": "Jurisdiction",
+      "language": "Language",
+      "submitted": "Submitted",
+      "status": "Status",
+      "actions": "Actions",
+      "download": "Download PDF",
+      "empty": "No documents yet",
+      "emptySubtitle": "Create your first legal document to get started."
+    },
+    "status": {
+      "submitted": "Submitted",
+      "generating": "Generating",
+      "under_review": "Under review",
+      "specialist_review": "Specialist review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "delivered": "Delivered"
+    },
+    "billing": {
+      "title": "Billing & Subscription",
+      "currentPlan": "Current plan",
+      "usageThisCycle": "Usage this cycle",
+      "changePlan": "Change plan",
+      "addons": "Add-ons",
+      "invoices": "Invoice history"
+    },
+    "new": {
+      "title": "New document"
+    }
   }
 }

@@ -51,6 +51,7 @@ const LINKS = [
   { key: "nav.why", id: "why" },
   { key: "nav.how", id: "how-it-works" },
   { key: "nav.aiForm", id: "wizard" },
+  { key: "nav.pricing", id: "pricing" },
   { key: "nav.international", id: "international" },
 ] as const;
 
@@ -66,9 +67,8 @@ export function Navbar() {
     else window.location.assign(`/#${id}`);
   };
 
-  // "International" stays last; Pricing sits between "How it works" and "International".
-  const navItems = LINKS.slice(0, 4);
-  const lastItem = LINKS[4]!;
+  const navItems = LINKS.slice(0, 5);
+  const lastItem = LINKS[5]!;
 
   const hashLink = (l: { key: string; id: string }) => (
     <a
@@ -100,9 +100,6 @@ export function Navbar() {
 
           <nav className="jw-nav-links">
             {navItems.map(hashLink)}
-            <Link to="/pricing" activeProps={{ className: "active" }}>
-              {t("nav.pricing")}
-            </Link>
             {hashLink(lastItem)}
           </nav>
 
@@ -134,9 +131,6 @@ export function Navbar() {
               {t(l.key)}
             </button>
           ))}
-          <Link className="jw-btn jw-btn-outline" to="/pricing" onClick={() => setOpen(false)}>
-            {t("nav.pricing")}
-          </Link>
           <button className="jw-btn jw-btn-outline" onClick={() => go(lastItem.id)}>
             {t(lastItem.key)}
           </button>

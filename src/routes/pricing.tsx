@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
@@ -30,24 +30,9 @@ type Row = { group?: string; label?: string; values?: string[] };
 type AddonCard = { title: string; items: [string, string][] };
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: [
-      { title: "Pricing — JurisWoo plans for SMEs" },
-      {
-        name: "description",
-        content:
-          "Compare JurisWoo subscriptions: legal monitoring, alerts, audits and monthly AI document generation quotas, from €49/month.",
-      },
-      { property: "og:title", content: "Pricing — JurisWoo plans for SMEs" },
-      {
-        property: "og:description",
-        content:
-          "Compare JurisWoo subscriptions: legal monitoring, alerts, audits and monthly AI document generation quotas, from €49/month.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  beforeLoad: () => {
+    throw redirect({ href: "/#pricing" });
+  },
   component: PricingPage,
 });
 

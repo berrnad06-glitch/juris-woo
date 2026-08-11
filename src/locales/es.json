@@ -644,5 +644,64 @@
       "start_review": "Iniciar revisión",
       "assign": "Asignar"
     }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "Portal del cliente",
+      "myDocuments": "Mis documentos",
+      "newDocument": "Nuevo documento",
+      "billing": "Facturación",
+      "account": "Mi cuenta",
+      "backToSite": "← Volver al sitio",
+      "signOut": "Cerrar sesión"
+    },
+    "topbar": {
+      "greeting": "Hola"
+    },
+    "quota": {
+      "title": "Cuota mensual",
+      "standard": "Documentos estándar",
+      "premium": "Documentos premium",
+      "of": "de"
+    },
+    "stats": {
+      "total": "Solicitudes totales",
+      "underReview": "En revisión",
+      "approved": "Aprobados",
+      "rejected": "Rechazados"
+    },
+    "documents": {
+      "title": "Mis documentos",
+      "newRequest": "Nueva solicitud",
+      "type": "Tipo de documento",
+      "jurisdiction": "Jurisdicción",
+      "language": "Idioma",
+      "submitted": "Enviado",
+      "status": "Estado",
+      "actions": "Acciones",
+      "download": "Descargar PDF",
+      "empty": "Sin documentos",
+      "emptySubtitle": "Crea tu primer documento legal para empezar."
+    },
+    "status": {
+      "submitted": "Enviado",
+      "generating": "Generando",
+      "under_review": "En revisión",
+      "specialist_review": "Revisión especialista",
+      "approved": "Aprobado",
+      "rejected": "Rechazado",
+      "delivered": "Entregado"
+    },
+    "billing": {
+      "title": "Facturación y Suscripción",
+      "currentPlan": "Plan actual",
+      "usageThisCycle": "Uso este ciclo",
+      "changePlan": "Cambiar plan",
+      "addons": "Complementos",
+      "invoices": "Historial de facturas"
+    },
+    "new": {
+      "title": "Nuevo documento"
+    }
   }
 }

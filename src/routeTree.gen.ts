@@ -11,14 +11,23 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LawyerRouteImport } from './routes/lawyer'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminClientsRouteImport } from './routes/admin/clients'
 import { Route as AdminEscalationsRouteImport } from './routes/admin/escalations'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardBillingRouteImport } from './routes/dashboard/billing'
+import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
+import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
+import { Route as LawyerCompletedRouteImport } from './routes/lawyer/completed'
+import { Route as LawyerMyCasesRouteImport } from './routes/lawyer/my-cases'
 import { Route as AdminQueueIndexRouteImport } from './routes/admin/queue/index'
 import { Route as AdminQueueIdRouteImport } from './routes/admin/queue/$id'
+import { Route as LawyerQueueIdRouteImport } from './routes/lawyer/queue/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +37,16 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LawyerRoute = LawyerRouteImport.update({
+  id: '/lawyer',
+  path: '/lawyer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -60,6 +79,36 @@ const AdminEscalationsRoute = AdminEscalationsRouteImport.update({
   path: '/escalations',
   getParentRoute: () => AdminRoute,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardBillingRoute = DashboardBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardNewRoute = DashboardNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const LawyerIndexRoute = LawyerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LawyerRoute,
+} as any)
+const LawyerCompletedRoute = LawyerCompletedRouteImport.update({
+  id: '/completed',
+  path: '/completed',
+  getParentRoute: () => LawyerRoute,
+} as any)
+const LawyerMyCasesRoute = LawyerMyCasesRouteImport.update({
+  id: '/my-cases',
+  path: '/my-cases',
+  getParentRoute: () => LawyerRoute,
+} as any)
 const AdminQueueIndexRoute = AdminQueueIndexRouteImport.update({
   id: '/queue/',
   path: '/queue/',
@@ -70,17 +119,31 @@ const AdminQueueIdRoute = AdminQueueIdRouteImport.update({
   path: '/queue/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const LawyerQueueIdRoute = LawyerQueueIdRouteImport.update({
+  id: '/queue/$id',
+  path: '/queue/$id',
+  getParentRoute: () => LawyerRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/lawyer': typeof LawyerRouteWithChildren
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/escalations': typeof AdminEscalationsRoute
+  '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/new': typeof DashboardNewRoute
+  '/lawyer/completed': typeof LawyerCompletedRoute
+  '/lawyer/my-cases': typeof LawyerMyCasesRoute
   '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/lawyer/': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
+  '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
 }
 export interface FileRoutesByTo {
@@ -90,21 +153,37 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/escalations': typeof AdminEscalationsRoute
+  '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/new': typeof DashboardNewRoute
+  '/lawyer/completed': typeof LawyerCompletedRoute
+  '/lawyer/my-cases': typeof LawyerMyCasesRoute
   '/admin': typeof AdminIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/lawyer': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
+  '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue': typeof AdminQueueIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/lawyer': typeof LawyerRouteWithChildren
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/escalations': typeof AdminEscalationsRoute
+  '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/new': typeof DashboardNewRoute
+  '/lawyer/completed': typeof LawyerCompletedRoute
+  '/lawyer/my-cases': typeof LawyerMyCasesRoute
   '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/lawyer/': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
+  '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
 }
 export interface FileRouteTypes {
@@ -112,13 +191,22 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/dashboard'
+    | '/lawyer'
     | '/login'
     | '/pricing'
     | '/signup'
     | '/admin/clients'
     | '/admin/escalations'
+    | '/dashboard/billing'
+    | '/dashboard/new'
+    | '/lawyer/completed'
+    | '/lawyer/my-cases'
     | '/admin/'
+    | '/dashboard/'
+    | '/lawyer/'
     | '/admin/queue/$id'
+    | '/lawyer/queue/$id'
     | '/admin/queue/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -128,26 +216,44 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/clients'
     | '/admin/escalations'
+    | '/dashboard/billing'
+    | '/dashboard/new'
+    | '/lawyer/completed'
+    | '/lawyer/my-cases'
     | '/admin'
+    | '/dashboard'
+    | '/lawyer'
     | '/admin/queue/$id'
+    | '/lawyer/queue/$id'
     | '/admin/queue'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/dashboard'
+    | '/lawyer'
     | '/login'
     | '/pricing'
     | '/signup'
     | '/admin/clients'
     | '/admin/escalations'
+    | '/dashboard/billing'
+    | '/dashboard/new'
+    | '/lawyer/completed'
+    | '/lawyer/my-cases'
     | '/admin/'
+    | '/dashboard/'
+    | '/lawyer/'
     | '/admin/queue/$id'
+    | '/lawyer/queue/$id'
     | '/admin/queue/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  DashboardRoute: typeof DashboardRouteWithChildren
+  LawyerRoute: typeof LawyerRouteWithChildren
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   SignupRoute: typeof SignupRoute
@@ -167,6 +273,20 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lawyer': {
+      id: '/lawyer'
+      path: '/lawyer'
+      fullPath: '/lawyer'
+      preLoaderRoute: typeof LawyerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -211,6 +331,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEscalationsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/billing': {
+      id: '/dashboard/billing'
+      path: '/billing'
+      fullPath: '/dashboard/billing'
+      preLoaderRoute: typeof DashboardBillingRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/new': {
+      id: '/dashboard/new'
+      path: '/new'
+      fullPath: '/dashboard/new'
+      preLoaderRoute: typeof DashboardNewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/lawyer/': {
+      id: '/lawyer/'
+      path: '/'
+      fullPath: '/lawyer/'
+      preLoaderRoute: typeof LawyerIndexRouteImport
+      parentRoute: typeof LawyerRoute
+    }
+    '/lawyer/completed': {
+      id: '/lawyer/completed'
+      path: '/completed'
+      fullPath: '/lawyer/completed'
+      preLoaderRoute: typeof LawyerCompletedRouteImport
+      parentRoute: typeof LawyerRoute
+    }
+    '/lawyer/my-cases': {
+      id: '/lawyer/my-cases'
+      path: '/my-cases'
+      fullPath: '/lawyer/my-cases'
+      preLoaderRoute: typeof LawyerMyCasesRouteImport
+      parentRoute: typeof LawyerRoute
+    }
     '/admin/queue/': {
       id: '/admin/queue/'
       path: '/queue'
@@ -224,6 +386,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/queue/$id'
       preLoaderRoute: typeof AdminQueueIdRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/lawyer/queue/$id': {
+      id: '/lawyer/queue/$id'
+      path: '/queue/$id'
+      fullPath: '/lawyer/queue/$id'
+      preLoaderRoute: typeof LawyerQueueIdRouteImport
+      parentRoute: typeof LawyerRoute
     }
   }
 }
@@ -246,9 +415,44 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface DashboardRouteChildren {
+  DashboardBillingRoute: typeof DashboardBillingRoute
+  DashboardNewRoute: typeof DashboardNewRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardBillingRoute: DashboardBillingRoute,
+  DashboardNewRoute: DashboardNewRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
+interface LawyerRouteChildren {
+  LawyerCompletedRoute: typeof LawyerCompletedRoute
+  LawyerMyCasesRoute: typeof LawyerMyCasesRoute
+  LawyerIndexRoute: typeof LawyerIndexRoute
+  LawyerQueueIdRoute: typeof LawyerQueueIdRoute
+}
+
+const LawyerRouteChildren: LawyerRouteChildren = {
+  LawyerCompletedRoute: LawyerCompletedRoute,
+  LawyerMyCasesRoute: LawyerMyCasesRoute,
+  LawyerIndexRoute: LawyerIndexRoute,
+  LawyerQueueIdRoute: LawyerQueueIdRoute,
+}
+
+const LawyerRouteWithChildren =
+  LawyerRoute._addFileChildren(LawyerRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  DashboardRoute: DashboardRouteWithChildren,
+  LawyerRoute: LawyerRouteWithChildren,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   SignupRoute: SignupRoute,

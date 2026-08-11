@@ -64,12 +64,23 @@ type AccessResult = {
   docsQuota?: number;
 };
 
+export type WizardAuth =
+  | { mode: "public" } // anonymous visitor on the marketing site — always gated to login
+  | { mode: "dashboard"; plan: string; docsUsed: number; docsQuota: number }; // authenticated client, real quota
+
 /**
- * STUB — TODO: replace with Supabase Auth session check
- * Returns: { status: 'ok'|'not_logged_in'|'no_plan'|'quota_exceeded', plan?, docsUsed?, docsQuota? }
+ * TODO: once Supabase Auth is wired, this becomes a real session + quota check.
+ * For now: public mode always requires login; dashboard mode uses the
+ * authenticated client's real plan/quota (passed down from ClientAuthContext).
  */
-function checkAccess(): AccessResult {
-  return { status: "ok", plan: "Business", docsUsed: 3, docsQuota: 6 };
+function checkAccess(auth: WizardAuth): AccessResult {
+  if (auth.mode === "public") {
+    return { status: "not_logged_in" };
+  }
+  if (auth.docsUsed >= auth.docsQuota) {
+    return { status: "quota_exceeded", plan: auth.plan, docsUsed: auth.docsUsed, docsQuota: auth.docsQuota };
+  }
+  return { status: "ok", plan: auth.plan, docsUsed: auth.docsUsed, docsQuota: auth.docsQuota };
 }
 
 function buildPreview(form: Form, selectedClauses: string[], t: TFunction) {
@@ -100,7 +111,7 @@ ${t("wizard.preview.draftHeader")}
 ${t("wizard.preview.draftFooter")}`;
 }
 
-export function WizardSection() {
+export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth }) {
   const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
@@ -120,7 +131,7 @@ export function WizardSection() {
   const handleGenerate = () => {
     setGenState("checking");
     window.setTimeout(() => {
-      const result = checkAccess();
+      const result = checkAccess(auth);
       setAccess(result);
       if (result.status === "not_logged_in") return setGenState("gate_login");
       if (result.status === "no_plan") return setGenState("gate_no_plan");

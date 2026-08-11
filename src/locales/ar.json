@@ -644,5 +644,64 @@
       "start_review": "بدء المراجعة",
       "assign": "تعيين"
     }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "بوابة العميل",
+      "myDocuments": "وثائقي",
+      "newDocument": "وثيقة جديدة",
+      "billing": "الفواتير",
+      "account": "حسابي",
+      "backToSite": "← العودة إلى الموقع",
+      "signOut": "تسجيل الخروج"
+    },
+    "topbar": {
+      "greeting": "مرحباً"
+    },
+    "quota": {
+      "title": "الحصة الشهرية",
+      "standard": "الوثائق القياسية",
+      "premium": "الوثائق المتميزة",
+      "of": "من"
+    },
+    "stats": {
+      "total": "إجمالي الطلبات",
+      "underReview": "قيد المراجعة",
+      "approved": "تمت الموافقة",
+      "rejected": "مرفوض"
+    },
+    "documents": {
+      "title": "وثائقي",
+      "newRequest": "طلب جديد",
+      "type": "نوع الوثيقة",
+      "jurisdiction": "الولاية القضائية",
+      "language": "اللغة",
+      "submitted": "تاريخ التقديم",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "download": "تحميل PDF",
+      "empty": "لا توجد وثائق",
+      "emptySubtitle": "أنشئ وثيقتك القانونية الأولى للبدء."
+    },
+    "status": {
+      "submitted": "مقدّم",
+      "generating": "جارٍ الإنشاء",
+      "under_review": "قيد المراجعة",
+      "specialist_review": "مراجعة متخصصة",
+      "approved": "تمت الموافقة",
+      "rejected": "مرفوض",
+      "delivered": "تم التسليم"
+    },
+    "billing": {
+      "title": "الفوترة والاشتراك",
+      "currentPlan": "الخطة الحالية",
+      "usageThisCycle": "الاستخدام هذا الدورة",
+      "changePlan": "تغيير الخطة",
+      "addons": "الإضافات",
+      "invoices": "سجل الفواتير"
+    },
+    "new": {
+      "title": "وثيقة جديدة"
+    }
   }
 }
