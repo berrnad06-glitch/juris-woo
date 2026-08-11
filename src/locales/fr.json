@@ -234,6 +234,8 @@
       "language": "Langue",
       "parties": "Parties",
       "durationAndDate": "Durée et date d'effet",
+      "amount": "Montant",
+      "paymentTerms": "Conditions de paiement",
       "clauses": "Clauses sélectionnées",
       "context": "Contexte"
     },
@@ -645,6 +647,91 @@
       "assign": "Assigner"
     }
   },
+  "lawyer": {
+    "brand": { "title": "Portail réviseur", "subtitle": "Équipe juridique — réviseurs autorisés uniquement" },
+    "login": {
+      "emailLabel": "E-mail réviseur",
+      "emailPlaceholder": "votre.nom@juriswoo.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Entrez le mot de passe réviseur",
+      "submit": "Se connecter au portail réviseur",
+      "error": "E-mail ou mot de passe invalide.",
+      "back": "← Retour à JurisWoo"
+    },
+    "nav": {
+      "overview": "Aperçu",
+      "myCases": "Mes dossiers",
+      "completed": "Terminés",
+      "queue": "File",
+      "myProfile": "Mon profil",
+      "back": "Retour au site",
+      "signOut": "Se déconnecter"
+    },
+    "overview": {
+      "activeCases": "Dossiers actifs assignés",
+      "completedThisWeek": "Terminés cette semaine",
+      "totalCompleted": "Total terminés",
+      "specialization": "Spécialisation",
+      "myAssignedCases": "Mes dossiers assignés",
+      "emptyTitle": "Aucun dossier actif",
+      "emptyBody": "Les documents apparaissent ici une fois assignés par l'administrateur."
+    },
+    "myCases": {
+      "title": "Mes dossiers",
+      "emptyTitle": "Aucun dossier actif",
+      "emptyBody": "Les documents apparaissent ici une fois assignés par l'administrateur."
+    },
+    "completed": {
+      "title": "Terminés",
+      "emptyTitle": "Aucun dossier terminé pour le moment"
+    },
+    "table": {
+      "client": "Client",
+      "documentType": "Type de document",
+      "jurisdiction": "Juridiction",
+      "status": "Statut",
+      "submitted": "Soumis",
+      "reviewed": "Révisé",
+      "review": "Réviser →",
+      "view": "Voir →"
+    },
+    "review": {
+      "pageTitle": "Révision du document",
+      "back": "← Retour",
+      "notAssignedTitle": "Non assigné à vous.",
+      "clientLabel": "Client",
+      "partiesLabel": "Parties",
+      "termsLabel": "Modalités",
+      "clausesLabel": "Clauses demandées",
+      "contextLabel": "Contexte commercial",
+      "notesLabel": "Notes du client",
+      "draftLabel": "Brouillon généré par l'IA",
+      "draftEditable": "(modifiable)",
+      "draftClosed": "(clos — lecture seule)",
+      "draftPlaceholder": "Aucun brouillon disponible.",
+      "reviewNotesLabel": "Notes de révision",
+      "reviewNotesPlaceholder": "Vos notes internes…",
+      "actionsLabel": "Actions",
+      "approve": "✓ Approuver le document",
+      "escalate": "⚠ Escalader (envoyer à l'administrateur)",
+      "reject": "✕ Rejeter",
+      "submittedLabel": "Soumis",
+      "reviewedLabel": "Révisé",
+      "deliveredLabel": "Livré",
+      "approveModalTitle": "Approuver ce document ?",
+      "approveModalBody": "Une fois approuvé, il peut être livré au client.",
+      "approveConfirm": "Approuver",
+      "rejectModalTitle": "Rejeter le document",
+      "rejectModalBody": "Indiquez une raison pour le client.",
+      "rejectPlaceholder": "Motif du rejet…",
+      "rejectConfirm": "Rejeter",
+      "escalateModalTitle": "Escalader vers l'administrateur",
+      "escalateModalBody": "Ajoutez une note expliquant pourquoi une révision spécialisée est nécessaire. L'administrateur réassignera ce dossier — vous ne pouvez pas le transmettre directement à un autre réviseur.",
+      "escalatePlaceholder": "Note d'escalade…",
+      "escalateConfirm": "Escalader",
+      "cancel": "Annuler"
+    }
+  },
   "dashboard": {
     "sidebar": {
       "tag": "Espace client",
@@ -684,10 +771,11 @@
       "emptySubtitle": "Créez votre premier document juridique pour commencer."
     },
     "status": {
-      "submitted": "Soumis",
+      "received": "Reçu",
       "generating": "Génération",
-      "under_review": "En révision",
-      "specialist_review": "Révision spécialiste",
+      "pending_review": "En attente de révision",
+      "in_review": "En révision",
+      "escalated": "Escaladé",
       "approved": "Approuvé",
       "rejected": "Rejeté",
       "delivered": "Livré"

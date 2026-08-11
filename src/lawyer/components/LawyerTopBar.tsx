@@ -1,18 +1,21 @@
 import { useRouterState } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../context/LawyerAuthContext';
-
-const pageTitles: Record<string, string> = {
-  '/lawyer': 'Unassigned Queue',
-  '/lawyer/my-cases': 'My Cases',
-  '/lawyer/completed': 'Completed',
-};
+import '../../i18n';
 
 export function LawyerTopBar() {
+  const { t } = useTranslation();
   const { lawyer } = useLawyerAuth();
   const pathname = useRouterState({ select: s => s.location.pathname });
 
+  const pageTitles: Record<string, string> = {
+    '/lawyer': t('lawyer.nav.overview'),
+    '/lawyer/my-cases': t('lawyer.nav.myCases'),
+    '/lawyer/completed': t('lawyer.nav.completed'),
+  };
+
   const isReview = /^\/lawyer\/queue\/.+/.test(pathname);
-  const title = isReview ? 'Document Review' : (pageTitles[pathname] ?? 'Reviewer Portal');
+  const title = isReview ? t('lawyer.review.pageTitle') : (pageTitles[pathname] ?? t('lawyer.brand.title'));
 
   return (
     <header className="adm-topbar">

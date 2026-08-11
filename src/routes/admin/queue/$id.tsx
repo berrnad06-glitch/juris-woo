@@ -1,26 +1,23 @@
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../../admin/context/AdminContext';
-import { StatusBadge } from '../../../admin/components/StatusBadge';
-import { ConfirmModal } from '../../../admin/components/ConfirmModal';
+import { StatusBadge } from '../../../shared/components/StatusBadge';
+import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
+import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
 
 export const Route = createFileRoute('/admin/queue/$id')({
   component: DocumentReview,
 });
 
+// Admin's document view is read-only oversight + assignment only.
+// Approve/reject/escalate/deliver and draft editing are the lawyer's job —
+// see src/routes/lawyer/queue/$id.tsx (AUDIT.md Fix 3).
 function DocumentReview() {
   const { id } = Route.useParams();
-  const { documents, lawyers, startReview, approveDoc, rejectDoc, escalateDoc, deliverDoc, updateReviewNotes } =
-    useAdmin();
-  const navigate = useNavigate();
+  const { documents, lawyers, assignDoc } = useAdmin();
 
   const doc = documents.find(d => d.id === id);
-
-  const [rejectReason, setRejectReason] = useState('');
-  const [escalateNote, setEscalateNote] = useState('');
-  const [localNotes, setLocalNotes] = useState(doc?.review_notes ?? '');
   const [selectedLawyer, setSelectedLawyer] = useState(doc?.assigned_to ?? '');
-  const [modal, setModal] = useState<'approve' | 'reject' | 'escalate' | 'deliver' | null>(null);
 
   if (!doc) {
     return (
@@ -32,19 +29,12 @@ function DocumentReview() {
   }
 
   const assignedLawyer = lawyers.find(l => l.id === doc.assigned_to);
-  const canApprove = doc.status === 'in_review' || doc.status === 'escalated';
-  const canReject = doc.status === 'pending_review' || doc.status === 'in_review' || doc.status === 'escalated';
-  const canEscalate = doc.status === 'pending_review' || doc.status === 'in_review';
-  const canDeliver = doc.status === 'approved';
-  const canStartReview = doc.status === 'pending_review';
+  const canAssign = doc.status === 'pending_review' || doc.status === 'escalated' || doc.status === 'in_review';
+  const docId = doc.id;
 
-  function handleStartReview() {
+  function handleAssign() {
     if (!selectedLawyer) return;
-    startReview(doc.id, selectedLawyer);
-  }
-
-  function handleNotesBlur() {
-    updateReviewNotes(doc.id, localNotes);
+    assignDoc(docId, selectedLawyer);
   }
 
   return (
@@ -54,7 +44,7 @@ function DocumentReview() {
       </div>
 
       <div className="adm-doc-review__layout">
-        {/* LEFT — document info */}
+        {/* LEFT — document info (read-only) */}
         <div className="adm-doc-review__main">
           <div className="adm-doc-review__header">
             <div>
@@ -65,12 +55,7 @@ function DocumentReview() {
           </div>
 
           <div className="adm-doc-review__meta-grid">
-            <div className="adm-meta-block">
-              <label>Client</label>
-              <strong>{doc.client.name}</strong>
-              <span className="adm-muted">{doc.client.email}</span>
-              <span className="adm-badge-plan">{doc.client.plan}</span>
-            </div>
+            <ClientInfoPanel client={doc.client} showBilling />
             <div className="adm-meta-block">
               <label>Parties</label>
               <strong>{doc.parties.party_a}</strong>
@@ -110,16 +95,23 @@ function DocumentReview() {
           )}
 
           <div className="adm-doc-review__draft-section">
-            <label>AI-generated draft</label>
+            <label>AI-generated draft (read-only — lawyer edits this)</label>
             {doc.generated_draft ? (
               <pre className="adm-draft">{doc.generated_draft}</pre>
             ) : (
               <p className="adm-muted">No draft generated.</p>
             )}
           </div>
+
+          {doc.review_notes && (
+            <div className="adm-doc-review__notes-block">
+              <label>Reviewer notes</label>
+              <p>{doc.review_notes}</p>
+            </div>
+          )}
         </div>
 
-        {/* RIGHT — actions panel */}
+        {/* RIGHT — assignment + status history (no approve/reject/escalate/deliver here) */}
         <aside className="adm-doc-review__sidebar">
           <div className="adm-action-card">
             <h3>Assignment</h3>
@@ -135,7 +127,7 @@ function DocumentReview() {
               <p className="adm-muted">Unassigned</p>
             )}
 
-            {canStartReview && (
+            {canAssign && (
               <div className="adm-assign-row">
                 <select
                   className="adm-select"
@@ -143,7 +135,7 @@ function DocumentReview() {
                   onChange={e => setSelectedLawyer(e.target.value)}
                 >
                   <option value="">Select lawyer…</option>
-                  {lawyers.map(l => (
+                  {lawyers.filter(l => l.status === 'active').map(l => (
                     <option key={l.id} value={l.id}>
                       {l.name} ({l.active_cases} active)
                     </option>
@@ -151,52 +143,16 @@ function DocumentReview() {
                 </select>
                 <button
                   className="adm-btn adm-btn--primary adm-btn--sm"
-                  disabled={!selectedLawyer}
-                  onClick={handleStartReview}
+                  disabled={!selectedLawyer || selectedLawyer === doc.assigned_to}
+                  onClick={handleAssign}
                 >
-                  Start review
+                  {doc.status === 'escalated' ? 'Reassign' : assignedLawyer ? 'Reassign' : 'Assign'}
                 </button>
               </div>
             )}
           </div>
 
-          <div className="adm-action-card">
-            <h3>Review notes</h3>
-            <textarea
-              className="adm-textarea"
-              rows={4}
-              placeholder="Internal notes…"
-              value={localNotes}
-              onChange={e => setLocalNotes(e.target.value)}
-              onBlur={handleNotesBlur}
-            />
-          </div>
-
-          <div className="adm-action-card adm-action-card--actions">
-            <h3>Actions</h3>
-            <div className="adm-actions-list">
-              {canApprove && (
-                <button className="adm-btn adm-btn--primary" onClick={() => setModal('approve')}>
-                  ✓ Approve document
-                </button>
-              )}
-              {canDeliver && (
-                <button className="adm-btn adm-btn--primary" onClick={() => setModal('deliver')}>
-                  ✉ Deliver to client
-                </button>
-              )}
-              {canEscalate && (
-                <button className="adm-btn adm-btn--warning" onClick={() => setModal('escalate')}>
-                  ⚠ Escalate to partner
-                </button>
-              )}
-              {canReject && (
-                <button className="adm-btn adm-btn--danger" onClick={() => setModal('reject')}>
-                  ✕ Reject
-                </button>
-              )}
-            </div>
-          </div>
+          <StatusHistoryTimeline history={doc.status_history} />
 
           <div className="adm-action-card adm-action-card--meta">
             <div className="adm-meta-row">
@@ -225,79 +181,6 @@ function DocumentReview() {
           </div>
         </aside>
       </div>
-
-      {/* Modals */}
-      {modal === 'approve' && (
-        <ConfirmModal
-          title="Approve this document?"
-          body="Once approved, the document can be delivered to the client."
-          confirmLabel="Approve"
-          onConfirm={() => { approveDoc(doc.id); setModal(null); }}
-          onCancel={() => setModal(null)}
-        />
-      )}
-
-      {modal === 'deliver' && (
-        <ConfirmModal
-          title="Deliver document to client?"
-          body="This will mark the document as delivered and notify the client."
-          confirmLabel="Deliver"
-          onConfirm={() => { deliverDoc(doc.id); setModal(null); void navigate({ to: '/admin/queue' }); }}
-          onCancel={() => setModal(null)}
-        />
-      )}
-
-      {modal === 'reject' && (
-        <div className="adm-modal-overlay" onClick={() => setModal(null)}>
-          <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">Reject document</h3>
-            <p className="adm-modal__body">Please provide a reason for the client.</p>
-            <textarea
-              className="adm-textarea"
-              rows={3}
-              placeholder="Rejection reason…"
-              value={rejectReason}
-              onChange={e => setRejectReason(e.target.value)}
-            />
-            <div className="adm-modal__actions">
-              <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>Cancel</button>
-              <button
-                className="adm-btn adm-btn--danger"
-                disabled={!rejectReason.trim()}
-                onClick={() => { rejectDoc(doc.id, rejectReason); setModal(null); }}
-              >
-                Reject
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {modal === 'escalate' && (
-        <div className="adm-modal-overlay" onClick={() => setModal(null)}>
-          <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">Escalate to partner</h3>
-            <p className="adm-modal__body">Add a note explaining why this case needs specialist review.</p>
-            <textarea
-              className="adm-textarea"
-              rows={3}
-              placeholder="Escalation note…"
-              value={escalateNote}
-              onChange={e => setEscalateNote(e.target.value)}
-            />
-            <div className="adm-modal__actions">
-              <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>Cancel</button>
-              <button
-                className="adm-btn adm-btn--warning"
-                disabled={!escalateNote.trim()}
-                onClick={() => { escalateDoc(doc.id, escalateNote); setModal(null); }}
-              >
-                Escalate
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

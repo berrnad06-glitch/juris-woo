@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useAdmin } from '../../admin/context/AdminContext';
-import { StatCard } from '../../admin/components/StatCard';
-import { StatusBadge } from '../../admin/components/StatusBadge';
+import { StatCard } from '../../shared/components/StatCard';
+import { StatusBadge } from '../../shared/components/StatusBadge';
 
 export const Route = createFileRoute('/admin/')({
   component: Dashboard,
@@ -71,9 +71,12 @@ function Dashboard() {
       </section>
 
       <section className="adm-section">
-        <h2>Legal team</h2>
+        <div className="adm-section-header">
+          <h2>Legal team</h2>
+          <Link to="/admin/lawyers" className="adm-link">Manage lawyers →</Link>
+        </div>
         <div className="adm-lawyers-grid">
-          {lawyers.map(l => (
+          {lawyers.filter(l => l.status === 'active').map(l => (
             <div key={l.id} className="adm-lawyer-card">
               <div className="adm-lawyer-avatar">{l.avatar_initials}</div>
               <div className="adm-lawyer-info">

@@ -1,6 +1,8 @@
-import type { DocStatus } from '../mock/documents';
+import type { DocStatus } from '../types/document';
 
 const labels: Record<DocStatus, string> = {
+  received: 'Received',
+  generating: 'Generating',
   pending_review: 'Pending review',
   in_review: 'In review',
   approved: 'Approved',

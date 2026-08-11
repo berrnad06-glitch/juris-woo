@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AuthShell, PasswordField, isValidEmail } from "../components/auth/AuthShell";
+import { useClientAuth } from "../client/context/ClientAuthContext";
 import "../i18n";
 
 const title = "Sign in — JurisWoo";
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { login } = useClientAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -44,6 +46,11 @@ function LoginPage() {
     setLoading(true);
     window.setTimeout(() => {
       setLoading(false);
+      const ok = login(email, password);
+      if (!ok) {
+        setFormError(t("auth.errors.invalidCredentials"));
+        return;
+      }
       void navigate({ to: "/dashboard" });
     }, 1200);
   };

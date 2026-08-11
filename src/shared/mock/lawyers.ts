@@ -1,13 +1,6 @@
-export interface Lawyer {
-  id: string;
-  name: string;
-  email: string;
-  specialization: string[];
-  jurisdictions: string[];
-  languages: string[];
-  active_cases: number;
-  avatar_initials: string;
-}
+import type { Lawyer } from '../types/document';
+
+export type { Lawyer };
 
 export const mockLawyers: Lawyer[] = [
   {
@@ -19,6 +12,9 @@ export const mockLawyers: Lawyer[] = [
     languages: ['French', 'English'],
     active_cases: 3,
     avatar_initials: 'CF',
+    status: 'active',
+    created_by: 'admin_system',
+    created_at: '2026-01-15T09:00:00Z',
   },
   {
     id: 'law_002',
@@ -29,6 +25,9 @@ export const mockLawyers: Lawyer[] = [
     languages: ['French', 'Arabic', 'English'],
     active_cases: 2,
     avatar_initials: 'MO',
+    status: 'active',
+    created_by: 'admin_system',
+    created_at: '2026-01-15T09:00:00Z',
   },
   {
     id: 'law_003',
@@ -39,5 +38,8 @@ export const mockLawyers: Lawyer[] = [
     languages: ['French', 'English'],
     active_cases: 4,
     avatar_initials: 'IA',
+    status: 'active',
+    created_by: 'admin_system',
+    created_at: '2026-01-15T09:00:00Z',
   },
 ];

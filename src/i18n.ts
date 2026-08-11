@@ -26,7 +26,17 @@ export function applyDocumentDirection(lng: string) {
   document.documentElement.dir = RTL_LANGUAGES.has(lng as LanguageCode) ? "rtl" : "ltr";
 }
 
+function getSavedLanguage(): LanguageCode {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY) as LanguageCode | null;
+    if (saved && SUPPORTED_LANGUAGES.some(l => l.code === saved)) return saved;
+  } catch {}
+  return DEFAULT_LANGUAGE;
+}
+
 if (!i18n.isInitialized) {
+  const initialLang = getSavedLanguage();
+
   void i18n.use(initReactI18next).init({
     resources: {
       en: { translation: en },
@@ -34,13 +44,18 @@ if (!i18n.isInitialized) {
       es: { translation: es },
       ar: { translation: ar },
     },
-    lng: DEFAULT_LANGUAGE,
+    lng: initialLang,
     fallbackLng: DEFAULT_LANGUAGE,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
   });
 
-  i18n.on("languageChanged", applyDocumentDirection);
+  i18n.on("languageChanged", (lng) => {
+    applyDocumentDirection(lng);
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
+    } catch {}
+  });
 }
 
 export default i18n;

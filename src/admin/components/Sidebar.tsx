@@ -6,6 +6,7 @@ const navItems = [
   { to: '/admin', label: 'Dashboard', icon: '▤', exact: true },
   { to: '/admin/queue', label: 'Review Queue', icon: '⏳', exact: false },
   { to: '/admin/clients', label: 'Clients', icon: '👥', exact: false },
+  { to: '/admin/lawyers', label: 'Lawyers', icon: '⚖', exact: false },
   { to: '/admin/escalations', label: 'Escalations', icon: '⚠', exact: false },
 ];
 

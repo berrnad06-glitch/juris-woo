@@ -1,33 +1,36 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../lawyer/context/LawyerContext';
-import { StatusBadge } from '../../admin/components/StatusBadge';
-import { EmptyState } from '../../admin/components/EmptyState';
+import { StatusBadge } from '../../shared/components/StatusBadge';
+import { EmptyState } from '../../shared/components/EmptyState';
+import '../../i18n';
 
 export const Route = createFileRoute('/lawyer/completed')({
   component: Completed,
 });
 
 function Completed() {
+  const { t } = useTranslation();
   const { myCompletedDocs } = useLawyer();
 
   return (
     <div className="adm-clients">
       <section className="adm-section">
         <div className="adm-section-header">
-          <h2>Completed</h2>
+          <h2>{t('lawyer.completed.title')}</h2>
         </div>
 
         {myCompletedDocs.length === 0 ? (
-          <EmptyState icon="📋" title="No completed cases yet" />
+          <EmptyState icon="📋" title={t('lawyer.completed.emptyTitle')} />
         ) : (
           <div className="adm-table-wrap">
             <table className="adm-table">
               <thead>
                 <tr>
-                  <th>Client</th>
-                  <th>Document type</th>
-                  <th>Status</th>
-                  <th>Reviewed</th>
+                  <th>{t('lawyer.table.client')}</th>
+                  <th>{t('lawyer.table.documentType')}</th>
+                  <th>{t('lawyer.table.status')}</th>
+                  <th>{t('lawyer.table.reviewed')}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -49,7 +52,7 @@ function Completed() {
                         params={{ id: doc.id }}
                         className="adm-btn adm-btn--sm adm-btn--ghost"
                       >
-                        View →
+                        {t('lawyer.table.view')}
                       </Link>
                     </td>
                   </tr>

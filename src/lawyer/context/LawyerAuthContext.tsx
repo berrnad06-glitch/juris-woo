@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { mockLawyers, type Lawyer } from '../../admin/mock/lawyers';
+import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
+import type { Lawyer } from '../../shared/types/document';
 
 interface LawyerAuthContextValue {
   isAuthed: boolean;
@@ -11,32 +12,35 @@ interface LawyerAuthContextValue {
 const LawyerAuthContext = createContext<LawyerAuthContextValue | null>(null);
 
 // TODO: replace with Supabase Auth + profiles.role === 'reviewer'
+// Auth is still a UI stub, deferred per this pass's scope — but the lawyer
+// list itself now comes from the shared store so lawyers Admin creates can
+// actually log in (see AUDIT.md Fix 9).
 const REVIEWER_PASSWORD = 'Reviewer@123';
 const SESSION_KEY = 'jw_reviewer_email';
 
 export function LawyerAuthProvider({ children }: { children: React.ReactNode }) {
-  const [lawyer, setLawyer] = useState<Lawyer | null>(null);
+  const { lawyers } = useDocumentStore();
+  const [lawyerEmail, setLawyerEmail] = useState<string | null>(null);
 
   // Restore session from sessionStorage after mount (avoids SSR hydration mismatch)
   useEffect(() => {
     const saved = window.sessionStorage.getItem(SESSION_KEY);
-    if (saved) {
-      const match = mockLawyers.find(l => l.email === saved);
-      if (match) setLawyer(match);
-    }
+    if (saved) setLawyerEmail(saved);
   }, []);
+
+  const lawyer = lawyerEmail ? lawyers.find(l => l.email === lawyerEmail && l.status === 'active') ?? null : null;
 
   function login(email: string, password: string) {
     if (password !== REVIEWER_PASSWORD) return false;
-    const match = mockLawyers.find(l => l.email.toLowerCase() === email.toLowerCase());
+    const match = lawyers.find(l => l.email.toLowerCase() === email.toLowerCase() && l.status === 'active');
     if (!match) return false;
-    setLawyer(match);
+    setLawyerEmail(match.email);
     window.sessionStorage.setItem(SESSION_KEY, match.email);
     return true;
   }
 
   function logout() {
-    setLawyer(null);
+    setLawyerEmail(null);
     window.sessionStorage.removeItem(SESSION_KEY);
   }
 

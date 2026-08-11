@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useAdmin } from '../../admin/context/AdminContext';
-import { StatusBadge } from '../../admin/components/StatusBadge';
-import { EmptyState } from '../../admin/components/EmptyState';
+import { StatusBadge } from '../../shared/components/StatusBadge';
+import { EmptyState } from '../../shared/components/EmptyState';
 
 export const Route = createFileRoute('/admin/escalations')({
   component: Escalations,

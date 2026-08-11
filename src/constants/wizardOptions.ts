@@ -7,6 +7,18 @@ export const DOCUMENT_TYPES = [
   "Freelance agreement",
 ];
 
+// Placeholder standard/premium split, pending client confirmation (see
+// docs/PROJECT_REQUIREMENTS.md §11 — premium document criteria are not yet
+// confirmed). Used only to route quota checks to the right counter.
+export const DOCUMENT_TYPE_IS_PREMIUM: Record<string, boolean> = {
+  "Service agreement": false,
+  "Sales agreement": false,
+  "Partnership agreement": true,
+  "NDA – Confidentiality": false,
+  "Terms & Conditions": false,
+  "Freelance agreement": false,
+};
+
 export const JURISDICTIONS = [
   "France",
   "Morocco",

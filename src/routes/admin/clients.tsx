@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../admin/context/AdminContext';
-import { EmptyState } from '../../admin/components/EmptyState';
+import { EmptyState } from '../../shared/components/EmptyState';
 
 export const Route = createFileRoute('/admin/clients')({
   component: Clients,

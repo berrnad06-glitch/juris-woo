@@ -19,8 +19,13 @@ function NewDocument() {
         auth={{
           mode: 'dashboard',
           plan: user.plan,
-          docsUsed: user.docs_used_standard,
-          docsQuota: user.docs_quota_standard,
+          docsUsedStandard: user.docs_used_standard,
+          docsQuotaStandard: user.docs_quota_standard,
+          docsUsedPremium: user.docs_used_premium,
+          docsQuotaPremium: user.docs_quota_premium,
+          clientId: user.id,
+          clientName: user.name,
+          clientEmail: user.email,
         }}
       />
     </div>

@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, useNavigate } from '@tanstack/react-router';
-import { ClientAuthProvider, useClientAuth } from '../client/context/ClientAuthContext';
+import { useClientAuth } from '../client/context/ClientAuthContext';
 import { ClientProvider } from '../client/context/ClientContext';
 import { ClientSidebar } from '../client/components/ClientSidebar';
 import { ClientTopBar } from '../client/components/ClientTopBar';
@@ -9,12 +9,11 @@ export const Route = createFileRoute('/dashboard')({
   component: DashboardRoot,
 });
 
+// ClientAuthProvider now lives at the app root (see src/routes/__root.tsx) so
+// /login can share the same session state instead of the dashboard always
+// being authed regardless of how it was reached.
 function DashboardRoot() {
-  return (
-    <ClientAuthProvider>
-      <ClientGate />
-    </ClientAuthProvider>
-  );
+  return <ClientGate />;
 }
 
 function ClientGate() {

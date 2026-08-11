@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../context/LawyerAuthContext';
+import '../../i18n';
 
 export function LawyerLogin() {
+  const { t } = useTranslation();
   const { login } = useLawyerAuth();
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
@@ -20,7 +23,7 @@ export function LawyerLogin() {
     const ok = login(email, password);
     setLoading(false);
     if (!ok) {
-      setError('Invalid email or password.');
+      setError(t('lawyer.login.error'));
       if (passwordRef.current) passwordRef.current.value = '';
     }
   }
@@ -31,34 +34,34 @@ export function LawyerLogin() {
         <div className="adm-login-brand">
           <div className="adm-login-logo lwr-login-logo">JW</div>
           <div>
-            <h1 className="adm-login-title">Reviewer Portal</h1>
-            <p className="adm-login-sub">Legal team — authorized reviewers only</p>
+            <h1 className="adm-login-title">{t('lawyer.brand.title')}</h1>
+            <p className="adm-login-sub">{t('lawyer.brand.subtitle')}</p>
           </div>
         </div>
 
         <form className="adm-login-form" onSubmit={handleSubmit}>
           <div className="adm-login-field">
-            <label htmlFor="lwr-email">Reviewer email</label>
+            <label htmlFor="lwr-email">{t('lawyer.login.emailLabel')}</label>
             <input
               id="lwr-email"
               ref={emailRef}
               type="email"
               className="adm-login-input"
-              placeholder="your.name@juriswoo.com"
+              placeholder={t('lawyer.login.emailPlaceholder')}
               autoComplete="username"
               autoFocus
             />
           </div>
 
           <div className="adm-login-field">
-            <label htmlFor="lwr-password">Password</label>
+            <label htmlFor="lwr-password">{t('lawyer.login.passwordLabel')}</label>
             <div className="adm-login-input-wrap">
               <input
                 id="lwr-password"
                 ref={passwordRef}
                 type={showPw ? 'text' : 'password'}
                 className="adm-login-input"
-                placeholder="Enter reviewer password"
+                placeholder={t('lawyer.login.passwordPlaceholder')}
                 autoComplete="current-password"
               />
               <button
@@ -79,11 +82,11 @@ export function LawyerLogin() {
             className="adm-login-btn lwr-login-btn"
             disabled={loading}
           >
-            {loading ? <span className="adm-login-spinner" /> : 'Sign in to Reviewer Portal'}
+            {loading ? <span className="adm-login-spinner" /> : t('lawyer.login.submit')}
           </button>
         </form>
 
-        <a href="/" className="adm-login-back">← Back to JurisWoo</a>
+        <a href="/" className="adm-login-back">{t('lawyer.login.back')}</a>
       </div>
     </div>
   );

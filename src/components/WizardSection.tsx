@@ -5,6 +5,7 @@ import type { TFunction } from "i18next";
 import {
   CLAUSES,
   DEFAULT_CLAUSES,
+  DOCUMENT_TYPE_IS_PREMIUM,
   DOCUMENT_TYPES,
   JURISDICTIONS,
   LANGUAGES,
@@ -12,6 +13,7 @@ import {
   WIZARD_STEPS,
 } from "../constants/wizardOptions";
 import { WP_LINKS } from "../constants/wpLinks";
+import { useDocumentStore } from "../shared/context/DocumentStoreContext";
 
 type GenState =
   | "idle"
@@ -66,21 +68,35 @@ type AccessResult = {
 
 export type WizardAuth =
   | { mode: "public" } // anonymous visitor on the marketing site — always gated to login
-  | { mode: "dashboard"; plan: string; docsUsed: number; docsQuota: number }; // authenticated client, real quota
+  | {
+      mode: "dashboard";
+      plan: string;
+      docsUsedStandard: number;
+      docsQuotaStandard: number;
+      docsUsedPremium: number;
+      docsQuotaPremium: number;
+      clientId: string;
+      clientName: string;
+      clientEmail: string;
+    }; // authenticated client, real quota
 
 /**
  * TODO: once Supabase Auth is wired, this becomes a real session + quota check.
  * For now: public mode always requires login; dashboard mode uses the
  * authenticated client's real plan/quota (passed down from ClientAuthContext).
+ * isPremium routes the check to the standard or premium counter based on the
+ * selected document type.
  */
-function checkAccess(auth: WizardAuth): AccessResult {
+function checkAccess(auth: WizardAuth, isPremium: boolean): AccessResult {
   if (auth.mode === "public") {
     return { status: "not_logged_in" };
   }
-  if (auth.docsUsed >= auth.docsQuota) {
-    return { status: "quota_exceeded", plan: auth.plan, docsUsed: auth.docsUsed, docsQuota: auth.docsQuota };
+  const docsUsed = isPremium ? auth.docsUsedPremium : auth.docsUsedStandard;
+  const docsQuota = isPremium ? auth.docsQuotaPremium : auth.docsQuotaStandard;
+  if (docsUsed >= docsQuota) {
+    return { status: "quota_exceeded", plan: auth.plan, docsUsed, docsQuota };
   }
-  return { status: "ok", plan: auth.plan, docsUsed: auth.docsUsed, docsQuota: auth.docsQuota };
+  return { status: "ok", plan: auth.plan, docsUsed, docsQuota };
 }
 
 function buildPreview(form: Form, selectedClauses: string[], t: TFunction) {
@@ -113,6 +129,7 @@ ${t("wizard.preview.draftFooter")}`;
 
 export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth }) {
   const { t } = useTranslation();
+  const { addDocument } = useDocumentStore();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [selectedClauses, setSelectedClauses] = useState<string[]>(DEFAULT_CLAUSES);
@@ -128,10 +145,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       cs.includes(clause) ? cs.filter((c) => c !== clause) : [...cs, clause],
     );
 
+  const isPremiumDoc = DOCUMENT_TYPE_IS_PREMIUM[form.documentType] ?? false;
+
   const handleGenerate = () => {
     setGenState("checking");
     window.setTimeout(() => {
-      const result = checkAccess(auth);
+      const result = checkAccess(auth, isPremiumDoc);
       setAccess(result);
       if (result.status === "not_logged_in") return setGenState("gate_login");
       if (result.status === "no_plan") return setGenState("gate_no_plan");
@@ -144,12 +163,50 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     }, 500);
   };
 
+  const handleSubmitForReview = () => {
+    if (auth.mode === "dashboard") {
+      addDocument({
+        document_type: form.documentType,
+        language: form.language,
+        jurisdiction: form.jurisdiction,
+        client: {
+          id: auth.clientId,
+          name: auth.clientName,
+          email: auth.clientEmail,
+          plan: auth.plan,
+          docs_used_standard: auth.docsUsedStandard,
+          docs_quota_standard: auth.docsQuotaStandard,
+          docs_used_premium: auth.docsUsedPremium,
+          docs_quota_premium: auth.docsQuotaPremium,
+        },
+        parties: {
+          party_a: form.partyA,
+          party_a_country: form.partyACountry,
+          party_b: form.partyB || null,
+          party_b_country: form.partyBCountry || null,
+        },
+        terms: {
+          effective_date: form.effectiveDate,
+          duration: form.duration || null,
+          amount: form.amount || null,
+          payment_terms: form.paymentTerms || null,
+        },
+        clauses: selectedClauses,
+        business_context: form.businessContext,
+        notes: form.notes,
+      });
+    }
+    setGenState("submitted");
+  };
+
   const summary: Array<[string, string]> = [
     [t("wizard.summary.documentType"), form.documentType || "—"],
     [t("wizard.summary.jurisdiction"), form.jurisdiction || "—"],
     [t("wizard.summary.language"), form.language || "—"],
     [t("wizard.summary.parties"), `${form.partyA || "—"} ↔ ${form.partyB || "—"}`],
     [t("wizard.summary.durationAndDate"), `${form.duration || "—"} · ${form.effectiveDate || "—"}`],
+    [t("wizard.summary.amount"), form.amount || "—"],
+    [t("wizard.summary.paymentTerms"), form.paymentTerms || "—"],
     [t("wizard.summary.clauses"), selectedClauses.length ? selectedClauses.join(", ") : "—"],
     [t("wizard.summary.context"), form.businessContext || "—"],
   ];
@@ -284,19 +341,29 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyACountry")}</label>
-                    <input
-                      className="jw-input"
+                    <select
+                      className="jw-select"
                       value={form.partyACountry}
                       onChange={(e) => set("partyACountry", e.target.value)}
-                    />
+                    >
+                      <option value="">{t("wizard.select")}</option>
+                      {JURISDICTIONS.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyBCountry")}</label>
-                    <input
-                      className="jw-input"
+                    <select
+                      className="jw-select"
                       value={form.partyBCountry}
                       onChange={(e) => set("partyBCountry", e.target.value)}
-                    />
+                    >
+                      <option value="">{t("wizard.select")}</option>
+                      {JURISDICTIONS.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.effectiveDate")}</label>
@@ -532,7 +599,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                 {currentStep === 3 && genState === "preview" && (
                   <button
                     className="jw-btn jw-btn-primary"
-                    onClick={() => setGenState("submitted")}
+                    onClick={handleSubmitForReview}
                   >
                     {t("wizard.actions.submitForReview")}
                   </button>

@@ -234,6 +234,8 @@
       "language": "اللغة",
       "parties": "الأطراف",
       "durationAndDate": "المدة وتاريخ السريان",
+      "amount": "المبلغ",
+      "paymentTerms": "شروط الدفع",
       "clauses": "البنود المحددة",
       "context": "السياق"
     },
@@ -645,6 +647,91 @@
       "assign": "تعيين"
     }
   },
+  "lawyer": {
+    "brand": { "title": "بوابة المراجع", "subtitle": "الفريق القانوني — للمراجعين المعتمدين فقط" },
+    "login": {
+      "emailLabel": "البريد الإلكتروني للمراجع",
+      "emailPlaceholder": "your.name@juriswoo.com",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة مرور المراجع",
+      "submit": "تسجيل الدخول إلى بوابة المراجع",
+      "error": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "back": "← العودة إلى JurisWoo"
+    },
+    "nav": {
+      "overview": "نظرة عامة",
+      "myCases": "قضاياي",
+      "completed": "المكتملة",
+      "queue": "القائمة",
+      "myProfile": "ملفي الشخصي",
+      "back": "العودة إلى الموقع",
+      "signOut": "تسجيل الخروج"
+    },
+    "overview": {
+      "activeCases": "القضايا النشطة المعينة",
+      "completedThisWeek": "المكتملة هذا الأسبوع",
+      "totalCompleted": "إجمالي المكتملة",
+      "specialization": "التخصص",
+      "myAssignedCases": "قضاياي المعينة",
+      "emptyTitle": "لا توجد قضايا نشطة",
+      "emptyBody": "تظهر المستندات هنا بعد أن يعينها المسؤول لك."
+    },
+    "myCases": {
+      "title": "قضاياي",
+      "emptyTitle": "لا توجد قضايا نشطة",
+      "emptyBody": "تظهر المستندات هنا بعد أن يعينها المسؤول لك."
+    },
+    "completed": {
+      "title": "المكتملة",
+      "emptyTitle": "لا توجد قضايا مكتملة حتى الآن"
+    },
+    "table": {
+      "client": "العميل",
+      "documentType": "نوع المستند",
+      "jurisdiction": "الولاية القضائية",
+      "status": "الحالة",
+      "submitted": "تاريخ التقديم",
+      "reviewed": "تمت المراجعة",
+      "review": "مراجعة ←",
+      "view": "عرض ←"
+    },
+    "review": {
+      "pageTitle": "مراجعة المستند",
+      "back": "← رجوع",
+      "notAssignedTitle": "غير معين لك.",
+      "clientLabel": "العميل",
+      "partiesLabel": "الأطراف",
+      "termsLabel": "الشروط",
+      "clausesLabel": "البنود المطلوبة",
+      "contextLabel": "السياق التجاري",
+      "notesLabel": "ملاحظات العميل",
+      "draftLabel": "المسودة المُنشأة بالذكاء الاصطناعي",
+      "draftEditable": "(قابل للتعديل)",
+      "draftClosed": "(مغلق — للقراءة فقط)",
+      "draftPlaceholder": "لا توجد مسودة متاحة.",
+      "reviewNotesLabel": "ملاحظات المراجعة",
+      "reviewNotesPlaceholder": "ملاحظاتك الداخلية…",
+      "actionsLabel": "الإجراءات",
+      "approve": "✓ اعتماد المستند",
+      "escalate": "⚠ تصعيد (إرسال إلى المسؤول)",
+      "reject": "✕ رفض",
+      "submittedLabel": "تاريخ التقديم",
+      "reviewedLabel": "تمت المراجعة",
+      "deliveredLabel": "تم التسليم",
+      "approveModalTitle": "اعتماد هذا المستند؟",
+      "approveModalBody": "بعد الاعتماد، يمكن تسليمه إلى العميل.",
+      "approveConfirm": "اعتماد",
+      "rejectModalTitle": "رفض المستند",
+      "rejectModalBody": "قدّم سببًا للعميل.",
+      "rejectPlaceholder": "سبب الرفض…",
+      "rejectConfirm": "رفض",
+      "escalateModalTitle": "تصعيد إلى المسؤول",
+      "escalateModalBody": "أضف ملاحظة تشرح سبب الحاجة إلى مراجعة متخصصة. سيقوم المسؤول بإعادة تعيين هذه القضية — لا يمكنك تحويلها مباشرة إلى مراجع آخر.",
+      "escalatePlaceholder": "ملاحظة التصعيد…",
+      "escalateConfirm": "تصعيد",
+      "cancel": "إلغاء"
+    }
+  },
   "dashboard": {
     "sidebar": {
       "tag": "بوابة العميل",
@@ -684,10 +771,11 @@
       "emptySubtitle": "أنشئ وثيقتك القانونية الأولى للبدء."
     },
     "status": {
-      "submitted": "مقدّم",
+      "received": "تم الاستلام",
       "generating": "جارٍ الإنشاء",
-      "under_review": "قيد المراجعة",
-      "specialist_review": "مراجعة متخصصة",
+      "pending_review": "بانتظار المراجعة",
+      "in_review": "قيد المراجعة",
+      "escalated": "تمت التصعيد",
       "approved": "تمت الموافقة",
       "rejected": "مرفوض",
       "delivered": "تم التسليم"

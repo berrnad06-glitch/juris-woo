@@ -2,23 +2,26 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../client/context/ClientAuthContext';
-import type { ClientDocStatus } from '../../client/mock/myDocuments';
+import type { DocStatus } from '../../shared/types/document';
 
 export const Route = createFileRoute('/dashboard/')({
   component: DashboardIndex,
 });
 
-const STATUS_CONFIG: Record<ClientDocStatus, { label: string; css: string; desc: string }> = {
-  submitted:        { label: 'dashboard.status.submitted',        css: 'submitted',        desc: 'Received, queued for generation.' },
-  generating:       { label: 'dashboard.status.generating',       css: 'generating',       desc: 'AI is drafting your document.' },
-  under_review:     { label: 'dashboard.status.under_review',     css: 'under-review',     desc: 'Our legal team is reviewing your document.' },
-  specialist_review:{ label: 'dashboard.status.specialist_review',css: 'specialist',       desc: 'Escalated to a specialist lawyer.' },
-  approved:         { label: 'dashboard.status.approved',         css: 'approved',         desc: 'Approved — ready to download.' },
-  rejected:         { label: 'dashboard.status.rejected',         css: 'rejected',         desc: 'Could not be processed. See note.' },
-  delivered:        { label: 'dashboard.status.delivered',        css: 'delivered',        desc: 'Final document delivered.' },
+// Client-facing friendly labels for the unified DocStatus vocabulary — a
+// display-layer mapping only, not a second status enum (see AUDIT.md Fix 5).
+const STATUS_CONFIG: Record<DocStatus, { label: string; css: string; desc: string }> = {
+  received:       { label: 'dashboard.status.received',       css: 'submitted',     desc: 'Received, queued for generation.' },
+  generating:     { label: 'dashboard.status.generating',      css: 'generating',    desc: 'AI is drafting your document.' },
+  pending_review: { label: 'dashboard.status.pending_review',  css: 'under-review',  desc: 'Received, queued for legal review.' },
+  in_review:      { label: 'dashboard.status.in_review',       css: 'under-review',  desc: 'Our legal team is reviewing your document.' },
+  escalated:      { label: 'dashboard.status.escalated',       css: 'specialist',    desc: 'Escalated to a specialist lawyer.' },
+  approved:       { label: 'dashboard.status.approved',        css: 'approved',      desc: 'Approved — ready to download.' },
+  rejected:       { label: 'dashboard.status.rejected',        css: 'rejected',      desc: 'Could not be processed. See note.' },
+  delivered:      { label: 'dashboard.status.delivered',       css: 'delivered',     desc: 'Final document delivered.' },
 };
 
-function StatusBadge({ status }: { status: ClientDocStatus }) {
+function StatusBadge({ status }: { status: DocStatus }) {
   const { t } = useTranslation();
   const cfg = STATUS_CONFIG[status];
   return (
@@ -47,12 +50,12 @@ function DashboardIndex() {
   const { user } = useClientAuth();
 
   const underReview = documents.filter(d =>
-    d.status === 'under_review' || d.status === 'specialist_review' || d.status === 'generating' || d.status === 'submitted'
+    d.status === 'pending_review' || d.status === 'in_review' || d.status === 'escalated' || d.status === 'generating' || d.status === 'received'
   ).length;
   const approved = documents.filter(d => d.status === 'approved' || d.status === 'delivered').length;
   const rejected = documents.filter(d => d.status === 'rejected').length;
 
-  const canDownload = (status: ClientDocStatus) =>
+  const canDownload = (status: DocStatus) =>
     status === 'approved' || status === 'delivered';
 
   return (
@@ -123,9 +126,9 @@ function DashboardIndex() {
       <section className="clt-section">
         <div className="clt-section-header">
           <h2 className="clt-section-title">{t('dashboard.documents.title')}</h2>
-          <a href="/#wizard" className="jw-btn jw-btn-primary jw-btn-sm">
+          <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm">
             + {t('dashboard.documents.newRequest')}
-          </a>
+          </Link>
         </div>
 
         {documents.length === 0 ? (
@@ -133,9 +136,9 @@ function DashboardIndex() {
             <div className="clt-empty__icon">📄</div>
             <p className="clt-empty__title">{t('dashboard.documents.empty')}</p>
             <p className="clt-empty__sub">{t('dashboard.documents.emptySubtitle')}</p>
-            <a href="/#wizard" className="jw-btn jw-btn-primary jw-btn-sm" style={{ marginTop: 16 }}>
+            <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm" style={{ marginTop: 16 }}>
               {t('dashboard.documents.newRequest')}
-            </a>
+            </Link>
           </div>
         ) : (
           <div className="clt-table-wrap">
@@ -170,8 +173,8 @@ function DashboardIndex() {
                       <td>
                         <div className="clt-status-cell">
                           <StatusBadge status={doc.status} />
-                          {doc.review_note && (
-                            <span className="clt-status-note" title={doc.review_note}>ⓘ</span>
+                          {doc.review_notes && (doc.status === 'rejected' || doc.status === 'escalated') && (
+                            <span className="clt-status-note" title={doc.review_notes}>ⓘ</span>
                           )}
                         </div>
                       </td>

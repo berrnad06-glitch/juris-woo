@@ -1,14 +1,15 @@
-import { Link, useRouterState } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../context/LawyerAuthContext';
 import { useLawyer } from '../context/LawyerContext';
+import '../../i18n';
 
 export function LawyerSidebar() {
+  const { t } = useTranslation();
   const { lawyer, logout } = useLawyerAuth();
   const { myActiveDocs } = useLawyer();
-  const pathname = useRouterState({ select: s => s.location.pathname });
 
-  const pendingCount = myActiveDocs.filter(d => d.status === 'pending_review').length;
-  const inReviewCount = myActiveDocs.filter(d => d.status === 'in_review' || d.status === 'escalated').length;
+  const activeCount = myActiveDocs.length;
 
   if (!lawyer) return null;
 
@@ -20,11 +21,11 @@ export function LawyerSidebar() {
         </div>
         <div className="adm-sidebar__brand-text">
           <span className="adm-sidebar__name">JurisWoo</span>
-          <span className="adm-sidebar__tag lwr-tag">Reviewer Portal</span>
+          <span className="adm-sidebar__tag lwr-tag">{t('lawyer.brand.title')}</span>
         </div>
       </div>
 
-      <div className="adm-sidebar__section-label">Queue</div>
+      <div className="adm-sidebar__section-label">{t('lawyer.nav.queue')}</div>
 
       <nav className="adm-sidebar__nav">
         <Link
@@ -33,9 +34,8 @@ export function LawyerSidebar() {
           activeProps={{ className: 'adm-sidebar__link adm-sidebar__link--active' }}
           activeOptions={{ exact: true }}
         >
-          <span className="adm-sidebar__link-icon">📥</span>
-          <span className="adm-sidebar__link-label">Unassigned</span>
-          {pendingCount > 0 && <span className="adm-sidebar__badge">{pendingCount}</span>}
+          <span className="adm-sidebar__link-icon">▤</span>
+          <span className="adm-sidebar__link-label">{t('lawyer.nav.overview')}</span>
         </Link>
         <Link
           to="/lawyer/my-cases"
@@ -43,8 +43,8 @@ export function LawyerSidebar() {
           activeProps={{ className: 'adm-sidebar__link adm-sidebar__link--active' }}
         >
           <span className="adm-sidebar__link-icon">⏳</span>
-          <span className="adm-sidebar__link-label">My Cases</span>
-          {inReviewCount > 0 && <span className="adm-sidebar__badge lwr-badge--active">{inReviewCount}</span>}
+          <span className="adm-sidebar__link-label">{t('lawyer.nav.myCases')}</span>
+          {activeCount > 0 && <span className="adm-sidebar__badge lwr-badge--active">{activeCount}</span>}
         </Link>
         <Link
           to="/lawyer/completed"
@@ -52,11 +52,11 @@ export function LawyerSidebar() {
           activeProps={{ className: 'adm-sidebar__link adm-sidebar__link--active' }}
         >
           <span className="adm-sidebar__link-icon">✓</span>
-          <span className="adm-sidebar__link-label">Completed</span>
+          <span className="adm-sidebar__link-label">{t('lawyer.nav.completed')}</span>
         </Link>
       </nav>
 
-      <div className="adm-sidebar__section-label" style={{ marginTop: 'auto' }}>My profile</div>
+      <div className="adm-sidebar__section-label" style={{ marginTop: 'auto' }}>{t('lawyer.nav.myProfile')}</div>
 
       <div className="lwr-profile-card">
         <div className="lwr-profile-avatar">{lawyer.avatar_initials}</div>
@@ -81,8 +81,8 @@ export function LawyerSidebar() {
       </div>
 
       <div className="adm-sidebar__footer-links" style={{ marginTop: 12 }}>
-        <Link to="/" className="adm-sidebar__back">← Back to site</Link>
-        <button className="adm-sidebar__logout" onClick={logout}>Sign out</button>
+        <Link to="/" className="adm-sidebar__back">{t('lawyer.nav.back')}</Link>
+        <button className="adm-sidebar__logout" onClick={logout}>{t('lawyer.nav.signOut')}</button>
       </div>
     </aside>
   );

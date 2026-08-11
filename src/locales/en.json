@@ -234,6 +234,8 @@
       "language": "Language",
       "parties": "Parties",
       "durationAndDate": "Duration and effective date",
+      "amount": "Amount",
+      "paymentTerms": "Payment terms",
       "clauses": "Selected clauses",
       "context": "Context"
     },
@@ -645,6 +647,91 @@
       "assign": "Assign"
     }
   },
+  "lawyer": {
+    "brand": { "title": "Reviewer Portal", "subtitle": "Legal team — authorized reviewers only" },
+    "login": {
+      "emailLabel": "Reviewer email",
+      "emailPlaceholder": "your.name@juriswoo.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter reviewer password",
+      "submit": "Sign in to Reviewer Portal",
+      "error": "Invalid email or password.",
+      "back": "← Back to JurisWoo"
+    },
+    "nav": {
+      "overview": "Overview",
+      "myCases": "My Cases",
+      "completed": "Completed",
+      "queue": "Queue",
+      "myProfile": "My profile",
+      "back": "Back to site",
+      "signOut": "Sign out"
+    },
+    "overview": {
+      "activeCases": "Active assigned cases",
+      "completedThisWeek": "Completed this week",
+      "totalCompleted": "Total completed",
+      "specialization": "Specialization",
+      "myAssignedCases": "My assigned cases",
+      "emptyTitle": "No active cases",
+      "emptyBody": "Documents appear here once Admin assigns them to you."
+    },
+    "myCases": {
+      "title": "My cases",
+      "emptyTitle": "No active cases",
+      "emptyBody": "Documents appear here once Admin assigns them to you."
+    },
+    "completed": {
+      "title": "Completed",
+      "emptyTitle": "No completed cases yet"
+    },
+    "table": {
+      "client": "Client",
+      "documentType": "Document type",
+      "jurisdiction": "Jurisdiction",
+      "status": "Status",
+      "submitted": "Submitted",
+      "reviewed": "Reviewed",
+      "review": "Review →",
+      "view": "View →"
+    },
+    "review": {
+      "pageTitle": "Document Review",
+      "back": "← Back",
+      "notAssignedTitle": "Not assigned to you.",
+      "clientLabel": "Client",
+      "partiesLabel": "Parties",
+      "termsLabel": "Terms",
+      "clausesLabel": "Clauses requested",
+      "contextLabel": "Business context",
+      "notesLabel": "Client notes",
+      "draftLabel": "AI-generated draft",
+      "draftEditable": "(editable)",
+      "draftClosed": "(closed — read-only)",
+      "draftPlaceholder": "No draft available.",
+      "reviewNotesLabel": "Review notes",
+      "reviewNotesPlaceholder": "Your internal notes…",
+      "actionsLabel": "Actions",
+      "approve": "✓ Approve document",
+      "escalate": "⚠ Escalate (sends to Admin)",
+      "reject": "✕ Reject",
+      "submittedLabel": "Submitted",
+      "reviewedLabel": "Reviewed",
+      "deliveredLabel": "Delivered",
+      "approveModalTitle": "Approve this document?",
+      "approveModalBody": "Once approved, it can be delivered to the client.",
+      "approveConfirm": "Approve",
+      "rejectModalTitle": "Reject document",
+      "rejectModalBody": "Provide a reason for the client.",
+      "rejectPlaceholder": "Rejection reason…",
+      "rejectConfirm": "Reject",
+      "escalateModalTitle": "Escalate to Admin",
+      "escalateModalBody": "Add a note explaining why specialist review is needed. Admin will reassign this case — you cannot hand it directly to another lawyer.",
+      "escalatePlaceholder": "Escalation note…",
+      "escalateConfirm": "Escalate",
+      "cancel": "Cancel"
+    }
+  },
   "dashboard": {
     "sidebar": {
       "tag": "Client Portal",
@@ -684,10 +771,11 @@
       "emptySubtitle": "Create your first legal document to get started."
     },
     "status": {
-      "submitted": "Submitted",
+      "received": "Received",
       "generating": "Generating",
-      "under_review": "Under review",
-      "specialist_review": "Specialist review",
+      "pending_review": "Pending review",
+      "in_review": "Under review",
+      "escalated": "Escalated",
       "approved": "Approved",
       "rejected": "Rejected",
       "delivered": "Delivered"

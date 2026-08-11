@@ -1,19 +1,22 @@
-import React, { createContext, useContext, useState } from 'react';
-import type { ClientDocument } from '../mock/myDocuments';
-import { mockMyDocuments } from '../mock/myDocuments';
+import React, { createContext, useContext } from 'react';
+import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
+import type { JurisDocument } from '../../shared/types/document';
+import { useClientAuth } from './ClientAuthContext';
 
 interface ClientContextValue {
-  documents: ClientDocument[];
+  documents: JurisDocument[];
 }
 
 const ClientContext = createContext<ClientContextValue | null>(null);
 
-// TODO: replace with Supabase client SDK reads (RLS-scoped to authenticated user)
 export function ClientProvider({ children }: { children: React.ReactNode }) {
-  const [documents] = useState<ClientDocument[]>(mockMyDocuments);
+  const { documents } = useDocumentStore();
+  const { user } = useClientAuth();
+
+  const myDocuments = documents.filter(d => user && d.client.id === user.id);
 
   return (
-    <ClientContext.Provider value={{ documents }}>
+    <ClientContext.Provider value={{ documents: myDocuments }}>
       {children}
     </ClientContext.Provider>
   );

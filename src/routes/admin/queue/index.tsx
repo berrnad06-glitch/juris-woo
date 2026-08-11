@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../../admin/context/AdminContext';
-import { StatusBadge } from '../../../admin/components/StatusBadge';
-import { EmptyState } from '../../../admin/components/EmptyState';
-import type { DocStatus } from '../../../admin/mock/documents';
+import { StatusBadge } from '../../../shared/components/StatusBadge';
+import { EmptyState } from '../../../shared/components/EmptyState';
+import type { DocStatus } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/')({
   component: ReviewQueue,
