@@ -7,6 +7,7 @@ import {
   SuccessPane,
   isValidEmail,
   passwordScore,
+  passwordCriteria,
 } from "../components/auth/AuthShell";
 import "../i18n";
 
@@ -94,6 +95,7 @@ function SignupPage() {
             <label className="jw-label">{t("auth.fields.firstName")}</label>
             <input
               className="jw-input"
+              placeholder={t("auth.fields.firstNamePlaceholder")}
               value={firstName}
               autoComplete="given-name"
               onChange={(e) => setFirstName(e.target.value)}
@@ -104,6 +106,7 @@ function SignupPage() {
             <label className="jw-label">{t("auth.fields.lastName")}</label>
             <input
               className="jw-input"
+              placeholder={t("auth.fields.lastNamePlaceholder")}
               value={lastName}
               autoComplete="family-name"
               onChange={(e) => setLastName(e.target.value)}
@@ -118,6 +121,7 @@ function SignupPage() {
             className="jw-input"
             type="email"
             autoComplete="email"
+            placeholder={t("auth.fields.emailPlaceholder")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -127,6 +131,7 @@ function SignupPage() {
         <div>
           <PasswordField
             label={t("auth.fields.password")}
+            placeholder={t("auth.fields.passwordPlaceholder")}
             value={password}
             onChange={setPassword}
             error={errors.password}
@@ -142,10 +147,30 @@ function SignupPage() {
               />
             ))}
           </div>
+          {password.length > 0 && (() => {
+            const c = passwordCriteria(password);
+            const items: { label: string; met: boolean }[] = [
+              { label: t("auth.password.min8"), met: c.length8 },
+              { label: t("auth.password.min12"), met: c.length12 },
+              { label: t("auth.password.mixedCase"), met: c.mixedCase },
+              { label: t("auth.password.numberSymbol"), met: c.numberAndSymbol },
+            ];
+            return (
+              <ul className="jw-pw-criteria">
+                {items.map(({ label, met }) => (
+                  <li key={label} className={met ? "jw-pw-criteria--met" : "jw-pw-criteria--unmet"}>
+                    <span className="jw-pw-criteria__icon">{met ? "✓" : "○"}</span>
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            );
+          })()}
         </div>
 
         <PasswordField
           label={t("auth.fields.confirmPassword")}
+          placeholder={t("auth.fields.confirmPasswordPlaceholder")}
           value={confirm}
           onChange={setConfirm}
           error={errors.confirm}

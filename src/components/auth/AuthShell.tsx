@@ -6,14 +6,29 @@ import { useTranslation } from "react-i18next";
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <div className="jw jw-auth">
-      <div className="jw-blob jw-blob-r" aria-hidden="true" />
-      <div className="jw-blob jw-blob-l" aria-hidden="true" />
-      <div className="jw-auth-card">
-        <Link to="/" className="jw-auth-brand">
-          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-logo-img" />
+    <div className="jw-auth-split">
+      {/* Left brand panel */}
+      <div className="jw-auth-panel">
+        <Link to="/" className="jw-auth-panel__logo-link">
+          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-panel__logo" />
         </Link>
-        {children}
+        <div className="jw-auth-panel__body">
+          <h2 className="jw-auth-panel__heading">{t("auth.panel.heading")}</h2>
+          <p className="jw-auth-panel__sub">{t("auth.panel.sub")}</p>
+          <ul className="jw-auth-panel__features">
+            <li>{t("auth.panel.f1")}</li>
+            <li>{t("auth.panel.f2")}</li>
+            <li>{t("auth.panel.f3")}</li>
+          </ul>
+        </div>
+        <p className="jw-auth-panel__trust">{t("auth.panel.trust")}</p>
+      </div>
+
+      {/* Right form panel */}
+      <div className="jw-auth-form-side">
+        <div className="jw-auth-card">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -21,6 +36,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
 export function PasswordField({
   label,
+  placeholder,
   value,
   onChange,
   error,
@@ -29,6 +45,7 @@ export function PasswordField({
   autoComplete,
 }: {
   label: string;
+  placeholder?: string;
   value: string;
   onChange: (v: string) => void;
   error?: string | undefined;
@@ -44,6 +61,7 @@ export function PasswordField({
         <input
           className="jw-input"
           type={visible ? "text" : "password"}
+          placeholder={placeholder}
           value={value}
           autoComplete={autoComplete}
           onChange={(e) => onChange(e.target.value)}
@@ -78,11 +96,16 @@ export function SuccessPane({ title, subtitle }: { title: string; subtitle: stri
 
 export const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
+export function passwordCriteria(pw: string) {
+  return {
+    length8: pw.length >= 8,
+    length12: pw.length >= 12,
+    mixedCase: /[A-Z]/.test(pw) && /[a-z]/.test(pw),
+    numberAndSymbol: /\d/.test(pw) && /[^A-Za-z0-9]/.test(pw),
+  };
+}
+
 export function passwordScore(pw: string) {
-  let score = 0;
-  if (pw.length >= 8) score++;
-  if (pw.length >= 12) score++;
-  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
-  if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
-  return Math.min(score, 4);
+  const c = passwordCriteria(pw);
+  return [c.length8, c.length12, c.mixedCase, c.numberAndSymbol].filter(Boolean).length;
 }

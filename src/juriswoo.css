@@ -1,4 +1,4 @@
-/* JurisWoo design system — exact tokens, hand-written CSS (not Tailwind defaults) */
+﻿/* JurisWoo design system â€” exact tokens, hand-written CSS (not Tailwind defaults) */
 :root {
   --jw-bg: #f5fbf9;
   --jw-bg-soft: #eef7f4;
@@ -1119,6 +1119,33 @@
   background: #e6efec;
   transition: background 0.25s ease;
 }
+.jw-pw-criteria {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.jw-pw-criteria li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  transition: color 0.2s;
+}
+.jw-pw-criteria--met {
+  color: #16a34a;
+}
+.jw-pw-criteria--unmet {
+  color: var(--jw-muted, #6b7280);
+}
+.jw-pw-criteria__icon {
+  font-size: 0.7rem;
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
 .jw-auth-foot {
   text-align: center;
   font-size: 13px;
@@ -1602,7 +1629,7 @@
 }
 
 /* ============================================================
-   ADMIN PANEL — internal only, not shipped to clients
+   ADMIN PANEL â€” internal only, not shipped to clients
    ============================================================ */
 
 /* Design tokens */
@@ -1637,7 +1664,7 @@
   color: var(--adm-text);
 }
 
-/* ─── Layout ─── */
+/* â”€â”€â”€ Layout â”€â”€â”€ */
 .adm-main {
   flex: 1;
   display: flex;
@@ -1652,7 +1679,7 @@
   overflow-y: auto;
 }
 
-/* ─── Sidebar ─── */
+/* â”€â”€â”€ Sidebar â”€â”€â”€ */
 .adm-sidebar {
   width: 248px;
   flex-shrink: 0;
@@ -1866,7 +1893,7 @@
 }
 .adm-sidebar__logout:hover { color: #f87171; }
 
-/* ─── TopBar ─── */
+/* â”€â”€â”€ TopBar â”€â”€â”€ */
 .adm-topbar {
   display: flex;
   align-items: center;
@@ -1906,7 +1933,7 @@
   box-shadow: 0 2px 8px rgba(34,179,136,0.25);
 }
 
-/* ─── Stats grid ─── */
+/* â”€â”€â”€ Stats grid â”€â”€â”€ */
 .adm-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1962,7 +1989,7 @@
   font-weight: 500;
 }
 
-/* ─── Section card ─── */
+/* â”€â”€â”€ Section card â”€â”€â”€ */
 .adm-section {
   background: var(--adm-surface);
   border: 1px solid var(--adm-border);
@@ -1989,7 +2016,7 @@
 
 .adm-section-header h2 { margin: 0; }
 
-/* ─── Table ─── */
+/* â”€â”€â”€ Table â”€â”€â”€ */
 .adm-table-wrap { overflow-x: auto; }
 
 .adm-table {
@@ -2030,7 +2057,7 @@
   background: #f7f9ff;
 }
 
-/* ─── Client cell ─── */
+/* â”€â”€â”€ Client cell â”€â”€â”€ */
 .adm-client-cell {
   display: flex;
   flex-direction: column;
@@ -2048,7 +2075,7 @@
   color: var(--adm-text-3);
 }
 
-/* ─── Status badges ─── */
+/* â”€â”€â”€ Status badges â”€â”€â”€ */
 .adm-badge {
   display: inline-flex;
   align-items: center;
@@ -2104,7 +2131,7 @@
 }
 .adm-badge--delivered::before { background: #22b388; }
 
-/* ─── Plan badge ─── */
+/* â”€â”€â”€ Plan badge â”€â”€â”€ */
 .adm-badge-plan {
   display: inline-flex;
   padding: 2px 9px;
@@ -2116,7 +2143,7 @@
   letter-spacing: 0.01em;
 }
 
-/* ─── Link ─── */
+/* â”€â”€â”€ Link â”€â”€â”€ */
 .adm-link {
   font-size: 13px;
   color: var(--adm-accent);
@@ -2126,7 +2153,7 @@
 }
 .adm-link:hover { opacity: 0.75; text-decoration: underline; }
 
-/* ─── Buttons ─── */
+/* â”€â”€â”€ Buttons â”€â”€â”€ */
 .adm-btn {
   display: inline-flex;
   align-items: center;
@@ -2176,7 +2203,7 @@
 
 .adm-btn--sm { padding: 6px 14px; font-size: 12.5px; border-radius: 7px; }
 
-/* ─── Filter bar ─── */
+/* â”€â”€â”€ Filter bar â”€â”€â”€ */
 .adm-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -2228,7 +2255,7 @@
   color: var(--adm-text-3);
 }
 
-/* ─── Lawyers grid ─── */
+/* â”€â”€â”€ Lawyers grid â”€â”€â”€ */
 .adm-lawyers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -2287,7 +2314,7 @@
   text-overflow: ellipsis;
 }
 
-/* ─── Document review ─── */
+/* â”€â”€â”€ Document review â”€â”€â”€ */
 .adm-doc-review__nav { margin-bottom: 18px; }
 
 .adm-doc-review__layout {
@@ -2404,7 +2431,7 @@
   border: 1px solid rgba(255,255,255,0.05);
 }
 
-/* ─── Action sidebar ─── */
+/* â”€â”€â”€ Action sidebar â”€â”€â”€ */
 .adm-doc-review__sidebar {
   display: flex;
   flex-direction: column;
@@ -2454,7 +2481,7 @@
 .adm-meta-row span { color: var(--adm-text-3); flex-shrink: 0; font-size: 12px; }
 .adm-meta-row strong { color: var(--adm-text); text-align: right; font-size: 12.5px; }
 
-/* ─── Lawyer assignment pill ─── */
+/* â”€â”€â”€ Lawyer assignment pill â”€â”€â”€ */
 .adm-lawyer-pill {
   display: flex;
   align-items: center;
@@ -2493,7 +2520,7 @@
   gap: 8px;
 }
 
-/* ─── Form elements ─── */
+/* â”€â”€â”€ Form elements â”€â”€â”€ */
 .adm-select,
 .adm-input {
   width: 100%;
@@ -2536,7 +2563,7 @@
   box-shadow: 0 0 0 3px rgba(34,179,136,0.12);
 }
 
-/* ─── Tags ─── */
+/* â”€â”€â”€ Tags â”€â”€â”€ */
 .adm-tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
 
 .adm-tag {
@@ -2549,7 +2576,7 @@
   border: 1px solid #e2e8f0;
 }
 
-/* ─── Quota cell ─── */
+/* â”€â”€â”€ Quota cell â”€â”€â”€ */
 .adm-quota-cell {
   display: flex;
   flex-direction: column;
@@ -2557,7 +2584,7 @@
   font-size: 12.5px;
 }
 
-/* ─── Modal ─── */
+/* â”€â”€â”€ Modal â”€â”€â”€ */
 .adm-modal-overlay {
   position: fixed;
   inset: 0;
@@ -2616,7 +2643,7 @@
   border-top: 1px solid var(--adm-border-light);
 }
 
-/* ─── Empty state ─── */
+/* â”€â”€â”€ Empty state â”€â”€â”€ */
 .adm-empty {
   display: flex;
   flex-direction: column;
@@ -2630,7 +2657,7 @@
 .adm-empty__title { font-size: 15px; font-weight: 600; color: var(--adm-text); margin: 0; }
 .adm-empty__body { font-size: 13px; color: var(--adm-text-3); margin: 0; max-width: 280px; line-height: 1.5; }
 
-/* ─── Not found ─── */
+/* â”€â”€â”€ Not found â”€â”€â”€ */
 .adm-not-found {
   padding: 60px 24px;
   text-align: center;
@@ -2641,7 +2668,7 @@
   color: var(--adm-text-2);
 }
 
-/* ─── Misc helpers ─── */
+/* â”€â”€â”€ Misc helpers â”€â”€â”€ */
 .adm-muted { color: var(--adm-text-3); }
 .adm-dashboard { display: flex; flex-direction: column; }
 
@@ -2666,7 +2693,7 @@
 
 .adm-section:last-child { margin-bottom: 0; }
 
-/* ─── Admin Login Screen ─── */
+/* â”€â”€â”€ Admin Login Screen â”€â”€â”€ */
 .adm-login-shell {
   min-height: 100vh;
   background: linear-gradient(135deg, #06101e 0%, #0c1a2e 55%, #0a1a22 100%);
@@ -2892,7 +2919,7 @@
 
 .adm-login-back:hover { color: #475569; }
 
-/* ─── Responsive ─── */
+/* â”€â”€â”€ Responsive â”€â”€â”€ */
 @media (max-width: 900px) {
   .adm-sidebar { display: none; }
   .adm-stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2904,7 +2931,7 @@
 }
 
 /* ============================================================
-   CLIENT DASHBOARD — authenticated client portal
+   CLIENT DASHBOARD â€” authenticated client portal
    ============================================================ */
 
 /* Shell */
@@ -3521,7 +3548,7 @@
   .clt-table td:nth-child(3) { display: none; }
 }
 
-/* ── Wizard inside dashboard ── */
+/* â”€â”€ Wizard inside dashboard â”€â”€ */
 .clt-wizard-wrap .jw-section {
   padding: 0 !important;
 }
@@ -3530,7 +3557,7 @@
   padding: 0;
 }
 
-/* ── Billing page ── */
+/* â”€â”€ Billing page â”€â”€ */
 .clt-billing {
   display: flex;
   flex-direction: column;
@@ -3890,7 +3917,7 @@
    Extends adm-* design system with reviewer-specific overrides
    ============================================================ */
 
-/* Sidebar — amber accent instead of admin's teal */
+/* Sidebar â€” amber accent instead of admin's teal */
 .lwr-logo-wrap {
   background: linear-gradient(135deg, #c57a00 0%, #e8960a 100%);
 }
@@ -3925,7 +3952,7 @@
   background: #e8960a !important;
 }
 
-/* Badge for active cases — amber */
+/* Badge for active cases â€” amber */
 .lwr-badge--active {
   background: #c57a00 !important;
 }
@@ -4035,7 +4062,7 @@
   background: rgba(197, 122, 0, 0.04);
 }
 
-/* ─── Brand logo image replacements ─── */
+/* â”€â”€â”€ Brand logo image replacements â”€â”€â”€ */
 .jw-nav-logo-img {
   height: 36px;
   width: auto;
@@ -4074,3 +4101,187 @@
   display: block;
   object-fit: contain;
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   CLIENT LOGIN — split layout (.jw-auth-split)
+   Standalone class, no inheritance from .jw-auth
+══════════════════════════════════════════════════════════ */
+.jw-auth-split {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Left brand panel */
+.jw-auth-split .jw-auth-panel {
+  width: 44%;
+  min-height: 100vh;
+  flex-shrink: 0;
+  background: linear-gradient(160deg, #081629 0%, #0d2040 55%, #112d54 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 48px 52px;
+  position: relative;
+  overflow: hidden;
+}
+.jw-auth-split .jw-auth-panel::before {
+  content: '';
+  position: absolute;
+  top: -140px; right: -100px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,73,0.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+.jw-auth-split .jw-auth-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,73,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.jw-auth-panel__logo-link { display: block; }
+.jw-auth-panel__logo { height: 40px; width: auto; object-fit: contain; display: block; }
+
+.jw-auth-panel__body { margin: auto 0; padding: 56px 0 44px; }
+.jw-auth-panel__heading {
+  font-size: 34px; font-weight: 800;
+  color: #c9a849; line-height: 1.18;
+  margin: 0 0 18px; white-space: pre-line; letter-spacing: -0.02em;
+}
+.jw-auth-panel__sub { font-size: 14px; color: rgba(255,255,255,0.58); line-height: 1.7; margin: 0 0 32px; }
+
+.jw-auth-panel__features { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.jw-auth-panel__features li { font-size: 13.5px; color: rgba(255,255,255,0.78); display: flex; align-items: center; gap: 12px; }
+.jw-auth-panel__features li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #c9a849; flex-shrink: 0; }
+
+.jw-auth-panel__trust { font-size: 12px; color: rgba(255,255,255,0.3); margin: 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.07); }
+
+/* Right form side */
+.jw-auth-split .jw-auth-form-side {
+  flex: 1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px 40px;
+  background: #f5f7fa;
+}
+.jw-auth-split .jw-auth-card {
+  width: 100%; max-width: 420px;
+  background: #ffffff; border-radius: 20px; padding: 40px 36px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  border: 1px solid #e4eaf0;
+}
+
+/* Demo hint — client */
+.jw-auth-demo {
+  margin-top: 22px; padding: 14px 16px;
+  background: #eef4ff; border: 1px solid #c3d8fb; border-radius: 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.jw-auth-demo__label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #1d4ed8; margin-bottom: 2px; }
+.jw-auth-demo__rows { display: flex; flex-direction: column; gap: 3px; }
+.jw-auth-demo__rows span { font-size: 12.5px; color: #1e3a6e; font-family: ui-monospace, monospace; }
+.jw-auth-demo__pw { font-size: 12.5px; color: #374151; margin-top: 4px; }
+.jw-auth-demo__pw code { background: #dbeafe; color: #1d4ed8; padding: 2px 7px; border-radius: 5px; font-size: 12px; font-family: ui-monospace, monospace; }
+
+@media (max-width: 768px) {
+  .jw-auth-split { flex-direction: column; }
+  .jw-auth-split .jw-auth-panel { display: none; }
+  .jw-auth-split .jw-auth-form-side { padding: 32px 20px; background: #fff; min-height: 100vh; }
+  .jw-auth-split .jw-auth-card { box-shadow: none; border: none; padding: 24px 4px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PORTAL LOGIN — Admin & Lawyer split layout (.portal-login-*)
+══════════════════════════════════════════════════════════ */
+.portal-login-shell { display: flex; width: 100%; min-height: 100vh; }
+
+.portal-login-panel {
+  width: 44%; min-height: 100vh; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  padding: 48px 52px; position: relative; overflow: hidden;
+}
+.portal-login-panel--admin { background: linear-gradient(155deg, #06101e 0%, #0c1a2e 50%, #0a1828 100%); }
+.portal-login-panel--lawyer { background: linear-gradient(155deg, #0a1628 0%, #0e1e38 50%, #0c1f40 100%); }
+
+.portal-login-panel::before {
+  content: ''; position: absolute; top: -160px; right: -120px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,179,136,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.portal-login-panel--lawyer::before { background: radial-gradient(circle, rgba(201,168,73,0.1) 0%, transparent 65%); }
+.portal-login-panel::after {
+  content: ''; position: absolute; bottom: -100px; left: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,179,136,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.portal-login-panel--lawyer::after { background: radial-gradient(circle, rgba(201,168,73,0.07) 0%, transparent 65%); }
+
+.portal-login-panel__logo-link { display: block; }
+.portal-login-panel__logo { height: 40px; width: auto; object-fit: contain; display: block; }
+
+.portal-login-panel__body { margin: auto 0; padding: 52px 0 40px; }
+
+.portal-login-panel__badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  background: rgba(34,179,136,0.15); color: #22b388; border: 1px solid rgba(34,179,136,0.25);
+}
+.portal-login-panel--lawyer .portal-login-panel__badge {
+  background: rgba(201,168,73,0.15); color: #c9a849; border-color: rgba(201,168,73,0.25);
+}
+.portal-login-panel__heading { font-size: 34px; font-weight: 800; color: #ffffff; line-height: 1.18; margin: 0 0 18px; letter-spacing: -0.02em; }
+.portal-login-panel__sub { font-size: 14px; color: rgba(255,255,255,0.52); line-height: 1.7; margin: 0 0 30px; }
+
+.portal-login-panel__features { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.portal-login-panel__features li { font-size: 13.5px; color: rgba(255,255,255,0.72); display: flex; align-items: center; gap: 12px; }
+.portal-login-panel__features li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #22b388; flex-shrink: 0; }
+.portal-login-panel--lawyer .portal-login-panel__features li::before { background: #c9a849; }
+
+.portal-login-panel__footer { font-size: 12px; color: rgba(255,255,255,0.28); margin: 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* Right form side */
+.portal-login-form-side {
+  flex: 1; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px 40px; background: #f5f7fa;
+}
+.portal-login-card {
+  width: 100%; max-width: 420px;
+  background: #ffffff; border-radius: 20px; padding: 40px 36px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  border: 1px solid #e4eaf0;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.portal-login-card__header { text-align: center; }
+.portal-login-card__title { font-size: 24px; font-weight: 800; color: #0c1a2e; margin: 0 0 6px; letter-spacing: -0.02em; }
+.portal-login-card__sub { font-size: 13.5px; color: #6b7280; margin: 0; }
+
+/* Demo hint — portals */
+.portal-login-demo {
+  padding: 14px 16px; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.portal-login-demo__label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #64748b; margin-bottom: 2px; }
+.portal-login-demo__row { display: flex; align-items: center; gap: 10px; }
+.portal-login-demo__key { font-size: 12px; color: #94a3b8; min-width: 60px; }
+.portal-login-demo__row code { font-size: 12px; color: #0c1a2e; font-family: ui-monospace, monospace; background: #e8edf5; padding: 2px 8px; border-radius: 5px; }
+
+.portal-login-back { display: block; text-align: center; font-size: 12.5px; color: #94a3b8; text-decoration: none; padding-top: 4px; transition: color 0.15s; }
+.portal-login-back:hover { color: #475569; }
+
+@media (max-width: 768px) {
+  .portal-login-shell { flex-direction: column; }
+  .portal-login-panel { display: none; }
+  .portal-login-form-side { padding: 32px 20px; background: #fff; min-height: 100vh; }
+  .portal-login-card { box-shadow: none; border: none; padding: 24px 4px; }
+}
+

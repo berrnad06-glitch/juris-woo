@@ -1,6 +1,14 @@
 {
   "auth": {
     "brand": "JurisWoo",
+    "panel": {
+      "heading": "Des documents juridiques\nprofessionnels.",
+      "sub": "Générez, faites réviser et gérez vos contrats juridiques en quelques minutes.",
+      "f1": "Rédigé par IA en quelques secondes",
+      "f2": "Relu par des juristes certifiés",
+      "f3": "Multilingue · MENA & Europe",
+      "trust": "Plus de 500 entreprises nous font confiance"
+    },
     "login": {
       "title": "Bon retour",
       "subtitle": "Connectez-vous à votre compte",
@@ -29,6 +37,11 @@
       "firstName": "Prénom",
       "lastName": "Nom",
       "showPassword": "Afficher le mot de passe",
+      "emailPlaceholder": "vous@exemple.com",
+      "passwordPlaceholder": "Entrez votre mot de passe",
+      "confirmPasswordPlaceholder": "Confirmez votre mot de passe",
+      "firstNamePlaceholder": "Sophie",
+      "lastNamePlaceholder": "Martin",
       "hidePassword": "Masquer le mot de passe"
     },
     "errors": {
@@ -37,6 +50,12 @@
       "password": "Le mot de passe doit contenir au moins 8 caractères.",
       "confirmPassword": "Les mots de passe ne correspondent pas.",
       "required": "Ce champ est obligatoire."
+    },
+    "password": {
+      "min8": "Au moins 8 caractères",
+      "min12": "Au moins 12 caractères (plus fort)",
+      "mixedCase": "Majuscules et minuscules",
+      "numberSymbol": "Chiffre et caractère spécial"
     }
   },
   "nav": {

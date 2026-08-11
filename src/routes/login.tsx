@@ -67,6 +67,7 @@ function LoginPage() {
             className="jw-input"
             type="email"
             autoComplete="email"
+            placeholder={t("auth.fields.emailPlaceholder")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -75,6 +76,7 @@ function LoginPage() {
 
         <PasswordField
           label={t("auth.fields.password")}
+          placeholder={t("auth.fields.passwordPlaceholder")}
           value={password}
           onChange={setPassword}
           error={errors.password}
@@ -105,6 +107,16 @@ function LoginPage() {
           {t("auth.login.createAccount")}
         </Link>
       </form>
+
+      <div className="jw-auth-demo">
+        <span className="jw-auth-demo__label">Demo accounts</span>
+        <div className="jw-auth-demo__rows">
+          <span>sophie@alphacorp.fr</span>
+          <span>james@growthco.io</span>
+          <span>f.benali@consulting.ma</span>
+        </div>
+        <span className="jw-auth-demo__pw">Password: <code>Client@123</code></span>
+      </div>
     </AuthShell>
   );
 }

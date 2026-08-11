@@ -1,6 +1,14 @@
 {
   "auth": {
     "brand": "JurisWoo",
+    "panel": {
+      "heading": "وثائق قانونية\naحترافية.",
+      "sub": "أنشئ عقودك القانونية وراجعها وأدرها في دقائق.",
+      "f1": "مسودّة بالذكاء الاصطناعي في ثوانٍ",
+      "f2": "مراجعة من محامين معتمدين",
+      "f3": "متعدد اللغات · الشرق الأوسط وأوروبا",
+      "trust": "موثوق به من 500+ شركة"
+    },
     "login": {
       "title": "مرحبًا بعودتك",
       "subtitle": "سجّل الدخول إلى حسابك",
@@ -29,6 +37,11 @@
       "firstName": "الاسم الأول",
       "lastName": "اسم العائلة",
       "showPassword": "إظهار كلمة المرور",
+      "emailPlaceholder": "you@example.com",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
+      "firstNamePlaceholder": "فاطمة",
+      "lastNamePlaceholder": "بنعلي",
       "hidePassword": "إخفاء كلمة المرور"
     },
     "errors": {
@@ -37,6 +50,12 @@
       "password": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
       "confirmPassword": "كلمتا المرور غير متطابقتين.",
       "required": "هذا الحقل إلزامي."
+    },
+    "password": {
+      "min8": "8 أحرف على الأقل",
+      "min12": "12 حرفًا على الأقل (أقوى)",
+      "mixedCase": "أحرف كبيرة وصغيرة",
+      "numberSymbol": "رقم ورمز خاص"
     }
   },
   "nav": {

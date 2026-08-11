@@ -56,6 +56,12 @@ if (!i18n.isInitialized) {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, lng);
     } catch {}
   });
+} else {
+  // HMR path: refresh all bundles so newly added keys are picked up without a server restart
+  i18n.addResourceBundle("en", "translation", en, true, true);
+  i18n.addResourceBundle("fr", "translation", fr, true, true);
+  i18n.addResourceBundle("es", "translation", es, true, true);
+  i18n.addResourceBundle("ar", "translation", ar, true, true);
 }
 
 export default i18n;

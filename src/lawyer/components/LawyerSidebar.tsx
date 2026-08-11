@@ -53,31 +53,18 @@ export function LawyerSidebar() {
 
       <div className="adm-sidebar__section-label" style={{ marginTop: 'auto' }}>{t('lawyer.nav.myProfile')}</div>
 
-      <div className="lwr-profile-card">
-        <div className="lwr-profile-avatar">{lawyer.avatar_initials}</div>
-        <div className="lwr-profile-info">
-          <strong>{lawyer.name}</strong>
-          <span className="adm-muted">{lawyer.email}</span>
+      <div className="adm-sidebar__footer">
+        <div className="adm-sidebar__user">
+          <div className="adm-sidebar__user-avatar">{lawyer.avatar_initials}</div>
+          <div className="adm-sidebar__user-info">
+            <span className="adm-sidebar__user-name">{lawyer.name}</span>
+            <span className="adm-sidebar__user-email">{lawyer.email}</span>
+          </div>
         </div>
-      </div>
-
-      <div className="lwr-profile-meta">
-        <div className="lwr-profile-chips">
-          {lawyer.specialization.map(s => (
-            <span key={s} className="lwr-chip">{s}</span>
-          ))}
+        <div className="adm-sidebar__footer-links">
+          <Link to="/" className="adm-sidebar__back">{t('lawyer.nav.back')}</Link>
+          <button className="adm-sidebar__logout" onClick={logout}>{t('lawyer.nav.signOut')}</button>
         </div>
-        <div className="lwr-profile-langs">
-          {lawyer.jurisdictions.slice(0, 4).join(' · ')}
-        </div>
-        <div className="lwr-profile-langs">
-          {lawyer.languages.join(' · ')}
-        </div>
-      </div>
-
-      <div className="adm-sidebar__footer-links" style={{ marginTop: 12 }}>
-        <Link to="/" className="adm-sidebar__back">{t('lawyer.nav.back')}</Link>
-        <button className="adm-sidebar__logout" onClick={logout}>{t('lawyer.nav.signOut')}</button>
       </div>
     </aside>
   );

@@ -1,6 +1,14 @@
 {
   "auth": {
     "brand": "JurisWoo",
+    "panel": {
+      "heading": "Legal documents,\ndone right.",
+      "sub": "Generate, review and manage professional legal contracts for your business in minutes.",
+      "f1": "AI-drafted in seconds",
+      "f2": "Reviewed by certified lawyers",
+      "f3": "Multilingual · MENA & Europe",
+      "trust": "Trusted by 500+ businesses"
+    },
     "login": {
       "title": "Welcome back",
       "subtitle": "Sign in to your account",
@@ -29,7 +37,12 @@
       "firstName": "First name",
       "lastName": "Last name",
       "showPassword": "Show password",
-      "hidePassword": "Hide password"
+      "hidePassword": "Hide password",
+      "emailPlaceholder": "you@example.com",
+      "passwordPlaceholder": "Enter your password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "firstNamePlaceholder": "Sophie",
+      "lastNamePlaceholder": "Martin"
     },
     "errors": {
       "invalidCredentials": "Invalid email or password.",
@@ -37,6 +50,12 @@
       "password": "Password must be at least 8 characters.",
       "confirmPassword": "Passwords do not match.",
       "required": "This field is required."
+    },
+    "password": {
+      "min8": "At least 8 characters",
+      "min12": "At least 12 characters (stronger)",
+      "mixedCase": "Uppercase & lowercase letters",
+      "numberSymbol": "Number & special character"
     }
   },
   "nav": {

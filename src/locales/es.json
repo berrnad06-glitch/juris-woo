@@ -1,6 +1,14 @@
 {
   "auth": {
     "brand": "JurisWoo",
+    "panel": {
+      "heading": "Documentos legales\nprofesionales.",
+      "sub": "Genera, revisa y gestiona contratos legales profesionales para tu empresa en minutos.",
+      "f1": "Borrador por IA en segundos",
+      "f2": "Revisado por abogados certificados",
+      "f3": "Multilingüe · MENA y Europa",
+      "trust": "Con la confianza de más de 500 empresas"
+    },
     "login": {
       "title": "Bienvenido de nuevo",
       "subtitle": "Inicia sesión en tu cuenta",
@@ -29,6 +37,11 @@
       "firstName": "Nombre",
       "lastName": "Apellido",
       "showPassword": "Mostrar contraseña",
+      "emailPlaceholder": "tu@ejemplo.com",
+      "passwordPlaceholder": "Introduce tu contraseña",
+      "confirmPasswordPlaceholder": "Repite tu contraseña",
+      "firstNamePlaceholder": "María",
+      "lastNamePlaceholder": "García",
       "hidePassword": "Ocultar contraseña"
     },
     "errors": {
@@ -37,6 +50,12 @@
       "password": "La contraseña debe tener al menos 8 caracteres.",
       "confirmPassword": "Las contraseñas no coinciden.",
       "required": "Este campo es obligatorio."
+    },
+    "password": {
+      "min8": "Al menos 8 caracteres",
+      "min12": "Al menos 12 caracteres (más fuerte)",
+      "mixedCase": "Letras mayúsculas y minúsculas",
+      "numberSymbol": "Número y carácter especial"
     }
   },
   "nav": {
