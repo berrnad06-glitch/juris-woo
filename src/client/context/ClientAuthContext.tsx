@@ -18,7 +18,7 @@ export function ClientAuthProvider({ children }: { children: React.ReactNode }) 
   const [clientEmail, setClientEmail] = useState<string | null>(null);
 
   useEffect(() => {
-    const saved = window.sessionStorage.getItem(SESSION_KEY);
+    const saved = window.localStorage.getItem(SESSION_KEY);
     if (saved) setClientEmail(saved);
   }, []);
 
@@ -31,13 +31,13 @@ export function ClientAuthProvider({ children }: { children: React.ReactNode }) 
     const match = mockClientUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
     if (!match) return false;
     setClientEmail(match.email);
-    window.sessionStorage.setItem(SESSION_KEY, match.email);
+    window.localStorage.setItem(SESSION_KEY, match.email);
     return true;
   }
 
   function logout() {
     setClientEmail(null);
-    window.sessionStorage.removeItem(SESSION_KEY);
+    window.localStorage.removeItem(SESSION_KEY);
   }
 
   return (

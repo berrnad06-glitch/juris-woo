@@ -22,9 +22,9 @@ export function LawyerAuthProvider({ children }: { children: React.ReactNode }) 
   const { lawyers } = useDocumentStore();
   const [lawyerEmail, setLawyerEmail] = useState<string | null>(null);
 
-  // Restore session from sessionStorage after mount (avoids SSR hydration mismatch)
+  // Restore session from localStorage after mount (avoids SSR hydration mismatch)
   useEffect(() => {
-    const saved = window.sessionStorage.getItem(SESSION_KEY);
+    const saved = window.localStorage.getItem(SESSION_KEY);
     if (saved) setLawyerEmail(saved);
   }, []);
 
@@ -35,13 +35,13 @@ export function LawyerAuthProvider({ children }: { children: React.ReactNode }) 
     const match = lawyers.find(l => l.email.toLowerCase() === email.toLowerCase() && l.status === 'active');
     if (!match) return false;
     setLawyerEmail(match.email);
-    window.sessionStorage.setItem(SESSION_KEY, match.email);
+    window.localStorage.setItem(SESSION_KEY, match.email);
     return true;
   }
 
   function logout() {
     setLawyerEmail(null);
-    window.sessionStorage.removeItem(SESSION_KEY);
+    window.localStorage.removeItem(SESSION_KEY);
   }
 
   return (
