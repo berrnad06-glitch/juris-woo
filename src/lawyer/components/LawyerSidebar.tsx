@@ -4,7 +4,12 @@ import { useLawyerAuth } from '../context/LawyerAuthContext';
 import { useLawyer } from '../context/LawyerContext';
 import '../../i18n';
 
-export function LawyerSidebar() {
+interface LawyerSidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export function LawyerSidebar({ isOpen, onClose }: LawyerSidebarProps) {
   const { t } = useTranslation();
   const { lawyer, logout } = useLawyerAuth();
   const { myActiveDocs } = useLawyer();
@@ -14,7 +19,9 @@ export function LawyerSidebar() {
   if (!lawyer) return null;
 
   return (
-    <aside className="adm-sidebar lwr-sidebar">
+    <>
+      {isOpen && <div className="adm-nav-overlay" onClick={onClose} />}
+      <aside className={`adm-sidebar lwr-sidebar${isOpen ? ' adm-sidebar--open' : ''}`}>
       <div className="adm-sidebar__brand">
         <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
         <span className="adm-sidebar__tag lwr-tag">{t('lawyer.brand.title')}</span>
@@ -51,7 +58,8 @@ export function LawyerSidebar() {
         </Link>
       </nav>
 
-      <div className="adm-sidebar__section-label" style={{ marginTop: 'auto' }}>{t('lawyer.nav.myProfile')}</div>
+      <div style={{ marginTop: 'auto' }}>
+      <div className="adm-sidebar__section-label">{t('lawyer.nav.myProfile')}</div>
 
       <div className="adm-sidebar__footer">
         <div className="adm-sidebar__user">
@@ -66,6 +74,8 @@ export function LawyerSidebar() {
           <button className="adm-sidebar__logout" onClick={logout}>{t('lawyer.nav.signOut')}</button>
         </div>
       </div>
+      </div>
     </aside>
+    </>
   );
 }

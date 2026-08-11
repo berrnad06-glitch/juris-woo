@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../context/LawyerAuthContext';
 import '../../i18n';
 
-export function LawyerTopBar() {
+interface LawyerTopBarProps {
+  onMenuClick: () => void;
+}
+
+export function LawyerTopBar({ onMenuClick }: LawyerTopBarProps) {
   const { t } = useTranslation();
   const { lawyer } = useLawyerAuth();
   const pathname = useRouterState({ select: s => s.location.pathname });
@@ -19,7 +23,14 @@ export function LawyerTopBar() {
 
   return (
     <header className="adm-topbar">
-      <h1 className="adm-topbar__title">{title}</h1>
+      <div className="adm-topbar__left">
+        <button className="adm-topbar__burger" onClick={onMenuClick} aria-label="Open navigation">
+          <span />
+          <span />
+          <span />
+        </button>
+        <h1 className="adm-topbar__title">{title}</h1>
+      </div>
       <div className="adm-topbar__right">
         {lawyer && (
           <div className="lwr-topbar-user">

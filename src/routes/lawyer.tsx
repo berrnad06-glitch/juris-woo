@@ -1,4 +1,5 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
+import { useState, useEffect } from 'react';
 import { LawyerAuthProvider, useLawyerAuth } from '../lawyer/context/LawyerAuthContext';
 import { LawyerProvider } from '../lawyer/context/LawyerContext';
 import { LawyerLogin } from '../lawyer/components/LawyerLogin';
@@ -19,15 +20,22 @@ function LawyerRoot() {
 
 function LawyerGate() {
   const { isAuthed } = useLawyerAuth();
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const pathname = useRouterState({ select: s => s.location.pathname });
+
+  useEffect(() => {
+    setIsMobileNavOpen(false);
+  }, [pathname]);
+
   if (!isAuthed) return <LawyerLogin />;
   return (
     <LawyerProvider>
       <div className="adm-shell">
-        <LawyerSidebar />
+        <LawyerSidebar isOpen={isMobileNavOpen} onClose={() => setIsMobileNavOpen(false)} />
         <div className="adm-main">
-          <LawyerTopBar />
+          <LawyerTopBar onMenuClick={() => setIsMobileNavOpen(o => !o)} />
           <div className="adm-content">
-            <Outlet />
+            <Outlet />  
           </div>
         </div>
       </div>
