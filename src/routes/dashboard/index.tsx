@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../client/context/ClientAuthContext';
@@ -180,9 +181,24 @@ function DashboardIndex() {
                       </td>
                       <td>
                         {canDownload(doc.status) ? (
-                          <button className="jw-btn jw-btn-primary jw-btn-sm jw-btn-download">
-                            ↓ {t('dashboard.documents.download')}
-                          </button>
+                          <div className="clt-doc-actions" aria-label="Download document">
+                            <button
+                              type="button"
+                              className="jw-btn jw-btn-primary jw-btn-sm jw-btn-download clt-doc-action"
+                              aria-label={t('dashboard.documents.download')}
+                            >
+                              <Download size={14} aria-hidden="true" />
+                              <span>PDF</span>
+                            </button>
+                            <button
+                              type="button"
+                              className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download clt-doc-action"
+                              aria-label="Download DOCX"
+                            >
+                              <Download size={14} aria-hidden="true" />
+                              <span>DOCX</span>
+                            </button>
+                          </div>
                         ) : (
                           <span className="clt-status-desc">{cfg.desc}</span>
                         )}

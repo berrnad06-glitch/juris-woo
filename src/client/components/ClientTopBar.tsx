@@ -8,7 +8,11 @@ const pageTitles: Record<string, string> = {
   '/dashboard/new':      'dashboard.new.title',
 };
 
-export function ClientTopBar() {
+interface ClientTopBarProps {
+  onMenuClick: () => void;
+}
+
+export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
   const { t } = useTranslation();
   const { user } = useClientAuth();
   const pathname = useRouterState({ select: s => s.location.pathname });
@@ -19,6 +23,13 @@ export function ClientTopBar() {
   return (
     <header className="clt-topbar">
       <div className="clt-topbar__left">
+        <button className="clt-topbar__burger" onClick={onMenuClick} aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect y="3" width="20" height="2" rx="1" fill="currentColor" />
+            <rect y="9" width="20" height="2" rx="1" fill="currentColor" />
+            <rect y="15" width="20" height="2" rx="1" fill="currentColor" />
+          </svg>
+        </button>
         <h1 className="clt-topbar__title">{t(titleKey)}</h1>
       </div>
       <div className="clt-topbar__right">

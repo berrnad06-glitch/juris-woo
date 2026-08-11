@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
 import { useClientAuth } from '../client/context/ClientAuthContext';
 import { ClientProvider } from '../client/context/ClientContext';
 import { ClientSidebar } from '../client/components/ClientSidebar';
@@ -19,6 +20,7 @@ function DashboardRoot() {
 function ClientGate() {
   const { isAuthed } = useClientAuth();
   const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   if (!isAuthed) {
     void navigate({ to: '/login' });
@@ -28,9 +30,9 @@ function ClientGate() {
   return (
     <ClientProvider>
       <div className="clt-shell">
-        <ClientSidebar />
+        <ClientSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="clt-main">
-          <ClientTopBar />
+          <ClientTopBar onMenuClick={() => setSidebarOpen(v => !v)} />
           <div className="clt-content">
             <Outlet />
           </div>
