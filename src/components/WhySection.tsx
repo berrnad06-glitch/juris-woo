@@ -19,7 +19,7 @@ export function WhySection() {
           {panels.map((p, i) => (
             <article
               className="jw-panel fade-up"
-              key={p.title}
+              key={i}
               style={{ transitionDelay: `${i * 50}ms` }}
             >
               <div className="jw-panel-icon">{ICONS[i]}</div>

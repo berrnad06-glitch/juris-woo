@@ -19,7 +19,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', '@tanstack/react-query', '@tanstack/query-core'],
   },
   server: {
-    port: 3000,
+    port: parseInt(process.env.PORT ?? '3000'),
     strictPort: false,
   },
 });

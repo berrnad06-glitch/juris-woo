@@ -17,7 +17,7 @@ export function HowItWorksSection() {
           {steps.map((s, i) => (
             <article
               className="jw-step-card fade-up"
-              key={s.title}
+              key={i}
               style={{ transitionDelay: `${i * 50}ms` }}
             >
               <div className="jw-step-num">{i + 1}</div>

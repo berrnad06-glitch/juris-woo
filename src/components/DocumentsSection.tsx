@@ -18,7 +18,7 @@ export function DocumentsSection() {
           {cards.map((card, i) => (
             <article
               className="jw-doc-card fade-up"
-              key={card.title}
+              key={i}
               style={{ transitionDelay: `${i * 50}ms` }}
             >
               <b>{card.title}</b>
