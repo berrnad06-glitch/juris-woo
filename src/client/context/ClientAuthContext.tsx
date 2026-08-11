@@ -4,6 +4,7 @@ import { CLIENT_PASSWORD, mockClientUsers } from '../mock/myDocuments';
 
 interface ClientAuthContextValue {
   isAuthed: boolean;
+  isLoading: boolean;
   user: ClientUser | null;
   login: (email: string, password: string) => boolean;
   logout: () => void;
@@ -16,10 +17,12 @@ const SESSION_KEY = 'jw_client_email';
 
 export function ClientAuthProvider({ children }: { children: React.ReactNode }) {
   const [clientEmail, setClientEmail] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(SESSION_KEY);
     if (saved) setClientEmail(saved);
+    setIsLoading(false);
   }, []);
 
   const user = clientEmail
@@ -41,7 +44,7 @@ export function ClientAuthProvider({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <ClientAuthContext.Provider value={{ isAuthed: user !== null, user, login, logout }}>
+    <ClientAuthContext.Provider value={{ isAuthed: user !== null, isLoading, user, login, logout }}>
       {children}
     </ClientAuthContext.Provider>
   );

@@ -18,10 +18,11 @@ function DashboardRoot() {
 }
 
 function ClientGate() {
-  const { isAuthed } = useClientAuth();
+  const { isAuthed, isLoading } = useClientAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  if (isLoading) return null;
   if (!isAuthed) {
     void navigate({ to: '/login' });
     return null;

@@ -4,6 +4,7 @@ import type { Lawyer } from '../../shared/types/document';
 
 interface LawyerAuthContextValue {
   isAuthed: boolean;
+  isLoading: boolean;
   lawyer: Lawyer | null;
   login: (email: string, password: string) => boolean;
   logout: () => void;
@@ -21,11 +22,12 @@ const SESSION_KEY = 'jw_reviewer_email';
 export function LawyerAuthProvider({ children }: { children: React.ReactNode }) {
   const { lawyers } = useDocumentStore();
   const [lawyerEmail, setLawyerEmail] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Restore session from localStorage after mount (avoids SSR hydration mismatch)
   useEffect(() => {
     const saved = window.localStorage.getItem(SESSION_KEY);
     if (saved) setLawyerEmail(saved);
+    setIsLoading(false);
   }, []);
 
   const lawyer = lawyerEmail ? lawyers.find(l => l.email === lawyerEmail && l.status === 'active') ?? null : null;
@@ -45,7 +47,7 @@ export function LawyerAuthProvider({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <LawyerAuthContext.Provider value={{ isAuthed: lawyer !== null, lawyer, login, logout }}>
+    <LawyerAuthContext.Provider value={{ isAuthed: lawyer !== null, isLoading, lawyer, login, logout }}>
       {children}
     </LawyerAuthContext.Provider>
   );

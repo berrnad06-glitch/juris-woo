@@ -19,7 +19,7 @@ function AdminRoot() {
 }
 
 function AdminGate() {
-  const { isAuthed } = useAdminAuth();
+  const { isAuthed, isLoading } = useAdminAuth();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const pathname = useRouterState({ select: s => s.location.pathname });
 
@@ -28,6 +28,7 @@ function AdminGate() {
     setIsMobileNavOpen(false);
   }, [pathname]);
 
+  if (isLoading) return null;
   if (!isAuthed) return <AdminLogin />;
   return (
     <AdminProvider>

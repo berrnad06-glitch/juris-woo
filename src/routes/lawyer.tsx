@@ -19,7 +19,7 @@ function LawyerRoot() {
 }
 
 function LawyerGate() {
-  const { isAuthed } = useLawyerAuth();
+  const { isAuthed, isLoading } = useLawyerAuth();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const pathname = useRouterState({ select: s => s.location.pathname });
 
@@ -27,6 +27,7 @@ function LawyerGate() {
     setIsMobileNavOpen(false);
   }, [pathname]);
 
+  if (isLoading) return null;
   if (!isAuthed) return <LawyerLogin />;
   return (
     <LawyerProvider>
