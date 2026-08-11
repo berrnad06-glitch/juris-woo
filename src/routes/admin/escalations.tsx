@@ -29,7 +29,7 @@ function Escalations() {
             {escalated.length} case{escalated.length !== 1 ? 's' : ''} awaiting partner review
           </p>
           <div className="adm-table-wrap">
-            <table className="adm-table">
+            <table className="adm-table adm-table--cards">
               <thead>
                 <tr>
                   <th>Client</th>
@@ -44,24 +44,24 @@ function Escalations() {
               <tbody>
                 {escalated.map(doc => (
                   <tr key={doc.id}>
-                    <td>
+                    <td data-label="Client">
                       <div className="adm-client-cell">
                         <span className="adm-client-name">{doc.client.name}</span>
                         <span className="adm-client-email">{doc.client.email}</span>
                       </div>
                     </td>
-                    <td>{doc.document_type}</td>
-                    <td>{doc.jurisdiction}</td>
-                    <td>{lawyerName(doc.assigned_to)}</td>
-                    <td>
+                    <td data-label="Document type">{doc.document_type}</td>
+                    <td data-label="Jurisdiction">{doc.jurisdiction}</td>
+                    <td data-label="Assigned to">{lawyerName(doc.assigned_to)}</td>
+                    <td data-label="Note">
                       <span className="adm-escalation-note" title={doc.review_notes}>
                         {doc.review_notes.length > 60
                           ? doc.review_notes.slice(0, 60) + '…'
                           : doc.review_notes || '—'}
                       </span>
                     </td>
-                    <td>{new Date(doc.created_at).toLocaleDateString()}</td>
-                    <td>
+                    <td data-label="Submitted">{new Date(doc.created_at).toLocaleDateString()}</td>
+                    <td className="adm-table__actions-cell">
                       <Link
                         to="/admin/queue/$id"
                         params={{ id: doc.id }}

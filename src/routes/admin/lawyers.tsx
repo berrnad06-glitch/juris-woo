@@ -95,7 +95,7 @@ function LawyersAdmin() {
       </div>
 
       <div className="adm-table-wrap">
-        <table className="adm-table">
+        <table className="adm-table adm-table--cards">
           <thead>
             <tr>
               <th>Lawyer</th>
@@ -110,23 +110,23 @@ function LawyersAdmin() {
           <tbody>
             {lawyers.map(l => (
               <tr key={l.id}>
-                <td>
+                <td data-label="Lawyer">
                   <div className="adm-client-cell">
                     <span className="adm-client-name">{l.name}</span>
                     <span className="adm-client-email">{l.email}</span>
                   </div>
                 </td>
-                <td>{l.specialization.join(', ')}</td>
-                <td>{l.jurisdictions.join(', ')}</td>
-                <td>{l.languages.join(', ')}</td>
-                <td>{l.active_cases}</td>
-                <td>
+                <td data-label="Specialization">{l.specialization.join(', ')}</td>
+                <td data-label="Jurisdictions">{l.jurisdictions.join(', ')}</td>
+                <td data-label="Languages">{l.languages.join(', ')}</td>
+                <td data-label="Active cases">{l.active_cases}</td>
+                <td data-label="Status">
                   <span className={`adm-badge adm-badge--${l.status === 'active' ? 'approved' : 'rejected'}`}>
                     {l.status === 'active' ? 'Active' : 'Inactive'}
                   </span>
                 </td>
-                <td>
-                  <div className="lwr-row-actions">
+                <td className="adm-table__actions-cell">
+                  <div className="adm-row-actions">
                     <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(l)}>
                       Edit
                     </button>

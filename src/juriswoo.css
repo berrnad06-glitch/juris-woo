@@ -3052,6 +3052,57 @@ p.jw-sub {
   .adm-filter-bar { gap: 6px; }
 }
 
+/* ─── Mobile card tables (adm-table--cards) ─── */
+@media (max-width: 640px) {
+  .adm-table--cards thead { display: none; }
+
+  .adm-table--cards tbody tr {
+    display: block;
+    background: var(--adm-surface);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-r-sm);
+    margin-bottom: 10px;
+    padding: 4px 0;
+  }
+  .adm-table--cards tbody tr:hover { background: var(--adm-surface); }
+
+  .adm-table--cards td {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--adm-border-light);
+    font-size: 13px;
+  }
+  .adm-table--cards td:last-child { border-bottom: none; }
+
+  .adm-table--cards td[data-label]::before {
+    content: attr(data-label);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--adm-text-3);
+    white-space: nowrap;
+    min-width: 88px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Actions row: no label, buttons flush right */
+  .adm-table__actions-cell {
+    justify-content: flex-end;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .adm-row-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
 /* ============================================================
    CLIENT DASHBOARD â€” authenticated client portal
    ============================================================ */
