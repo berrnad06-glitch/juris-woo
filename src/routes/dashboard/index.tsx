@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Download } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../client/context/ClientAuthContext';
-import type { DocStatus } from '../../shared/types/document';
+import type { DocStatus, JurisDocument } from '../../shared/types/document';
+import { downloadPDF, downloadDOCX } from '../../shared/utils/documentExport';
 
 export const Route = createFileRoute('/dashboard/')({
   component: DashboardIndex,
@@ -41,6 +43,54 @@ function QuotaBar({ used, total }: { used: number; total: number }) {
         className={`clt-quota-bar-fill${isHigh ? ' high' : ''}`}
         style={{ width: `${pct}%` }}
       />
+    </div>
+  );
+}
+
+function DownloadButtons({ doc }: { doc: JurisDocument }) {
+  const { t } = useTranslation();
+  const [loading, setLoading] = useState<'pdf' | 'docx' | null>(null);
+
+  function handlePDF() {
+    setLoading('pdf');
+    try {
+      downloadPDF(doc);
+    } finally {
+      setLoading(null);
+    }
+  }
+
+  async function handleDOCX() {
+    setLoading('docx');
+    try {
+      await downloadDOCX(doc);
+    } finally {
+      setLoading(null);
+    }
+  }
+
+  return (
+    <div className="clt-doc-actions" aria-label="Download document">
+      <button
+        type="button"
+        className="jw-btn jw-btn-primary jw-btn-sm jw-btn-download clt-doc-action"
+        aria-label={t('dashboard.documents.download')}
+        onClick={handlePDF}
+        disabled={loading !== null}
+      >
+        <Download size={14} aria-hidden="true" />
+        <span>{loading === 'pdf' ? '…' : 'PDF'}</span>
+      </button>
+      <button
+        type="button"
+        className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download clt-doc-action"
+        aria-label="Download DOCX"
+        onClick={handleDOCX}
+        disabled={loading !== null}
+      >
+        <Download size={14} aria-hidden="true" />
+        <span>{loading === 'docx' ? '…' : 'DOCX'}</span>
+      </button>
     </div>
   );
 }
@@ -180,28 +230,10 @@ function DashboardIndex() {
                         </div>
                       </td>
                       <td>
-                        {canDownload(doc.status) ? (
-                          <div className="clt-doc-actions" aria-label="Download document">
-                            <button
-                              type="button"
-                              className="jw-btn jw-btn-primary jw-btn-sm jw-btn-download clt-doc-action"
-                              aria-label={t('dashboard.documents.download')}
-                            >
-                              <Download size={14} aria-hidden="true" />
-                              <span>PDF</span>
-                            </button>
-                            <button
-                              type="button"
-                              className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download clt-doc-action"
-                              aria-label="Download DOCX"
-                            >
-                              <Download size={14} aria-hidden="true" />
-                              <span>DOCX</span>
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="clt-status-desc">{cfg.desc}</span>
-                        )}
+                        {canDownload(doc.status)
+                          ? <DownloadButtons doc={doc} />
+                          : <span className="clt-status-desc">{cfg.desc}</span>
+                        }
                       </td>
                     </tr>
                   );
