@@ -1,8 +1,8 @@
-import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router';
+import { createFileRoute, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
-import { AdminAuthProvider, useAdminAuth } from '../admin/context/AdminAuthContext';
+import { useAuth } from '../shared/context/AuthContext';
+import { roleHomePath } from '../shared/types/auth';
 import { AdminProvider } from '../admin/context/AdminContext';
-import { AdminLogin } from '../admin/components/AdminLogin';
 import { Sidebar } from '../admin/components/Sidebar';
 import { TopBar } from '../admin/components/TopBar';
 
@@ -11,15 +11,12 @@ export const Route = createFileRoute('/admin')({
 });
 
 function AdminRoot() {
-  return (
-    <AdminAuthProvider>
-      <AdminGate />
-    </AdminAuthProvider>
-  );
+  return <AdminGate />;
 }
 
 function AdminGate() {
-  const { isAuthed, isLoading } = useAdminAuth();
+  const { role, isAuthed, isLoading } = useAuth();
+  const navigate = useNavigate();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const pathname = useRouterState({ select: s => s.location.pathname });
 
@@ -29,7 +26,15 @@ function AdminGate() {
   }, [pathname]);
 
   if (isLoading) return null;
-  if (!isAuthed) return <AdminLogin />;
+  if (!isAuthed) {
+    void navigate({ to: '/login' });
+    return null;
+  }
+  if (role !== 'admin') {
+    void navigate({ to: roleHomePath(role!) });
+    return null;
+  }
+
   return (
     <AdminProvider>
       <div className="adm-shell">

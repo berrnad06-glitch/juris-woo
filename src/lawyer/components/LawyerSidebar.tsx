@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useLawyerAuth } from '../context/LawyerAuthContext';
+import { useLawyerAuth } from '../../shared/context/AuthContext';
 import { useLawyer } from '../context/LawyerContext';
 import '../../i18n';
 

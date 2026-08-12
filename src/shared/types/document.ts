@@ -65,6 +65,7 @@ export interface Lawyer {
   id: string;
   name: string;
   email: string;
+  role: 'lawyer';
   specialization: string[];
   jurisdictions: string[];
   languages: string[];

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../lawyer/context/LawyerContext';
-import { useLawyerAuth } from '../../lawyer/context/LawyerAuthContext';
+import { useLawyerAuth } from '../../shared/context/AuthContext';
 import { StatCard } from '../../shared/components/StatCard';
 import { StatusBadge } from '../../shared/components/StatusBadge';
 import { EmptyState } from '../../shared/components/EmptyState';

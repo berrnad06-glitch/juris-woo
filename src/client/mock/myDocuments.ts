@@ -6,6 +6,7 @@ export interface ClientUser {
   id: string;
   name: string;
   email: string;
+  role: 'client';
   plan: 'Essential' | 'Business' | 'Premium' | 'Enterprise';
   docs_used_standard: number;
   docs_quota_standard: number;
@@ -21,6 +22,7 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_101',
     name: 'Sophie Martin',
     email: 'sophie@alphacorp.fr',
+    role: 'client',
     plan: 'Business',
     docs_used_standard: 3,
     docs_quota_standard: 6,
@@ -31,6 +33,7 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_102',
     name: 'James Liu',
     email: 'james@growthco.io',
+    role: 'client',
     plan: 'Premium',
     docs_used_standard: 7,
     docs_quota_standard: 12,
@@ -41,6 +44,7 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_103',
     name: 'Fatima Benali',
     email: 'f.benali@consulting.ma',
+    role: 'client',
     plan: 'Essential',
     docs_used_standard: 2,
     docs_quota_standard: 2,
@@ -51,6 +55,7 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_104',
     name: 'Omar Khalid',
     email: 'omar@dubaifin.ae',
+    role: 'client',
     plan: 'Business',
     docs_used_standard: 5,
     docs_quota_standard: 6,
@@ -61,6 +66,7 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_105',
     name: 'Karim Meziane',
     email: 'karim@algerdist.dz',
+    role: 'client',
     plan: 'Premium',
     docs_used_standard: 4,
     docs_quota_standard: 12,

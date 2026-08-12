@@ -1,6 +1,6 @@
 import { useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useLawyerAuth } from '../context/LawyerAuthContext';
+import { useLawyerAuth } from '../../shared/context/AuthContext';
 import '../../i18n';
 
 interface LawyerTopBarProps {

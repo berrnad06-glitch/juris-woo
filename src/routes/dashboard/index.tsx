@@ -3,7 +3,7 @@ import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
-import { useClientAuth } from '../../client/context/ClientAuthContext';
+import { useClientAuth } from '../../shared/context/AuthContext';
 import type { DocStatus, JurisDocument } from '../../shared/types/document';
 import { downloadPDF, downloadDOCX } from '../../shared/utils/documentExport';
 

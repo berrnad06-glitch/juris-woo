@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from 'react';
 import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
 import type { JurisDocument } from '../../shared/types/document';
-import { useClientAuth } from './ClientAuthContext';
+import { useClientAuth } from '../../shared/context/AuthContext';
 
 interface ClientContextValue {
   documents: JurisDocument[];

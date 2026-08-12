@@ -10,7 +10,7 @@ interface AdminContextValue {
   clients: AdminClient[];
   lawyers: Lawyer[];
   assignDoc: (docId: string, lawyerId: string) => void;
-  addLawyer: (lawyer: Omit<Lawyer, 'id' | 'active_cases' | 'created_at'>) => void;
+  addLawyer: (lawyer: Omit<Lawyer, 'id' | 'role' | 'active_cases' | 'created_at'>) => void;
   updateLawyer: (id: string, patch: Partial<Lawyer>) => void;
   setLawyerStatus: (id: string, status: Lawyer['status']) => void;
 }

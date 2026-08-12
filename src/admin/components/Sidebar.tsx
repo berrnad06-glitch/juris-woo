@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useAdmin } from '../context/AdminContext';
-import { useAdminAuth } from '../context/AdminAuthContext';
+import { useAdminAuth } from '../../shared/context/AuthContext';
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: '▤', exact: true },

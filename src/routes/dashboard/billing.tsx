@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useClientAuth } from '../../client/context/ClientAuthContext';
+import { useClientAuth } from '../../shared/context/AuthContext';
 
 export const Route = createFileRoute('/dashboard/billing')({
   component: BillingPage,

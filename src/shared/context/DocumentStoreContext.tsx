@@ -44,7 +44,7 @@ interface DocumentStoreValue {
   deliverDoc: (docId: string, actor: string) => void;
   updateDraft: (docId: string, draft: string) => void;
   updateReviewNotes: (docId: string, notes: string) => void;
-  addLawyer: (lawyer: Omit<Lawyer, 'id' | 'active_cases' | 'created_at'>) => void;
+  addLawyer: (lawyer: Omit<Lawyer, 'id' | 'role' | 'active_cases' | 'created_at'>) => void;
   updateLawyer: (id: string, patch: Partial<Lawyer>) => void;
   setLawyerStatus: (id: string, status: Lawyer['status']) => void;
 }
@@ -164,10 +164,11 @@ export function DocumentStoreProvider({ children }: { children: React.ReactNode 
     patchDoc(docId, { review_notes: notes });
   }
 
-  function addLawyer(lawyer: Omit<Lawyer, 'id' | 'active_cases' | 'created_at'>) {
+  function addLawyer(lawyer: Omit<Lawyer, 'id' | 'role' | 'active_cases' | 'created_at'>) {
     const newLawyer: Lawyer = {
       ...lawyer,
       id: `law_${Date.now()}`,
+      role: 'lawyer',
       active_cases: 0,
       created_at: new Date().toISOString(),
     };

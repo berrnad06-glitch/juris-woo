@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from 'react';
 import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
 import type { JurisDocument } from '../../shared/types/document';
-import { useLawyerAuth } from './LawyerAuthContext';
+import { useLawyerAuth } from '../../shared/context/AuthContext';
 
 interface LawyerContextValue {
   // Only this lawyer's own assigned documents — no unassigned-queue

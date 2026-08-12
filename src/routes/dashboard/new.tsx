@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { WizardSection } from '../../components/WizardSection';
 import { useFadeUp } from '../../hooks/useFadeUp';
-import { useClientAuth } from '../../client/context/ClientAuthContext';
+import { useClientAuth } from '../../shared/context/AuthContext';
 
 export const Route = createFileRoute('/dashboard/new')({
   component: NewDocument,

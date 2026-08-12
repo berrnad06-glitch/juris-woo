@@ -1,6 +1,6 @@
 import { useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useClientAuth } from '../context/ClientAuthContext';
+import { useClientAuth } from '../../shared/context/AuthContext';
 
 const pageTitles: Record<string, string> = {
   '/dashboard':          'dashboard.documents.title',

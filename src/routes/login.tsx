@@ -2,11 +2,12 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { AuthShell, PasswordField, isValidEmail } from "../components/auth/AuthShell";
-import { useClientAuth } from "../client/context/ClientAuthContext";
+import { useAuth } from "../shared/context/AuthContext";
+import { roleHomePath } from "../shared/types/auth";
 import "../i18n";
 
 const title = "Sign in — JurisWoo";
-const description = "Sign in to your JurisWoo account to generate and manage your legal documents.";
+const description = "Sign in to your JurisWoo account to access your client, reviewer, or admin workspace.";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { login } = useClientAuth();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -46,12 +47,12 @@ function LoginPage() {
     setLoading(true);
     window.setTimeout(() => {
       setLoading(false);
-      const ok = login(email, password);
-      if (!ok) {
+      const result = login(email, password);
+      if (!result.ok) {
         setFormError(t("auth.errors.invalidCredentials"));
         return;
       }
-      void navigate({ to: "/dashboard" });
+      void navigate({ to: roleHomePath(result.role) });
     }, 1200);
   };
 
@@ -111,11 +112,10 @@ function LoginPage() {
       <div className="jw-auth-demo">
         <span className="jw-auth-demo__label">Demo accounts</span>
         <div className="jw-auth-demo__rows">
-          <span>sophie@alphacorp.fr</span>
-          <span>james@growthco.io</span>
-          <span>f.benali@consulting.ma</span>
+          <span>sophie@alphacorp.fr — Client@123 (client)</span>
+          <span>c.fontaine@juriswoo.com — Reviewer@123 (lawyer)</span>
+          <span>admin@juriswoo.com — Password@123 (admin)</span>
         </div>
-        <span className="jw-auth-demo__pw">Password: <code>Client@123</code></span>
       </div>
     </AuthShell>
   );
