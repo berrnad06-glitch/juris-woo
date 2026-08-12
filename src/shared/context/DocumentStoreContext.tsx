@@ -53,7 +53,11 @@ const DocumentStoreContext = createContext<DocumentStoreValue | null>(null);
 
 export function DocumentStoreProvider({ children }: { children: React.ReactNode }) {
   const [documents, setDocuments] = useState<JurisDocument[]>(() => loadInitial(DOCS_KEY, mockDocuments));
-  const [lawyers, setLawyers] = useState<Lawyer[]>(() => loadInitial(LAWYERS_KEY, mockLawyers));
+  const [lawyers, setLawyers] = useState<Lawyer[]>(() =>
+    // Backfill `role` for lawyer records cached before that field existed —
+    // without this, stale localStorage silently fails role-based login.
+    loadInitial(LAWYERS_KEY, mockLawyers).map(l => ({ ...l, role: 'lawyer' as const })),
+  );
 
   useEffect(() => {
     window.localStorage.setItem(DOCS_KEY, JSON.stringify(documents));
