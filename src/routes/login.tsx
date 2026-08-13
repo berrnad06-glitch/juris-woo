@@ -109,14 +109,14 @@ function LoginPage() {
         </Link>
       </form>
 
-      <div className="jw-auth-demo">
+      {/* <div className="jw-auth-demo">
         <span className="jw-auth-demo__label">Demo accounts</span>
         <div className="jw-auth-demo__rows">
           <span>sophie@alphacorp.fr — Client@123 (client)</span>
           <span>c.fontaine@juriswoo.com — Reviewer@123 (lawyer)</span>
           <span>admin@juriswoo.com — Password@123 (admin)</span>
         </div>
-      </div>
+      </div> */}
     </AuthShell>
   );
 }
