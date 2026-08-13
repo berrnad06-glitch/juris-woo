@@ -297,12 +297,25 @@
   },
   "pricing": {
     "hero": {
-      "eyebrow": "Suscripciones con cuotas incluidas",
-      "title": "Planes pensados para pymes que quieren proteger sus documentos legales más rápido",
-      "subtitle": "Cada plan incluye vigilancia legal, alertas, auditorías y una cuota mensual de generación de documentos por IA.",
-      "note": "14 días de prueba gratuita, sin compromiso."
+      "eyebrow": "Una suscripción única, no dos",
+      "title": "Cada plan de JurisWoo ya incluye tus documentos de IA",
+      "subtitle": "El cliente no se suscribe a un plan principal y luego a una segunda suscripción de documentos. Elige un único plan, que ya incluye un volumen mensual de generación documental por IA. Más allá de la cuota incluida, se pueden activar complementos bajo demanda.",
+      "note": "14 días de prueba gratuita, sin compromiso.",
+      "clarityLabel": "Redacción recomendada para mostrar en el sitio",
+      "clarityText": "Los documentos generados por IA están incluidos en cada suscripción, con una cuota mensual acorde al plan elegido. No es necesario suscribirse a un segundo plan para acceder al generador."
     },
     "recommended": "★ RECOMENDADO",
+    "viewFullPricing": "Ver la comparación completa, complementos y preguntas frecuentes →",
+    "teaser": {
+      "title": "Nuestros planes"
+    },
+    "subnav": {
+      "label": "Navegación de la página de precios",
+      "plans": "Planes",
+      "comparison": "Comparativa",
+      "addons": "Complementos",
+      "faq": "FAQ"
+    },
     "groups": {
       "monitoring": "VIGILANCIA Y ASESORÍA",
       "ai": "GENERACIÓN DE DOCUMENTOS IA"
@@ -323,10 +336,12 @@
           "País: Francia"
         ],
         "g1x": [
-          "No incluido: procedimientos, representación, redacción compleja, trámites reservados"
+          "No incluido: procedimientos, representación, redacción compleja, trámites regulados"
+        ],
+        "g2ai": [
+          "Documentos IA: 2 documentos estándar / mes"
         ],
         "g2": [
-          "2 documentos estándar / mes",
           "0 documentos premium",
           "Vista previa, edición y descarga"
         ],
@@ -349,9 +364,11 @@
         "g1x": [
           "No incluido: litigios, alegatos, trámites reservados"
         ],
+        "g2ai": [
+          "Documentos IA: 6 documentos estándar / mes",
+          "Documentos IA premium: 2 / mes"
+        ],
         "g2": [
-          "6 documentos estándar / mes",
-          "2 documentos premium / mes",
           "Resumen de riesgos + historial de versiones",
           "Exportación en DOCX y PDF"
         ],
@@ -374,9 +391,11 @@
         "g1x": [
           "No incluido: representación, litigios, procedimientos locales sin socio autorizado"
         ],
+        "g2ai": [
+          "Documentos IA: 12 documentos estándar / mes",
+          "Documentos IA premium: 6 / mes"
+        ],
         "g2": [
-          "12 documentos estándar / mes",
-          "8 documentos premium / mes",
           "Hasta 3 idiomas + exportación bilingüe",
           "1 revisión de experto incluida / mes"
         ],
@@ -399,8 +418,10 @@
         "g1x": [
           "No incluido: intervención regulada sin socio autorizado"
         ],
+        "g2ai": [
+          "Cuota documental personalizada"
+        ],
         "g2": [
-          "Volumen mensual personalizado",
           "Múltiples usuarios",
           "Flujo de trabajo y aprobación interna",
           "Informes + SLA",
@@ -488,7 +509,7 @@
           "values": [
             "0",
             "2",
-            "8",
+            "6",
             "A medida"
           ]
         },
@@ -513,10 +534,10 @@
         {
           "label": "Revisión de experto",
           "values": [
-            "Opcional",
-            "Opcional",
-            "1/mes incluida",
-            "Incluida"
+            "No",
+            "No",
+            "1/mes",
+            "Según contrato"
           ]
         },
         {
@@ -527,6 +548,24 @@
             "€349",
             "A medida"
           ]
+        }
+      ]
+    },
+    "definitions": {
+      "title": "Definiciones claras para mostrar bajo la tabla",
+      "subtitle": "Estos tres bloques ayudan al cliente a entender la diferencia entre el alcance incluido, la complejidad y los casos fuera de alcance.",
+      "cards": [
+        {
+          "title": "Documentos estándar",
+          "text": "Documentos simples, frecuentes, de baja sensibilidad, para necesidades operativas cotidianas: NDA, contrato freelance simple, contrato de servicios simple, documento interno o requerimiento formal estándar."
+        },
+        {
+          "title": "Documentos premium",
+          "text": "Documentos más complejos, más sensibles, más extensos, o que requieren lógica multijurisdiccional o cláusulas avanzadas: asociación, distribución, venta transfronteriza, términos y condiciones más estructurados."
+        },
+        {
+          "title": "Fuera de alcance",
+          "text": "Litigios, representación, alegatos, trámites regulados, actos reservados localmente, o casos que requieren validación humana obligatoria."
         }
       ]
     },
@@ -598,6 +637,10 @@
           ]
         }
       ],
+      "note": {
+        "title": "Nota sobre precios",
+        "text": "El mensaje correcto no es 'ilimitado', sino 'incluido en tu suscripción, con un volumen acorde a tu uso'. Esto evita abusos, mejora la claridad comercial y protege la rentabilidad."
+      },
       "never": {
         "title": "Lo que nunca está incluido",
         "items": [
@@ -627,6 +670,14 @@
         [
           "¿La revisión de un experto está incluida?",
           "Está incluida en el plan Premium (1 al mes) y disponible como complemento de pago en los demás planes."
+        ],
+        [
+          "¿Es necesario suscribirse a un segundo plan para acceder a los documentos?",
+          "No. El generador ya está incluido en las suscripciones de JurisWoo. No se requiere una segunda suscripción."
+        ],
+        [
+          "¿Cuándo se pasa a un servicio con presupuesto a medida?",
+          "Cuando se trata de litigios, trámites regulados, representación o una necesidad muy específica que requiere una intervención humana profunda."
         ]
       ]
     },

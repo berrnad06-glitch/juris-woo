@@ -46,14 +46,14 @@ function LanguageSwitcher() {
   );
 }
 
-const LINKS = [
+const LINKS: { key: string; id: string; route?: string }[] = [
   { key: "nav.documents", id: "documents" },
   { key: "nav.why", id: "why" },
   { key: "nav.how", id: "how-it-works" },
   { key: "nav.aiForm", id: "wizard" },
-  { key: "nav.pricing", id: "pricing" },
+  { key: "nav.pricing", id: "pricing", route: "/pricing" },
   { key: "nav.international", id: "international" },
-] as const;
+];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -70,18 +70,27 @@ export function Navbar() {
   const navItems = LINKS.slice(0, 5);
   const lastItem = LINKS[5]!;
 
-  const hashLink = (l: { key: string; id: string }) => (
-    <a
-      key={l.id}
-      href={`/#${l.id}`}
-      onClick={(e) => {
-        e.preventDefault();
-        go(l.id);
-      }}
-    >
-      {t(l.key)}
-    </a>
-  );
+  const hashLink = (l: { key: string; id: string; route?: string }) => {
+    if (l.route) {
+      return (
+        <Link key={l.id} to={l.route}>
+          {t(l.key)}
+        </Link>
+      );
+    }
+    return (
+      <a
+        key={l.id}
+        href={`/#${l.id}`}
+        onClick={(e) => {
+          e.preventDefault();
+          go(l.id);
+        }}
+      >
+        {t(l.key)}
+      </a>
+    );
+  };
 
   return (
     <header className="jw-nav">
@@ -125,11 +134,22 @@ export function Navbar() {
 
       <div className="jw-container">
         <div className={`jw-mobile-menu${open ? " open" : ""}`}>
-          {navItems.map((l) => (
-            <button key={l.id} className="jw-btn jw-btn-outline" onClick={() => go(l.id)}>
-              {t(l.key)}
-            </button>
-          ))}
+          {navItems.map((l) =>
+            l.route ? (
+              <Link
+                key={l.id}
+                className="jw-btn jw-btn-outline"
+                to={l.route}
+                onClick={() => setOpen(false)}
+              >
+                {t(l.key)}
+              </Link>
+            ) : (
+              <button key={l.id} className="jw-btn jw-btn-outline" onClick={() => go(l.id)}>
+                {t(l.key)}
+              </button>
+            ),
+          )}
           <button className="jw-btn jw-btn-outline" onClick={() => go(lastItem.id)}>
             {t(lastItem.key)}
           </button>

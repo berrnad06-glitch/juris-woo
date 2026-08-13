@@ -1,29 +1,42 @@
-# Welcome to your Lovable project
+# JurisWoo
 
-This project was built with [Lovable](https://lovable.dev).
+JurisWoo is a legal-document generation platform for SMEs: an AI-assisted
+drafting wizard, subscription-based document quotas, and a lawyer review
+workflow before anything is delivered to a client.
 
-## Build with Lovable
+## Stack
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- [TanStack Start](https://tanstack.com/start) (React + file-based routing)
+- TypeScript
+- Tailwind CSS
+- react-i18next (FR / EN / ES / AR)
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Portals
+
+The app has three separate front-ends sharing one document store:
+
+- `/` — public marketing site, pricing, and the client signup/wizard flow
+- `/dashboard` — client portal (submit documents, track status, billing)
+- `/lawyer` — lawyer portal (review, edit, approve/reject/escalate assigned documents)
+- `/admin` — admin portal (assign documents to lawyers, manage lawyer accounts, oversight)
+
+Auth in this phase is a frontend-only stub (see `src/shared/context/AuthContext.tsx`)
+— there is no backend yet. Demo credentials are shown on the `/login` page.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and a package manager (npm or bun).
 
 ```sh
 git clone <this-repository-url>
-cd <repository-name>
+cd juriswoo
 npm i
 npm run dev
 ```
 
-## Built with
+## Scripts
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `npm run dev` — start the dev server
+- `npm run build` — production build
+- `npm run lint` — run ESLint
+- `npm run format` — run Prettier

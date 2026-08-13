@@ -297,12 +297,25 @@
   },
   "pricing": {
     "hero": {
-      "eyebrow": "Abonnements avec quotas inclus",
-      "title": "Des abonnements pensés pour les PME qui veulent sécuriser leurs documents juridiques plus vite",
-      "subtitle": "Chaque formule inclut la surveillance juridique, les alertes, les audits et un quota mensuel de génération de documents par IA.",
-      "note": "14 jours d'essai gratuit, sans engagement."
+      "eyebrow": "Un abonnement unique, pas deux",
+      "title": "Chaque formule JurisWoo inclut déjà vos documents IA",
+      "subtitle": "Le client ne souscrit pas à un abonnement principal puis à un second abonnement documents. Il choisit une formule unique, et cette formule inclut déjà un volume mensuel de génération documentaire par IA. Au-delà du quota inclus, des options complémentaires peuvent être activées à la demande.",
+      "note": "14 jours d'essai gratuit, sans engagement.",
+      "clarityLabel": "Formulation recommandée à afficher sur le site",
+      "clarityText": "Les documents générés par IA sont inclus dans chaque abonnement, avec un quota mensuel adapté à la formule choisie. Il n'est pas nécessaire de souscrire à un second abonnement pour accéder au générateur."
     },
     "recommended": "★ RECOMMANDÉ",
+    "viewFullPricing": "Voir la comparaison complète, les options et la FAQ →",
+    "teaser": {
+      "title": "Nos formules"
+    },
+    "subnav": {
+      "label": "Navigation de la page tarifs",
+      "plans": "Offres",
+      "comparison": "Comparatif",
+      "addons": "Options",
+      "faq": "FAQ"
+    },
     "groups": {
       "monitoring": "SURVEILLANCE & CONSEIL",
       "ai": "GÉNÉRATION DOCUMENTS IA"
@@ -323,10 +336,12 @@
           "Pays : France"
         ],
         "g1x": [
-          "Non inclus : procédure, représentation, rédaction complexe, formalités réservées"
+          "Non inclus : procédure, représentation, rédaction complexe, formalités réglementées"
+        ],
+        "g2ai": [
+          "Documents IA : 2 documents standard / mois"
         ],
         "g2": [
-          "2 documents standard / mois",
           "0 document premium",
           "Aperçu, édition et téléchargement"
         ],
@@ -349,9 +364,11 @@
         "g1x": [
           "Non inclus : contentieux, plaidoiries, formalités réservées"
         ],
+        "g2ai": [
+          "Documents IA : 6 documents standard / mois",
+          "Documents IA premium : 2 / mois"
+        ],
         "g2": [
-          "6 documents standard / mois",
-          "2 documents premium / mois",
           "Résumé des risques + historique",
           "Export DOCX et PDF"
         ],
@@ -372,11 +389,13 @@
           "France, Espagne, Algérie, Tunisie, Émirats, UK, USA"
         ],
         "g1x": [
-          "Non inclus : représentation, contentieux, procédures locales sans partenaire agréé"
+          "Non inclus : représentation, contentieux, procédure locale sans partenaire habilité"
+        ],
+        "g2ai": [
+          "Documents IA : 12 documents standard / mois",
+          "Documents IA premium : 6 / mois"
         ],
         "g2": [
-          "12 documents standard / mois",
-          "8 documents premium / mois",
           "Jusqu'à 3 langues + export bilingue",
           "1 relecture expert incluse / mois"
         ],
@@ -397,10 +416,12 @@
           "Périmètre géographique personnalisé"
         ],
         "g1x": [
-          "Non inclus : intervention réglementée sans mandataire"
+          "Non inclus : intervention réglementée sans partenaire mandaté"
+        ],
+        "g2ai": [
+          "Quota documentaire personnalisé"
         ],
         "g2": [
-          "Volume mensuel personnalisé",
           "Utilisateurs multiples",
           "Workflow et validation interne",
           "Reporting + SLA",
@@ -488,7 +509,7 @@
           "values": [
             "0",
             "2",
-            "8",
+            "6",
             "Custom"
           ]
         },
@@ -513,10 +534,10 @@
         {
           "label": "Relecture expert",
           "values": [
-            "En option",
-            "En option",
-            "1/mois incluse",
-            "Packagé"
+            "Non",
+            "Non",
+            "1/mois",
+            "Selon contrat"
           ]
         },
         {
@@ -527,6 +548,24 @@
             "€349",
             "Sur devis"
           ]
+        }
+      ]
+    },
+    "definitions": {
+      "title": "Définitions claires à afficher sous le tableau",
+      "subtitle": "Ces trois blocs aident le client à comprendre la différence entre le périmètre inclus, la complexité et les cas hors champ.",
+      "cards": [
+        {
+          "title": "Documents standard",
+          "text": "Documents simples, fréquents, peu sensibles, destinés aux besoins opérationnels du quotidien : NDA, contrat freelance simple, contrat de prestation simple, document interne ou mise en demeure standard."
+        },
+        {
+          "title": "Documents premium",
+          "text": "Documents plus complexes, plus sensibles, plus longs, ou nécessitant une logique multi-juridictionnelle ou des clauses avancées : partenariat, distribution, vente transfrontalière, CGV plus structurées."
+        },
+        {
+          "title": "Hors périmètre",
+          "text": "Contentieux, représentation, plaidoirie, formalités réglementées, actes réservés localement, ou dossiers nécessitant une validation humaine obligatoire."
         }
       ]
     },
@@ -598,6 +637,10 @@
           ]
         }
       ],
+      "note": {
+        "title": "Note pricing",
+        "text": "Le bon message n'est pas « illimité », mais « inclus dans votre abonnement, avec un volume adapté à votre usage ». Cela évite les abus, améliore la clarté commerciale et protège la rentabilité."
+      },
       "never": {
         "title": "Ce qui n'est jamais inclus",
         "items": [
@@ -627,6 +670,14 @@
         [
           "La relecture par un expert est-elle incluse ?",
           "Elle est incluse dans le forfait Premium (1 par mois) et disponible en option dans les autres formules."
+        ],
+        [
+          "Faut-il souscrire à un deuxième abonnement pour accéder aux documents ?",
+          "Non. Le générateur est déjà inclus dans les abonnements JurisWoo. Aucun second abonnement n'est nécessaire."
+        ],
+        [
+          "Quand passe-t-on à une prestation sur devis ?",
+          "Lorsqu'il s'agit de contentieux, de formalités réglementées, de représentation ou d'un besoin très spécifique nécessitant une intervention humaine approfondie."
         ]
       ]
     },

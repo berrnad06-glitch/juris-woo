@@ -11,13 +11,14 @@ type Plan = {
   desc: string;
   g1: string[];
   g1x: string[];
+  g2ai: string[];
   g2: string[];
   cta: string;
 };
 
-function Feature({ text, no }: { text: string; no?: boolean }) {
+function Feature({ text, no, ai }: { text: string; no?: boolean; ai?: boolean }) {
   return (
-    <li className={no ? "no" : undefined}>
+    <li className={no ? "no" : ai ? "ai" : undefined}>
       <span className="jwp-tick" aria-hidden="true">{no ? "✕" : "✓"}</span>
       <span>{text}</span>
     </li>
@@ -33,7 +34,7 @@ export function PricingSection() {
     <section className="jw-section jwp-plans" id="pricing" style={{ paddingTop: 60, paddingBottom: 60 }}>
       <div className="jw-container">
         <div className="jw-section-head fade-up" style={{ marginBottom: 40 }}>
-          <h2 className="jw-h2">{t("pricing.hero.title")}</h2>
+          <h2 className="jw-h2">{t("pricing.teaser.title")}</h2>
           <p className="jw-h2-sub">{t("pricing.hero.note")}</p>
         </div>
 
@@ -68,6 +69,7 @@ export function PricingSection() {
                 <div className="jwp-sep" />
                 <span className="jwp-glabel">{t("pricing.groups.ai")}</span>
                 <ul className="jwp-flist">
+                  {plan.g2ai.map((f) => <Feature key={f} text={f} ai />)}
                   {plan.g2.map((f) => <Feature key={f} text={f} />)}
                 </ul>
 
@@ -85,6 +87,10 @@ export function PricingSection() {
               </div>
             );
           })}
+        </div>
+
+        <div className="jwp-see-full fade-up">
+          <Link to="/pricing">{t("pricing.viewFullPricing")}</Link>
         </div>
       </div>
     </section>

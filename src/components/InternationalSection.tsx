@@ -5,7 +5,7 @@ export function InternationalSection() {
   const { t } = useTranslation();
 
   return (
-    <section className="jw-section" id="international">
+    <section className="jw-section jw-section-international" id="international">
       <div className="jw-container">
         <div className="jw-gradient-box fade-up">
           <h2 className="jw-h2">{t("home.international.title")}</h2>

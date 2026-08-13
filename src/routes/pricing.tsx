@@ -1,16 +1,14 @@
-import { createFileRoute, redirect, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
 import "../i18n";
 
-// ⚠️ Essential + Premium AI doc quotas are from internal prototype only.
-// Business (6 std + 2 premium) is the only quota confirmed by team.
-// Confirm Essential + Premium with client before launch.
 // ⚠️ All add-on prices from internal prototype.
 // Confirm with client (nadir1306) before enabling any purchase flow.
 // ⚠️ Payment/Stripe NOT wired this phase. All plan CTAs → /signup for now.
+// AI doc quotas confirmed by client (corrected pricing file, Aug 13).
 
 type PlanKey = "essential" | "business" | "premium" | "enterprise";
 const PLAN_KEYS: PlanKey[] = ["essential", "business", "premium", "enterprise"];
@@ -23,22 +21,21 @@ type Plan = {
   desc: string;
   g1: string[];
   g1x: string[];
+  g2ai: string[];
   g2: string[];
   cta: string;
 };
 type Row = { group?: string; label?: string; values?: string[] };
 type AddonCard = { title: string; items: [string, string][] };
+type DefCard = { title: string; text: string };
 
 export const Route = createFileRoute("/pricing")({
-  beforeLoad: () => {
-    throw redirect({ href: "/#pricing" });
-  },
   component: PricingPage,
 });
 
-function Feature({ text, no }: { text: string; no?: boolean }) {
+function Feature({ text, no, ai }: { text: string; no?: boolean; ai?: boolean }) {
   return (
-    <li className={no ? "no" : undefined}>
+    <li className={no ? "no" : ai ? "ai" : undefined}>
       <span className="jwp-tick" aria-hidden="true">
         {no ? "✕" : "✓"}
       </span>
@@ -63,10 +60,19 @@ function PricingPage() {
   const addons = t("pricing.addons.cards", opts) as unknown as AddonCard[];
   const neverItems = t("pricing.addons.never.items", opts) as unknown as string[];
   const faqs = t("pricing.faq.items", opts) as unknown as [string, string][];
+  const defCards = t("pricing.definitions.cards", opts) as unknown as DefCard[];
 
   return (
     <div className="jw">
       <Navbar />
+      <nav className="jwp-subnav" aria-label={t("pricing.subnav.label")}>
+        <div className="jw-container jwp-subnav-inner">
+          <a href="#plans">{t("pricing.subnav.plans")}</a>
+          <a href="#comparison">{t("pricing.subnav.comparison")}</a>
+          <a href="#addons">{t("pricing.subnav.addons")}</a>
+          <a href="#faq">{t("pricing.subnav.faq")}</a>
+        </div>
+      </nav>
       <main>
         {/* HERO */}
         <section className="jwp-hero">
@@ -77,6 +83,10 @@ function PricingPage() {
               <h1 className="jwp-h1">{t("pricing.hero.title")}</h1>
               <p className="jwp-sub">{t("pricing.hero.subtitle")}</p>
               <p className="jwp-note">{t("pricing.hero.note")}</p>
+              <div className="jwp-clarity">
+                <span className="jwp-clarity-label">{t("pricing.hero.clarityLabel")}</span>
+                <p>{t("pricing.hero.clarityText")}</p>
+              </div>
             </div>
           </div>
         </section>
@@ -119,6 +129,9 @@ function PricingPage() {
                     <div className="jwp-sep" />
                     <span className="jwp-glabel">{t("pricing.groups.ai")}</span>
                     <ul className="jwp-flist">
+                      {plan.g2ai.map((f) => (
+                        <Feature key={f} text={f} ai />
+                      ))}
                       {plan.g2.map((f) => (
                         <Feature key={f} text={f} />
                       ))}
@@ -189,6 +202,28 @@ function PricingPage() {
           </div>
         </section>
 
+        {/* DEFINITIONS */}
+        <section className="jwp-section" id="definitions">
+          <div className="jw-container">
+            <div className="jw-section-head fade-up">
+              <h2 className="jw-h2">{t("pricing.definitions.title")}</h2>
+              <p className="jw-h2-sub">{t("pricing.definitions.subtitle")}</p>
+            </div>
+            <div className="jwp-defs-grid">
+              {defCards.map((card, i) => (
+                <div
+                  key={card.title}
+                  className="jwp-def-card fade-up"
+                  style={{ transitionDelay: `${i * 80}ms` }}
+                >
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ADD-ONS */}
         <section className="jwp-section" id="addons">
           <div className="jw-container">
@@ -212,7 +247,11 @@ function PricingPage() {
                   ))}
                 </div>
               ))}
-              <div className="jwp-addon never fade-up" style={{ transitionDelay: "240ms" }}>
+              <div className="jwp-addon note fade-up" style={{ transitionDelay: "240ms" }}>
+                <h3>{t("pricing.addons.note.title")}</h3>
+                <p>{t("pricing.addons.note.text")}</p>
+              </div>
+              <div className="jwp-addon never fade-up" style={{ transitionDelay: "320ms" }}>
                 <h3>{t("pricing.addons.never.title")}</h3>
                 {neverItems.map((item) => (
                   <div className="jwp-addon-row" key={item}>

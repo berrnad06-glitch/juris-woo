@@ -297,12 +297,25 @@
   },
   "pricing": {
     "hero": {
-      "eyebrow": "Subscriptions with included quotas",
-      "title": "Plans designed for SMEs that want to secure their legal documents faster",
-      "subtitle": "Each plan includes legal monitoring, alerts, audits, and a monthly AI document generation quota.",
-      "note": "14-day free trial, no commitment required."
+      "eyebrow": "One subscription, not two",
+      "title": "Every JurisWoo plan already includes your AI documents",
+      "subtitle": "The client doesn't subscribe to a main plan and then a second document subscription. They choose a single plan, which already includes a monthly AI document generation volume. Beyond the included quota, add-ons can be activated on demand.",
+      "note": "14-day free trial, no commitment required.",
+      "clarityLabel": "Recommended wording to display on the site",
+      "clarityText": "AI-generated documents are included in every subscription, with a monthly quota matched to the chosen plan. There is no need to subscribe to a second plan to access the generator."
     },
     "recommended": "★ RECOMMENDED",
+    "viewFullPricing": "See the full comparison, add-ons and FAQ →",
+    "teaser": {
+      "title": "Our plans"
+    },
+    "subnav": {
+      "label": "Pricing page navigation",
+      "plans": "Plans",
+      "comparison": "Comparison",
+      "addons": "Add-ons",
+      "faq": "FAQ"
+    },
     "groups": {
       "monitoring": "MONITORING & ADVISORY",
       "ai": "AI DOCUMENT GENERATION"
@@ -325,8 +338,10 @@
         "g1x": [
           "Not included: procedure, representation, complex drafting, regulated formalities"
         ],
+        "g2ai": [
+          "AI Documents: 2 standard documents / month"
+        ],
         "g2": [
-          "2 standard documents / month",
           "0 premium documents",
           "Preview, edit and download"
         ],
@@ -349,9 +364,11 @@
         "g1x": [
           "Not included: litigation, pleadings, reserved formalities"
         ],
+        "g2ai": [
+          "AI Documents: 6 standard documents / month",
+          "Premium AI Documents: 2 / month"
+        ],
         "g2": [
-          "6 standard documents / month",
-          "2 premium documents / month",
           "Risk summary + version history",
           "DOCX and PDF export"
         ],
@@ -372,11 +389,13 @@
           "France, Spain, Algeria, Tunisia, UAE, UK, USA"
         ],
         "g1x": [
-          "Not included: representation, litigation, local proceedings without authorized partner"
+          "Not included: representation, litigation, local proceedings without an authorized partner"
+        ],
+        "g2ai": [
+          "AI Documents: 12 standard documents / month",
+          "Premium AI Documents: 6 / month"
         ],
         "g2": [
-          "12 standard documents / month",
-          "8 premium documents / month",
           "Up to 3 languages + bilingual export",
           "1 expert review included / month"
         ],
@@ -399,8 +418,10 @@
         "g1x": [
           "Not included: regulated intervention without a mandated partner"
         ],
+        "g2ai": [
+          "Custom document quota"
+        ],
         "g2": [
-          "Custom monthly volume",
           "Multiple users",
           "Internal workflow and approval",
           "Reporting + SLA",
@@ -488,7 +509,7 @@
           "values": [
             "0",
             "2",
-            "8",
+            "6",
             "Custom"
           ]
         },
@@ -513,10 +534,10 @@
         {
           "label": "Expert review",
           "values": [
-            "Add-on",
-            "Add-on",
-            "1/month included",
-            "Packaged"
+            "No",
+            "No",
+            "1/month",
+            "Per contract"
           ]
         },
         {
@@ -527,6 +548,24 @@
             "€349",
             "Custom"
           ]
+        }
+      ]
+    },
+    "definitions": {
+      "title": "Clear definitions to display under the table",
+      "subtitle": "These three blocks help the client understand the difference between included scope, complexity, and out-of-scope cases.",
+      "cards": [
+        {
+          "title": "Standard documents",
+          "text": "Simple, frequent, low-sensitivity documents for everyday operational needs: NDA, simple freelance agreement, simple service agreement, internal document, or standard formal notice."
+        },
+        {
+          "title": "Premium documents",
+          "text": "More complex, more sensitive, longer documents, or those requiring multi-jurisdiction logic or advanced clauses: partnership, distribution, cross-border sale, more structured Terms & Conditions."
+        },
+        {
+          "title": "Out of scope",
+          "text": "Litigation, representation, pleadings, regulated filings, locally-reserved acts, or cases requiring mandatory human validation."
         }
       ]
     },
@@ -598,6 +637,10 @@
           ]
         }
       ],
+      "note": {
+        "title": "Pricing note",
+        "text": "The right message isn't 'unlimited,' but 'included in your subscription, with a volume matched to your usage.' This prevents abuse, improves commercial clarity, and protects profitability."
+      },
       "never": {
         "title": "What is never included",
         "items": [
@@ -627,6 +670,14 @@
         [
           "Is expert review included?",
           "It is included in the Premium plan (1 per month) and available as a paid add-on in other plans."
+        ],
+        [
+          "Do I need to subscribe to a second plan to access documents?",
+          "No. The generator is already included in JurisWoo subscriptions. No second subscription is required."
+        ],
+        [
+          "When does something move to custom quoted pricing?",
+          "When it involves litigation, regulated filings, representation, or a very specific need requiring in-depth human intervention."
         ]
       ]
     },

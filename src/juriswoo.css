@@ -1,4 +1,7 @@
 ﻿/* JurisWoo design system â€” exact tokens, hand-written CSS (not Tailwind defaults) */
+html {
+  scroll-behavior: smooth;
+}
 :root {
   --jw-bg: #f5fbf9;
   --jw-bg-soft: #eef7f4;
@@ -116,6 +119,53 @@
 }
 .jw-nav .jw-container {
   max-width: 1340px;
+}
+
+/* scroll offset so sticky nav(s) don't cover the top of the target section */
+#documents,
+#why,
+#how-it-works,
+#wizard,
+#pricing,
+#international {
+  scroll-margin-top: 96px;
+}
+#plans,
+#comparison,
+#addons,
+#faq {
+  scroll-margin-top: 148px;
+}
+
+/* pricing sub-nav */
+.jwp-subnav {
+  position: sticky;
+  top: 76px;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(217, 229, 225, 0.85);
+}
+.jwp-subnav .jw-container {
+  max-width: 1340px;
+}
+.jwp-subnav-inner {
+  display: flex;
+  gap: 26px;
+  min-height: 50px;
+  align-items: center;
+  overflow-x: auto;
+}
+.jwp-subnav-inner a {
+  color: var(--jw-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.jwp-subnav-inner a:hover {
+  color: var(--jw-primary);
 }
 .jw-nav-inner {
   min-height: 76px;
@@ -503,6 +553,9 @@ p.jw-sub {
 /* sections */
 .jw-section {
   padding: 40px 0;
+}
+.jw-section-international {
+  padding: 120px 0;
 }
 .jw-section-head {
   margin-bottom: 20px;
@@ -980,6 +1033,9 @@ p.jw-sub {
   .jw-footer-inner {
     align-items: flex-start;
   }
+  .jw-section-international {
+    padding: 60px 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1272,6 +1328,27 @@ p.jw-sub {
   font-size: 14px;
   color: var(--jw-muted);
 }
+.jwp-clarity {
+  background: linear-gradient(135deg, rgba(13, 59, 90, 0.05), rgba(34, 179, 136, 0.08));
+  border: 1px solid var(--jw-border);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--jw-shadow-sm);
+  margin-top: 20px;
+  max-width: 820px;
+}
+.jwp-clarity-label {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--jw-primary);
+  margin-bottom: 8px;
+  display: block;
+}
+.jwp-clarity p {
+  font-size: 14.5px;
+  color: var(--jw-muted);
+  line-height: 1.5;
+}
 
 /* plans */
 .jwp-plans {
@@ -1408,6 +1485,10 @@ p.jw-sub {
   color: #94a3b8;
   font-style: italic;
 }
+.jwp-flist li.ai {
+  font-weight: 800;
+  color: var(--jw-primary);
+}
 .jwp-cta-wrap {
   margin-top: auto;
   padding-top: 26px;
@@ -1444,6 +1525,18 @@ p.jw-sub {
   border-color: rgba(13, 59, 90, 0.35);
   background: rgba(13, 59, 90, 0.025);
   box-shadow: 0 4px 16px rgba(13, 59, 90, 0.08);
+}
+
+.jwp-see-full {
+  text-align: center;
+  margin-top: 32px;
+}
+.jwp-see-full a {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--jw-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* comparison */
@@ -1502,6 +1595,32 @@ p.jw-sub {
   color: #94a3b8;
 }
 
+/* definitions */
+.jwp-defs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+}
+.jwp-def-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--jw-border);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--jw-shadow-sm);
+}
+.jwp-def-card h3 {
+  font-size: 18px;
+  color: var(--jw-primary);
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+.jwp-def-card p {
+  font-size: 13.5px;
+  color: var(--jw-muted);
+  line-height: 1.5;
+}
+
 /* add-ons */
 .jwp-grid-2 {
   display: grid;
@@ -1554,6 +1673,15 @@ p.jw-sub {
   color: var(--jw-muted);
   font-style: italic;
   margin-top: 12px;
+}
+.jwp-addon.note {
+  background: linear-gradient(135deg, rgba(13, 59, 90, 0.05), rgba(34, 179, 136, 0.07));
+  border-color: rgba(13, 59, 90, 0.15);
+}
+.jwp-addon.note p {
+  font-size: 13.5px;
+  color: var(--jw-muted);
+  line-height: 1.5;
 }
 
 /* faq */
@@ -1652,10 +1780,14 @@ p.jw-sub {
   .jwp-plans-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .jwp-defs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 @media (max-width: 820px) {
   .jwp-plans-grid,
   .jwp-grid-2,
+  .jwp-defs-grid,
   .jwp-faq-grid {
     grid-template-columns: 1fr;
   }
