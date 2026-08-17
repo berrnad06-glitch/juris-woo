@@ -858,6 +858,21 @@
       "addons": "Add-ons",
       "invoices": "Invoice history"
     },
+    "account": {
+      "title": "Profile & Password",
+      "profileTitle": "Profile",
+      "passwordTitle": "Password",
+      "passwordSub": "Choose a strong password you don't use anywhere else.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "updateButton": "Update password",
+      "successMessage": "Your password has been updated.",
+      "errorRequired": "Enter your current password.",
+      "errorWeak": "Choose a stronger new password.",
+      "errorMismatch": "New passwords do not match.",
+      "errorWrongCurrent": "Current password is incorrect."
+    },
     "new": {
       "title": "New document"
     }

@@ -8,6 +8,7 @@ const navItems = [
   { to: '/admin/clients', label: 'Clients', icon: '👥', exact: false },
   { to: '/admin/lawyers', label: 'Lawyers', icon: '⚖', exact: false },
   { to: '/admin/escalations', label: 'Escalations', icon: '⚠', exact: false },
+  { to: '/admin/settings', label: 'Settings', icon: '⚙', exact: false },
 ];
 
 interface SidebarProps {

@@ -13,6 +13,10 @@ import type { Role } from '../types/auth';
 // demo password — a single entry point instead of three parallel login pages.
 const REVIEWER_PASSWORD = 'Reviewer@123';
 const SESSION_KEY = 'jw_auth_session';
+// Per-account password overrides, keyed by lowercased email. Lets each demo
+// account diverge from its shared role password once the holder changes it,
+// without needing a real identity provider yet.
+const PASSWORD_OVERRIDES_KEY = 'jw_password_overrides';
 
 interface Session {
   role: Role;
@@ -23,6 +27,10 @@ export type LoginResult =
   | { ok: true; role: Role }
   | { ok: false; reason: 'not_found' | 'bad_password' };
 
+export type ChangePasswordResult =
+  | { ok: true }
+  | { ok: false; reason: 'not_authenticated' | 'bad_current_password' };
+
 interface AuthContextValue {
   role: Role | null;
   isAuthed: boolean;
@@ -32,6 +40,28 @@ interface AuthContextValue {
   admin: AdminUser | null;
   login: (email: string, password: string) => LoginResult;
   logout: () => void;
+  changePassword: (currentPassword: string, newPassword: string) => ChangePasswordResult;
+}
+
+function defaultPasswordFor(role: Role): string {
+  switch (role) {
+    case 'client': return CLIENT_PASSWORD;
+    case 'lawyer': return REVIEWER_PASSWORD;
+    case 'admin': return ADMIN_PASSWORD;
+  }
+}
+
+function readPasswordOverrides(): Record<string, string> {
+  try {
+    return JSON.parse(window.localStorage.getItem(PASSWORD_OVERRIDES_KEY) ?? '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function expectedPasswordFor(role: Role, email: string): string {
+  const overrides = readPasswordOverrides();
+  return overrides[email.toLowerCase()] ?? defaultPasswordFor(role);
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -85,7 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // downstream, which portal the route guards send the user to.
     const clientMatch = mockClientUsers.find(u => u.email.toLowerCase() === normalized);
     if (clientMatch && clientMatch.role === 'client') {
-      if (password !== CLIENT_PASSWORD) return { ok: false, reason: 'bad_password' };
+      if (password !== expectedPasswordFor(clientMatch.role, clientMatch.email)) return { ok: false, reason: 'bad_password' };
       persist({ role: clientMatch.role, email: clientMatch.email });
       return { ok: true, role: clientMatch.role };
     }
@@ -94,14 +124,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       l => l.email.toLowerCase() === normalized && l.status === 'active',
     );
     if (lawyerMatch && lawyerMatch.role === 'lawyer') {
-      if (password !== REVIEWER_PASSWORD) return { ok: false, reason: 'bad_password' };
+      if (password !== expectedPasswordFor(lawyerMatch.role, lawyerMatch.email)) return { ok: false, reason: 'bad_password' };
       persist({ role: lawyerMatch.role, email: lawyerMatch.email });
       return { ok: true, role: lawyerMatch.role };
     }
 
     const adminMatch = mockAdminUsers.find(a => a.email.toLowerCase() === normalized);
     if (adminMatch && adminMatch.role === 'admin') {
-      if (password !== ADMIN_PASSWORD) return { ok: false, reason: 'bad_password' };
+      if (password !== expectedPasswordFor(adminMatch.role, adminMatch.email)) return { ok: false, reason: 'bad_password' };
       persist({ role: adminMatch.role, email: adminMatch.email });
       return { ok: true, role: adminMatch.role };
     }
@@ -114,9 +144,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     window.localStorage.removeItem(SESSION_KEY);
   }
 
+  function changePassword(currentPassword: string, newPassword: string): ChangePasswordResult {
+    if (!session) return { ok: false, reason: 'not_authenticated' };
+    if (currentPassword !== expectedPasswordFor(session.role, session.email)) {
+      return { ok: false, reason: 'bad_current_password' };
+    }
+    const overrides = readPasswordOverrides();
+    overrides[session.email.toLowerCase()] = newPassword;
+    window.localStorage.setItem(PASSWORD_OVERRIDES_KEY, JSON.stringify(overrides));
+    return { ok: true };
+  }
+
   return (
     <AuthContext.Provider
-      value={{ role: session?.role ?? null, isAuthed, isLoading, client, lawyer, admin, login, logout }}
+      value={{ role: session?.role ?? null, isAuthed, isLoading, client, lawyer, admin, login, logout, changePassword }}
     >
       {children}
     </AuthContext.Provider>
@@ -133,19 +174,19 @@ export function useAuth() {
 // keep reading { user | lawyer, isAuthed, logout } without knowing about
 // the other two portals' shapes.
 export function useClientAuth() {
-  const { role, isLoading, client, logout } = useAuth();
+  const { role, isLoading, client, logout, changePassword } = useAuth();
   const isAuthed = role === 'client' && client !== null;
-  return { isAuthed, isLoading, user: isAuthed ? client : null, logout };
+  return { isAuthed, isLoading, user: isAuthed ? client : null, logout, changePassword };
 }
 
 export function useLawyerAuth() {
-  const { role, isLoading, lawyer, logout } = useAuth();
+  const { role, isLoading, lawyer, logout, changePassword } = useAuth();
   const isAuthed = role === 'lawyer' && lawyer !== null;
-  return { isAuthed, isLoading, lawyer: isAuthed ? lawyer : null, logout };
+  return { isAuthed, isLoading, lawyer: isAuthed ? lawyer : null, logout, changePassword };
 }
 
 export function useAdminAuth() {
-  const { role, isLoading, admin, logout } = useAuth();
+  const { role, isLoading, admin, logout, changePassword } = useAuth();
   const isAuthed = role === 'admin' && admin !== null;
-  return { isAuthed, isLoading, admin: isAuthed ? admin : null, logout };
+  return { isAuthed, isLoading, admin: isAuthed ? admin : null, logout, changePassword };
 }

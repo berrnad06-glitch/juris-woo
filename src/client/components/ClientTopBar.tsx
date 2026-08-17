@@ -6,6 +6,7 @@ const pageTitles: Record<string, string> = {
   '/dashboard':          'dashboard.documents.title',
   '/dashboard/billing':  'dashboard.billing.title',
   '/dashboard/new':      'dashboard.new.title',
+  '/dashboard/account':  'dashboard.account.title',
 };
 
 interface ClientTopBarProps {

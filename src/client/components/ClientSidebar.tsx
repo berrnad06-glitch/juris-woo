@@ -6,10 +6,7 @@ const navItems = [
   { to: '/dashboard',          label: 'dashboard.sidebar.myDocuments', icon: '📄', exact: true  },
   { to: '/dashboard/new',      label: 'dashboard.sidebar.newDocument', icon: '✦',  exact: false },
   { to: '/dashboard/billing',  label: 'dashboard.sidebar.billing',     icon: '💳', exact: false },
-];
-
-const disabledItems = [
-  { label: 'dashboard.sidebar.account', icon: '⚙' },
+  { to: '/dashboard/account',  label: 'dashboard.sidebar.account',     icon: '⚙',  exact: false },
 ];
 
 interface ClientSidebarProps {
@@ -59,16 +56,6 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
               <span className="clt-sidebar__link-icon">{item.icon}</span>
               <span>{t(item.label)}</span>
             </Link>
-          ))}
-
-          <div className="clt-sidebar__divider" />
-
-          {disabledItems.map(item => (
-            <span key={item.label} className="clt-sidebar__link clt-sidebar__link--disabled">
-              <span className="clt-sidebar__link-icon">{item.icon}</span>
-              <span>{t(item.label)}</span>
-              <span className="clt-sidebar__soon">Soon</span>
-            </span>
           ))}
         </nav>
 

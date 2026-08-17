@@ -850,6 +850,21 @@
       "rejected": "مرفوض",
       "delivered": "تم التسليم"
     },
+    "account": {
+      "title": "الملف الشخصي وكلمة المرور",
+      "profileTitle": "الملف الشخصي",
+      "passwordTitle": "كلمة المرور",
+      "passwordSub": "اختر كلمة مرور قوية لا تستخدمها في أي مكان آخر.",
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة",
+      "updateButton": "تحديث كلمة المرور",
+      "successMessage": "تم تحديث كلمة المرور الخاصة بك.",
+      "errorRequired": "أدخل كلمة المرور الحالية.",
+      "errorWeak": "اختر كلمة مرور أقوى.",
+      "errorMismatch": "كلمتا المرور الجديدتان غير متطابقتين.",
+      "errorWrongCurrent": "كلمة المرور الحالية غير صحيحة."
+    },
     "billing": {
       "title": "الفوترة والاشتراك",
       "currentPlan": "الخطة الحالية",

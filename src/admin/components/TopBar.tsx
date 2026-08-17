@@ -5,6 +5,7 @@ const pageTitles: Record<string, string> = {
   '/admin/queue': 'Review Queue',
   '/admin/clients': 'Clients',
   '/admin/escalations': 'Escalations',
+  '/admin/settings': 'Settings',
 };
 
 interface TopBarProps {

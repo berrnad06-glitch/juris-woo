@@ -850,6 +850,21 @@
       "rejected": "Rechazado",
       "delivered": "Entregado"
     },
+    "account": {
+      "title": "Perfil y contraseña",
+      "profileTitle": "Perfil",
+      "passwordTitle": "Contraseña",
+      "passwordSub": "Elige una contraseña segura que no uses en otro lugar.",
+      "currentPassword": "Contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar nueva contraseña",
+      "updateButton": "Actualizar contraseña",
+      "successMessage": "Tu contraseña se ha actualizado.",
+      "errorRequired": "Introduce tu contraseña actual.",
+      "errorWeak": "Elige una contraseña más segura.",
+      "errorMismatch": "Las contraseñas nuevas no coinciden.",
+      "errorWrongCurrent": "La contraseña actual es incorrecta."
+    },
     "billing": {
       "title": "Facturación y Suscripción",
       "currentPlan": "Plan actual",

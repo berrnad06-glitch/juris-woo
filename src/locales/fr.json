@@ -850,6 +850,21 @@
       "rejected": "Rejeté",
       "delivered": "Livré"
     },
+    "account": {
+      "title": "Profil et mot de passe",
+      "profileTitle": "Profil",
+      "passwordTitle": "Mot de passe",
+      "passwordSub": "Choisissez un mot de passe fort que vous n'utilisez nulle part ailleurs.",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "updateButton": "Mettre à jour le mot de passe",
+      "successMessage": "Votre mot de passe a été mis à jour.",
+      "errorRequired": "Saisissez votre mot de passe actuel.",
+      "errorWeak": "Choisissez un mot de passe plus fort.",
+      "errorMismatch": "Les nouveaux mots de passe ne correspondent pas.",
+      "errorWrongCurrent": "Le mot de passe actuel est incorrect."
+    },
     "billing": {
       "title": "Facturation & Abonnement",
       "currentPlan": "Abonnement actuel",

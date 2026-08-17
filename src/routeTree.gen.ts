@@ -20,7 +20,9 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminClientsRouteImport } from './routes/admin/clients'
 import { Route as AdminEscalationsRouteImport } from './routes/admin/escalations'
 import { Route as AdminLawyersRouteImport } from './routes/admin/lawyers'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardAccountRouteImport } from './routes/dashboard/account'
 import { Route as DashboardBillingRouteImport } from './routes/dashboard/billing'
 import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
 import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
@@ -85,9 +87,19 @@ const AdminLawyersRoute = AdminLawyersRouteImport.update({
   path: '/lawyers',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAccountRoute = DashboardAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardBillingRoute = DashboardBillingRouteImport.update({
@@ -142,6 +154,8 @@ export interface FileRoutesByFullPath {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
@@ -161,6 +175,8 @@ export interface FileRoutesByTo {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
@@ -184,6 +200,8 @@ export interface FileRoutesById {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
@@ -208,6 +226,8 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/settings'
+    | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/new'
     | '/lawyer/completed'
@@ -227,6 +247,8 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/settings'
+    | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/new'
     | '/lawyer/completed'
@@ -249,6 +271,8 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/settings'
+    | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/new'
     | '/lawyer/completed'
@@ -350,11 +374,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLawyersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/dashboard/': {
       id: '/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/account': {
+      id: '/dashboard/account'
+      path: '/account'
+      fullPath: '/dashboard/account'
+      preLoaderRoute: typeof DashboardAccountRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/billing': {
@@ -420,6 +458,7 @@ interface AdminRouteChildren {
   AdminClientsRoute: typeof AdminClientsRoute
   AdminEscalationsRoute: typeof AdminEscalationsRoute
   AdminLawyersRoute: typeof AdminLawyersRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminQueueIdRoute: typeof AdminQueueIdRoute
   AdminQueueIndexRoute: typeof AdminQueueIndexRoute
@@ -429,6 +468,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminClientsRoute: AdminClientsRoute,
   AdminEscalationsRoute: AdminEscalationsRoute,
   AdminLawyersRoute: AdminLawyersRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminQueueIdRoute: AdminQueueIdRoute,
   AdminQueueIndexRoute: AdminQueueIndexRoute,
@@ -437,12 +477,14 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface DashboardRouteChildren {
+  DashboardAccountRoute: typeof DashboardAccountRoute
   DashboardBillingRoute: typeof DashboardBillingRoute
   DashboardNewRoute: typeof DashboardNewRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAccountRoute: DashboardAccountRoute,
   DashboardBillingRoute: DashboardBillingRoute,
   DashboardNewRoute: DashboardNewRoute,
   DashboardIndexRoute: DashboardIndexRoute,
