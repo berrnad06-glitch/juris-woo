@@ -473,10 +473,15 @@ p.jw-sub {
   font-weight: 800;
   color: var(--jw-primary);
 }
+.jw-hero-card-body .jw-card-title {
+  margin-bottom: 8px;
+}
 .jw-card-subtitle {
   font-size: 14px;
   color: var(--jw-muted);
-  margin-bottom: 14px;
+}
+.jw-hero-card-body .jw-card-subtitle {
+  margin-bottom: 20px;
 }
 .jw-form-grid {
   display: grid;
