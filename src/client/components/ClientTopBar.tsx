@@ -20,6 +20,12 @@ export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
 
   const firstName = user?.name.split(' ')[0] ?? '';
   const titleKey = pageTitles[pathname] ?? 'dashboard.documents.title';
+  const initials = user?.name
+    .split(' ')
+    .map(n => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase() ?? 'U';
 
   return (
     <header className="clt-topbar">
@@ -37,6 +43,7 @@ export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
         <span className="clt-topbar__greeting">
           {t('dashboard.topbar.greeting')}, {firstName}
         </span>
+        <span className="clt-topbar__avatar">{initials}</span>
       </div>
     </header>
   );

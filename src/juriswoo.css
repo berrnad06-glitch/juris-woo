@@ -3560,9 +3560,28 @@ p.jw-sub {
   color: var(--jw-primary);
 }
 
+.clt-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .clt-topbar__greeting {
   font-size: 13.5px;
   color: var(--jw-muted);
+}
+
+.clt-topbar__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--jw-gradient);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 /* Dashboard main content */
