@@ -666,6 +666,7 @@ p.jw-sub {
 }
 .jw-step-card h3 {
   font-size: 19px;
+  font-weight: 800;
   color: var(--jw-primary);
   margin-bottom: 8px;
 }
