@@ -6,7 +6,6 @@ import { WhySection } from "../components/WhySection";
 import { HowItWorksSection } from "../components/HowItWorksSection";
 import { WizardSection } from "../components/WizardSection";
 import { InternationalSection } from "../components/InternationalSection";
-import { PricingSection } from "../components/PricingSection";
 import { CTASection } from "../components/CTASection";
 import { Footer } from "../components/Footer";
 import { useFadeUp } from "../hooks/useFadeUp";
@@ -43,7 +42,6 @@ function Index() {
         <HowItWorksSection />
         <WizardSection />
         <InternationalSection />
-        <PricingSection />
         <CTASection />
       </main>
       <Footer />
