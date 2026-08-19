@@ -38,9 +38,9 @@ interface DocumentStoreValue {
   lawyers: Lawyer[];
   addDocument: (input: AddDocumentInput) => string;
   assignDoc: (docId: string, lawyerId: string, actor: string) => void;
-  approveDoc: (docId: string, actor: string) => void;
-  rejectDoc: (docId: string, reason: string, actor: string) => void;
-  escalateDoc: (docId: string, note: string, actor: string) => void;
+  approveDoc: (docId: string, actor: string, role?: ActorRole) => void;
+  rejectDoc: (docId: string, reason: string, actor: string, role?: ActorRole) => void;
+  escalateDoc: (docId: string, note: string, actor: string, role?: ActorRole) => void;
   deliverDoc: (docId: string, actor: string) => void;
   updateDraft: (docId: string, draft: string) => void;
   updateReviewNotes: (docId: string, notes: string) => void;
@@ -48,6 +48,8 @@ interface DocumentStoreValue {
   updateLawyer: (id: string, patch: Partial<Lawyer>) => void;
   setLawyerStatus: (id: string, status: Lawyer['status']) => void;
 }
+
+type ActorRole = 'admin' | 'lawyer';
 
 const DocumentStoreContext = createContext<DocumentStoreValue | null>(null);
 
@@ -136,22 +138,22 @@ export function DocumentStoreProvider({ children }: { children: React.ReactNode 
     );
   }
 
-  function approveDoc(docId: string, actor: string) {
+  function approveDoc(docId: string, actor: string, role: ActorRole = 'lawyer') {
     const at = new Date().toISOString();
     patchDoc(docId, { status: 'approved', reviewed_at: at });
-    appendHistory(docId, { status: 'approved', by: actor, by_role: 'lawyer', at });
+    appendHistory(docId, { status: 'approved', by: actor, by_role: role, at });
   }
 
-  function rejectDoc(docId: string, reason: string, actor: string) {
+  function rejectDoc(docId: string, reason: string, actor: string, role: ActorRole = 'lawyer') {
     const at = new Date().toISOString();
     patchDoc(docId, { status: 'rejected', review_notes: reason, reviewed_at: at });
-    appendHistory(docId, { status: 'rejected', by: actor, by_role: 'lawyer', at, note: reason });
+    appendHistory(docId, { status: 'rejected', by: actor, by_role: role, at, note: reason });
   }
 
-  function escalateDoc(docId: string, note: string, actor: string) {
+  function escalateDoc(docId: string, note: string, actor: string, role: ActorRole = 'lawyer') {
     const at = new Date().toISOString();
     patchDoc(docId, { status: 'escalated', review_notes: note });
-    appendHistory(docId, { status: 'escalated', by: actor, by_role: 'lawyer', at, note });
+    appendHistory(docId, { status: 'escalated', by: actor, by_role: role, at, note });
   }
 
   function deliverDoc(docId: string, actor: string) {

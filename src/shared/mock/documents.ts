@@ -5,6 +5,69 @@
 
 import type { JurisDocument } from '../types/document';
 
+// Dates below are computed relative to "now" (not hardcoded absolute dates)
+// so demo/analytics widgets that look at recency (e.g. "finished this week"
+// on the lawyer dashboard) stay meaningful no matter when this is run,
+// instead of drifting stale as real time passes.
+function daysAgo(days: number, hour = 10, minute = 0): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() - days);
+  d.setUTCHours(hour, minute, 0, 0);
+  return d.toISOString();
+}
+
+const MONTHS_FR = [
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
+const MONTHS_EN = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+function frDateLong(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MONTHS_FR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+function enDateLong(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+// req_001
+const req001CreatedAt = daysAgo(6, 14, 32);
+const req001InReviewAt = daysAgo(6, 16, 0);
+const req001ApprovedAt = daysAgo(5, 14, 0);
+// req_002
+const req002CreatedAt = daysAgo(4, 10, 15);
+const req002InReviewAt = daysAgo(4, 11, 0);
+// req_003
+const req003CreatedAt = daysAgo(9, 9, 0);
+const req003InReviewAt = daysAgo(9, 10, 0);
+const req003ApprovedAt = daysAgo(9, 16, 30);
+const req003DeliveredAt = daysAgo(9, 16, 35);
+// req_004
+const req004CreatedAt = daysAgo(10, 11, 20);
+const req004RejectedAt = daysAgo(10, 14, 0);
+// req_005
+const req005CreatedAt = daysAgo(7, 8, 45);
+const req005InReviewAt = daysAgo(7, 9, 30);
+const req005EscalatedAt = daysAgo(7, 15, 0);
+// req_006
+const req006CreatedAt = daysAgo(2, 8, 10);
+// req_007
+const req007CreatedAt = daysAgo(11, 10, 0);
+const req007InReviewAt = daysAgo(11, 12, 0);
+const req007EscalatedAt = daysAgo(11, 17, 0);
+// req_008
+const req008CreatedAt = daysAgo(5, 9, 0);
+const req008InReviewAt = daysAgo(5, 11, 0);
+const req008ApprovedAt = daysAgo(4, 10, 0);
+// req_009
+const req009CreatedAt = daysAgo(15, 11, 0);
+const req009RejectedAt = daysAgo(15, 15, 0);
+
 export const mockDocuments: JurisDocument[] = [
   {
     id: 'req_001',
@@ -12,7 +75,7 @@ export const mockDocuments: JurisDocument[] = [
     document_type: 'Partnership agreement',
     language: 'French',
     jurisdiction: 'France',
-    created_at: '2026-08-07T14:32:00Z',
+    created_at: req001CreatedAt,
     client: {
       id: 'usr_101',
       name: 'Sophie Martin',
@@ -116,15 +179,15 @@ Représentant autorisé                          Représentant autorisé
 Date : ___________________                     Date : ___________________
 
 Document examiné et approuvé par JurisWoo Legal Services.
-Révisé par : Mehdi Ouahbi, LLM — 8 août 2026`,
+Révisé par : Mehdi Ouahbi, LLM — ${frDateLong(req001ApprovedAt)}`,
     assigned_to: 'law_002',
     review_notes: 'Approuvé. Clause GDPR adaptée pour le transfert franco-marocain conformément à la loi 09-08.',
-    reviewed_at: '2026-08-08T14:00:00Z',
+    reviewed_at: req001ApprovedAt,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: '2026-08-07T14:32:00Z', note: 'Submitted via wizard' },
-      { status: 'in_review', by: 'Admin', by_role: 'admin', at: '2026-08-07T16:00:00Z', note: 'Assigned to Mehdi Ouahbi' },
-      { status: 'approved', by: 'Mehdi Ouahbi', by_role: 'lawyer', at: '2026-08-08T14:00:00Z', note: 'Approuvé. Clause GDPR adaptée pour le transfert franco-marocain.' },
+      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: req001CreatedAt, note: 'Submitted via wizard' },
+      { status: 'in_review', by: 'Admin', by_role: 'admin', at: req001InReviewAt, note: 'Assigned to Mehdi Ouahbi' },
+      { status: 'approved', by: 'Mehdi Ouahbi', by_role: 'lawyer', at: req001ApprovedAt, note: 'Approuvé. Clause GDPR adaptée pour le transfert franco-marocain.' },
     ],
   },
   {
@@ -133,7 +196,7 @@ Révisé par : Mehdi Ouahbi, LLM — 8 août 2026`,
     document_type: 'NDA / Confidentiality',
     language: 'English',
     jurisdiction: 'United Kingdom',
-    created_at: '2026-08-07T10:15:00Z',
+    created_at: req002CreatedAt,
     client: {
       id: 'usr_102',
       name: 'James Liu',
@@ -181,8 +244,8 @@ Duration: 24 months
     reviewed_at: null,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'James Liu', by_role: 'system', at: '2026-08-07T10:15:00Z', note: 'Submitted via wizard' },
-      { status: 'in_review', by: 'Admin', by_role: 'admin', at: '2026-08-07T11:00:00Z', note: 'Assigned to Claire Fontaine' },
+      { status: 'pending_review', by: 'James Liu', by_role: 'system', at: req002CreatedAt, note: 'Submitted via wizard' },
+      { status: 'in_review', by: 'Admin', by_role: 'admin', at: req002InReviewAt, note: 'Assigned to Claire Fontaine' },
     ],
   },
   {
@@ -191,7 +254,7 @@ Duration: 24 months
     document_type: 'Service agreement',
     language: 'French',
     jurisdiction: 'France',
-    created_at: '2026-08-06T09:00:00Z',
+    created_at: req003CreatedAt,
     client: {
       id: 'usr_103',
       name: 'Fatima Benali',
@@ -220,12 +283,12 @@ Duration: 24 months
     generated_draft: `CONTRAT DE PRESTATION DE SERVICES\n\nEntre :\n- Benali Consulting (Maroc)\n- TechStart SARL (France)\n\n[Contrat complet — approuvé et livré]`,
     assigned_to: 'law_002',
     review_notes: 'Approved. Minor formatting adjustments made to termination clause.',
-    reviewed_at: '2026-08-06T16:30:00Z',
-    delivered_at: '2026-08-06T16:35:00Z',
+    reviewed_at: req003ApprovedAt,
+    delivered_at: req003DeliveredAt,
     status_history: [
-      { status: 'pending_review', by: 'Fatima Benali', by_role: 'system', at: '2026-08-06T09:00:00Z', note: 'Submitted via wizard' },
-      { status: 'in_review', by: 'Admin', by_role: 'admin', at: '2026-08-06T10:00:00Z', note: 'Assigned to Mehdi Ouahbi' },
-      { status: 'approved', by: 'Mehdi Ouahbi', by_role: 'lawyer', at: '2026-08-06T16:30:00Z', note: 'Minor formatting adjustments made to termination clause.' },
+      { status: 'pending_review', by: 'Fatima Benali', by_role: 'system', at: req003CreatedAt, note: 'Submitted via wizard' },
+      { status: 'in_review', by: 'Admin', by_role: 'admin', at: req003InReviewAt, note: 'Assigned to Mehdi Ouahbi' },
+      { status: 'approved', by: 'Mehdi Ouahbi', by_role: 'lawyer', at: req003ApprovedAt, note: 'Minor formatting adjustments made to termination clause.' },
     ],
   },
   {
@@ -234,7 +297,7 @@ Duration: 24 months
     document_type: 'Terms & Conditions',
     language: 'English',
     jurisdiction: 'UAE',
-    created_at: '2026-08-05T11:20:00Z',
+    created_at: req004CreatedAt,
     client: {
       id: 'usr_104',
       name: 'Omar Khalid',
@@ -264,11 +327,11 @@ Duration: 24 months
     assigned_to: null,
     review_notes:
       'Rejected: financial services T&Cs fall under UAE DFSA regulation and require a licensed legal advisor. User notified and referred to a qualified partner.',
-    reviewed_at: '2026-08-05T14:00:00Z',
+    reviewed_at: req004RejectedAt,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Omar Khalid', by_role: 'system', at: '2026-08-05T11:20:00Z', note: 'Submitted via wizard' },
-      { status: 'rejected', by: 'Admin', by_role: 'admin', at: '2026-08-05T14:00:00Z', note: 'Outside scope — DFSA-regulated financial services.' },
+      { status: 'pending_review', by: 'Omar Khalid', by_role: 'system', at: req004CreatedAt, note: 'Submitted via wizard' },
+      { status: 'rejected', by: 'Admin', by_role: 'admin', at: req004RejectedAt, note: 'Outside scope — DFSA-regulated financial services.' },
     ],
   },
   {
@@ -277,7 +340,7 @@ Duration: 24 months
     document_type: 'Distribution agreement',
     language: 'French',
     jurisdiction: 'Algeria',
-    created_at: '2026-08-08T08:45:00Z',
+    created_at: req005CreatedAt,
     client: {
       id: 'usr_105',
       name: 'Karim Meziane',
@@ -310,9 +373,9 @@ Duration: 24 months
     reviewed_at: null,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Karim Meziane', by_role: 'system', at: '2026-08-08T08:45:00Z', note: 'Submitted via wizard' },
-      { status: 'in_review', by: 'Admin', by_role: 'admin', at: '2026-08-08T09:30:00Z', note: 'Assigned to Isabelle Arnaud' },
-      { status: 'escalated', by: 'Isabelle Arnaud', by_role: 'lawyer', at: '2026-08-08T15:00:00Z', note: 'Requires local law verification for exclusivity zone.' },
+      { status: 'pending_review', by: 'Karim Meziane', by_role: 'system', at: req005CreatedAt, note: 'Submitted via wizard' },
+      { status: 'in_review', by: 'Admin', by_role: 'admin', at: req005InReviewAt, note: 'Assigned to Isabelle Arnaud' },
+      { status: 'escalated', by: 'Isabelle Arnaud', by_role: 'lawyer', at: req005EscalatedAt, note: 'Requires local law verification for exclusivity zone.' },
     ],
   },
   {
@@ -321,7 +384,7 @@ Duration: 24 months
     document_type: 'Freelance agreement',
     language: 'French',
     jurisdiction: 'France',
-    created_at: '2026-08-11T08:10:00Z',
+    created_at: req006CreatedAt,
     client: {
       id: 'usr_101',
       name: 'Sophie Martin',
@@ -400,7 +463,7 @@ Ce document a été préparé à partir des informations fournies par l'utilisat
     reviewed_at: null,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: '2026-08-11T08:10:00Z', note: 'Submitted via wizard' },
+      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: req006CreatedAt, note: 'Submitted via wizard' },
     ],
   },
   {
@@ -409,7 +472,7 @@ Ce document a été préparé à partir des informations fournies par l'utilisat
     document_type: 'Distribution agreement',
     language: 'French',
     jurisdiction: 'Algeria',
-    created_at: '2026-08-05T10:00:00Z',
+    created_at: req007CreatedAt,
     client: {
       id: 'usr_101',
       name: 'Sophie Martin',
@@ -491,9 +554,9 @@ NOTE JURIDIQUE : Ce contrat est actuellement en cours d'examen par un spécialis
     reviewed_at: null,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: '2026-08-05T10:00:00Z', note: 'Submitted via wizard' },
-      { status: 'in_review', by: 'Admin', by_role: 'admin', at: '2026-08-05T12:00:00Z', note: 'Assigned to Isabelle Arnaud' },
-      { status: 'escalated', by: 'Isabelle Arnaud', by_role: 'lawyer', at: '2026-08-05T17:00:00Z', note: 'Needs Algeria-specific commercial law review.' },
+      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: req007CreatedAt, note: 'Submitted via wizard' },
+      { status: 'in_review', by: 'Admin', by_role: 'admin', at: req007InReviewAt, note: 'Assigned to Isabelle Arnaud' },
+      { status: 'escalated', by: 'Isabelle Arnaud', by_role: 'lawyer', at: req007EscalatedAt, note: 'Needs Algeria-specific commercial law review.' },
     ],
   },
   {
@@ -502,7 +565,7 @@ NOTE JURIDIQUE : Ce contrat est actuellement en cours d'examen par un spécialis
     document_type: 'NDA / Confidentiality',
     language: 'English',
     jurisdiction: 'United Kingdom',
-    created_at: '2026-08-02T09:00:00Z',
+    created_at: req008CreatedAt,
     client: {
       id: 'usr_101',
       name: 'Sophie Martin',
@@ -615,15 +678,15 @@ Title: _______________________                 Title: _______________________
 Date:  _______________________                 Date:  _______________________
 
 Reviewed and approved by JurisWoo Legal Services.
-Reviewed by: Claire Fontaine, LLB (Hons), Barrister — 3 August 2026`,
+Reviewed by: Claire Fontaine, LLB (Hons), Barrister — ${enDateLong(req008ApprovedAt)}`,
     assigned_to: 'law_001',
     review_notes: 'Approved as drafted. UK–France cross-border jurisdiction clause verified under Brussels I Recast.',
-    reviewed_at: '2026-08-03T10:00:00Z',
+    reviewed_at: req008ApprovedAt,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: '2026-08-02T09:00:00Z', note: 'Submitted via wizard' },
-      { status: 'in_review', by: 'Admin', by_role: 'admin', at: '2026-08-02T11:00:00Z', note: 'Assigned to Claire Fontaine' },
-      { status: 'approved', by: 'Claire Fontaine', by_role: 'lawyer', at: '2026-08-03T10:00:00Z', note: 'Approved as drafted.' },
+      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: req008CreatedAt, note: 'Submitted via wizard' },
+      { status: 'in_review', by: 'Admin', by_role: 'admin', at: req008InReviewAt, note: 'Assigned to Claire Fontaine' },
+      { status: 'approved', by: 'Claire Fontaine', by_role: 'lawyer', at: req008ApprovedAt, note: 'Approved as drafted.' },
     ],
   },
   {
@@ -632,7 +695,7 @@ Reviewed by: Claire Fontaine, LLB (Hons), Barrister — 3 August 2026`,
     document_type: 'Terms & Conditions',
     language: 'French',
     jurisdiction: 'France',
-    created_at: '2026-07-28T11:00:00Z',
+    created_at: req009CreatedAt,
     client: {
       id: 'usr_101',
       name: 'Sophie Martin',
@@ -662,11 +725,11 @@ Reviewed by: Claire Fontaine, LLB (Hons), Barrister — 3 August 2026`,
     assigned_to: null,
     review_notes:
       'Document falls outside standard scope. Our team has reached out by email with recommendations.',
-    reviewed_at: '2026-07-28T15:00:00Z',
+    reviewed_at: req009RejectedAt,
     delivered_at: null,
     status_history: [
-      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: '2026-07-28T11:00:00Z', note: 'Submitted via wizard' },
-      { status: 'rejected', by: 'Admin', by_role: 'admin', at: '2026-07-28T15:00:00Z', note: 'Outside standard scope.' },
+      { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: req009CreatedAt, note: 'Submitted via wizard' },
+      { status: 'rejected', by: 'Admin', by_role: 'admin', at: req009RejectedAt, note: 'Outside standard scope.' },
     ],
   },
 ];

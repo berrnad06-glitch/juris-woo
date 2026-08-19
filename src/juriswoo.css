@@ -361,7 +361,7 @@ html {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 38px;
-  align-items: center;
+  align-items: start;
 }
 .jw-badge {
   display: inline-flex;
@@ -1007,7 +1007,32 @@ p.jw-sub {
   }
 }
 
-@media (max-width: 1300px) {
+@media (min-width: 1024px) and (max-width: 1300px) {
+  .jw-nav-links {
+    gap: 3px;
+  }
+  .jw-nav-links a {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  .jw-nav-actions {
+    gap: 5px;
+  }
+  .jw-nav-actions .jw-btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .jw-lang-switch {
+    padding: 1px;
+    gap: 1px;
+  }
+  .jw-lang-pill {
+    font-size: 9.5px;
+    padding: 4px 5px;
+  }
+}
+
+@media (max-width: 1023px) {
   .jw-nav-links,
   .jw-nav-actions {
     display: none;
