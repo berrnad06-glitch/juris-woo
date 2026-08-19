@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
 import { useAdminAuth } from '../../shared/context/AuthContext';
 import { mockClients, type AdminClient } from '../mock/clients';
@@ -20,6 +20,8 @@ interface AdminContextValue {
   addLawyer: (lawyer: Omit<Lawyer, 'id' | 'role' | 'active_cases' | 'created_at'>) => void;
   updateLawyer: (id: string, patch: Partial<Lawyer>) => void;
   setLawyerStatus: (id: string, status: Lawyer['status']) => void;
+  updateClient: (id: string, patch: Partial<AdminClient>) => void;
+  deleteClient: (id: string) => void;
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
@@ -27,8 +29,16 @@ const AdminContext = createContext<AdminContextValue | null>(null);
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const store = useDocumentStore();
   const { admin } = useAdminAuth();
-  const clients = mockClients;
+  const [clients, setClients] = useState(mockClients);
   const actor = admin?.name ?? 'Admin';
+
+  function updateClient(id: string, patch: Partial<AdminClient>) {
+    setClients(cs => cs.map(c => (c.id === id ? { ...c, ...patch } : c)));
+  }
+
+  function deleteClient(id: string) {
+    setClients(cs => cs.filter(c => c.id !== id));
+  }
 
   function assignDoc(docId: string, lawyerId: string) {
     store.assignDoc(docId, lawyerId, actor);
@@ -64,6 +74,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         addLawyer: store.addLawyer,
         updateLawyer: store.updateLawyer,
         setLawyerStatus: store.setLawyerStatus,
+        updateClient,
+        deleteClient,
       }}
     >
       {children}

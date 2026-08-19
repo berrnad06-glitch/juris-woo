@@ -3227,6 +3227,12 @@ p.jw-sub {
 
 .adm-login-back:hover { color: #475569; }
 
+.adm-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* ─── Responsive ─── */
 
 /* Tablet (≤ 900px): sidebar hidden behind drawer, burger visible */
