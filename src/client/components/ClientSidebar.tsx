@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 
 const navItems = [
-  { to: '/dashboard',          label: 'dashboard.sidebar.myDocuments', icon: '📄', exact: true  },
-  { to: '/dashboard/new',      label: 'dashboard.sidebar.newDocument', icon: '✦',  exact: false },
-  { to: '/dashboard/billing',  label: 'dashboard.sidebar.billing',     icon: '💳', exact: false },
-  { to: '/dashboard/account',  label: 'dashboard.sidebar.account',     icon: '⚙',  exact: false },
+  { to: '/dashboard',              label: 'dashboard.sidebar.dashboard',    icon: '◼', exact: true  },
+  { to: '/dashboard/new',          label: 'dashboard.sidebar.newDocument',  icon: '✦', exact: false },
+  { to: '/dashboard/documents',    label: 'dashboard.sidebar.myDocuments',  icon: '📄', exact: false },
+  { to: '/dashboard/verification', label: 'dashboard.sidebar.verification', icon: '✓', exact: false },
+  { to: '/dashboard/account',      label: 'dashboard.sidebar.account',      icon: '⚙', exact: false },
 ];
 
 interface ClientSidebarProps {

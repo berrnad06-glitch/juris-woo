@@ -67,6 +67,8 @@ const req008ApprovedAt = daysAgo(4, 10, 0);
 // req_009
 const req009CreatedAt = daysAgo(15, 11, 0);
 const req009RejectedAt = daysAgo(15, 15, 0);
+// req_010
+const req010CreatedAt = daysAgo(1, 9, 0);
 
 export const mockDocuments: JurisDocument[] = [
   {
@@ -100,7 +102,9 @@ export const mockDocuments: JurisDocument[] = [
     },
     clauses: ['Confidentiality', 'Termination', 'GDPR'],
     business_context: 'B2B revenue-sharing partnership between France and Morocco.',
+    objective: 'Formaliser un partenariat commercial durable avec un partage clair des revenus.',
     notes: 'Needs GDPR clause adapted for Moroccan data transfer rules.',
+    review_type: 'included',
     generated_draft: `ACCORD DE PARTENARIAT
 
 Entre :
@@ -221,7 +225,9 @@ Révisé par : Mehdi Ouahbi, LLM — ${frDateLong(req001ApprovedAt)}`,
     },
     clauses: ['Confidentiality', 'IP', 'Non-compete'],
     business_context: 'Pre-investment NDA for Series A discussions.',
+    objective: 'Protect confidential financials and product roadmap ahead of Series A talks.',
     notes: '',
+    review_type: 'extra_requested',
     generated_draft: `NON-DISCLOSURE AGREEMENT
 
 Between:
@@ -279,7 +285,9 @@ Duration: 24 months
     },
     clauses: ['Confidentiality', 'Termination'],
     business_context: 'IT consulting services contract.',
+    objective: 'Sécuriser une mission de conseil informatique ponctuelle.',
     notes: '',
+    review_type: 'included',
     generated_draft: `CONTRAT DE PRESTATION DE SERVICES\n\nEntre :\n- Benali Consulting (Maroc)\n- TechStart SARL (France)\n\n[Contrat complet — approuvé et livré]`,
     assigned_to: 'law_002',
     review_notes: 'Approved. Minor formatting adjustments made to termination clause.',
@@ -322,7 +330,9 @@ Duration: 24 months
     },
     clauses: ['Liability', 'Dispute resolution'],
     business_context: 'T&Cs for a financial services platform.',
+    objective: 'Publish compliant terms and conditions for a fintech platform launch.',
     notes: 'Includes regulated financial services — outside scope.',
+    review_type: 'included',
     generated_draft: '',
     assigned_to: null,
     review_notes:
@@ -365,7 +375,9 @@ Duration: 24 months
     },
     clauses: ['Exclusivity', 'Termination', 'GDPR', 'Confidentiality'],
     business_context: 'Exclusive distribution of French manufactured goods in Algeria.',
+    objective: 'Sécuriser une entrée exclusive sur le marché algérien avec une zone protégée.',
     notes: 'High value. Complex Algeria commercial law + exclusivity zone.',
+    review_type: 'extra_requested',
     generated_draft: `CONTRAT DE DISTRIBUTION EXCLUSIVE\n\nEntre :\n- AlgerDist SARL (Algérie)\n- FranceProd SAS (France)\n\n[Brouillon — escaladé pour révision partenaire spécialisé\nAlgérie/France]`,
     assigned_to: 'law_003',
     review_notes:
@@ -409,7 +421,9 @@ Duration: 24 months
     },
     clauses: ['Confidentiality', 'Termination'],
     business_context: 'Freelance graphic design services for a marketing campaign.',
+    objective: 'Encadrer une mission ponctuelle de design freelance avec cession de droits.',
     notes: '',
+    review_type: 'included',
     generated_draft: `CONTRAT DE PRESTATION FREELANCE
 
 Entre :
@@ -497,7 +511,9 @@ Ce document a été préparé à partir des informations fournies par l'utilisat
     },
     clauses: ['Exclusivity', 'GDPR'],
     business_context: 'Distribution partnership entering the Algerian market.',
+    objective: 'Formaliser un accord de distribution durable pour une entrée de marché.',
     notes: '',
+    review_type: 'included',
     generated_draft: `CONTRAT DE DISTRIBUTION EXCLUSIVE
 
 Entre :
@@ -590,7 +606,9 @@ NOTE JURIDIQUE : Ce contrat est actuellement en cours d'examen par un spécialis
     },
     clauses: ['Confidentiality', 'IP'],
     business_context: 'NDA ahead of a cross-border partnership discussion.',
+    objective: 'Protect shared information during early cross-border partnership talks.',
     notes: '',
+    review_type: 'included',
     generated_draft: `NON-DISCLOSURE AGREEMENT
 
 Between:
@@ -720,7 +738,9 @@ Reviewed by: Claire Fontaine, LLB (Hons), Barrister — ${enDateLong(req008Appro
     },
     clauses: ['Liability'],
     business_context: 'General T&Cs for an e-commerce storefront.',
+    objective: 'Publier des conditions générales de vente pour une boutique en ligne.',
     notes: '',
+    review_type: 'included',
     generated_draft: '',
     assigned_to: null,
     review_notes:
@@ -730,6 +750,49 @@ Reviewed by: Claire Fontaine, LLB (Hons), Barrister — ${enDateLong(req008Appro
     status_history: [
       { status: 'pending_review', by: 'Sophie Martin', by_role: 'system', at: req009CreatedAt, note: 'Submitted via wizard' },
       { status: 'rejected', by: 'Admin', by_role: 'admin', at: req009RejectedAt, note: 'Outside standard scope.' },
+    ],
+  },
+  {
+    id: 'req_010',
+    status: 'generated',
+    document_type: 'NDA / Confidentiality',
+    language: 'English',
+    jurisdiction: 'United States',
+    created_at: req010CreatedAt,
+    client: {
+      id: 'usr_102',
+      name: 'James Liu',
+      email: 'james@growthco.io',
+      plan: 'Premium',
+      docs_used_standard: 7,
+      docs_quota_standard: 12,
+      docs_used_premium: 5,
+      docs_quota_premium: 8,
+    },
+    parties: {
+      party_a: 'GrowthCo Ltd',
+      party_a_country: 'United Kingdom',
+      party_b: 'Northwind Analytics Inc',
+      party_b_country: 'United States',
+    },
+    terms: {
+      effective_date: '2026-08-25',
+      duration: '12 months',
+      amount: null,
+      payment_terms: null,
+    },
+    clauses: ['Confidentiality'],
+    business_context: 'Routine mutual NDA ahead of a vendor evaluation call.',
+    objective: 'Cover a single introductory call with a prospective vendor.',
+    notes: '',
+    review_type: 'none',
+    generated_draft: `NON-DISCLOSURE AGREEMENT\n\nBetween:\n- GrowthCo Ltd (United Kingdom)\n- Northwind Analytics Inc (United States)\n\n[Technical generation only — no legal verification requested by the client]`,
+    assigned_to: null,
+    review_notes: '',
+    reviewed_at: null,
+    delivered_at: null,
+    status_history: [
+      { status: 'generated', by: 'James Liu', by_role: 'system', at: req010CreatedAt, note: 'Submitted via wizard — no verification requested' },
     ],
   },
 ];

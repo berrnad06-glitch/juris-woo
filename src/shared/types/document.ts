@@ -4,12 +4,18 @@
 export type DocStatus =
   | 'received'
   | 'generating'
+  | 'generated'
   | 'pending_review'
   | 'in_review'
   | 'approved'
   | 'rejected'
   | 'escalated'
   | 'delivered';
+
+// Client-selected verification level, chosen in the wizard's Verification
+// step. 'none' skips the internal lawyer queue entirely — see
+// DocumentStoreContext.addDocument and admin/queue/$id.tsx's canClose.
+export type ReviewType = 'included' | 'extra_requested' | 'none';
 
 export interface StatusHistoryEntry {
   status: DocStatus;
@@ -52,7 +58,9 @@ export interface JurisDocument {
   };
   clauses: string[];
   business_context: string;
+  objective: string;
   notes: string;
+  review_type: ReviewType;
   generated_draft: string;
   assigned_to: string | null;
   review_notes: string;

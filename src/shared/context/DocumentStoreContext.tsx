@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { mockDocuments } from '../mock/documents';
 import { mockLawyers } from '../mock/lawyers';
-import type { DocumentClient, JurisDocument, Lawyer } from '../types/document';
+import type { DocumentClient, JurisDocument, Lawyer, ReviewType } from '../types/document';
 
 // Frontend-only persistence so a submitted request or an approval survives a
 // page refresh during demos/testing. Isolated behind this hook so it's easy
@@ -30,7 +30,9 @@ interface AddDocumentInput {
   terms: JurisDocument['terms'];
   clauses: string[];
   business_context: string;
+  objective: string;
   notes: string;
+  review_type: ReviewType;
 }
 
 interface DocumentStoreValue {
@@ -82,12 +84,21 @@ export function DocumentStoreProvider({ children }: { children: React.ReactNode 
   function addDocument(input: AddDocumentInput) {
     const id = `req_${Date.now()}`;
     const now = new Date().toISOString();
+    // review_type: 'none' skips the lawyer queue entirely (Locked Decision,
+    // reversed 2026-08-20 — see AUDIT_3.md's superseding note). It lands at
+    // 'generated' instead of 'pending_review' so it never enters
+    // assignDoc/approveDoc/rejectDoc/escalateDoc's flow, and Admin closes it
+    // out directly via the existing deliverDoc action (canClose extended in
+    // admin/queue/$id.tsx).
+    const initialStatus = input.review_type === 'none' ? 'generated' : 'pending_review';
+    const initialNote =
+      input.review_type === 'none' ? 'Submitted via wizard — no verification requested' : 'Submitted via wizard';
     const doc: JurisDocument = {
       id,
       // TODO: once a real generation pipeline exists, this should start at
       // 'received' then move through 'generating' — skipped for now since
       // there is no backend to drive that transition.
-      status: 'pending_review',
+      status: initialStatus,
       document_type: input.document_type,
       language: input.language,
       jurisdiction: input.jurisdiction,
@@ -97,14 +108,16 @@ export function DocumentStoreProvider({ children }: { children: React.ReactNode 
       terms: input.terms,
       clauses: input.clauses,
       business_context: input.business_context,
+      objective: input.objective,
       notes: input.notes,
+      review_type: input.review_type,
       generated_draft: '',
       assigned_to: null,
       review_notes: '',
       reviewed_at: null,
       delivered_at: null,
       status_history: [
-        { status: 'pending_review', by: input.client.name, by_role: 'system', at: now, note: 'Submitted via wizard' },
+        { status: initialStatus, by: input.client.name, by_role: 'system', at: now, note: initialNote },
       ],
     };
     setDocuments(prev => [doc, ...prev]);

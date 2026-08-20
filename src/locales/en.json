@@ -201,14 +201,12 @@
     },
     "select": "Select…",
     "step1": {
-      "title": "Main context",
-      "subtitle": "Define the document framework so the drafting can adapt correctly.",
+      "title": "Your need",
+      "subtitle": "Start by identifying the document and the jurisdiction concerned.",
       "documentType": "Document type",
       "jurisdiction": "Main jurisdiction",
-      "language": "Document language",
-      "relationshipType": "Relationship type",
-      "businessContext": "Business context",
-      "businessContextPlaceholder": "Example: consulting assignment, goods sale, commercial partnership, distribution, etc."
+      "objective": "Document objective",
+      "objectivePlaceholder": "Simply explain what you want to secure or formalize."
     },
     "step2": {
       "title": "Parties involved",
@@ -222,41 +220,69 @@
       "durationPlaceholder": "e.g. 12 months"
     },
     "step3": {
-      "title": "Clauses and parameters",
-      "subtitle": "Choose the key elements that should appear in the document.",
+      "title": "Document context",
+      "subtitle": "Answer the questions that help define the applicable process.",
+      "language": "Document language",
+      "relationshipType": "Relationship type",
+      "businessContext": "Business context",
+      "businessContextPlaceholder": "Example: consulting assignment, goods sale, commercial partnership, distribution, etc.",
       "amount": "Amount / value",
       "amountPlaceholder": "e.g. EUR 12,000",
       "paymentTerms": "Payment terms",
       "paymentTermsPlaceholder": "e.g. 30 days end of month",
       "clauses": "Clauses to include",
       "notes": "Special notes",
-      "notesPlaceholder": "Add any specific constraints, scope details, territory, or useful context here."
+      "notesPlaceholder": "Add any specific constraints, scope details, territory, or useful context here.",
+      "whyNoticeTitle": "Why these questions?",
+      "whyNoticeBody": "JurisWoo uses the information provided to structure the document and determine the applicable process. Questions may vary depending on the document and country."
     },
-    "step4": {
+    "verification": {
+      "title": "Local verification",
+      "subtitle": "Indicate the level of intervention you'd like for this process.",
+      "included": {
+        "title": "Local verification included in your plan",
+        "body": "Your document follows the process including local professional review when your plan provides for it."
+      },
+      "extraRequested": {
+        "title": "I'd like to know if additional local review is needed",
+        "body": "JurisWoo can indicate the applicable process and any separate fees involved."
+      },
+      "none": {
+        "title": "No local verification requested",
+        "body": "Technical generation/preparation only, per the selected plan."
+      },
+      "transparencyTitle": "Transparency — two relationships, two invoices.",
+      "transparencyBody": "JurisWoo's fees cover its support and coordination. The local professional's fees are separate when not included in your plan."
+    },
+    "step5": {
       "submittedTitle": "Request submitted successfully",
-      "submittedBody": "Your document is being reviewed by our legal team. You will receive the final, ready-to-use document by email once approved.",
-      "estimatedDeliveryLabel": "Estimated delivery",
-      "estimatedDeliveryValue": "Within 48 business hours",
-      "nextStepsLabel": "What happens next",
-      "nextStepsValue": "Legal review → final document → email delivery",
+      "submittedBody": "Your document is being processed. Our legal team will check it before delivery, unless you chose not to request local verification.",
       "startNew": "← Start a new document",
-      "reviewTitle": "Review before generation",
+      "reviewTitle": "Summary and validation",
       "reviewSubtitle": "Check the summarized information below, then generate a draft preview.",
       "previewTitle": "Draft preview",
       "previewSubtitle": "This is an AI-generated draft. Review it, then submit — our legal team will check it before delivering the final document to you.",
-      "draftGenerated": "Draft generated — submit below to start the legal review.",
-      "editRegenerate": "← Edit and regenerate"
+      "draftGenerated": "Draft generated — submit below to launch your process.",
+      "editRegenerate": "← Edit and regenerate",
+      "priceLabel": "First eligible document",
+      "priceSub": "Discovery offer",
+      "priceValue": "FREE",
+      "confirmLabel": "I've verified this information and want to launch this process."
     },
     "summary": {
       "documentType": "Document type",
       "jurisdiction": "Jurisdiction",
+      "objective": "Objective",
       "language": "Language",
+      "relationshipType": "Relationship type",
       "parties": "Parties",
       "durationAndDate": "Duration and effective date",
       "amount": "Amount",
       "paymentTerms": "Payment terms",
       "clauses": "Selected clauses",
-      "context": "Context"
+      "context": "Context",
+      "notes": "Special notes",
+      "reviewType": "Local verification"
     },
     "gate": {
       "loginTitle": "You need to be logged in.",
@@ -270,13 +296,13 @@
       "quotaCta": "Buy an additional document"
     },
     "actions": {
-      "stepsNote": "Steps: context • parties • clauses • review",
+      "stepsNote": "Steps: need • parties • context • verification • validation",
       "previous": "Previous",
       "next": "Next",
       "checking": "Checking…",
       "building": "Building your draft…",
       "previewDraft": "Preview draft",
-      "submitForReview": "Submit for review"
+      "submitForReview": "Launch my document"
     },
     "preview": {
       "document": "Document",
@@ -293,6 +319,26 @@
       "plannedClauses": "Planned clauses:",
       "draftHeader": "JurisWoo draft (AI-generated):",
       "draftFooter": "This draft was prepared from the information provided above. It will be reviewed by JurisWoo's legal team before delivery — no AI draft reaches you unchecked."
+    }
+  },
+  "clientTimeline": {
+    "questionnaire": {
+      "title": "Questionnaire received",
+      "subtitle": "The information you provided has been saved."
+    },
+    "generation": {
+      "title": "Technical generation",
+      "subtitle": "The file is being prepared based on the selected process."
+    },
+    "verification": {
+      "title": "Local verification",
+      "subtitle": "Local professional review when provided for in your plan.",
+      "titleExtra": "Verification assessment",
+      "subtitleExtra": "Admin is assessing whether additional local review is needed."
+    },
+    "validation": {
+      "title": "Final validation",
+      "subtitle": "The final document will be placed in your account."
     }
   },
   "pricing": {
@@ -805,15 +851,51 @@
   "dashboard": {
     "sidebar": {
       "tag": "Client Portal",
+      "dashboard": "Dashboard",
       "myDocuments": "My documents",
-      "newDocument": "New document",
+      "newDocument": "Create a document",
+      "verification": "Local verification",
       "billing": "Billing",
-      "account": "Account",
+      "account": "My account",
       "backToSite": "← Back to site",
       "signOut": "Sign out"
     },
     "topbar": {
       "greeting": "Hello"
+    },
+    "overview": {
+      "title": "Hello, welcome to JurisWoo.",
+      "subtitle": "Your space to prepare, generate, and track your international legal documents.",
+      "card1Label": "Documents in progress",
+      "card1BodyOne": "A document is awaiting your validation.",
+      "card1BodyMany": "{{count}} documents are awaiting your validation.",
+      "card2Label": "Documents finalized",
+      "card2Body": "Available in your space.",
+      "card3Label": "Local verifications",
+      "card3BodyOne": "A review is in progress.",
+      "card3BodyMany": "{{count}} reviews are in progress.",
+      "createTitle": "Create a document",
+      "createBody": "Answer the questionnaire. The platform prepares the file based on the selected process. A local review may be included depending on your plan.",
+      "createCta": "Create my document →"
+    },
+    "verification": {
+      "pageTitle": "Local verification",
+      "pageSubtitle": "Track the intervention planned in your process.",
+      "emptyTitle": "No verification in progress.",
+      "emptySubtitle": "Documents undergoing local verification will appear here.",
+      "backToList": "← Back to list",
+      "notFound": "Document not found.",
+      "step1": "1. Questionnaire",
+      "step2": "2. Technical generation",
+      "step3": "3. Local intervention",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "nextStepTitle": "Next step",
+      "nextStepBody": "The local professional reviews the legal content as part of their assignment. A request for additional information may appear here if needed.",
+      "viewExchanges": "View messages",
+      "preview": "Preview",
+      "messagingStub": "Messaging feature to be connected to the backend.",
+      "previewStub": "In the connected version, the final file will be available here."
     },
     "quota": {
       "title": "Monthly quota",
@@ -837,18 +919,29 @@
       "status": "Status",
       "actions": "Actions",
       "download": "Download PDF",
+      "openTrack": "Open & Track",
+      "open": "Open",
+      "track": "Track",
+      "close": "Close",
+      "noDraft": "No draft available.",
       "empty": "No documents yet",
       "emptySubtitle": "Create your first legal document to get started."
     },
     "status": {
       "received": "Received",
       "generating": "Generating",
+      "generated": "Generated",
       "pending_review": "Pending review",
       "in_review": "Under review",
       "escalated": "Escalated",
       "approved": "Approved",
       "rejected": "Rejected",
       "delivered": "Delivered"
+    },
+    "track": {
+      "close": "Close",
+      "rejectedTitle": "Reason for rejection:",
+      "escalatedNote": "This document has been referred to a specialist for further review."
     },
     "billing": {
       "title": "Billing & Subscription",
@@ -861,6 +954,16 @@
     "account": {
       "title": "Profile & Password",
       "profileTitle": "Profile",
+      "companyLabel": "Company",
+      "emailLabel": "Email",
+      "countryLabel": "Primary country",
+      "saveButton": "Save",
+      "profileSaved": "Profile saved.",
+      "currentPlanLabel": "Current plan",
+      "detailsTitle": "Account details",
+      "subscriptionTitle": "Subscription",
+      "manageBilling": "Manage billing",
+      "upgradePlan": "Upgrade plan",
       "passwordTitle": "Password",
       "passwordSub": "Choose a strong password you don't use anywhere else.",
       "currentPassword": "Current password",

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../../admin/context/AdminContext';
 import { StatusBadge } from '../../../shared/components/StatusBadge';
+import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
 import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
 import { ConfirmModal } from '../../../shared/components/ConfirmModal';
@@ -38,7 +39,9 @@ function DocumentReview() {
   const canApprove = doc.status === 'in_review' || doc.status === 'escalated';
   const canReject = doc.status === 'in_review' || doc.status === 'escalated';
   const canEscalate = doc.status === 'in_review';
-  const canClose = doc.status === 'approved' || doc.status === 'rejected';
+  // 'generated' means review_type: 'none' — the doc skipped the lawyer queue
+  // entirely; Admin closes it out directly, same action as approved/rejected.
+  const canClose = doc.status === 'approved' || doc.status === 'rejected' || doc.status === 'generated';
   const docId = doc.id;
 
   function handleAssign() {
@@ -60,7 +63,10 @@ function DocumentReview() {
               <h2>{doc.document_type}</h2>
               <p className="adm-muted">{doc.jurisdiction} · {doc.language}</p>
             </div>
-            <StatusBadge status={doc.status} />
+            <div>
+              <StatusBadge status={doc.status} />
+              <ReviewTypeBadge reviewType={doc.review_type} />
+            </div>
           </div>
 
           <div className="adm-doc-review__meta-grid">

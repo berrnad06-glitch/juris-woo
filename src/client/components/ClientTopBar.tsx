@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 
 const pageTitles: Record<string, string> = {
-  '/dashboard':          'dashboard.documents.title',
-  '/dashboard/billing':  'dashboard.billing.title',
-  '/dashboard/new':      'dashboard.new.title',
-  '/dashboard/account':  'dashboard.account.title',
+  '/dashboard':              'dashboard.sidebar.dashboard',
+  '/dashboard/documents':    'dashboard.documents.title',
+  '/dashboard/verification': 'dashboard.verification.pageTitle',
+  '/dashboard/billing':      'dashboard.billing.title',
+  '/dashboard/new':          'dashboard.new.title',
+  '/dashboard/account':      'dashboard.account.title',
 };
 
 interface ClientTopBarProps {
@@ -19,7 +21,9 @@ export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
   const pathname = useRouterState({ select: s => s.location.pathname });
 
   const firstName = user?.name.split(' ')[0] ?? '';
-  const titleKey = pageTitles[pathname] ?? 'dashboard.documents.title';
+  const titleKey = pathname.startsWith('/dashboard/verification')
+    ? 'dashboard.verification.pageTitle'
+    : pageTitles[pathname] ?? 'dashboard.sidebar.dashboard';
   const initials = user?.name
     .split(' ')
     .map(n => n[0])

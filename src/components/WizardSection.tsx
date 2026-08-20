@@ -14,6 +14,8 @@ import {
 } from "../constants/wizardOptions";
 import { WP_LINKS } from "../constants/wpLinks";
 import { useDocumentStore } from "../shared/context/DocumentStoreContext";
+import { ClientStatusTimeline } from "../client/components/ClientStatusTimeline";
+import type { ReviewType } from "../shared/types/document";
 
 type GenState =
   | "idle"
@@ -28,6 +30,7 @@ type GenState =
 type Form = {
   documentType: string;
   jurisdiction: string;
+  objective: string;
   language: string;
   relationshipType: string;
   businessContext: string;
@@ -40,11 +43,13 @@ type Form = {
   amount: string;
   paymentTerms: string;
   notes: string;
+  reviewType: ReviewType;
 };
 
 const EMPTY_FORM: Form = {
   documentType: "",
   jurisdiction: "",
+  objective: "",
   language: "French", // client confirmed: French by default
   relationshipType: "",
   businessContext: "",
@@ -57,7 +62,10 @@ const EMPTY_FORM: Form = {
   amount: "",
   paymentTerms: "",
   notes: "",
+  reviewType: "included",
 };
+
+const LAST_STEP = 4;
 
 type AccessResult = {
   status: "ok" | "not_logged_in" | "no_plan" | "quota_exceeded";
@@ -129,13 +137,15 @@ ${t("wizard.preview.draftFooter")}`;
 
 export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth }) {
   const { t } = useTranslation();
-  const { addDocument } = useDocumentStore();
+  const { addDocument, documents } = useDocumentStore();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [selectedClauses, setSelectedClauses] = useState<string[]>(DEFAULT_CLAUSES);
   const [genState, setGenState] = useState<GenState>("idle");
   const [generatedPreview, setGeneratedPreview] = useState("");
   const [access, setAccess] = useState<AccessResult | null>(null);
+  const [confirmChecked, setConfirmChecked] = useState(false);
+  const [submittedDocId, setSubmittedDocId] = useState<string | null>(null);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -146,6 +156,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     );
 
   const isPremiumDoc = DOCUMENT_TYPE_IS_PREMIUM[form.documentType] ?? false;
+
+  // First-document-free offer built per client's own prototype file — flagging
+  // for explicit business sign-off before this goes live, since it wasn't
+  // separately confirmed in writing beyond the prototype itself.
+  const isFirstDocument =
+    auth.mode === "dashboard" && !documents.some((d) => d.client.id === auth.clientId);
 
   const handleGenerate = () => {
     setGenState("checking");
@@ -165,7 +181,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   const handleSubmitForReview = () => {
     if (auth.mode === "dashboard") {
-      addDocument({
+      const id = addDocument({
         document_type: form.documentType,
         language: form.language,
         jurisdiction: form.jurisdiction,
@@ -193,26 +209,44 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
         },
         clauses: selectedClauses,
         business_context: form.businessContext,
+        objective: form.objective,
         notes: form.notes,
+        review_type: form.reviewType,
       });
+      setSubmittedDocId(id);
     }
     setGenState("submitted");
   };
 
+  const reviewTypeLabel =
+    form.reviewType === "none"
+      ? t("wizard.verification.none.title")
+      : form.reviewType === "extra_requested"
+        ? t("wizard.verification.extraRequested.title")
+        : t("wizard.verification.included.title");
+
   const summary: Array<[string, string]> = [
     [t("wizard.summary.documentType"), form.documentType || "—"],
     [t("wizard.summary.jurisdiction"), form.jurisdiction || "—"],
+    [t("wizard.summary.objective"), form.objective || "—"],
     [t("wizard.summary.language"), form.language || "—"],
-    [t("wizard.summary.parties"), `${form.partyA || "—"} ↔ ${form.partyB || "—"}`],
+    [t("wizard.summary.relationshipType"), form.relationshipType || "—"],
+    [
+      t("wizard.summary.parties"),
+      `${form.partyA || "—"} (${form.partyACountry || "—"}) ↔ ${form.partyB || "—"} (${form.partyBCountry || "—"})`,
+    ],
     [t("wizard.summary.durationAndDate"), `${form.duration || "—"} · ${form.effectiveDate || "—"}`],
     [t("wizard.summary.amount"), form.amount || "—"],
     [t("wizard.summary.paymentTerms"), form.paymentTerms || "—"],
     [t("wizard.summary.clauses"), selectedClauses.length ? selectedClauses.join(", ") : "—"],
     [t("wizard.summary.context"), form.businessContext || "—"],
+    [t("wizard.summary.notes"), form.notes || "—"],
+    [t("wizard.summary.reviewType"), reviewTypeLabel],
   ];
 
   const busy = genState === "checking" || genState === "generating";
   const submitted = genState === "submitted";
+  const submittedDoc = submittedDocId ? documents.find((d) => d.id === submittedDocId) : undefined;
 
   return (
     <section className="jw-section" id="wizard" style={{ padding: "40px 0" }}>
@@ -244,7 +278,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
             <h2>{t("wizard.card.title")}</h2>
             <p className="jw-note-md">{t("wizard.card.subtitle")}</p>
             <div className="jw-progress lg" style={{ margin: "16px 0 20px" }}>
-              {[0, 1, 2, 3].map((i) => (
+              {[0, 1, 2, 3, 4].map((i) => (
                 <i key={i} className={i <= currentStep ? "on" : ""} />
               ))}
             </div>
@@ -280,38 +314,13 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       ))}
                     </select>
                   </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step1.language")}</label>
-                    <select
-                      className="jw-select"
-                      value={form.language}
-                      onChange={(e) => set("language", e.target.value)}
-                    >
-                      {LANGUAGES.map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step1.relationshipType")}</label>
-                    <select
-                      className="jw-select"
-                      value={form.relationshipType}
-                      onChange={(e) => set("relationshipType", e.target.value)}
-                    >
-                      <option value="">{t("wizard.select")}</option>
-                      {RELATIONSHIP_TYPES.map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
-                  </div>
                   <div className="jw-field full">
-                    <label className="jw-label">{t("wizard.step1.businessContext")}</label>
+                    <label className="jw-label">{t("wizard.step1.objective")}</label>
                     <textarea
                       className="jw-textarea"
-                      placeholder={t("wizard.step1.businessContextPlaceholder")}
-                      value={form.businessContext}
-                      onChange={(e) => set("businessContext", e.target.value)}
+                      placeholder={t("wizard.step1.objectivePlaceholder")}
+                      value={form.objective}
+                      onChange={(e) => set("objective", e.target.value)}
                     />
                   </div>
                 </div>
@@ -393,6 +402,31 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                 <p className="jw-subcopy">{t("wizard.step3.subtitle")}</p>
                 <div className="jw-form-grid">
                   <div className="jw-field">
+                    <label className="jw-label">{t("wizard.step3.language")}</label>
+                    <select
+                      className="jw-select"
+                      value={form.language}
+                      onChange={(e) => set("language", e.target.value)}
+                    >
+                      {LANGUAGES.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="jw-field">
+                    <label className="jw-label">{t("wizard.step3.relationshipType")}</label>
+                    <select
+                      className="jw-select"
+                      value={form.relationshipType}
+                      onChange={(e) => set("relationshipType", e.target.value)}
+                    >
+                      <option value="">{t("wizard.select")}</option>
+                      {RELATIONSHIP_TYPES.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="jw-field">
                     <label className="jw-label">{t("wizard.step3.amount")}</label>
                     <input
                       className="jw-input"
@@ -408,6 +442,15 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       placeholder={t("wizard.step3.paymentTermsPlaceholder")}
                       value={form.paymentTerms}
                       onChange={(e) => set("paymentTerms", e.target.value)}
+                    />
+                  </div>
+                  <div className="jw-field full">
+                    <label className="jw-label">{t("wizard.step3.businessContext")}</label>
+                    <textarea
+                      className="jw-textarea"
+                      placeholder={t("wizard.step3.businessContextPlaceholder")}
+                      value={form.businessContext}
+                      onChange={(e) => set("businessContext", e.target.value)}
                     />
                   </div>
                   <div className="jw-field full">
@@ -435,43 +478,97 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     />
                   </div>
                 </div>
+                <div className="jw-notice">
+                  <b>{t("wizard.step3.whyNoticeTitle")}</b>
+                  {t("wizard.step3.whyNoticeBody")}
+                </div>
               </div>
             )}
 
             {currentStep === 3 && (
               <div className="jw-pane" key="s4">
+                <h4 className="jw-h4">{t("wizard.verification.title")}</h4>
+                <p className="jw-subcopy">{t("wizard.verification.subtitle")}</p>
+
+                <label className={`jw-choice${form.reviewType === "included" ? " on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="reviewType"
+                    checked={form.reviewType === "included"}
+                    onChange={() => set("reviewType", "included")}
+                  />
+                  <div className="jw-choice-body">
+                    <b>{t("wizard.verification.included.title")}</b>
+                    <span>{t("wizard.verification.included.body")}</span>
+                  </div>
+                </label>
+
+                <label className={`jw-choice${form.reviewType === "extra_requested" ? " on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="reviewType"
+                    checked={form.reviewType === "extra_requested"}
+                    onChange={() => set("reviewType", "extra_requested")}
+                  />
+                  <div className="jw-choice-body">
+                    <b>{t("wizard.verification.extraRequested.title")}</b>
+                    <span>{t("wizard.verification.extraRequested.body")}</span>
+                  </div>
+                </label>
+
+                <label className={`jw-choice${form.reviewType === "none" ? " on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="reviewType"
+                    checked={form.reviewType === "none"}
+                    onChange={() => set("reviewType", "none")}
+                  />
+                  <div className="jw-choice-body">
+                    <b>{t("wizard.verification.none.title")}</b>
+                    <span>{t("wizard.verification.none.body")}</span>
+                  </div>
+                </label>
+
+                <div className="jw-notice">
+                  <b>{t("wizard.verification.transparencyTitle")}</b>
+                  {t("wizard.verification.transparencyBody")}
+                </div>
+              </div>
+            )}
+
+            {currentStep === LAST_STEP && (
+              <div className="jw-pane" key="s5">
                 {genState === "submitted" ? (
                   <div className="jw-submitted">
                     <div className="jw-submitted-icon" aria-hidden="true">
                       ✓
                     </div>
-                    <h4 className="jw-h4">{t("wizard.step4.submittedTitle")}</h4>
-                    <p className="jw-subcopy">{t("wizard.step4.submittedBody")}</p>
-                    <div className="jw-submitted-meta">
-                      <div className="jw-submitted-row">
-                        <span>{t("wizard.step4.estimatedDeliveryLabel")}</span>
-                        <b>{t("wizard.step4.estimatedDeliveryValue")}</b>
-                      </div>
-                      <div className="jw-submitted-row">
-                        <span>{t("wizard.step4.nextStepsLabel")}</span>
-                        <b>{t("wizard.step4.nextStepsValue")}</b>
-                      </div>
-                    </div>
+                    <h4 className="jw-h4">{t("wizard.step5.submittedTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.step5.submittedBody")}</p>
+                    <ClientStatusTimeline
+                      status={submittedDoc?.status ?? "pending_review"}
+                      reviewType={form.reviewType}
+                    />
                     <button
                       className="jw-btn-text"
                       style={{ marginTop: 18 }}
                       onClick={() => {
                         setGenState("idle");
                         setGeneratedPreview("");
+                        setForm(EMPTY_FORM);
+                        setSelectedClauses(DEFAULT_CLAUSES);
+                        setConfirmChecked(false);
+                        setSubmittedDocId(null);
+                        setCurrentStep(0);
                       }}
                     >
-                      {t("wizard.step4.startNew")}
+                      {t("wizard.step5.startNew")}
                     </button>
                   </div>
                 ) : genState !== "preview" ? (
                   <>
-                    <h4 className="jw-h4">{t("wizard.step4.reviewTitle")}</h4>
-                    <p className="jw-subcopy">{t("wizard.step4.reviewSubtitle")}</p>
+                    <h4 className="jw-h4">{t("wizard.step5.reviewTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.step5.reviewSubtitle")}</p>
                     <div className="jw-summary">
                       {summary.map(([label, value]) => (
                         <div className="jw-summary-row" key={label}>
@@ -480,14 +577,31 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         </div>
                       ))}
                     </div>
+                    {isFirstDocument && (
+                      <div className="jw-price-row">
+                        <div>
+                          <b>{t("wizard.step5.priceLabel")}</b>
+                          <div className="jw-note">{t("wizard.step5.priceSub")}</div>
+                        </div>
+                        <strong>{t("wizard.step5.priceValue")}</strong>
+                      </div>
+                    )}
+                    <label className="jw-confirm-row">
+                      <input
+                        type="checkbox"
+                        checked={confirmChecked}
+                        onChange={(e) => setConfirmChecked(e.target.checked)}
+                      />
+                      {t("wizard.step5.confirmLabel")}
+                    </label>
                   </>
                 ) : (
                   <>
-                    <h4 className="jw-h4">{t("wizard.step4.previewTitle")}</h4>
-                    <p className="jw-subcopy">{t("wizard.step4.previewSubtitle")}</p>
+                    <h4 className="jw-h4">{t("wizard.step5.previewTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.step5.previewSubtitle")}</p>
                     <div className="jw-success">
                       <span aria-hidden="true">✓</span>
-                      {t("wizard.step4.draftGenerated")}
+                      {t("wizard.step5.draftGenerated")}
                     </div>
                     <textarea className="jw-preview" readOnly value={generatedPreview} />
                     <button
@@ -498,7 +612,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         setGeneratedPreview("");
                       }}
                     >
-                      {t("wizard.step4.editRegenerate")}
+                      {t("wizard.step5.editRegenerate")}
                     </button>
                   </>
                 )}
@@ -551,7 +665,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
             <div className="jw-actions">
               <span className="jw-note">
-                {currentStep === 3 && genState !== "idle" ? "" : t("wizard.actions.stepsNote")}
+                {currentStep === LAST_STEP && genState !== "idle" ? "" : t("wizard.actions.stepsNote")}
               </span>
               <div className="jw-actions-group">
                 {!submitted && (
@@ -569,19 +683,19 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     {t("wizard.actions.previous")}
                   </button>
                 )}
-                {currentStep < 3 && (
+                {currentStep < LAST_STEP && (
                   <button
                     className="jw-btn jw-btn-primary"
-                    onClick={() => setCurrentStep((s) => Math.min(3, s + 1))}
+                    onClick={() => setCurrentStep((s) => Math.min(LAST_STEP, s + 1))}
                   >
                     {t("wizard.actions.next")}
                   </button>
                 )}
-                {currentStep === 3 && genState !== "preview" && !submitted && (
+                {currentStep === LAST_STEP && genState !== "preview" && !submitted && (
                   <button
                     className="jw-btn jw-btn-primary"
                     onClick={handleGenerate}
-                    disabled={busy}
+                    disabled={busy || !confirmChecked}
                   >
                     {genState === "checking" && (
                       <>
@@ -596,7 +710,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     {!busy && t("wizard.actions.previewDraft")}
                   </button>
                 )}
-                {currentStep === 3 && genState === "preview" && (
+                {currentStep === LAST_STEP && genState === "preview" && (
                   <button
                     className="jw-btn jw-btn-primary"
                     onClick={handleSubmitForReview}

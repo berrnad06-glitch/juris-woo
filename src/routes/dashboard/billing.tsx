@@ -1,16 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
+import { QuotaBar } from '../../client/components/QuotaBar';
 
 export const Route = createFileRoute('/dashboard/billing')({
   component: BillingPage,
 });
 
-type PlanKey = 'essential' | 'business' | 'premium' | 'enterprise';
-const PLAN_KEYS: PlanKey[] = ['essential', 'business', 'premium', 'enterprise'];
-type LocalePlan = { badge: string; name: string; price: string; period: string; desc: string; g1: string[]; g1x: string[]; g2: string[]; cta: string };
+export type PlanKey = 'essential' | 'business' | 'premium' | 'enterprise';
+export const PLAN_KEYS: PlanKey[] = ['essential', 'business', 'premium', 'enterprise'];
+export type LocalePlan = { badge: string; name: string; price: string; period: string; desc: string; g1: string[]; g1x: string[]; g2: string[]; cta: string };
 
-const PLAN_NAMES: Record<PlanKey, string> = {
+export const PLAN_NAMES: Record<PlanKey, string> = {
   essential: 'Essential',
   business: 'Business',
   premium: 'Premium',
@@ -33,19 +34,6 @@ const MOCK_INVOICES = [
   { id: 'INV-2026-007', date: '2026-07-01', amount: '€149.00', status: 'Paid', plan: 'Business' },
   { id: 'INV-2026-006', date: '2026-06-01', amount: '€149.00', status: 'Paid', plan: 'Business' },
 ];
-
-function QuotaBar({ used, total }: { used: number; total: number }) {
-  const pct = total > 0 ? Math.min((used / total) * 100, 100) : 0;
-  const isHigh = pct >= 80;
-  return (
-    <div className="clt-quota-bar-track">
-      <div
-        className={`clt-quota-bar-fill${isHigh ? ' high' : ''}`}
-        style={{ width: `${pct}%` }}
-      />
-    </div>
-  );
-}
 
 function PlanFeature({ text, no }: { text: string; no?: boolean }) {
   return (

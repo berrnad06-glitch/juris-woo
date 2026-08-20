@@ -46,7 +46,7 @@ export const CLAUSES = [
 
 export const DEFAULT_CLAUSES = ["Confidentiality", "Termination", "GDPR"];
 
-export const WIZARD_STEPS = ["1. Context", "2. Parties", "3. Clauses", "4. Review"];
+export const WIZARD_STEPS = ["1. Need", "2. Parties", "3. Context", "4. Verification", "5. Validation"];
 
 export const COUNTRY_TAGS_SHORT = [
   "France",

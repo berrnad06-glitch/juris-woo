@@ -201,14 +201,12 @@
     },
     "select": "Seleccionar…",
     "step1": {
-      "title": "Contexto principal",
-      "subtitle": "Define el marco del documento para que la redacción se adapte correctamente.",
+      "title": "Tu necesidad",
+      "subtitle": "Empieza por identificar el documento y la jurisdicción concernida.",
       "documentType": "Tipo de documento",
       "jurisdiction": "Jurisdicción principal",
-      "language": "Idioma del documento",
-      "relationshipType": "Tipo de relación",
-      "businessContext": "Contexto del negocio",
-      "businessContextPlaceholder": "Ejemplo: encargo de consultoría, venta de bienes, asociación comercial, distribución, etc."
+      "objective": "Objetivo del documento",
+      "objectivePlaceholder": "Explica simplemente qué deseas asegurar o formalizar."
     },
     "step2": {
       "title": "Partes involucradas",
@@ -222,41 +220,69 @@
       "durationPlaceholder": "p. ej. 12 meses"
     },
     "step3": {
-      "title": "Cláusulas y parámetros",
-      "subtitle": "Elige los elementos clave que debe incluir el documento.",
+      "title": "Contexto del documento",
+      "subtitle": "Responde a las preguntas que permiten definir el recorrido aplicable.",
+      "language": "Idioma del documento",
+      "relationshipType": "Tipo de relación",
+      "businessContext": "Contexto del negocio",
+      "businessContextPlaceholder": "Ejemplo: encargo de consultoría, venta de bienes, asociación comercial, distribución, etc.",
       "amount": "Importe / valor",
       "amountPlaceholder": "p. ej. 12.000 EUR",
       "paymentTerms": "Condiciones de pago",
       "paymentTermsPlaceholder": "p. ej. 30 días fin de mes",
       "clauses": "Cláusulas a incluir",
       "notes": "Notas especiales",
-      "notesPlaceholder": "Añade aquí cualquier restricción específica, detalle de alcance, territorio o contexto útil."
+      "notesPlaceholder": "Añade aquí cualquier restricción específica, detalle de alcance, territorio o contexto útil.",
+      "whyNoticeTitle": "¿Por qué estas preguntas?",
+      "whyNoticeBody": "JurisWoo utiliza la información proporcionada para estructurar el documento y determinar el recorrido aplicable. Las preguntas pueden variar según el documento y el país."
     },
-    "step4": {
+    "verification": {
+      "title": "Verificación local",
+      "subtitle": "Indica el nivel de intervención deseado para este recorrido.",
+      "included": {
+        "title": "Verificación local incluida en tu plan",
+        "body": "Tu documento sigue el recorrido que incluye la intervención del profesional local cuando el plan lo prevé."
+      },
+      "extraRequested": {
+        "title": "Quiero saber si se necesita una revisión local adicional",
+        "body": "JurisWoo puede indicarte el recorrido aplicable y los posibles honorarios adicionales."
+      },
+      "none": {
+        "title": "Sin verificación local solicitada",
+        "body": "Solo generación/preparación técnica, según el plan seleccionado."
+      },
+      "transparencyTitle": "Transparencia — dos relaciones, dos facturaciones.",
+      "transparencyBody": "Los honorarios de JurisWoo cubren su acompañamiento y coordinación. Los honorarios del profesional local son independientes cuando no están incluidos en tu plan."
+    },
+    "step5": {
       "submittedTitle": "Solicitud enviada correctamente",
-      "submittedBody": "Tu documento está siendo revisado por nuestro equipo legal. Recibirás el documento final listo para usar por correo electrónico una vez aprobado.",
-      "estimatedDeliveryLabel": "Entrega estimada",
-      "estimatedDeliveryValue": "En un plazo de 48 horas hábiles",
-      "nextStepsLabel": "Qué ocurre después",
-      "nextStepsValue": "Revisión legal → documento final → envío por correo",
+      "submittedBody": "Tu documento está siendo procesado. Nuestro equipo legal lo revisará antes de la entrega, salvo que hayas elegido no solicitar verificación local.",
       "startNew": "← Crear un nuevo documento",
-      "reviewTitle": "Revisión antes de generar",
+      "reviewTitle": "Resumen y validación",
       "reviewSubtitle": "Comprueba la información resumida a continuación y luego genera una vista previa del borrador.",
       "previewTitle": "Vista previa del borrador",
       "previewSubtitle": "Esto es un borrador generado por IA. Revísalo y luego envíalo — nuestro equipo legal lo comprobará antes de entregarte el documento final.",
-      "draftGenerated": "Borrador generado — envíalo a continuación para iniciar la revisión legal.",
-      "editRegenerate": "← Editar y regenerar"
+      "draftGenerated": "Borrador generado — envíalo a continuación para iniciar tu recorrido.",
+      "editRegenerate": "← Editar y regenerar",
+      "priceLabel": "Primer documento elegible",
+      "priceSub": "Oferta de descubrimiento",
+      "priceValue": "GRATIS",
+      "confirmLabel": "He verificado la información proporcionada y deseo iniciar este recorrido."
     },
     "summary": {
       "documentType": "Tipo de documento",
       "jurisdiction": "Jurisdicción",
+      "objective": "Objetivo",
       "language": "Idioma",
+      "relationshipType": "Tipo de relación",
       "parties": "Partes",
       "durationAndDate": "Duración y fecha de entrada en vigor",
       "amount": "Importe",
       "paymentTerms": "Condiciones de pago",
       "clauses": "Cláusulas seleccionadas",
-      "context": "Contexto"
+      "context": "Contexto",
+      "notes": "Notas especiales",
+      "reviewType": "Verificación local"
     },
     "gate": {
       "loginTitle": "Debes iniciar sesión.",
@@ -270,13 +296,13 @@
       "quotaCta": "Comprar un documento adicional"
     },
     "actions": {
-      "stepsNote": "Pasos: contexto • partes • cláusulas • revisión",
+      "stepsNote": "Pasos: necesidad • partes • contexto • verificación • validación",
       "previous": "Anterior",
       "next": "Siguiente",
       "checking": "Comprobando…",
       "building": "Generando tu borrador…",
       "previewDraft": "Vista previa del borrador",
-      "submitForReview": "Enviar para revisión"
+      "submitForReview": "Iniciar mi documento"
     },
     "preview": {
       "document": "Documento",
@@ -293,6 +319,26 @@
       "plannedClauses": "Cláusulas previstas:",
       "draftHeader": "Borrador JurisWoo (generado por IA):",
       "draftFooter": "Este borrador se preparó a partir de la información proporcionada anteriormente. Será revisado por el equipo legal de JurisWoo antes de la entrega — ningún borrador de IA llega a ti sin verificar."
+    }
+  },
+  "clientTimeline": {
+    "questionnaire": {
+      "title": "Cuestionario recibido",
+      "subtitle": "La información proporcionada ha sido registrada."
+    },
+    "generation": {
+      "title": "Generación técnica",
+      "subtitle": "El archivo se está preparando según el recorrido seleccionado."
+    },
+    "verification": {
+      "title": "Verificación local",
+      "subtitle": "Intervención del profesional local cuando el plan lo prevé.",
+      "titleExtra": "Evaluación de la verificación",
+      "subtitleExtra": "Admin está evaluando si se necesita una intervención local adicional."
+    },
+    "validation": {
+      "title": "Validación final",
+      "subtitle": "El documento final se depositará en tu espacio."
     }
   },
   "pricing": {
@@ -805,12 +851,48 @@
   "dashboard": {
     "sidebar": {
       "tag": "Portal del cliente",
+      "dashboard": "Tablero",
       "myDocuments": "Mis documentos",
-      "newDocument": "Nuevo documento",
+      "newDocument": "Crear un documento",
+      "verification": "Verificación local",
       "billing": "Facturación",
-      "account": "Mi cuenta",
+      "account": "Mi espacio",
       "backToSite": "← Volver al sitio",
       "signOut": "Cerrar sesión"
+    },
+    "overview": {
+      "title": "Hola, bienvenido a JurisWoo.",
+      "subtitle": "Tu espacio para preparar, generar y seguir tus documentos legales internacionales.",
+      "card1Label": "Documentos en curso",
+      "card1BodyOne": "Un documento espera tu validación.",
+      "card1BodyMany": "{{count}} documentos esperan tu validación.",
+      "card2Label": "Documentos finalizados",
+      "card2Body": "Disponibles en tu espacio.",
+      "card3Label": "Verificaciones locales",
+      "card3BodyOne": "Una intervención está en curso.",
+      "card3BodyMany": "{{count}} intervenciones están en curso.",
+      "createTitle": "Crear un documento",
+      "createBody": "Responde el cuestionario. La plataforma prepara el archivo según el recorrido seleccionado. Se puede incluir una revisión local cuando el plan lo prevé.",
+      "createCta": "Crear mi documento →"
+    },
+    "verification": {
+      "pageTitle": "Verificación local",
+      "pageSubtitle": "Sigue la intervención prevista en tu recorrido.",
+      "emptyTitle": "Sin verificación en curso.",
+      "emptySubtitle": "Los documentos en verificación local aparecerán aquí.",
+      "backToList": "← Volver a la lista",
+      "notFound": "Documento no encontrado.",
+      "step1": "1. Cuestionario",
+      "step2": "2. Generación técnica",
+      "step3": "3. Intervención local",
+      "completed": "Terminado",
+      "inProgress": "En curso",
+      "nextStepTitle": "Próximo paso",
+      "nextStepBody": "El profesional local revisa el contenido legal como parte de su misión. Aquí puede aparecer una solicitud de información adicional si es necesario.",
+      "viewExchanges": "Ver los mensajes",
+      "preview": "Vista previa",
+      "messagingStub": "Función de mensajería por conectar al backend.",
+      "previewStub": "En la versión conectada, el archivo final estará disponible aquí."
     },
     "topbar": {
       "greeting": "Hola"
@@ -837,12 +919,18 @@
       "status": "Estado",
       "actions": "Acciones",
       "download": "Descargar PDF",
+      "openTrack": "Abrir y seguir",
+      "open": "Abrir",
+      "track": "Seguir",
+      "close": "Cerrar",
+      "noDraft": "No hay borrador disponible.",
       "empty": "Sin documentos",
       "emptySubtitle": "Crea tu primer documento legal para empezar."
     },
     "status": {
       "received": "Recibido",
       "generating": "Generando",
+      "generated": "Generado",
       "pending_review": "Pendiente de revisión",
       "in_review": "En revisión",
       "escalated": "Escalado",
@@ -850,9 +938,24 @@
       "rejected": "Rechazado",
       "delivered": "Entregado"
     },
+    "track": {
+      "close": "Cerrar",
+      "rejectedTitle": "Motivo del rechazo:",
+      "escalatedNote": "Este documento se ha remitido a un especialista para una revisión más profunda."
+    },
     "account": {
       "title": "Perfil y contraseña",
       "profileTitle": "Perfil",
+      "companyLabel": "Empresa",
+      "emailLabel": "Email",
+      "countryLabel": "País principal",
+      "saveButton": "Guardar",
+      "profileSaved": "Perfil guardado.",
+      "currentPlanLabel": "Plan actual",
+      "detailsTitle": "Detalles de la cuenta",
+      "subscriptionTitle": "Suscripción",
+      "manageBilling": "Gestionar facturación",
+      "upgradePlan": "Cambiar de plan",
       "passwordTitle": "Contraseña",
       "passwordSub": "Elige una contraseña segura que no uses en otro lugar.",
       "currentPassword": "Contraseña actual",

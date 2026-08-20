@@ -1,8 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
+import { QuotaBar } from '../../client/components/QuotaBar';
+import { PLAN_KEYS, PLAN_NAMES, type LocalePlan } from './billing';
 
 export const Route = createFileRoute('/dashboard/account')({
   component: AccountPage,
@@ -21,7 +23,18 @@ function AccountPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
+  const [company, setCompany] = useState(user?.company ?? '');
+  const [country, setCountry] = useState(user?.country ?? '');
+  const [profileSaved, setProfileSaved] = useState(false);
+
   if (!user) return null;
+
+  function handleProfileSave(e: FormEvent) {
+    e.preventDefault();
+    // Frontend-only for now — no backend field to persist company/country
+    // to yet (see AddDocumentInput/ClientUser TODOs elsewhere in shared/).
+    setProfileSaved(true);
+  }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -60,11 +73,15 @@ function AccountPage() {
     .slice(0, 2)
     .toUpperCase();
 
-  return (
-    <div className="clt-billing">
+  const planKey = PLAN_KEYS.find(k => PLAN_NAMES[k] === user.plan) ?? 'business';
+  const planLocale = t(`pricing.plans.${planKey}`, { returnObjects: true }) as unknown as LocalePlan;
+  const planPrice = planKey === 'enterprise' ? planLocale.price : `€${planLocale.price}`;
 
-      <section className="clt-billing-section">
-        <h2 className="clt-section-title">{t('dashboard.account.profileTitle')}</h2>
+  return (
+    <div className="clt-account-page">
+
+      <div className="acct-card">
+        <h3 className="acct-card__heading">{t('dashboard.account.profileTitle')}</h3>
         <div className="clt-account-profile">
           <div className="clt-account-profile__avatar">{initials}</div>
           <div className="clt-account-profile__info">
@@ -73,11 +90,84 @@ function AccountPage() {
             <span className="clt-account-profile__plan">{user.plan} plan</span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="clt-billing-section">
-        <h2 className="clt-section-title">{t('dashboard.account.passwordTitle')}</h2>
-        <p className="clt-billing-section__sub">{t('dashboard.account.passwordSub')}</p>
+      <div className="acct-card">
+        <h3 className="acct-card__heading">{t('dashboard.account.detailsTitle')}</h3>
+        <form className="clt-account-form" onSubmit={handleProfileSave}>
+          <div className="jw-field">
+            <label className="jw-label">{t('dashboard.account.companyLabel')}</label>
+            <input
+              className="jw-input"
+              value={company}
+              onChange={e => { setCompany(e.target.value); setProfileSaved(false); }}
+            />
+          </div>
+          <div className="jw-field">
+            <label className="jw-label">{t('dashboard.account.emailLabel')}</label>
+            <input className="jw-input" value={user.email} readOnly />
+          </div>
+          <div className="jw-field">
+            <label className="jw-label">{t('dashboard.account.countryLabel')}</label>
+            <input
+              className="jw-input"
+              value={country}
+              onChange={e => { setCountry(e.target.value); setProfileSaved(false); }}
+            />
+          </div>
+          {profileSaved && <div className="jw-success">{t('dashboard.account.profileSaved')}</div>}
+          <button type="submit" className="jw-btn jw-btn-primary">
+            {t('dashboard.account.saveButton')}
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <h3 className="acct-card__heading">{t('dashboard.account.subscriptionTitle')}</h3>
+        <div className="acct-billing-card">
+          <div className="acct-billing-card__header">
+            <span className="clt-quota-card__plan-tag">{user.plan}</span>
+            <span className="acct-billing-card__price">
+              {planPrice}
+              {planLocale.period && <span className="acct-billing-card__unit">{planLocale.period}</span>}
+            </span>
+          </div>
+
+          <div className="acct-billing-card__quotas">
+            <div className="clt-quota-card">
+              <div className="clt-quota-card__header">
+                <span className="clt-quota-card__label">{t('dashboard.quota.standard')}</span>
+                <span className="clt-quota-card__count">
+                  {user.docs_used_standard} {t('dashboard.quota.of')} {user.docs_quota_standard}
+                </span>
+              </div>
+              <QuotaBar used={user.docs_used_standard} total={user.docs_quota_standard} />
+            </div>
+            <div className="clt-quota-card">
+              <div className="clt-quota-card__header">
+                <span className="clt-quota-card__label">{t('dashboard.quota.premium')}</span>
+                <span className="clt-quota-card__count">
+                  {user.docs_used_premium} {t('dashboard.quota.of')} {user.docs_quota_premium}
+                </span>
+              </div>
+              <QuotaBar used={user.docs_used_premium} total={user.docs_quota_premium} />
+            </div>
+          </div>
+
+          <div className="acct-billing-card__actions">
+            <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
+              {t('dashboard.account.manageBilling')} →
+            </Link>
+            <Link to="/pricing" className="jw-btn jw-btn-outline jw-btn-sm">
+              {t('dashboard.account.upgradePlan')}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="acct-card">
+        <h3 className="acct-card__heading">{t('dashboard.account.passwordTitle')}</h3>
+        <p className="acct-subtext">{t('dashboard.account.passwordSub')}</p>
 
         <form className="jw-auth-form clt-account-form" onSubmit={handleSubmit}>
           <PasswordField
@@ -112,7 +202,7 @@ function AccountPage() {
             {t('dashboard.account.updateButton')}
           </button>
         </form>
-      </section>
+      </div>
 
     </div>
   );

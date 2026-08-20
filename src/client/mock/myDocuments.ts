@@ -6,6 +6,8 @@ export interface ClientUser {
   id: string;
   name: string;
   email: string;
+  company: string;
+  country: string;
   role: 'client';
   plan: 'Essential' | 'Business' | 'Premium' | 'Enterprise';
   docs_used_standard: number;
@@ -22,6 +24,8 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_101',
     name: 'Sophie Martin',
     email: 'sophie@alphacorp.fr',
+    company: 'Alpha SAS',
+    country: 'France',
     role: 'client',
     plan: 'Business',
     docs_used_standard: 3,
@@ -33,6 +37,8 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_102',
     name: 'James Liu',
     email: 'james@growthco.io',
+    company: 'GrowthCo Ltd',
+    country: 'United Kingdom',
     role: 'client',
     plan: 'Premium',
     docs_used_standard: 7,
@@ -44,6 +50,8 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_103',
     name: 'Fatima Benali',
     email: 'f.benali@consulting.ma',
+    company: 'Benali Consulting',
+    country: 'Morocco',
     role: 'client',
     plan: 'Essential',
     docs_used_standard: 2,
@@ -55,6 +63,8 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_104',
     name: 'Omar Khalid',
     email: 'omar@dubaifin.ae',
+    company: 'Dubai Finance Co',
+    country: 'UAE',
     role: 'client',
     plan: 'Business',
     docs_used_standard: 5,
@@ -66,6 +76,8 @@ export const mockClientUsers: ClientUser[] = [
     id: 'usr_105',
     name: 'Karim Meziane',
     email: 'karim@algerdist.dz',
+    company: 'AlgerDist SARL',
+    country: 'Algeria',
     role: 'client',
     plan: 'Premium',
     docs_used_standard: 4,

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../../admin/context/AdminContext';
 import { StatusBadge } from '../../../shared/components/StatusBadge';
+import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import type { DocStatus } from '../../../shared/types/document';
 
@@ -13,6 +14,7 @@ const STATUS_FILTERS: { label: string; value: DocStatus | 'all' }[] = [
   { label: 'All', value: 'all' },
   { label: 'Pending review', value: 'pending_review' },
   { label: 'In review', value: 'in_review' },
+  { label: 'Generated', value: 'generated' },
   { label: 'Escalated', value: 'escalated' },
   { label: 'Approved', value: 'approved' },
   { label: 'Rejected', value: 'rejected' },
@@ -77,7 +79,10 @@ function ReviewQueue() {
                   <td>{doc.document_type}</td>
                   <td>{doc.language}</td>
                   <td>{doc.jurisdiction}</td>
-                  <td><StatusBadge status={doc.status} /></td>
+                  <td>
+                    <StatusBadge status={doc.status} />
+                    <ReviewTypeBadge reviewType={doc.review_type} />
+                  </td>
                   <td>{new Date(doc.created_at).toLocaleDateString()}</td>
                   <td>
                     <Link

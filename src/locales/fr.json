@@ -201,14 +201,12 @@
     },
     "select": "Sélectionner…",
     "step1": {
-      "title": "Contexte principal",
-      "subtitle": "Définissez le cadre du document afin que la rédaction s'adapte correctement.",
+      "title": "Votre besoin",
+      "subtitle": "Commencez par identifier le document et la juridiction concernée.",
       "documentType": "Type de document",
       "jurisdiction": "Juridiction principale",
-      "language": "Langue du document",
-      "relationshipType": "Type de relation",
-      "businessContext": "Contexte de l'activité",
-      "businessContextPlaceholder": "Exemple : mission de conseil, vente de biens, partenariat commercial, distribution, etc."
+      "objective": "Objectif du document",
+      "objectivePlaceholder": "Expliquez simplement ce que vous souhaitez sécuriser ou formaliser."
     },
     "step2": {
       "title": "Parties concernées",
@@ -222,41 +220,69 @@
       "durationPlaceholder": "ex. 12 mois"
     },
     "step3": {
-      "title": "Clauses et paramètres",
-      "subtitle": "Choisissez les éléments clés qui doivent figurer dans le document.",
+      "title": "Contexte du document",
+      "subtitle": "Répondez aux questions qui permettent de définir le parcours.",
+      "language": "Langue du document",
+      "relationshipType": "Type de relation",
+      "businessContext": "Contexte de l'activité",
+      "businessContextPlaceholder": "Exemple : mission de conseil, vente de biens, partenariat commercial, distribution, etc.",
       "amount": "Montant / valeur",
       "amountPlaceholder": "ex. 12 000 EUR",
       "paymentTerms": "Modalités de paiement",
       "paymentTermsPlaceholder": "ex. 30 jours fin de mois",
       "clauses": "Clauses à inclure",
       "notes": "Remarques particulières",
-      "notesPlaceholder": "Ajoutez ici toute contrainte spécifique, précision de périmètre, territoire ou contexte utile."
+      "notesPlaceholder": "Ajoutez ici toute contrainte spécifique, précision de périmètre, territoire ou contexte utile.",
+      "whyNoticeTitle": "Pourquoi ces questions ?",
+      "whyNoticeBody": "JurisWoo utilise les informations fournies pour structurer le document et déterminer le parcours applicable. Les questions peuvent varier selon le document et le pays."
     },
-    "step4": {
+    "verification": {
+      "title": "Vérification locale",
+      "subtitle": "Indiquez le niveau d'intervention souhaité pour ce parcours.",
+      "included": {
+        "title": "Vérification locale prévue par la formule",
+        "body": "Le document suit le parcours incluant l'intervention du professionnel local lorsque la prestation le prévoit."
+      },
+      "extraRequested": {
+        "title": "Je souhaite savoir si une intervention locale supplémentaire est nécessaire",
+        "body": "JurisWoo peut indiquer le parcours applicable et les éventuels honoraires distincts."
+      },
+      "none": {
+        "title": "Pas de vérification locale demandée",
+        "body": "Génération / préparation technique selon la prestation choisie."
+      },
+      "transparencyTitle": "Transparence — deux relations, deux facturations.",
+      "transparencyBody": "Les honoraires JurisWoo rémunèrent son accompagnement et sa coordination. Les honoraires du professionnel local sont indépendants lorsqu'ils ne sont pas inclus dans la prestation."
+    },
+    "step5": {
       "submittedTitle": "Demande envoyée avec succès",
-      "submittedBody": "Votre document est en cours de révision par notre équipe juridique. Vous recevrez le document final prêt à l'emploi par email une fois approuvé.",
-      "estimatedDeliveryLabel": "Délai estimé",
-      "estimatedDeliveryValue": "Sous 48 heures ouvrées",
-      "nextStepsLabel": "Prochaines étapes",
-      "nextStepsValue": "Révision juridique → document final → envoi par email",
+      "submittedBody": "Votre document est en cours de traitement. Notre équipe juridique le contrôlera avant livraison, sauf si vous avez choisi de ne pas demander de vérification locale.",
       "startNew": "← Créer un nouveau document",
-      "reviewTitle": "Vérification avant génération",
+      "reviewTitle": "Récapitulatif et validation",
       "reviewSubtitle": "Vérifiez les informations résumées ci-dessous, puis générez un aperçu du document.",
       "previewTitle": "Aperçu du document",
       "previewSubtitle": "Ceci est un brouillon généré par IA. Vérifiez-le, puis soumettez-le — notre équipe juridique le contrôlera avant de vous livrer le document final.",
-      "draftGenerated": "Brouillon généré — soumettez-le ci-dessous pour lancer la révision juridique.",
-      "editRegenerate": "← Modifier et régénérer"
+      "draftGenerated": "Brouillon généré — soumettez-le ci-dessous pour lancer votre parcours.",
+      "editRegenerate": "← Modifier et régénérer",
+      "priceLabel": "Premier document éligible",
+      "priceSub": "Offre de découverte",
+      "priceValue": "OFFERT",
+      "confirmLabel": "J'ai vérifié les informations fournies et je souhaite lancer ce parcours."
     },
     "summary": {
       "documentType": "Type de document",
       "jurisdiction": "Juridiction",
+      "objective": "Objectif",
       "language": "Langue",
+      "relationshipType": "Type de relation",
       "parties": "Parties",
       "durationAndDate": "Durée et date d'effet",
       "amount": "Montant",
       "paymentTerms": "Conditions de paiement",
       "clauses": "Clauses sélectionnées",
-      "context": "Contexte"
+      "context": "Contexte",
+      "notes": "Remarques particulières",
+      "reviewType": "Vérification locale"
     },
     "gate": {
       "loginTitle": "Vous devez être connecté.",
@@ -270,13 +296,13 @@
       "quotaCta": "Acheter un document supplémentaire"
     },
     "actions": {
-      "stepsNote": "Étapes : contexte • parties • clauses • révision",
+      "stepsNote": "Étapes : besoin • parties • contexte • vérification • validation",
       "previous": "Précédent",
       "next": "Suivant",
       "checking": "Vérification…",
       "building": "Génération de votre brouillon…",
       "previewDraft": "Aperçu du brouillon",
-      "submitForReview": "Soumettre pour révision"
+      "submitForReview": "Lancer mon document"
     },
     "preview": {
       "document": "Document",
@@ -293,6 +319,26 @@
       "plannedClauses": "Clauses prévues :",
       "draftHeader": "Brouillon JurisWoo (généré par IA) :",
       "draftFooter": "Ce brouillon a été préparé à partir des informations fournies ci-dessus. Il sera révisé par l'équipe juridique de JurisWoo avant livraison — aucun brouillon IA ne vous parvient sans vérification."
+    }
+  },
+  "clientTimeline": {
+    "questionnaire": {
+      "title": "Questionnaire reçu",
+      "subtitle": "Les informations fournies ont été enregistrées."
+    },
+    "generation": {
+      "title": "Génération technique",
+      "subtitle": "Le fichier est préparé à partir du parcours sélectionné."
+    },
+    "verification": {
+      "title": "Vérification locale",
+      "subtitle": "Intervention du professionnel local lorsque prévue par la formule.",
+      "titleExtra": "Évaluation de la vérification",
+      "subtitleExtra": "Admin évalue si une intervention locale supplémentaire est nécessaire."
+    },
+    "validation": {
+      "title": "Validation finale",
+      "subtitle": "Le document final sera déposé dans votre espace."
     }
   },
   "pricing": {
@@ -805,15 +851,51 @@
   "dashboard": {
     "sidebar": {
       "tag": "Espace client",
+      "dashboard": "Tableau de bord",
       "myDocuments": "Mes documents",
-      "newDocument": "Nouveau document",
+      "newDocument": "Créer un document",
+      "verification": "Vérification locale",
       "billing": "Facturation",
-      "account": "Mon compte",
+      "account": "Mon espace",
       "backToSite": "← Retour au site",
       "signOut": "Déconnexion"
     },
     "topbar": {
       "greeting": "Bonjour"
+    },
+    "overview": {
+      "title": "Bonjour, bienvenue sur JurisWoo.",
+      "subtitle": "Votre espace pour préparer, générer et suivre vos documents juridiques internationaux.",
+      "card1Label": "Documents en cours",
+      "card1BodyOne": "Un document attend votre validation.",
+      "card1BodyMany": "{{count}} documents attendent votre validation.",
+      "card2Label": "Documents finalisés",
+      "card2Body": "Disponibles dans votre espace.",
+      "card3Label": "Vérifications locales",
+      "card3BodyOne": "Une intervention est en cours.",
+      "card3BodyMany": "{{count}} interventions sont en cours.",
+      "createTitle": "Créer un document",
+      "createBody": "Répondez au questionnaire. La plateforme prépare le fichier selon le parcours choisi. Une revue locale peut être intégrée lorsque la formule le prévoit.",
+      "createCta": "Créer mon document →"
+    },
+    "verification": {
+      "pageTitle": "Vérification locale",
+      "pageSubtitle": "Suivez l'intervention prévue dans votre parcours.",
+      "emptyTitle": "Aucune vérification en cours.",
+      "emptySubtitle": "Vos documents en cours de vérification locale apparaîtront ici.",
+      "backToList": "← Retour à la liste",
+      "notFound": "Document introuvable.",
+      "step1": "1. Questionnaire",
+      "step2": "2. Génération technique",
+      "step3": "3. Intervention locale",
+      "completed": "Terminé",
+      "inProgress": "En cours",
+      "nextStepTitle": "Prochaine étape",
+      "nextStepBody": "Le professionnel local examine le contenu juridique dans le cadre de sa mission. Une demande d'information complémentaire peut être affichée ici si nécessaire.",
+      "viewExchanges": "Voir les messages",
+      "preview": "Prévisualiser",
+      "messagingStub": "Fonction de messagerie à connecter au back-end.",
+      "previewStub": "Dans la version connectée, le fichier final sera disponible ici."
     },
     "quota": {
       "title": "Quota mensuel",
@@ -837,12 +919,18 @@
       "status": "Statut",
       "actions": "Actions",
       "download": "Télécharger PDF",
+      "openTrack": "Ouvrir & suivre",
+      "open": "Ouvrir",
+      "track": "Suivre",
+      "close": "Fermer",
+      "noDraft": "Aucun brouillon disponible.",
       "empty": "Aucun document",
       "emptySubtitle": "Créez votre premier document juridique pour commencer."
     },
     "status": {
       "received": "Reçu",
       "generating": "Génération",
+      "generated": "Généré",
       "pending_review": "En attente de révision",
       "in_review": "En révision",
       "escalated": "Escaladé",
@@ -850,9 +938,24 @@
       "rejected": "Rejeté",
       "delivered": "Livré"
     },
+    "track": {
+      "close": "Fermer",
+      "rejectedTitle": "Motif du rejet :",
+      "escalatedNote": "Ce document a été transmis à un spécialiste pour une révision approfondie."
+    },
     "account": {
       "title": "Profil et mot de passe",
       "profileTitle": "Profil",
+      "companyLabel": "Entreprise",
+      "emailLabel": "Email",
+      "countryLabel": "Pays principal",
+      "saveButton": "Enregistrer",
+      "profileSaved": "Profil enregistré.",
+      "currentPlanLabel": "Forfait actuel",
+      "detailsTitle": "Détails du compte",
+      "subscriptionTitle": "Abonnement",
+      "manageBilling": "Gérer la facturation",
+      "upgradePlan": "Changer de forfait",
       "passwordTitle": "Mot de passe",
       "passwordSub": "Choisissez un mot de passe fort que vous n'utilisez nulle part ailleurs.",
       "currentPassword": "Mot de passe actuel",

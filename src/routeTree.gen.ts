@@ -24,12 +24,15 @@ import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAccountRouteImport } from './routes/dashboard/account'
 import { Route as DashboardBillingRouteImport } from './routes/dashboard/billing'
+import { Route as DashboardDocumentsRouteImport } from './routes/dashboard/documents'
 import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
 import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
 import { Route as LawyerCompletedRouteImport } from './routes/lawyer/completed'
 import { Route as LawyerMyCasesRouteImport } from './routes/lawyer/my-cases'
 import { Route as AdminQueueIndexRouteImport } from './routes/admin/queue/index'
 import { Route as AdminQueueIdRouteImport } from './routes/admin/queue/$id'
+import { Route as DashboardVerificationIndexRouteImport } from './routes/dashboard/verification/index'
+import { Route as DashboardVerificationIdRouteImport } from './routes/dashboard/verification/$id'
 import { Route as LawyerQueueIdRouteImport } from './routes/lawyer/queue/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -107,6 +110,11 @@ const DashboardBillingRoute = DashboardBillingRouteImport.update({
   path: '/billing',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardDocumentsRoute = DashboardDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardNewRoute = DashboardNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -137,6 +145,17 @@ const AdminQueueIdRoute = AdminQueueIdRouteImport.update({
   path: '/queue/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const DashboardVerificationIndexRoute =
+  DashboardVerificationIndexRouteImport.update({
+    id: '/verification/',
+    path: '/verification/',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardVerificationIdRoute = DashboardVerificationIdRouteImport.update({
+  id: '/verification/$id',
+  path: '/verification/$id',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const LawyerQueueIdRoute = LawyerQueueIdRouteImport.update({
   id: '/queue/$id',
   path: '/queue/$id',
@@ -157,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/documents': typeof DashboardDocumentsRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
@@ -164,8 +184,10 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof DashboardIndexRoute
   '/lawyer/': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
+  '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
+  '/dashboard/verification/': typeof DashboardVerificationIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -178,6 +200,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/documents': typeof DashboardDocumentsRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
@@ -185,8 +208,10 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/lawyer': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
+  '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue': typeof AdminQueueIndexRoute
+  '/dashboard/verification': typeof DashboardVerificationIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -203,6 +228,7 @@ export interface FileRoutesById {
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/documents': typeof DashboardDocumentsRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
@@ -210,8 +236,10 @@ export interface FileRoutesById {
   '/dashboard/': typeof DashboardIndexRoute
   '/lawyer/': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
+  '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
+  '/dashboard/verification/': typeof DashboardVerificationIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -229,6 +257,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
+    | '/dashboard/documents'
     | '/dashboard/new'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
@@ -236,8 +265,10 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/lawyer/'
     | '/admin/queue/$id'
+    | '/dashboard/verification/$id'
     | '/lawyer/queue/$id'
     | '/admin/queue/'
+    | '/dashboard/verification/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -250,6 +281,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
+    | '/dashboard/documents'
     | '/dashboard/new'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
@@ -257,8 +289,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/lawyer'
     | '/admin/queue/$id'
+    | '/dashboard/verification/$id'
     | '/lawyer/queue/$id'
     | '/admin/queue'
+    | '/dashboard/verification'
   id:
     | '__root__'
     | '/'
@@ -274,6 +308,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
+    | '/dashboard/documents'
     | '/dashboard/new'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
@@ -281,8 +316,10 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/lawyer/'
     | '/admin/queue/$id'
+    | '/dashboard/verification/$id'
     | '/lawyer/queue/$id'
     | '/admin/queue/'
+    | '/dashboard/verification/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -402,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardBillingRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/documents': {
+      id: '/dashboard/documents'
+      path: '/documents'
+      fullPath: '/dashboard/documents'
+      preLoaderRoute: typeof DashboardDocumentsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/new': {
       id: '/dashboard/new'
       path: '/new'
@@ -444,6 +488,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminQueueIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/dashboard/verification/': {
+      id: '/dashboard/verification/'
+      path: '/verification'
+      fullPath: '/dashboard/verification/'
+      preLoaderRoute: typeof DashboardVerificationIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/verification/$id': {
+      id: '/dashboard/verification/$id'
+      path: '/verification/$id'
+      fullPath: '/dashboard/verification/$id'
+      preLoaderRoute: typeof DashboardVerificationIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/lawyer/queue/$id': {
       id: '/lawyer/queue/$id'
       path: '/queue/$id'
@@ -479,15 +537,21 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 interface DashboardRouteChildren {
   DashboardAccountRoute: typeof DashboardAccountRoute
   DashboardBillingRoute: typeof DashboardBillingRoute
+  DashboardDocumentsRoute: typeof DashboardDocumentsRoute
   DashboardNewRoute: typeof DashboardNewRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardVerificationIdRoute: typeof DashboardVerificationIdRoute
+  DashboardVerificationIndexRoute: typeof DashboardVerificationIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAccountRoute: DashboardAccountRoute,
   DashboardBillingRoute: DashboardBillingRoute,
+  DashboardDocumentsRoute: DashboardDocumentsRoute,
   DashboardNewRoute: DashboardNewRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardVerificationIdRoute: DashboardVerificationIdRoute,
+  DashboardVerificationIndexRoute: DashboardVerificationIndexRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
