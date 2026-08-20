@@ -158,9 +158,6 @@ function AccountPage() {
             <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
               {t('dashboard.account.manageBilling')} →
             </Link>
-            <Link to="/pricing" className="jw-btn jw-btn-outline jw-btn-sm">
-              {t('dashboard.account.upgradePlan')}
-            </Link>
           </div>
         </div>
       </div>
