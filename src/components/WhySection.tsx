@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-const ICONS = ["AI", "🌍", "✓"];
+const ICONS = ["📋", "🌍", "✓"];
 
 type Panel = { title: string; body: string };
 
