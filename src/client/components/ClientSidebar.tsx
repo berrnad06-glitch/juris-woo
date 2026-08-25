@@ -1,6 +1,7 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
+import { PLAN_NAMES } from '../../routes/dashboard/billing';
 
 const navItems = [
   { to: '/dashboard',              label: 'dashboard.sidebar.dashboard',    icon: '◼', exact: true  },
@@ -66,7 +67,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
               <div className="clt-sidebar__user-avatar">{initials}</div>
               <div className="clt-sidebar__user-info">
                 <span className="clt-sidebar__user-name">{user.name}</span>
-                <span className="clt-sidebar__user-plan">{user.plan} plan</span>
+                <span className="clt-sidebar__user-plan">{PLAN_NAMES[user.plan]} plan</span>
               </div>
             </div>
           )}

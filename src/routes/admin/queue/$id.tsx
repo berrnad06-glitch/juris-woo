@@ -1,29 +1,42 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdmin } from '../../../admin/context/AdminContext';
+import { supabase } from '../../../lib/supabaseClient';
 import { StatusBadge } from '../../../shared/components/StatusBadge';
 import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
 import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
-import { ConfirmModal } from '../../../shared/components/ConfirmModal';
+import { resolveStatusHistory, type StatusHistoryRow } from '../../../shared/lib/dbRows';
+import type { StatusHistoryEntry } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/$id')({
   component: DocumentReview,
 });
 
-// Admin's document view is primarily oversight + assignment, but Admin can
-// also step in on approve/reject/escalate as an override, and is the one
-// who closes a case out (deliver) once a lawyer has finished reviewing it —
-// draft editing stays the lawyer's job (src/routes/lawyer/queue/$id.tsx).
+// Phase 4: admin's document view is oversight + assignment only. Approve/
+// reject/escalate/deliver are lawyer-only now, enforced server-side by the
+// document-transition edge function — an admin "override" panel here
+// would just 403, so it's gone rather than left as dead buttons.
 function DocumentReview() {
   const { id } = Route.useParams();
-  const { documents, lawyers, assignDoc, approveDoc, rejectDoc, escalateDoc, deliverDoc } = useAdmin();
+  const { documents, lawyers, assignDoc } = useAdmin();
 
   const doc = documents.find(d => d.id === id);
   const [selectedLawyer, setSelectedLawyer] = useState(doc?.assigned_to ?? '');
-  const [rejectReason, setRejectReason] = useState('');
-  const [escalateNote, setEscalateNote] = useState('');
-  const [modal, setModal] = useState<'approve' | 'reject' | 'escalate' | 'close' | null>(null);
+  const [assignError, setAssignError] = useState('');
+  const [history, setHistory] = useState<StatusHistoryEntry[]>([]);
+
+  useEffect(() => {
+    if (!id) return;
+    void supabase
+      .from('status_history')
+      .select('to_status, changed_by, note, created_at')
+      .eq('document_request_id', id)
+      .order('created_at')
+      .then(({ data }) => {
+        setHistory(data ? resolveStatusHistory(data as StatusHistoryRow[], lawyers) : []);
+      });
+  }, [id, lawyers]);
 
   if (!doc) {
     return (
@@ -35,18 +48,14 @@ function DocumentReview() {
   }
 
   const assignedLawyer = lawyers.find(l => l.id === doc.assigned_to);
-  const canAssign = doc.status === 'pending_review' || doc.status === 'escalated' || doc.status === 'in_review';
-  const canApprove = doc.status === 'in_review' || doc.status === 'escalated';
-  const canReject = doc.status === 'in_review' || doc.status === 'escalated';
-  const canEscalate = doc.status === 'in_review';
-  // 'generated' means review_type: 'none' — the doc skipped the lawyer queue
-  // entirely; Admin closes it out directly, same action as approved/rejected.
-  const canClose = doc.status === 'approved' || doc.status === 'rejected' || doc.status === 'generated';
+  const canAssign = doc.status === 'submitted' || doc.status === 'escalated' || doc.status === 'in_review';
   const docId = doc.id;
 
-  function handleAssign() {
+  async function handleAssign() {
     if (!selectedLawyer) return;
-    assignDoc(docId, selectedLawyer);
+    setAssignError('');
+    const result = await assignDoc(docId, selectedLawyer);
+    if (!result.ok) setAssignError(result.message);
   }
 
   return (
@@ -126,7 +135,7 @@ function DocumentReview() {
           )}
         </div>
 
-        {/* RIGHT — assignment + status history (no approve/reject/escalate/deliver here) */}
+        {/* RIGHT — assignment + status history */}
         <aside className="adm-doc-review__sidebar">
           <div className="adm-action-card">
             <h3>Assignment</h3>
@@ -165,38 +174,10 @@ function DocumentReview() {
                 </button>
               </div>
             )}
+            {assignError && <p className="adm-login-error">{assignError}</p>}
           </div>
 
-          {(canApprove || canReject || canEscalate || canClose) && (
-            <div className="adm-action-card adm-action-card--actions">
-              <h3>Status override</h3>
-              <p className="adm-muted">Normally handled by the assigned lawyer — use only when stepping in.</p>
-              <div className="adm-actions-list">
-                {canApprove && (
-                  <button className="adm-btn adm-btn--primary" onClick={() => setModal('approve')}>
-                    Approve
-                  </button>
-                )}
-                {canEscalate && (
-                  <button className="adm-btn adm-btn--warning" onClick={() => setModal('escalate')}>
-                    Escalate
-                  </button>
-                )}
-                {canReject && (
-                  <button className="adm-btn adm-btn--danger" onClick={() => setModal('reject')}>
-                    Reject
-                  </button>
-                )}
-                {canClose && (
-                  <button className="adm-btn adm-btn--primary" onClick={() => setModal('close')}>
-                    Close case
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          <StatusHistoryTimeline history={doc.status_history} />
+          <StatusHistoryTimeline history={history} />
 
           <div className="adm-action-card adm-action-card--meta">
             <div className="adm-meta-row">
@@ -225,80 +206,6 @@ function DocumentReview() {
           </div>
         </aside>
       </div>
-
-      {modal === 'approve' && (
-        <ConfirmModal
-          title="Approve this document?"
-          body="The client will see this document as approved."
-          confirmLabel="Approve"
-          cancelLabel="Cancel"
-          onConfirm={() => { approveDoc(docId); setModal(null); }}
-          onCancel={() => setModal(null)}
-        />
-      )}
-
-      {modal === 'close' && (
-        <ConfirmModal
-          title="Close this case?"
-          body="Marks the document as delivered to the client. This cannot be undone."
-          confirmLabel="Close case"
-          cancelLabel="Cancel"
-          onConfirm={() => { deliverDoc(docId); setModal(null); }}
-          onCancel={() => setModal(null)}
-        />
-      )}
-
-      {modal === 'reject' && (
-        <div className="adm-modal-overlay" onClick={() => setModal(null)}>
-          <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">Reject this document?</h3>
-            <p className="adm-modal__body">Explain why so the client knows what to fix.</p>
-            <textarea
-              className="adm-textarea"
-              rows={3}
-              placeholder="Reason for rejection…"
-              value={rejectReason}
-              onChange={e => setRejectReason(e.target.value)}
-            />
-            <div className="adm-modal__actions">
-              <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>Cancel</button>
-              <button
-                className="adm-btn adm-btn--danger"
-                disabled={!rejectReason.trim()}
-                onClick={() => { rejectDoc(docId, rejectReason); setModal(null); }}
-              >
-                Reject
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {modal === 'escalate' && (
-        <div className="adm-modal-overlay" onClick={() => setModal(null)}>
-          <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">Escalate this document?</h3>
-            <p className="adm-modal__body">Note what needs partner-level review.</p>
-            <textarea
-              className="adm-textarea"
-              rows={3}
-              placeholder="Escalation note…"
-              value={escalateNote}
-              onChange={e => setEscalateNote(e.target.value)}
-            />
-            <div className="adm-modal__actions">
-              <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>Cancel</button>
-              <button
-                className="adm-btn adm-btn--warning"
-                disabled={!escalateNote.trim()}
-                onClick={() => { escalateDoc(docId, escalateNote); setModal(null); }}
-              >
-                Escalate
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

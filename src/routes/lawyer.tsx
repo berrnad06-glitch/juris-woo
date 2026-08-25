@@ -5,6 +5,7 @@ import { roleHomePath } from '../shared/types/auth';
 import { LawyerProvider } from '../lawyer/context/LawyerContext';
 import { LawyerSidebar } from '../lawyer/components/LawyerSidebar';
 import { LawyerTopBar } from '../lawyer/components/LawyerTopBar';
+import { LawyerSetPasswordScreen } from '../lawyer/components/LawyerSetPasswordScreen';
 
 export const Route = createFileRoute('/lawyer')({
   component: LawyerRoot,
@@ -15,7 +16,7 @@ function LawyerRoot() {
 }
 
 function LawyerGate() {
-  const { role, isAuthed, isLoading } = useAuth();
+  const { role, isAuthed, isLoading, mustChangePassword } = useAuth();
   const navigate = useNavigate();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const pathname = useRouterState({ select: s => s.location.pathname });
@@ -32,6 +33,15 @@ function LawyerGate() {
   if (role !== 'lawyer') {
     void navigate({ to: roleHomePath(role!) });
     return null;
+  }
+
+  // Phase 6: a lawyer signed in with a temp password (admin-lawyer-account's
+  // 'create'/'provision' actions) can't reach any lawyer route — including
+  // by typing a URL directly — until they've set a real password. This
+  // substitutes for the entire subtree regardless of which /lawyer/* route
+  // was requested, same gating level as the isAuthed/role checks above.
+  if (mustChangePassword) {
+    return <LawyerSetPasswordScreen />;
   }
 
   return (

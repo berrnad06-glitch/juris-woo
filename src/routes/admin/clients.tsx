@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../admin/context/AdminContext';
 import { EmptyState } from '../../shared/components/EmptyState';
-import { ConfirmModal } from '../../shared/components/ConfirmModal';
-import type { AdminClient } from '../../admin/mock/clients';
+import type { Profile } from '../../shared/types/profile';
+import { PLAN_KEYS, PLAN_NAMES } from '../dashboard/billing';
 
 export const Route = createFileRoute('/admin/clients')({
   component: Clients,
@@ -14,25 +14,26 @@ type FormState = {
   email: string;
   company: string;
   country: string;
-  plan: string;
+  plan: Profile['plan'];
 };
 
-function toForm(client: AdminClient): FormState {
+function toForm(client: Profile): FormState {
   return {
     name: client.name,
     email: client.email,
     company: client.company ?? '',
-    country: client.country,
+    country: client.country ?? '',
     plan: client.plan,
   };
 }
 
 function Clients() {
-  const { clients, documents, updateClient, deleteClient } = useAdmin();
+  // Phase 2: real `profiles` rows via AdminContext — client soft-delete
+  // is explicitly deferred to Phase 7, so there's no delete action here.
+  const { clients, clientsLoading, documents, updateClient } = useAdmin();
   const [search, setSearch] = useState('');
-  const [editing, setEditing] = useState<AdminClient | null>(null);
+  const [editing, setEditing] = useState<Profile | null>(null);
   const [form, setForm] = useState<FormState | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<AdminClient | null>(null);
 
   const filtered = clients.filter(
     c =>
@@ -45,29 +46,23 @@ function Clients() {
     return documents.filter(d => d.client.id === clientId).length;
   }
 
-  function openEdit(client: AdminClient) {
+  function openEdit(client: Profile) {
     setEditing(client);
     setForm(toForm(client));
   }
 
-  function handleSave() {
+  async function handleSave() {
     if (!editing || !form) return;
     if (!form.name.trim() || !form.email.trim()) return;
-    updateClient(editing.id, {
+    await updateClient(editing.id, {
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim() || null,
-      country: form.country.trim(),
-      plan: form.plan.trim(),
+      country: form.country.trim() || null,
+      plan: form.plan,
     });
     setEditing(null);
     setForm(null);
-  }
-
-  function confirmDelete() {
-    if (!deleteTarget) return;
-    deleteClient(deleteTarget.id);
-    setDeleteTarget(null);
   }
 
   return (
@@ -82,7 +77,7 @@ function Clients() {
         />
       </div>
 
-      {filtered.length === 0 ? (
+      {!clientsLoading && filtered.length === 0 ? (
         <EmptyState icon="👤" title="No clients found" body="Try adjusting your search." />
       ) : (
         <div className="adm-table-wrap">
@@ -94,7 +89,6 @@ function Clients() {
                 <th>Country</th>
                 <th>Plan</th>
                 <th>Docs used</th>
-                <th>Last activity</th>
                 <th></th>
               </tr>
             </thead>
@@ -108,9 +102,9 @@ function Clients() {
                     </div>
                   </td>
                   <td>{client.company ?? '—'}</td>
-                  <td>{client.country}</td>
+                  <td>{client.country ?? '—'}</td>
                   <td>
-                    <span className="adm-badge-plan">{client.plan}</span>
+                    <span className="adm-badge-plan">{PLAN_NAMES[client.plan]}</span>
                   </td>
                   <td>
                     <div className="adm-quota-cell">
@@ -120,17 +114,10 @@ function Clients() {
                       </span>
                     </div>
                   </td>
-                  <td>{new Date(client.last_activity).toLocaleDateString()}</td>
                   <td className="adm-table__actions-cell">
                     <div className="adm-row-actions">
                       <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(client)}>
                         Edit
-                      </button>
-                      <button
-                        className="adm-btn adm-btn--sm adm-btn--ghost"
-                        onClick={() => setDeleteTarget(client)}
-                      >
-                        Delete
                       </button>
                     </div>
                   </td>
@@ -180,11 +167,17 @@ function Clients() {
             </div>
             <div className="adm-login-field">
               <label>Plan</label>
-              <input
+              <select
                 className="adm-login-input"
                 value={form.plan}
-                onChange={e => setForm(f => (f ? { ...f, plan: e.target.value } : f))}
-              />
+                onChange={e => setForm(f => (f ? { ...f, plan: e.target.value as Profile['plan'] } : f))}
+              >
+                {PLAN_KEYS.map(key => (
+                  <option key={key} value={key}>
+                    {PLAN_NAMES[key]}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="adm-modal__actions">
               <button className="adm-btn adm-btn--ghost" onClick={() => setEditing(null)}>Cancel</button>
@@ -198,17 +191,6 @@ function Clients() {
             </div>
           </div>
         </div>
-      )}
-
-      {deleteTarget && (
-        <ConfirmModal
-          title="Delete this client?"
-          body={`This permanently removes ${deleteTarget.name} from the client list. Their existing document history stays on record but will no longer be linked to a managed account.`}
-          confirmLabel="Delete"
-          danger
-          onConfirm={confirmDelete}
-          onCancel={() => setDeleteTarget(null)}
-        />
       )}
     </div>
   );

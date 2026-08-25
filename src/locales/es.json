@@ -49,7 +49,9 @@
       "email": "Introduce una dirección de correo válida.",
       "password": "La contraseña debe tener al menos 8 caracteres.",
       "confirmPassword": "Las contraseñas no coinciden.",
-      "required": "Este campo es obligatorio."
+      "required": "Este campo es obligatorio.",
+      "emailTaken": "Ya existe una cuenta con este correo electrónico.",
+      "signupFailed": "Algo salió mal al crear tu cuenta. Inténtalo de nuevo."
     },
     "password": {
       "min8": "Al menos 8 caracteres",
@@ -302,7 +304,9 @@
       "checking": "Comprobando…",
       "building": "Generando tu borrador…",
       "previewDraft": "Vista previa del borrador",
-      "submitForReview": "Iniciar mi documento"
+      "submitForReview": "Iniciar mi documento",
+      "submitError": "Algo salió mal al enviar tu documento. Inténtalo de nuevo.",
+      "generatingDraft": "Generando tu borrador…"
     },
     "preview": {
       "document": "Documento",
@@ -928,6 +932,7 @@
       "emptySubtitle": "Crea tu primer documento legal para empezar."
     },
     "status": {
+      "submitted": "Enviado",
       "received": "Recibido",
       "generating": "Generando",
       "generated": "Generado",

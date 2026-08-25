@@ -1,163 +1,254 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { useDocumentStore } from './DocumentStoreContext';
-import type { ClientUser } from '../../client/mock/myDocuments';
-import { CLIENT_PASSWORD, mockClientUsers } from '../../client/mock/myDocuments';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from '../../lib/supabaseClient';
 import type { AdminUser } from '../../admin/mock/admins';
-import { ADMIN_PASSWORD, mockAdminUsers } from '../../admin/mock/admins';
+import { mockAdminUsers } from '../../admin/mock/admins';
 import type { Lawyer } from '../types/document';
+import type { Profile } from '../types/profile';
 import type { Role } from '../types/auth';
+import { profileFromRow, lawyerFromRow, type ProfileRow, type LawyerRow } from '../lib/dbRows';
 
-// TODO: replace with a real identity provider (Supabase Auth or similar).
-// Until then, one login form resolves the account's role by matching the
-// email against each portal's user list, then checks that portal's shared
-// demo password — a single entry point instead of three parallel login pages.
-const REVIEWER_PASSWORD = 'Reviewer@123';
-const SESSION_KEY = 'jw_auth_session';
-// Per-account password overrides, keyed by lowercased email. Lets each demo
-// account diverge from its shared role password once the holder changes it,
-// without needing a real identity provider yet.
-const PASSWORD_OVERRIDES_KEY = 'jw_password_overrides';
-
-interface Session {
-  role: Role;
-  email: string;
-}
-
+// Phase 2: `client` and `lawyer` now come from real `profiles`/`lawyers`
+// table reads instead of mock arrays or synthesized defaults. Role itself
+// still lives in `user_metadata.role` (Phase 1's stand-in) since there's no
+// `admins` table yet and lawyers don't have real Supabase accounts until
+// Phase 6 — admin identity is still resolved against the mock roster, and
+// a 'lawyer'-role session will only resolve a real row once RLS lets it
+// (i.e. once Phase 6 populates `lawyers.auth_user_id`).
 export type LoginResult =
   | { ok: true; role: Role }
   | { ok: false; reason: 'not_found' | 'bad_password' };
+
+export type SignupResult =
+  | { ok: true }
+  | { ok: false; reason: 'email_taken' | 'weak_password' | 'unknown'; message: string };
 
 export type ChangePasswordResult =
   | { ok: true }
   | { ok: false; reason: 'not_authenticated' | 'bad_current_password' };
 
+export type UpdateProfileResult = { ok: true } | { ok: false; message: string };
+
 interface AuthContextValue {
   role: Role | null;
   isAuthed: boolean;
   isLoading: boolean;
-  client: ClientUser | null;
+  client: Profile | null;
   lawyer: Lawyer | null;
   admin: AdminUser | null;
-  login: (email: string, password: string) => LoginResult;
-  logout: () => void;
-  changePassword: (currentPassword: string, newPassword: string) => ChangePasswordResult;
+  // Phase 6: set on a lawyer account created via the admin-lawyer-account
+  // edge function (temp password, no SMTP flow). True until they complete
+  // the forced password-change screen, which clears it via
+  // supabase.auth.updateUser — never a table column, since it's auth
+  // state, not lawyer-profile data.
+  mustChangePassword: boolean;
+  login: (email: string, password: string) => Promise<LoginResult>;
+  signup: (email: string, password: string, name: string) => Promise<SignupResult>;
+  logout: () => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<ChangePasswordResult>;
+  updateProfile: (patch: { company?: string; country?: string; name?: string }) => Promise<UpdateProfileResult>;
 }
 
-function defaultPasswordFor(role: Role): string {
-  switch (role) {
-    case 'client': return CLIENT_PASSWORD;
-    case 'lawyer': return REVIEWER_PASSWORD;
-    case 'admin': return ADMIN_PASSWORD;
-  }
-}
-
-function readPasswordOverrides(): Record<string, string> {
-  try {
-    return JSON.parse(window.localStorage.getItem(PASSWORD_OVERRIDES_KEY) ?? '{}') as Record<string, string>;
-  } catch {
-    return {};
-  }
-}
-
-function expectedPasswordFor(role: Role, email: string): string {
-  const overrides = readPasswordOverrides();
-  return overrides[email.toLowerCase()] ?? defaultPasswordFor(role);
+function roleFromSession(session: Session | null): Role | null {
+  const raw = session?.user.user_metadata?.['role'];
+  return raw === 'client' || raw === 'lawyer' || raw === 'admin' ? raw : null;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const { lawyers } = useDocumentStore();
   const [session, setSession] = useState<Session | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [sessionLoading, setSessionLoading] = useState(true);
+  const [client, setClient] = useState<Profile | null>(null);
+  const [lawyer, setLawyer] = useState<Lawyer | null>(null);
+  // Which userId/email `client`/`lawyer` currently reflect (or attempted and
+  // came back empty for) — compared against the *current* session inline,
+  // not via a separate loading flag toggled from an effect. A flag set in an
+  // effect lags one render behind the session becoming available, which is
+  // exactly the render a route guard reads `isLoading`/`isAuthed` in; that
+  // gap was enough to bounce a freshly-logged-in client back to /login
+  // before its `profiles` row had loaded.
+  const [profileFetchedFor, setProfileFetchedFor] = useState<string | null>(null);
+  const [lawyerFetchedFor, setLawyerFetchedFor] = useState<string | null>(null);
 
   useEffect(() => {
-    const raw = window.localStorage.getItem(SESSION_KEY);
-    if (raw) {
-      try {
-        setSession(JSON.parse(raw) as Session);
-      } catch {
-        window.localStorage.removeItem(SESSION_KEY);
-      }
-    }
-    setIsLoading(false);
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setSessionLoading(false);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+    });
+    return () => listener.subscription.unsubscribe();
   }, []);
 
-  const client =
-    session?.role === 'client'
-      ? mockClientUsers.find(u => u.email === session.email && u.role === 'client') ?? null
-      : null;
-  const lawyer =
-    session?.role === 'lawyer'
-      ? lawyers.find(l => l.email === session.email && l.role === 'lawyer' && l.status === 'active') ?? null
-      : null;
+  const metaRole = roleFromSession(session);
+  const userId = session?.user.id ?? null;
+  const userEmail = session?.user.email ?? null;
+
+  useEffect(() => {
+    if (metaRole !== 'client' || !userId) {
+      setClient(null);
+      setProfileFetchedFor(null);
+      return;
+    }
+    let cancelled = false;
+    supabase
+      .from('profiles')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium')
+      .eq('id', userId)
+      .single()
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        setClient(!error && data ? profileFromRow(data as ProfileRow) : null);
+        setProfileFetchedFor(userId);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [metaRole, userId]);
+
+  useEffect(() => {
+    if (metaRole !== 'lawyer' || !userId) {
+      setLawyer(null);
+      setLawyerFetchedFor(null);
+      return;
+    }
+    let cancelled = false;
+    // Matched by auth_user_id, not email — this is the real ownership
+    // mechanism Phase 3's RLS and Phase 4's edge function both rely on.
+    // A lawyer's login email has no reason to match their `lawyers.email`
+    // (Phase 6 will issue them a real account by invite, not by requiring
+    // identical addresses), so matching by email here was never correct
+    // once a real `auth_user_id` column existed to match on instead.
+    supabase
+      .from('lawyers')
+      .select('*')
+      .eq('auth_user_id', userId)
+      .eq('status', 'active')
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        setLawyer(!error && data ? lawyerFromRow(data as LawyerRow) : null);
+        setLawyerFetchedFor(userId);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [metaRole, userId]);
+
+  const isLoading =
+    sessionLoading ||
+    (metaRole === 'client' && profileFetchedFor !== userId) ||
+    (metaRole === 'lawyer' && lawyerFetchedFor !== userId);
+
+  // Admin identity still resolves against the mock roster — there's no
+  // `admins` table yet (deliberately out of scope for this phase).
   const admin =
-    session?.role === 'admin'
-      ? mockAdminUsers.find(a => a.email === session.email && a.role === 'admin') ?? null
+    metaRole === 'admin' && userEmail
+      ? mockAdminUsers.find(a => a.email.toLowerCase() === userEmail.toLowerCase()) ?? null
       : null;
 
-  const isAuthed =
-    session?.role === 'client' ? client !== null :
-    session?.role === 'lawyer' ? lawyer !== null :
-    session?.role === 'admin' ? admin !== null :
-    false;
+  const role: Role | null =
+    metaRole === 'client' && client ? 'client' :
+    metaRole === 'lawyer' && lawyer ? 'lawyer' :
+    metaRole === 'admin' && admin ? 'admin' :
+    null;
 
-  function persist(next: Session) {
-    setSession(next);
-    window.localStorage.setItem(SESSION_KEY, JSON.stringify(next));
+  const isAuthed = role !== null;
+  const mustChangePassword = session?.user.user_metadata?.['must_change_password'] === true;
+
+  async function login(email: string, password: string): Promise<LoginResult> {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error || !data.session) {
+      return { ok: false, reason: 'bad_password' };
+    }
+    const resolvedRole = roleFromSession(data.session);
+    if (!resolvedRole) {
+      await supabase.auth.signOut();
+      return { ok: false, reason: 'not_found' };
+    }
+    return { ok: true, role: resolvedRole };
   }
 
-  function login(email: string, password: string): LoginResult {
-    const normalized = email.trim().toLowerCase();
-
-    // Each account object carries its own `role` — that field (not which
-    // array it happened to be found in) is what drives the session and,
-    // downstream, which portal the route guards send the user to.
-    const clientMatch = mockClientUsers.find(u => u.email.toLowerCase() === normalized);
-    if (clientMatch && clientMatch.role === 'client') {
-      if (password !== expectedPasswordFor(clientMatch.role, clientMatch.email)) return { ok: false, reason: 'bad_password' };
-      persist({ role: clientMatch.role, email: clientMatch.email });
-      return { ok: true, role: clientMatch.role };
+  async function signup(email: string, password: string, name: string): Promise<SignupResult> {
+    // No manual profile insert here — the `handle_new_user` DB trigger
+    // creates the `profiles` row the instant this succeeds.
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { name, role: 'client' } },
+    });
+    if (error) {
+      const msg = error.message.toLowerCase();
+      if (msg.includes('already registered') || msg.includes('already exists')) {
+        return { ok: false, reason: 'email_taken', message: error.message };
+      }
+      if (msg.includes('password')) {
+        return { ok: false, reason: 'weak_password', message: error.message };
+      }
+      return { ok: false, reason: 'unknown', message: error.message };
     }
-
-    const lawyerMatch = lawyers.find(
-      l => l.email.toLowerCase() === normalized && l.status === 'active',
-    );
-    if (lawyerMatch && lawyerMatch.role === 'lawyer') {
-      if (password !== expectedPasswordFor(lawyerMatch.role, lawyerMatch.email)) return { ok: false, reason: 'bad_password' };
-      persist({ role: lawyerMatch.role, email: lawyerMatch.email });
-      return { ok: true, role: lawyerMatch.role };
-    }
-
-    const adminMatch = mockAdminUsers.find(a => a.email.toLowerCase() === normalized);
-    if (adminMatch && adminMatch.role === 'admin') {
-      if (password !== expectedPasswordFor(adminMatch.role, adminMatch.email)) return { ok: false, reason: 'bad_password' };
-      persist({ role: adminMatch.role, email: adminMatch.email });
-      return { ok: true, role: adminMatch.role };
-    }
-
-    return { ok: false, reason: 'not_found' };
+    return { ok: true };
   }
 
-  function logout() {
-    setSession(null);
-    window.localStorage.removeItem(SESSION_KEY);
+  async function logout() {
+    await supabase.auth.signOut();
   }
 
-  function changePassword(currentPassword: string, newPassword: string): ChangePasswordResult {
-    if (!session) return { ok: false, reason: 'not_authenticated' };
-    if (currentPassword !== expectedPasswordFor(session.role, session.email)) {
-      return { ok: false, reason: 'bad_current_password' };
-    }
-    const overrides = readPasswordOverrides();
-    overrides[session.email.toLowerCase()] = newPassword;
-    window.localStorage.setItem(PASSWORD_OVERRIDES_KEY, JSON.stringify(overrides));
+  async function changePassword(currentPassword: string, newPassword: string): Promise<ChangePasswordResult> {
+    if (!session?.user.email) return { ok: false, reason: 'not_authenticated' };
+    const { error: reauthError } = await supabase.auth.signInWithPassword({
+      email: session.user.email,
+      password: currentPassword,
+    });
+    if (reauthError) return { ok: false, reason: 'bad_current_password' };
+
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) return { ok: false, reason: 'bad_current_password' };
+
+    // Clears unconditionally — a no-op for accounts that never had the
+    // flag (client/admin self-service password changes), and the actual
+    // fix for a lawyer completing the Phase 6 forced first-change screen.
+    // A user can update their own user_metadata this way; no admin API
+    // needed for this part.
+    await supabase.auth.updateUser({ data: { must_change_password: false } });
+    return { ok: true };
+  }
+
+  async function updateProfile(patch: {
+    company?: string;
+    country?: string;
+    name?: string;
+  }): Promise<UpdateProfileResult> {
+    if (!userId) return { ok: false, message: 'Not authenticated.' };
+    const { data, error } = await supabase
+      .from('profiles')
+      .update(patch)
+      .eq('id', userId)
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium')
+      .single();
+    if (error || !data) return { ok: false, message: error?.message ?? 'Update failed.' };
+    setClient(profileFromRow(data as ProfileRow));
     return { ok: true };
   }
 
   return (
     <AuthContext.Provider
-      value={{ role: session?.role ?? null, isAuthed, isLoading, client, lawyer, admin, login, logout, changePassword }}
+      value={{
+        role,
+        isAuthed,
+        isLoading,
+        client,
+        lawyer,
+        admin,
+        mustChangePassword,
+        login,
+        signup,
+        logout,
+        changePassword,
+        updateProfile,
+      }}
     >
       {children}
     </AuthContext.Provider>
@@ -174,15 +265,15 @@ export function useAuth() {
 // keep reading { user | lawyer, isAuthed, logout } without knowing about
 // the other two portals' shapes.
 export function useClientAuth() {
-  const { role, isLoading, client, logout, changePassword } = useAuth();
+  const { role, isLoading, client, logout, changePassword, updateProfile } = useAuth();
   const isAuthed = role === 'client' && client !== null;
-  return { isAuthed, isLoading, user: isAuthed ? client : null, logout, changePassword };
+  return { isAuthed, isLoading, user: isAuthed ? client : null, logout, changePassword, updateProfile };
 }
 
 export function useLawyerAuth() {
-  const { role, isLoading, lawyer, logout, changePassword } = useAuth();
+  const { role, isLoading, lawyer, logout, changePassword, mustChangePassword } = useAuth();
   const isAuthed = role === 'lawyer' && lawyer !== null;
-  return { isAuthed, isLoading, lawyer: isAuthed ? lawyer : null, logout, changePassword };
+  return { isAuthed, isLoading, lawyer: isAuthed ? lawyer : null, logout, changePassword, mustChangePassword };
 }
 
 export function useAdminAuth() {

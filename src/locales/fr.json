@@ -49,7 +49,9 @@
       "email": "Veuillez saisir une adresse email valide.",
       "password": "Le mot de passe doit contenir au moins 8 caractères.",
       "confirmPassword": "Les mots de passe ne correspondent pas.",
-      "required": "Ce champ est obligatoire."
+      "required": "Ce champ est obligatoire.",
+      "emailTaken": "Un compte existe déjà avec cet email.",
+      "signupFailed": "Une erreur est survenue lors de la création du compte. Veuillez réessayer."
     },
     "password": {
       "min8": "Au moins 8 caractères",
@@ -302,7 +304,9 @@
       "checking": "Vérification…",
       "building": "Génération de votre brouillon…",
       "previewDraft": "Aperçu du brouillon",
-      "submitForReview": "Lancer mon document"
+      "submitForReview": "Lancer mon document",
+      "submitError": "Une erreur est survenue lors de l'envoi de votre document. Veuillez réessayer.",
+      "generatingDraft": "Génération de votre brouillon…"
     },
     "preview": {
       "document": "Document",
@@ -928,6 +932,7 @@
       "emptySubtitle": "Créez votre premier document juridique pour commencer."
     },
     "status": {
+      "submitted": "Soumis",
       "received": "Reçu",
       "generating": "Génération",
       "generated": "Généré",

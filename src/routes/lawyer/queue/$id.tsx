@@ -2,10 +2,14 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../../lawyer/context/LawyerContext';
+import { useLawyerAuth } from '../../../shared/context/AuthContext';
+import { supabase } from '../../../lib/supabaseClient';
 import { StatusBadge } from '../../../shared/components/StatusBadge';
 import { ConfirmModal } from '../../../shared/components/ConfirmModal';
 import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
 import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
+import { resolveStatusHistory, type StatusHistoryRow } from '../../../shared/lib/dbRows';
+import type { StatusHistoryEntry } from '../../../shared/types/document';
 import '../../../i18n';
 
 export const Route = createFileRoute('/lawyer/queue/$id')({
@@ -15,25 +19,43 @@ export const Route = createFileRoute('/lawyer/queue/$id')({
 function LawyerDocReview() {
   const { t } = useTranslation();
   const { id } = Route.useParams();
-  const { getMyDoc, approveDoc, rejectDoc, escalateDoc, updateReviewNotes, updateDraft } = useLawyer();
+  const { getMyDoc, approveDoc, rejectDoc, escalateDoc, deliverDoc, updateReviewNotes, updateDraft } = useLawyer();
+  const { lawyer } = useLawyerAuth();
   const navigate = useNavigate();
 
   // Enforced at the route level, not just the action buttons: a lawyer can
   // only ever open a document assigned to them. No read-only fallback view
   // for other lawyers' documents (Locked Decision — see AUDIT.md Fix 1).
+  // Real enforcement lives server-side now too: Phase 3's RLS scopes the
+  // query this list came from, and Phase 4's edge function re-checks
+  // ownership on every write regardless of what this page shows.
   const doc = getMyDoc(id);
 
   const [rejectReason, setRejectReason] = useState('');
   const [escalateNote, setEscalateNote] = useState('');
   const [localNotes, setLocalNotes] = useState(() => doc?.review_notes ?? '');
   const [draftText, setDraftText] = useState(() => doc?.generated_draft ?? '');
-  const [modal, setModal] = useState<'approve' | 'reject' | 'escalate' | null>(null);
+  const [modal, setModal] = useState<'approve' | 'reject' | 'escalate' | 'deliver' | null>(null);
+  const [actionError, setActionError] = useState('');
+  const [history, setHistory] = useState<StatusHistoryEntry[]>([]);
 
   useEffect(() => {
     if (id !== undefined && doc === undefined) {
       void navigate({ to: '/lawyer' });
     }
   }, [id, doc, navigate]);
+
+  useEffect(() => {
+    if (!id) return;
+    void supabase
+      .from('status_history')
+      .select('to_status, changed_by, note, created_at')
+      .eq('document_request_id', id)
+      .order('created_at')
+      .then(({ data }) => {
+        setHistory(data ? resolveStatusHistory(data as StatusHistoryRow[], lawyer ? [lawyer] : []) : []);
+      });
+  }, [id, lawyer]);
 
   if (!doc) {
     return (
@@ -48,17 +70,46 @@ function LawyerDocReview() {
   const canApprove = doc.status === 'in_review' || doc.status === 'escalated';
   const canReject = doc.status === 'in_review' || doc.status === 'escalated';
   const canEscalate = doc.status === 'in_review';
+  const canDeliver = doc.status === 'approved';
   const docId = doc.id;
 
   function handleNotesBlur() {
-    updateReviewNotes(docId, localNotes);
+    void updateReviewNotes(docId, localNotes);
   }
 
   function handleDraftBlur() {
-    updateDraft(docId, draftText);
+    void updateDraft(docId, draftText);
   }
 
   const backTo = doc.status === 'in_review' || doc.status === 'escalated' ? '/lawyer/my-cases' : '/lawyer/completed';
+
+  async function handleApprove() {
+    const result = await approveDoc(doc!.id);
+    setModal(null);
+    if (!result.ok) return setActionError(result.message);
+    void navigate({ to: '/lawyer/completed' });
+  }
+
+  async function handleReject() {
+    const result = await rejectDoc(doc!.id, rejectReason);
+    setModal(null);
+    if (!result.ok) return setActionError(result.message);
+    void navigate({ to: '/lawyer/completed' });
+  }
+
+  async function handleEscalate() {
+    const result = await escalateDoc(doc!.id, escalateNote);
+    setModal(null);
+    if (!result.ok) return setActionError(result.message);
+    void navigate({ to: '/lawyer/my-cases' });
+  }
+
+  async function handleDeliver() {
+    const result = await deliverDoc(doc!.id);
+    setModal(null);
+    if (!result.ok) return setActionError(result.message);
+    void navigate({ to: '/lawyer/completed' });
+  }
 
   return (
     <div className="adm-doc-review">
@@ -145,7 +196,7 @@ function LawyerDocReview() {
             />
           </div>
 
-          {(canApprove || canReject || canEscalate) && (
+          {(canApprove || canReject || canEscalate || canDeliver) && (
             <div className="adm-action-card adm-action-card--actions">
               <h3>{t('lawyer.review.actionsLabel')}</h3>
               <div className="adm-actions-list">
@@ -164,11 +215,17 @@ function LawyerDocReview() {
                     {t('lawyer.review.reject')}
                   </button>
                 )}
+                {canDeliver && (
+                  <button className="adm-btn adm-btn--primary" onClick={() => setModal('deliver')}>
+                    Deliver to client
+                  </button>
+                )}
               </div>
+              {actionError && <p className="adm-login-error">{actionError}</p>}
             </div>
           )}
 
-          <StatusHistoryTimeline history={doc.status_history} />
+          <StatusHistoryTimeline history={history} />
 
           <div className="adm-action-card adm-action-card--meta">
             <div className="adm-meta-row">
@@ -197,7 +254,18 @@ function LawyerDocReview() {
           body={t('lawyer.review.approveModalBody')}
           confirmLabel={t('lawyer.review.approveConfirm')}
           cancelLabel={t('lawyer.review.cancel')}
-          onConfirm={() => { approveDoc(doc.id); setModal(null); void navigate({ to: '/lawyer/completed' }); }}
+          onConfirm={handleApprove}
+          onCancel={() => setModal(null)}
+        />
+      )}
+
+      {modal === 'deliver' && (
+        <ConfirmModal
+          title="Deliver this document to the client?"
+          body="The client will see this document as delivered. This cannot be undone."
+          confirmLabel="Deliver"
+          cancelLabel={t('lawyer.review.cancel')}
+          onConfirm={handleDeliver}
           onCancel={() => setModal(null)}
         />
       )}
@@ -219,7 +287,7 @@ function LawyerDocReview() {
               <button
                 className="adm-btn adm-btn--danger"
                 disabled={!rejectReason.trim()}
-                onClick={() => { rejectDoc(doc.id, rejectReason); setModal(null); void navigate({ to: '/lawyer/completed' }); }}
+                onClick={handleReject}
               >
                 {t('lawyer.review.rejectConfirm')}
               </button>
@@ -245,7 +313,7 @@ function LawyerDocReview() {
               <button
                 className="adm-btn adm-btn--warning"
                 disabled={!escalateNote.trim()}
-                onClick={() => { escalateDoc(doc.id, escalateNote); setModal(null); void navigate({ to: '/lawyer/my-cases' }); }}
+                onClick={handleEscalate}
               >
                 {t('lawyer.review.escalateConfirm')}
               </button>

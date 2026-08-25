@@ -1,0 +1,201 @@
+import type { DocumentClient, JurisDocument, Lawyer, ReviewType, StatusHistoryEntry } from '../types/document';
+import type { Profile } from '../types/profile';
+
+// Shape of a row as it comes back from `select('*')`/explicit column
+// selects against the real `profiles`/`lawyers` tables (Phase 2). Kept
+// separate from the app-facing `Profile`/`Lawyer` types so a `role` field
+// can be attached without the DB needing to store it.
+export interface ProfileRow {
+  id: string;
+  name: string;
+  email: string;
+  company: string | null;
+  country: string | null;
+  plan: Profile['plan'];
+  docs_used_standard: number;
+  docs_used_premium: number;
+  docs_quota_standard: number;
+  docs_quota_premium: number;
+}
+
+export function profileFromRow(row: ProfileRow): Profile {
+  return { ...row, role: 'client' };
+}
+
+export interface LawyerRow {
+  id: string;
+  auth_user_id: string | null;
+  name: string;
+  email: string;
+  specialization: string[];
+  jurisdictions: string[];
+  languages: string[];
+  active_cases: number;
+  avatar_initials: string;
+  status: 'active' | 'inactive';
+  created_by: string;
+  created_at: string;
+}
+
+export function lawyerFromRow(row: LawyerRow): Lawyer {
+  return { ...row, role: 'lawyer' };
+}
+
+// Shape of a row from the real `document_requests` table (Phase 3).
+export type RequestStatus = 'submitted' | 'in_review' | 'approved' | 'rejected' | 'escalated' | 'delivered';
+
+export interface DocumentRequestRow {
+  id: string;
+  client_id: string;
+  assigned_lawyer_id: string | null;
+  document_type: string;
+  jurisdiction: string;
+  objective: string | null;
+  party_a_name: string | null;
+  party_a_country: string | null;
+  party_b_name: string | null;
+  party_b_country: string | null;
+  relationship_type: string | null;
+  contract_date: string | null;
+  duration: string | null;
+  amount: number | null;
+  payment_terms: string | null;
+  language: string | null;
+  business_context: string | null;
+  clauses: string[] | null;
+  notes: string | null;
+  review_type: ReviewType;
+  generated_draft: string | null;
+  review_notes: string | null; // Phase 4
+  is_premium: boolean;
+  status: RequestStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+// document_requests has no separate reviewed_at/delivered_at columns —
+// status_history is the real source of truth for "when did this change,"
+// but querying it for every row in a list view is more than this phase
+// needs. `updated_at` (bumped on every transition) is used as a stand-in:
+// accurate for the common case (no further edits after the terminal
+// status), approximate if a document is edited again afterward. Flagged
+// here rather than presented as exact history.
+function approxReviewedAt(row: DocumentRequestRow): string | null {
+  return row.status === 'approved' || row.status === 'rejected' || row.status === 'delivered'
+    ? row.updated_at
+    : null;
+}
+function approxDeliveredAt(row: DocumentRequestRow): string | null {
+  return row.status === 'delivered' ? row.updated_at : null;
+}
+
+// Adapts a real `document_requests` row into the app-wide `JurisDocument`
+// shape so every existing client-side consumer (DocumentsPage,
+// VerificationDetail, DocumentViewerModal, documentExport,
+// ClientStatusTimeline) keeps working unchanged. `status_history` is left
+// empty by default — pass a mapped array in for detail views that fetch it
+// (see statusHistoryEntryFromRow below).
+export function jurisDocumentFromRequestRow(
+  row: DocumentRequestRow,
+  client: DocumentClient,
+  statusHistory: StatusHistoryEntry[] = [],
+): JurisDocument {
+  return {
+    id: row.id,
+    status: row.status,
+    document_type: row.document_type,
+    language: row.language ?? '',
+    jurisdiction: row.jurisdiction,
+    created_at: row.created_at,
+    client,
+    parties: {
+      party_a: row.party_a_name ?? '',
+      party_a_country: row.party_a_country ?? '',
+      party_b: row.party_b_name,
+      party_b_country: row.party_b_country,
+    },
+    terms: {
+      effective_date: row.contract_date ?? '',
+      duration: row.duration,
+      amount: row.amount !== null ? String(row.amount) : null,
+      payment_terms: row.payment_terms,
+    },
+    clauses: row.clauses ?? [],
+    business_context: row.business_context ?? '',
+    objective: row.objective ?? '',
+    notes: row.notes ?? '',
+    review_type: row.review_type,
+    generated_draft: row.generated_draft ?? '',
+    assigned_to: row.assigned_lawyer_id,
+    review_notes: row.review_notes ?? '',
+    reviewed_at: approxReviewedAt(row),
+    delivered_at: approxDeliveredAt(row),
+    status_history: statusHistory,
+  };
+}
+
+// A document_requests row with its client profile embedded via Postgrest's
+// FK-based relationship select (`profiles!client_id(...)`) — used by admin
+// (sees every client) and lawyer (sees only their assigned clients) reads,
+// which — unlike ClientContext — don't already know the client's profile
+// from their own session.
+export interface DocumentRequestRowWithClient extends DocumentRequestRow {
+  profiles: {
+    name: string;
+    email: string;
+    plan: Profile['plan'];
+    docs_used_standard: number;
+    docs_quota_standard: number;
+    docs_used_premium: number;
+    docs_quota_premium: number;
+  } | null;
+}
+
+export function jurisDocumentFromRequestRowWithClient(
+  row: DocumentRequestRowWithClient,
+  statusHistory: StatusHistoryEntry[] = [],
+): JurisDocument {
+  const p = row.profiles;
+  const client: DocumentClient = p
+    ? { id: row.client_id, ...p }
+    : {
+        id: row.client_id,
+        name: 'Unknown client',
+        email: '',
+        plan: 'essential',
+        docs_used_standard: 0,
+        docs_quota_standard: 0,
+        docs_used_premium: 0,
+        docs_quota_premium: 0,
+      };
+  return jurisDocumentFromRequestRow(row, client, statusHistory);
+}
+
+// Raw shape of a row from the real `status_history` table (Phase 3 schema,
+// Phase 4 first writer). `changed_by` is a bare auth uid — there's no
+// `admins` table yet (Phase 2's own deferral) and lawyers don't carry a
+// display name on the auth session, so resolving it to a name/role needs
+// the caller's own lawyers list, done in resolveStatusHistory below.
+export interface StatusHistoryRow {
+  to_status: string;
+  changed_by: string | null;
+  note: string | null;
+  created_at: string;
+}
+
+// Best-effort actor resolution: every 'assign' is done by admin (there's
+// no other admin identity yet, so it's labeled plainly); everything else
+// is done by the assigned lawyer, resolved by matching changed_by against
+// lawyers.auth_user_id.
+export function resolveStatusHistory(rows: StatusHistoryRow[], lawyers: Lawyer[]): StatusHistoryEntry[] {
+  return rows.map(row => {
+    const lawyer = row.changed_by ? lawyers.find(l => l.auth_user_id === row.changed_by) : undefined;
+    return {
+      status: row.to_status as StatusHistoryEntry['status'],
+      by: lawyer?.name ?? 'Admin',
+      by_role: lawyer ? 'lawyer' : 'admin',
+      at: row.created_at,
+      ...(row.note ? { note: row.note } : {}),
+    };
+  });
+}

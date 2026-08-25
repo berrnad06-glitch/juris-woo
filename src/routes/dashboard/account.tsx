@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
 import { QuotaBar } from '../../client/components/QuotaBar';
-import { PLAN_KEYS, PLAN_NAMES, type LocalePlan } from './billing';
+import { PLAN_NAMES, type LocalePlan } from './billing';
 
 export const Route = createFileRoute('/dashboard/account')({
   component: AccountPage,
@@ -12,7 +12,7 @@ export const Route = createFileRoute('/dashboard/account')({
 
 function AccountPage() {
   const { t } = useTranslation();
-  const { user, changePassword } = useClientAuth();
+  const { user, changePassword, updateProfile } = useClientAuth();
 
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
@@ -29,14 +29,13 @@ function AccountPage() {
 
   if (!user) return null;
 
-  function handleProfileSave(e: FormEvent) {
+  async function handleProfileSave(e: FormEvent) {
     e.preventDefault();
-    // Frontend-only for now — no backend field to persist company/country
-    // to yet (see AddDocumentInput/ClientUser TODOs elsewhere in shared/).
+    await updateProfile({ company, country });
     setProfileSaved(true);
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setSuccess(false);
 
@@ -53,7 +52,7 @@ function AccountPage() {
       return;
     }
 
-    const result = changePassword(current, next);
+    const result = await changePassword(current, next);
     if (!result.ok) {
       setError(t('dashboard.account.errorWrongCurrent'));
       return;
@@ -73,7 +72,7 @@ function AccountPage() {
     .slice(0, 2)
     .toUpperCase();
 
-  const planKey = PLAN_KEYS.find(k => PLAN_NAMES[k] === user.plan) ?? 'business';
+  const planKey = user.plan;
   const planLocale = t(`pricing.plans.${planKey}`, { returnObjects: true }) as unknown as LocalePlan;
   const planPrice = planKey === 'enterprise' ? planLocale.price : `€${planLocale.price}`;
 
@@ -87,7 +86,7 @@ function AccountPage() {
           <div className="clt-account-profile__info">
             <span className="clt-account-profile__name">{user.name}</span>
             <span className="clt-account-profile__email">{user.email}</span>
-            <span className="clt-account-profile__plan">{user.plan} plan</span>
+            <span className="clt-account-profile__plan">{PLAN_NAMES[user.plan]} plan</span>
           </div>
         </div>
       </div>

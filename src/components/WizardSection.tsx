@@ -13,7 +13,8 @@ import {
   WIZARD_STEPS,
 } from "../constants/wizardOptions";
 import { WP_LINKS } from "../constants/wpLinks";
-import { useDocumentStore } from "../shared/context/DocumentStoreContext";
+import { supabase } from "../lib/supabaseClient";
+import { generateDocument } from "../shared/lib/generateDocument";
 import { ClientStatusTimeline } from "../client/components/ClientStatusTimeline";
 import type { ReviewType } from "../shared/types/document";
 
@@ -86,7 +87,23 @@ export type WizardAuth =
       clientId: string;
       clientName: string;
       clientEmail: string;
+      // Real doc history from the caller's own ClientContext read, since
+      // this component can't call useClient() itself (also rendered on the
+      // public marketing page, outside ClientProvider).
+      hasSubmittedBefore: boolean;
+      onSubmitted?: () => void;
     }; // authenticated client, real quota
+
+// Best-effort parse of the wizard's free-text amount field into the
+// `document_requests.amount numeric` column — strips currency symbols/
+// thousands separators, returns null rather than guessing on anything
+// that doesn't parse cleanly.
+function parseAmount(raw: string): number | null {
+  const cleaned = raw.replace(/[^\d.]/g, "");
+  if (!cleaned) return null;
+  const n = Number.parseFloat(cleaned);
+  return Number.isFinite(n) ? n : null;
+}
 
 /**
  * TODO: once Supabase Auth is wired, this becomes a real session + quota check.
@@ -137,7 +154,6 @@ ${t("wizard.preview.draftFooter")}`;
 
 export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth }) {
   const { t } = useTranslation();
-  const { addDocument, documents } = useDocumentStore();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [selectedClauses, setSelectedClauses] = useState<string[]>(DEFAULT_CLAUSES);
@@ -146,6 +162,14 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   const [access, setAccess] = useState<AccessResult | null>(null);
   const [confirmChecked, setConfirmChecked] = useState(false);
   const [submittedDocId, setSubmittedDocId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState("");
+  // Phase 5: generate-document runs as part of the same submit action, not
+  // a separate user-facing step — these track its own loading/result so
+  // the confirmation screen can show progress and surface a quota error
+  // without leaving the document stuck with no draft and no explanation.
+  const [generatingDraft, setGeneratingDraft] = useState(false);
+  const [generateError, setGenerateError] = useState("");
+  const [finalStatus, setFinalStatus] = useState<"submitted" | "delivered" | null>(null);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -160,8 +184,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // First-document-free offer built per client's own prototype file — flagging
   // for explicit business sign-off before this goes live, since it wasn't
   // separately confirmed in writing beyond the prototype itself.
-  const isFirstDocument =
-    auth.mode === "dashboard" && !documents.some((d) => d.client.id === auth.clientId);
+  const isFirstDocument = auth.mode === "dashboard" && !auth.hasSubmittedBefore;
 
   const handleGenerate = () => {
     setGenState("checking");
@@ -179,42 +202,55 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     }, 500);
   };
 
-  const handleSubmitForReview = () => {
+  const handleSubmitForReview = async () => {
     if (auth.mode === "dashboard") {
-      const id = addDocument({
-        document_type: form.documentType,
-        language: form.language,
-        jurisdiction: form.jurisdiction,
-        client: {
-          id: auth.clientId,
-          name: auth.clientName,
-          email: auth.clientEmail,
-          plan: auth.plan,
-          docs_used_standard: auth.docsUsedStandard,
-          docs_quota_standard: auth.docsQuotaStandard,
-          docs_used_premium: auth.docsUsedPremium,
-          docs_quota_premium: auth.docsQuotaPremium,
-        },
-        parties: {
-          party_a: form.partyA,
-          party_a_country: form.partyACountry,
-          party_b: form.partyB || null,
+      const { data, error } = await supabase
+        .from("document_requests")
+        .insert({
+          client_id: auth.clientId,
+          document_type: form.documentType,
+          jurisdiction: form.jurisdiction,
+          objective: form.objective || null,
+          party_a_name: form.partyA || null,
+          party_a_country: form.partyACountry || null,
+          party_b_name: form.partyB || null,
           party_b_country: form.partyBCountry || null,
-        },
-        terms: {
-          effective_date: form.effectiveDate,
+          relationship_type: form.relationshipType || null,
+          contract_date: form.effectiveDate || null,
           duration: form.duration || null,
-          amount: form.amount || null,
+          amount: parseAmount(form.amount),
           payment_terms: form.paymentTerms || null,
-        },
-        clauses: selectedClauses,
-        business_context: form.businessContext,
-        objective: form.objective,
-        notes: form.notes,
-        review_type: form.reviewType,
-      });
-      setSubmittedDocId(id);
+          language: form.language || null,
+          business_context: form.businessContext || null,
+          clauses: selectedClauses,
+          notes: form.notes || null,
+          review_type: form.reviewType,
+          is_premium: isPremiumDoc,
+        })
+        .select("id")
+        .single();
+
+      if (error || !data) {
+        setSubmitError(t("wizard.actions.submitError"));
+        return;
+      }
+      setSubmittedDocId(data.id);
+      setSubmitError("");
+      setGenState("submitted");
+      auth.onSubmitted?.();
+
+      setGeneratingDraft(true);
+      const genResult = await generateDocument(data.id);
+      setGeneratingDraft(false);
+      if (!genResult.ok) {
+        setGenerateError(genResult.message);
+      } else {
+        setFinalStatus(genResult.status === "delivered" ? "delivered" : "submitted");
+        auth.onSubmitted?.();
+      }
+      return;
     }
+    setSubmitError("");
     setGenState("submitted");
   };
 
@@ -246,7 +282,11 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   const busy = genState === "checking" || genState === "generating";
   const submitted = genState === "submitted";
-  const submittedDoc = submittedDocId ? documents.find((d) => d.id === submittedDocId) : undefined;
+  // Reflects the real outcome once generate-document resolves — 'delivered'
+  // for review_type:'none' (auto-delivered, skips the lawyer queue
+  // entirely), 'submitted' otherwise. Falls back to 'submitted' while
+  // still in flight or if generation hasn't been attempted.
+  const submittedStatus = finalStatus ?? (submittedDocId ? "submitted" : "pending_review");
 
   return (
     <section className="jw-section" id="wizard" style={{ padding: "40px 0" }}>
@@ -545,8 +585,18 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     </div>
                     <h4 className="jw-h4">{t("wizard.step5.submittedTitle")}</h4>
                     <p className="jw-subcopy">{t("wizard.step5.submittedBody")}</p>
+                    {generatingDraft && (
+                      <div className="jw-notice">
+                        <span className="jw-spinner" /> {t("wizard.actions.generatingDraft")}
+                      </div>
+                    )}
+                    {generateError && (
+                      <div className="jw-auth-error" style={{ marginTop: 12 }}>
+                        {generateError}
+                      </div>
+                    )}
                     <ClientStatusTimeline
-                      status={submittedDoc?.status ?? "pending_review"}
+                      status={submittedStatus}
                       reviewType={form.reviewType}
                     />
                     <button
@@ -559,6 +609,9 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         setSelectedClauses(DEFAULT_CLAUSES);
                         setConfirmChecked(false);
                         setSubmittedDocId(null);
+                        setGeneratingDraft(false);
+                        setGenerateError("");
+                        setFinalStatus(null);
                         setCurrentStep(0);
                       }}
                     >
@@ -660,6 +713,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     </div>
                   </div>
                 )}
+              </div>
+            )}
+
+            {submitError && (
+              <div className="jw-auth-error" style={{ marginTop: 12 }}>
+                {submitError}
               </div>
             )}
 

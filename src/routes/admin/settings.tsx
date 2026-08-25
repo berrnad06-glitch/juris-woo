@@ -61,7 +61,7 @@ function AdminSettings() {
 
   if (!admin) return null;
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setSuccess(false);
 
@@ -78,7 +78,7 @@ function AdminSettings() {
       return;
     }
 
-    const result = changePassword(current, next);
+    const result = await changePassword(current, next);
     if (!result.ok) {
       setError('Current password is incorrect.');
       return;

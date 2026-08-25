@@ -2,12 +2,13 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { QuotaBar } from '../../client/components/QuotaBar';
+import type { PlanKey } from '../../shared/types/profile';
 
 export const Route = createFileRoute('/dashboard/billing')({
   component: BillingPage,
 });
 
-export type PlanKey = 'essential' | 'business' | 'premium' | 'enterprise';
+export type { PlanKey };
 export const PLAN_KEYS: PlanKey[] = ['essential', 'business', 'premium', 'enterprise'];
 export type LocalePlan = { badge: string; name: string; price: string; period: string; desc: string; g1: string[]; g1x: string[]; g2: string[]; cta: string };
 
@@ -57,7 +58,7 @@ function BillingPage() {
     locale: t(`pricing.plans.${k}`, opts) as unknown as LocalePlan,
   }));
 
-  const currentPlanIdx = plans.findIndex(p => p.name === user.plan);
+  const currentPlanIdx = plans.findIndex(p => p.key === user.plan);
   const currentPlanEntry = plans[currentPlanIdx < 0 ? 1 : currentPlanIdx]!;
   const currentLocale = currentPlanEntry.locale;
   const renewalDate = 'September 1, 2026';
@@ -140,7 +141,7 @@ function BillingPage() {
         </p>
         <div className="clt-plans-grid">
           {plans.map((plan, idx) => {
-            const isCurrent = plan.name === user.plan;
+            const isCurrent = plan.key === user.plan;
             const lp = plan.locale;
             const isEnterprise = plan.key === 'enterprise';
             return (

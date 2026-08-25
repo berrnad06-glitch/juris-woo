@@ -14,9 +14,9 @@ type NodeState = 'done' | 'current' | 'upcoming';
 // the prototype's 3-4 node stepper instead, driven by the document's current
 // status + review_type rather than the raw history array.
 const PAST_GENERATION: DocStatus[] = [
-  'pending_review', 'in_review', 'escalated', 'generated', 'approved', 'rejected', 'delivered',
+  'submitted', 'pending_review', 'in_review', 'escalated', 'generated', 'approved', 'rejected', 'delivered',
 ];
-const IN_REVIEW_STAGE: DocStatus[] = ['pending_review', 'in_review', 'escalated'];
+const IN_REVIEW_STAGE: DocStatus[] = ['submitted', 'pending_review', 'in_review', 'escalated'];
 
 export function ClientStatusTimeline({ status, reviewType }: Props) {
   const { t } = useTranslation();
@@ -43,7 +43,7 @@ export function ClientStatusTimeline({ status, reviewType }: Props) {
       key: 'validation',
       title: t('clientTimeline.validation.title'),
       subtitle: t('clientTimeline.validation.subtitle'),
-      state: status === 'delivered' ? 'done' : status === 'generated' ? 'current' : 'upcoming',
+      state: status === 'delivered' ? 'done' : status === 'generated' || status === 'submitted' ? 'current' : 'upcoming',
     });
   } else {
     nodes.push({

@@ -9,6 +9,7 @@ import {
   passwordScore,
   passwordCriteria,
 } from "../components/auth/AuthShell";
+import { useAuth } from "../shared/context/AuthContext";
 import "../i18n";
 
 const title = "Create your account — JurisWoo";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   const { t } = useTranslation();
+  const { signup } = useAuth();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -54,7 +56,7 @@ function SignupPage() {
 
   const score = passwordScore(password);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: typeof errors = {};
     if (!firstName.trim()) next.firstName = t("auth.errors.required");
@@ -67,10 +69,15 @@ function SignupPage() {
     if (Object.keys(next).length > 0) return;
 
     setLoading(true);
-    window.setTimeout(() => {
-      setLoading(false);
-      setDone(true);
-    }, 1200);
+    const result = await signup(email, password, `${firstName.trim()} ${lastName.trim()}`.trim());
+    setLoading(false);
+    if (!result.ok) {
+      setFormError(
+        result.reason === "email_taken" ? t("auth.errors.emailTaken") : t("auth.errors.signupFailed"),
+      );
+      return;
+    }
+    setDone(true);
   };
 
   if (done) {

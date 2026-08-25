@@ -35,7 +35,7 @@ function LoginPage() {
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: typeof errors = {};
     if (!isValidEmail(email)) next.email = t("auth.errors.email");
@@ -45,15 +45,13 @@ function LoginPage() {
     if (Object.keys(next).length > 0) return;
 
     setLoading(true);
-    window.setTimeout(() => {
-      setLoading(false);
-      const result = login(email, password);
-      if (!result.ok) {
-        setFormError(t("auth.errors.invalidCredentials"));
-        return;
-      }
-      void navigate({ to: roleHomePath(result.role) });
-    }, 1200);
+    const result = await login(email, password);
+    setLoading(false);
+    if (!result.ok) {
+      setFormError(t("auth.errors.invalidCredentials"));
+      return;
+    }
+    void navigate({ to: roleHomePath(result.role) });
   };
 
   return (
@@ -108,15 +106,6 @@ function LoginPage() {
           {t("auth.login.createAccount")}
         </Link>
       </form>
-
-      {/* <div className="jw-auth-demo">
-        <span className="jw-auth-demo__label">Demo accounts</span>
-        <div className="jw-auth-demo__rows">
-          <span>sophie@alphacorp.fr — Client@123 (client)</span>
-          <span>c.fontaine@juriswoo.com — Reviewer@123 (lawyer)</span>
-          <span>admin@juriswoo.com — Password@123 (admin)</span>
-        </div>
-      </div> */}
     </AuthShell>
   );
 }

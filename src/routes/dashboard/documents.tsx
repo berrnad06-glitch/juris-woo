@@ -17,6 +17,9 @@ const STATUS_CONFIG: Record<DocStatus, { label: string; css: string; desc: strin
   received:       { label: 'dashboard.status.received',       css: 'submitted',     desc: 'Received, queued for generation.' },
   generating:     { label: 'dashboard.status.generating',      css: 'generating',    desc: 'AI is drafting your document.' },
   generated:      { label: 'dashboard.status.generated',       css: 'generated',     desc: 'Technical generation complete.' },
+  // Phase 3: real document_requests rows start here regardless of
+  // review_type — treated identically to pending_review below.
+  submitted:      { label: 'dashboard.status.submitted',       css: 'submitted',     desc: 'Received, queued for legal review.' },
   pending_review: { label: 'dashboard.status.pending_review',  css: 'under-review',  desc: 'Received, queued for legal review.' },
   in_review:      { label: 'dashboard.status.in_review',       css: 'under-review',  desc: 'Our legal team is reviewing your document.' },
   escalated:      { label: 'dashboard.status.escalated',       css: 'specialist',    desc: 'Escalated to a specialist lawyer.' },
@@ -49,6 +52,7 @@ function rowAction(doc: JurisDocument): RowAction {
   if (
     doc.status === 'received' ||
     doc.status === 'generating' ||
+    doc.status === 'submitted' ||
     doc.status === 'pending_review' ||
     doc.status === 'in_review' ||
     doc.status === 'escalated' ||

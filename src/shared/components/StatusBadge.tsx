@@ -4,6 +4,7 @@ const labels: Record<DocStatus, string> = {
   received: 'Received',
   generating: 'Generating',
   generated: 'Generated',
+  submitted: 'Submitted',
   pending_review: 'Pending review',
   in_review: 'In review',
   approved: 'Approved',

@@ -1,81 +1,159 @@
-import React, { createContext, useContext, useState } from 'react';
-import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useAdminAuth } from '../../shared/context/AuthContext';
-import { mockClients, type AdminClient } from '../mock/clients';
+import { supabase } from '../../lib/supabaseClient';
+import { callDocumentTransition, type TransitionResult } from '../../shared/lib/documentTransition';
+import { callAdminLawyerAccount, type AdminLawyerAccountResult } from '../../shared/lib/adminLawyerAccount';
 import type { JurisDocument, Lawyer } from '../../shared/types/document';
+import type { Profile } from '../../shared/types/profile';
+import {
+  profileFromRow,
+  lawyerFromRow,
+  jurisDocumentFromRequestRowWithClient,
+  type ProfileRow,
+  type LawyerRow,
+  type DocumentRequestRowWithClient,
+} from '../../shared/lib/dbRows';
 
-// Admin's primary job is routing and oversight — the lawyer's queue is where
-// day-to-day approve/reject/escalate happens — but Admin can also step in
-// on any case (override) and is the one who closes a case out once a
-// lawyer has finished with it (deliverDoc).
+const PROFILE_COLUMNS =
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium';
+
+const REQUEST_COLUMNS_WITH_CLIENT =
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, profiles!client_id(name, email, plan, docs_used_standard, docs_quota_standard, docs_used_premium, docs_quota_premium)';
+
+// Admin's job is routing and oversight: assign documents to a lawyer, watch
+// the queue, manage clients/lawyers. Phase 4 moves approve/reject/escalate/
+// deliver to lawyer-only (enforced server-side by the document-transition
+// edge function) — the old "admin override" actions from the mock are
+// gone, not hidden; calling them as admin now 403s, so they're removed
+// from the UI rather than left as dead buttons.
 interface AdminContextValue {
   documents: JurisDocument[];
-  clients: AdminClient[];
+  documentsLoading: boolean;
+  refetchDocuments: () => Promise<void>;
+  clients: Profile[];
   lawyers: Lawyer[];
-  assignDoc: (docId: string, lawyerId: string) => void;
-  approveDoc: (docId: string) => void;
-  rejectDoc: (docId: string, reason: string) => void;
-  escalateDoc: (docId: string, note: string) => void;
-  deliverDoc: (docId: string) => void;
-  addLawyer: (lawyer: Omit<Lawyer, 'id' | 'role' | 'active_cases' | 'created_at'>) => void;
-  updateLawyer: (id: string, patch: Partial<Lawyer>) => void;
-  setLawyerStatus: (id: string, status: Lawyer['status']) => void;
-  updateClient: (id: string, patch: Partial<AdminClient>) => void;
-  deleteClient: (id: string) => void;
+  clientsLoading: boolean;
+  lawyersLoading: boolean;
+  assignDoc: (docId: string, lawyerId: string) => Promise<TransitionResult>;
+  addLawyer: (lawyer: {
+    name: string;
+    email: string;
+    specialization: string[];
+    jurisdictions: string[];
+    languages: string[];
+  }) => Promise<AdminLawyerAccountResult>;
+  provisionLawyer: (lawyerId: string) => Promise<AdminLawyerAccountResult>;
+  updateLawyer: (id: string, patch: Partial<Pick<Lawyer, 'name' | 'email' | 'specialization' | 'jurisdictions' | 'languages' | 'avatar_initials'>>) => Promise<void>;
+  setLawyerStatus: (id: string, status: Lawyer['status']) => Promise<AdminLawyerAccountResult>;
+  updateClient: (id: string, patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan'>>) => Promise<void>;
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
-  const store = useDocumentStore();
-  const { admin } = useAdminAuth();
-  const [clients, setClients] = useState(mockClients);
-  const actor = admin?.name ?? 'Admin';
+  const { isAuthed } = useAdminAuth();
 
-  function updateClient(id: string, patch: Partial<AdminClient>) {
-    setClients(cs => cs.map(c => (c.id === id ? { ...c, ...patch } : c)));
+  const [documents, setDocuments] = useState<JurisDocument[]>([]);
+  const [documentsLoading, setDocumentsLoading] = useState(true);
+  const [clients, setClients] = useState<Profile[]>([]);
+  const [clientsLoading, setClientsLoading] = useState(true);
+  const [lawyers, setLawyers] = useState<Lawyer[]>([]);
+  const [lawyersLoading, setLawyersLoading] = useState(true);
+
+  const refetchDocuments = useCallback(async () => {
+    setDocumentsLoading(true);
+    const { data, error } = await supabase
+      .from('document_requests')
+      .select(REQUEST_COLUMNS_WITH_CLIENT)
+      .order('created_at', { ascending: false });
+    setDocuments(
+      !error && data ? (data as unknown as DocumentRequestRowWithClient[]).map(row => jurisDocumentFromRequestRowWithClient(row)) : [],
+    );
+    setDocumentsLoading(false);
+  }, []);
+
+  const refetchClients = useCallback(async () => {
+    setClientsLoading(true);
+    const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS);
+    setClients(!error && data ? (data as ProfileRow[]).map(profileFromRow) : []);
+    setClientsLoading(false);
+  }, []);
+
+  const refetchLawyers = useCallback(async () => {
+    setLawyersLoading(true);
+    const { data, error } = await supabase.from('lawyers').select('*').order('created_at');
+    setLawyers(!error && data ? (data as LawyerRow[]).map(lawyerFromRow) : []);
+    setLawyersLoading(false);
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthed) return;
+    void refetchDocuments();
+    void refetchClients();
+    void refetchLawyers();
+  }, [isAuthed, refetchDocuments, refetchClients, refetchLawyers]);
+
+  async function updateClient(id: string, patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan'>>) {
+    const { error } = await supabase.from('profiles').update(patch).eq('id', id);
+    if (!error) setClients(cs => cs.map(c => (c.id === id ? { ...c, ...patch } : c)));
   }
 
-  function deleteClient(id: string) {
-    setClients(cs => cs.filter(c => c.id !== id));
+  async function addLawyer(lawyer: {
+    name: string;
+    email: string;
+    specialization: string[];
+    jurisdictions: string[];
+    languages: string[];
+  }) {
+    const result = await callAdminLawyerAccount('create', lawyer);
+    if (result.ok) await refetchLawyers();
+    return result;
   }
 
-  function assignDoc(docId: string, lawyerId: string) {
-    store.assignDoc(docId, lawyerId, actor);
+  async function provisionLawyer(lawyerId: string) {
+    const result = await callAdminLawyerAccount('provision', { lawyerId });
+    if (result.ok) await refetchLawyers();
+    return result;
   }
 
-  function approveDoc(docId: string) {
-    store.approveDoc(docId, actor, 'admin');
+  async function updateLawyer(
+    id: string,
+    patch: Partial<Pick<Lawyer, 'name' | 'email' | 'specialization' | 'jurisdictions' | 'languages' | 'avatar_initials'>>,
+  ) {
+    const { error } = await supabase.from('lawyers').update(patch).eq('id', id);
+    if (!error) setLawyers(ls => ls.map(l => (l.id === id ? { ...l, ...patch } : l)));
   }
 
-  function rejectDoc(docId: string, reason: string) {
-    store.rejectDoc(docId, reason, actor, 'admin');
+  async function setLawyerStatus(id: string, status: Lawyer['status']) {
+    // Real ban/unban at the auth layer, not just a table column — see
+    // supabase/functions/admin-lawyer-account.
+    const result = await callAdminLawyerAccount(status === 'active' ? 'reactivate' : 'deactivate', { lawyerId: id });
+    if (result.ok) await refetchLawyers();
+    return result;
   }
 
-  function escalateDoc(docId: string, note: string) {
-    store.escalateDoc(docId, note, actor, 'admin');
-  }
-
-  function deliverDoc(docId: string) {
-    store.deliverDoc(docId, actor);
+  async function assignDoc(docId: string, lawyerId: string): Promise<TransitionResult> {
+    const result = await callDocumentTransition(docId, 'assign', { lawyerId });
+    if (result.ok) await refetchDocuments();
+    return result;
   }
 
   return (
     <AdminContext.Provider
       value={{
-        documents: store.documents,
+        documents,
+        documentsLoading,
+        refetchDocuments,
         clients,
-        lawyers: store.lawyers,
+        lawyers,
+        clientsLoading,
+        lawyersLoading,
         assignDoc,
-        approveDoc,
-        rejectDoc,
-        escalateDoc,
-        deliverDoc,
-        addLawyer: store.addLawyer,
-        updateLawyer: store.updateLawyer,
-        setLawyerStatus: store.setLawyerStatus,
+        addLawyer,
+        provisionLawyer,
+        updateLawyer,
+        setLawyerStatus,
         updateClient,
-        deleteClient,
       }}
     >
       {children}

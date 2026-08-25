@@ -32,14 +32,22 @@ function initials(name: string) {
 }
 
 function LawyersAdmin() {
-  const { lawyers, addLawyer, updateLawyer, setLawyerStatus } = useAdmin();
+  const { lawyers, addLawyer, provisionLawyer, updateLawyer, setLawyerStatus } = useAdmin();
   const [modal, setModal] = useState<'create' | 'edit' | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [formError, setFormError] = useState('');
+  const [saving, setSaving] = useState(false);
   const [deactivateTarget, setDeactivateTarget] = useState<Lawyer | null>(null);
+  const [statusError, setStatusError] = useState('');
+  // Phase 6: the temp password is shown exactly once, in this piece of
+  // state only — never written to localStorage, never persisted, cleared
+  // the moment the reveal modal is dismissed.
+  const [revealedPassword, setRevealedPassword] = useState<{ name: string; email: string; password: string } | null>(null);
 
   function openCreate() {
     setForm(EMPTY_FORM);
+    setFormError('');
     setEditingId(null);
     setModal('create');
   }
@@ -52,36 +60,69 @@ function LawyersAdmin() {
       jurisdictions: lawyer.jurisdictions.join(', '),
       languages: lawyer.languages.join(', '),
     });
+    setFormError('');
     setEditingId(lawyer.id);
     setModal('edit');
   }
 
-  function handleSave() {
+  const editingLawyer = editingId ? lawyers.find(l => l.id === editingId) : null;
+  // Known gap (Phase 6, explicitly deferred): changing a lawyer's email
+  // once they have a real account would need to update auth.users and
+  // lawyers.email together, which this phase doesn't build. Editing is
+  // safe only while auth_user_id is still null (no real account yet).
+  const emailLocked = modal === 'edit' && !!editingLawyer?.auth_user_id;
+
+  async function handleSave() {
     const payload = {
       name: form.name.trim(),
       email: form.email.trim(),
       specialization: toList(form.specialization),
       jurisdictions: toList(form.jurisdictions),
       languages: toList(form.languages),
-      avatar_initials: initials(form.name.trim() || '??'),
     };
     if (!payload.name || !payload.email) return;
 
+    setSaving(true);
+    setFormError('');
+
     if (modal === 'create') {
-      // TODO: real credential creation once auth is real — no password field
-      // yet, this pass keeps auth as a local-state stub everywhere.
-      addLawyer({ ...payload, status: 'active', created_by: 'admin_system' });
+      const result = await addLawyer(payload);
+      setSaving(false);
+      if (!result.ok) {
+        setFormError(result.message);
+        return;
+      }
+      setModal(null);
+      setEditingId(null);
+      if ('tempPassword' in result) {
+        setRevealedPassword({ name: payload.name, email: payload.email, password: result.tempPassword });
+      }
     } else if (editingId) {
-      updateLawyer(editingId, payload);
+      await updateLawyer(editingId, { ...payload, avatar_initials: initials(payload.name || '??') });
+      setSaving(false);
+      setModal(null);
+      setEditingId(null);
     }
-    setModal(null);
-    setEditingId(null);
   }
 
-  function confirmDeactivate() {
+  async function handleProvision(lawyer: Lawyer) {
+    setStatusError('');
+    const result = await provisionLawyer(lawyer.id);
+    if (!result.ok) {
+      setStatusError(result.message);
+      return;
+    }
+    if ('tempPassword' in result) {
+      setRevealedPassword({ name: lawyer.name, email: lawyer.email, password: result.tempPassword });
+    }
+  }
+
+  async function confirmDeactivate() {
     if (!deactivateTarget) return;
+    setStatusError('');
     const nextStatus = deactivateTarget.status === 'active' ? 'inactive' : 'active';
-    setLawyerStatus(deactivateTarget.id, nextStatus);
+    const result = await setLawyerStatus(deactivateTarget.id, nextStatus);
+    if (!result.ok) setStatusError(result.message);
     setDeactivateTarget(null);
   }
 
@@ -94,6 +135,8 @@ function LawyersAdmin() {
         </button>
       </div>
 
+      {statusError && <p className="adm-login-error">{statusError}</p>}
+
       <div className="adm-table-wrap">
         <table className="adm-table adm-table--cards">
           <thead>
@@ -103,6 +146,7 @@ function LawyersAdmin() {
               <th>Jurisdictions</th>
               <th>Languages</th>
               <th>Active cases</th>
+              <th>Account</th>
               <th>Status</th>
               <th></th>
             </tr>
@@ -120,6 +164,11 @@ function LawyersAdmin() {
                 <td data-label="Jurisdictions">{l.jurisdictions.join(', ')}</td>
                 <td data-label="Languages">{l.languages.join(', ')}</td>
                 <td data-label="Active cases">{l.active_cases}</td>
+                <td data-label="Account">
+                  <span className={`adm-badge adm-badge--${l.auth_user_id ? 'approved' : 'pending'}`}>
+                    {l.auth_user_id ? 'Provisioned' : 'No login yet'}
+                  </span>
+                </td>
                 <td data-label="Status">
                   <span className={`adm-badge adm-badge--${l.status === 'active' ? 'approved' : 'rejected'}`}>
                     {l.status === 'active' ? 'Active' : 'Inactive'}
@@ -130,6 +179,11 @@ function LawyersAdmin() {
                     <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(l)}>
                       Edit
                     </button>
+                    {!l.auth_user_id && (
+                      <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => void handleProvision(l)}>
+                        Provision login
+                      </button>
+                    )}
                     <button
                       className="adm-btn adm-btn--sm adm-btn--ghost"
                       onClick={() => setDeactivateTarget(l)}
@@ -157,11 +211,13 @@ function LawyersAdmin() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Email</label>
+              <label>Email{emailLocked ? ' (locked — account already provisioned)' : ''}</label>
               <input
                 className="adm-login-input"
                 type="email"
                 value={form.email}
+                readOnly={emailLocked}
+                title={emailLocked ? "Changing a provisioned lawyer's email isn't supported yet — it would need to update their auth account too." : undefined}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
               />
             </div>
@@ -189,14 +245,46 @@ function LawyersAdmin() {
                 onChange={e => setForm(f => ({ ...f, languages: e.target.value }))}
               />
             </div>
+            {formError && <p className="adm-login-error">{formError}</p>}
             <div className="adm-modal__actions">
               <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>Cancel</button>
               <button
                 className="adm-btn adm-btn--primary"
-                disabled={!form.name.trim() || !form.email.trim()}
-                onClick={handleSave}
+                disabled={!form.name.trim() || !form.email.trim() || saving}
+                onClick={() => void handleSave()}
               >
-                Save
+                {saving ? 'Saving…' : 'Save'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {revealedPassword && (
+        <div className="adm-modal-overlay" onClick={() => setRevealedPassword(null)}>
+          <div className="adm-modal" onClick={e => e.stopPropagation()}>
+            <h3 className="adm-modal__title">Temporary password for {revealedPassword.name}</h3>
+            <p className="adm-modal__body">
+              Share this with {revealedPassword.email} through a secure channel. It will not be shown again —
+              they'll be forced to set a real password on first login.
+            </p>
+            <div className="adm-login-field">
+              <input
+                className="adm-login-input"
+                readOnly
+                value={revealedPassword.password}
+                onFocus={e => e.currentTarget.select()}
+              />
+            </div>
+            <div className="adm-modal__actions">
+              <button
+                className="adm-btn adm-btn--ghost"
+                onClick={() => void navigator.clipboard.writeText(revealedPassword.password)}
+              >
+                Copy
+              </button>
+              <button className="adm-btn adm-btn--primary" onClick={() => setRevealedPassword(null)}>
+                Done — I've saved it
               </button>
             </div>
           </div>
@@ -208,12 +296,12 @@ function LawyersAdmin() {
           title={deactivateTarget.status === 'active' ? 'Deactivate this lawyer?' : 'Reactivate this lawyer?'}
           body={
             deactivateTarget.status === 'active'
-              ? 'They will no longer be able to sign in to the reviewer portal. Existing assignment history is kept.'
+              ? "They will no longer be able to sign in to the reviewer portal at all — this bans their account at the auth layer, not just a status flag. Existing assignment history is kept."
               : 'They will be able to sign in to the reviewer portal again.'
           }
           confirmLabel={deactivateTarget.status === 'active' ? 'Deactivate' : 'Reactivate'}
           danger={deactivateTarget.status === 'active'}
-          onConfirm={confirmDeactivate}
+          onConfirm={() => void confirmDeactivate()}
           onCancel={() => setDeactivateTarget(null)}
         />
       )}

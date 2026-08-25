@@ -9,9 +9,9 @@ export const Route = createFileRoute('/dashboard/')({
 });
 
 const IN_PROGRESS: readonly string[] = [
-  'received', 'generating', 'generated', 'pending_review', 'in_review', 'escalated',
+  'received', 'generating', 'generated', 'submitted', 'pending_review', 'in_review', 'escalated',
 ];
-const IN_VERIFICATION: readonly string[] = ['pending_review', 'in_review', 'escalated'];
+const IN_VERIFICATION: readonly string[] = ['submitted', 'pending_review', 'in_review', 'escalated'];
 
 function DashboardOverview() {
   const { t } = useTranslation();

@@ -49,7 +49,9 @@
       "email": "Please enter a valid email address.",
       "password": "Password must be at least 8 characters.",
       "confirmPassword": "Passwords do not match.",
-      "required": "This field is required."
+      "required": "This field is required.",
+      "emailTaken": "An account with this email already exists.",
+      "signupFailed": "Something went wrong creating your account. Please try again."
     },
     "password": {
       "min8": "At least 8 characters",
@@ -302,7 +304,9 @@
       "checking": "Checking…",
       "building": "Building your draft…",
       "previewDraft": "Preview draft",
-      "submitForReview": "Launch my document"
+      "submitForReview": "Launch my document",
+      "submitError": "Something went wrong submitting your document. Please try again.",
+      "generatingDraft": "Generating your draft…"
     },
     "preview": {
       "document": "Document",
@@ -928,6 +932,7 @@
       "emptySubtitle": "Create your first legal document to get started."
     },
     "status": {
+      "submitted": "Submitted",
       "received": "Received",
       "generating": "Generating",
       "generated": "Generated",

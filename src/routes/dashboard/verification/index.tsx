@@ -7,7 +7,7 @@ export const Route = createFileRoute('/dashboard/verification/')({
   component: VerificationListPage,
 });
 
-const IN_VERIFICATION: readonly string[] = ['pending_review', 'in_review', 'escalated'];
+const IN_VERIFICATION: readonly string[] = ['submitted', 'pending_review', 'in_review', 'escalated'];
 
 // Sidebar entry point — has no document context, so (unlike the "Suivre"/
 // Track button on a specific My Documents row) it must ask which document

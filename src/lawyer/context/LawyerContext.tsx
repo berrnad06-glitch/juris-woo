@@ -1,60 +1,127 @@
-import React, { createContext, useContext } from 'react';
-import { useDocumentStore } from '../../shared/context/DocumentStoreContext';
-import type { JurisDocument } from '../../shared/types/document';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { supabase } from '../../lib/supabaseClient';
+import type { DocumentClient, JurisDocument } from '../../shared/types/document';
 import { useLawyerAuth } from '../../shared/context/AuthContext';
+import { callDocumentTransition, type TransitionResult } from '../../shared/lib/documentTransition';
+import { jurisDocumentFromRequestRow, type DocumentRequestRow } from '../../shared/lib/dbRows';
+
+// No `profiles!client_id(...)` embed here, unlike Admin's query — lawyers
+// have no `profiles` SELECT policy at all (by design: "lawyers never see
+// billing/quota/plan data"), so that embed would just come back null for
+// every row. Client name/email is filled in below via
+// get_document_client_basic, a security-definer function that reveals
+// only those two columns, and only for a lawyer's own assigned documents.
+const REQUEST_COLUMNS =
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at';
 
 interface LawyerContextValue {
-  // Only this lawyer's own assigned documents — no unassigned-queue
-  // visibility (Locked Decision: a document only becomes visible to a
-  // specific lawyer once Admin explicitly assigns it).
+  // Only this lawyer's own assigned documents — RLS (Phase 3) already
+  // restricts the query to rows where assigned_lawyer_id resolves to the
+  // caller via lawyers.auth_user_id, so there's no separate client-side
+  // filter needed for "own documents only" the way the old mock had one.
   myActiveDocs: JurisDocument[];
   myCompletedDocs: JurisDocument[];
+  documentsLoading: boolean;
   getMyDoc: (docId: string) => JurisDocument | undefined;
-  approveDoc: (docId: string) => void;
-  rejectDoc: (docId: string, reason: string) => void;
-  escalateDoc: (docId: string, note: string) => void;
-  updateReviewNotes: (docId: string, notes: string) => void;
-  updateDraft: (docId: string, draft: string) => void;
+  refetchDocuments: () => Promise<void>;
+  approveDoc: (docId: string) => Promise<TransitionResult>;
+  rejectDoc: (docId: string, reason: string) => Promise<TransitionResult>;
+  escalateDoc: (docId: string, note: string) => Promise<TransitionResult>;
+  deliverDoc: (docId: string) => Promise<TransitionResult>;
+  updateReviewNotes: (docId: string, notes: string) => Promise<TransitionResult>;
+  updateDraft: (docId: string, draft: string) => Promise<TransitionResult>;
 }
 
 const LawyerContext = createContext<LawyerContextValue | null>(null);
 
 export function LawyerProvider({ children }: { children: React.ReactNode }) {
-  const { lawyer } = useLawyerAuth();
-  const store = useDocumentStore();
+  const { isAuthed } = useLawyerAuth();
+  const [documents, setDocuments] = useState<JurisDocument[]>([]);
+  const [documentsLoading, setDocumentsLoading] = useState(true);
 
-  const myDocs = store.documents.filter(d => lawyer && d.assigned_to === lawyer.id);
+  const refetchDocuments = useCallback(async () => {
+    if (!isAuthed) {
+      setDocuments([]);
+      setDocumentsLoading(false);
+      return;
+    }
+    setDocumentsLoading(true);
+    const { data, error } = await supabase
+      .from('document_requests')
+      .select(REQUEST_COLUMNS)
+      .order('created_at', { ascending: false });
+    const rows = !error && data ? (data as unknown as DocumentRequestRow[]) : [];
 
-  const myActiveDocs = myDocs.filter(d => d.status === 'in_review' || d.status === 'escalated');
-  const myCompletedDocs = myDocs.filter(
+    const mapped = await Promise.all(
+      rows.map(async row => {
+        const { data: basic } = await supabase.rpc('get_document_client_basic', { p_document_id: row.id });
+        const info = Array.isArray(basic) ? basic[0] : basic;
+        const client: DocumentClient = {
+          id: row.client_id,
+          name: info?.name ?? 'Unknown client',
+          email: info?.email ?? '',
+          // Lawyers never see billing/quota/plan data — placeholders only,
+          // never read by lawyer-side UI (ClientInfoPanel showBilling={false}).
+          plan: 'essential',
+          docs_used_standard: 0,
+          docs_quota_standard: 0,
+          docs_used_premium: 0,
+          docs_quota_premium: 0,
+        };
+        return jurisDocumentFromRequestRow(row, client);
+      }),
+    );
+    setDocuments(mapped);
+    setDocumentsLoading(false);
+  }, [isAuthed]);
+
+  useEffect(() => {
+    void refetchDocuments();
+  }, [refetchDocuments]);
+
+  const myActiveDocs = documents.filter(d => d.status === 'in_review' || d.status === 'escalated');
+  const myCompletedDocs = documents.filter(
     d => d.status === 'approved' || d.status === 'rejected' || d.status === 'delivered',
   );
 
   function getMyDoc(docId: string) {
-    return myDocs.find(d => d.id === docId);
+    return documents.find(d => d.id === docId);
   }
 
-  function approveDoc(docId: string) {
-    if (!lawyer) return;
-    store.approveDoc(docId, lawyer.name);
+  async function approveDoc(docId: string) {
+    const result = await callDocumentTransition(docId, 'approve');
+    if (result.ok) await refetchDocuments();
+    return result;
   }
 
-  function rejectDoc(docId: string, reason: string) {
-    if (!lawyer) return;
-    store.rejectDoc(docId, reason, lawyer.name);
+  async function rejectDoc(docId: string, reason: string) {
+    const result = await callDocumentTransition(docId, 'reject', { reason });
+    if (result.ok) await refetchDocuments();
+    return result;
   }
 
-  function escalateDoc(docId: string, note: string) {
-    if (!lawyer) return;
-    store.escalateDoc(docId, note, lawyer.name);
+  async function escalateDoc(docId: string, note: string) {
+    const result = await callDocumentTransition(docId, 'escalate', { reason: note });
+    if (result.ok) await refetchDocuments();
+    return result;
   }
 
-  function updateReviewNotes(docId: string, notes: string) {
-    store.updateReviewNotes(docId, notes);
+  async function deliverDoc(docId: string) {
+    const result = await callDocumentTransition(docId, 'deliver');
+    if (result.ok) await refetchDocuments();
+    return result;
   }
 
-  function updateDraft(docId: string, draft: string) {
-    store.updateDraft(docId, draft);
+  async function updateReviewNotes(docId: string, notes: string) {
+    const result = await callDocumentTransition(docId, 'updateReviewNotes', { reviewNotes: notes });
+    if (result.ok) await refetchDocuments();
+    return result;
+  }
+
+  async function updateDraft(docId: string, draft: string) {
+    const result = await callDocumentTransition(docId, 'updateDraft', { draftText: draft });
+    if (result.ok) await refetchDocuments();
+    return result;
   }
 
   return (
@@ -62,10 +129,13 @@ export function LawyerProvider({ children }: { children: React.ReactNode }) {
       value={{
         myActiveDocs,
         myCompletedDocs,
+        documentsLoading,
         getMyDoc,
+        refetchDocuments,
         approveDoc,
         rejectDoc,
         escalateDoc,
+        deliverDoc,
         updateReviewNotes,
         updateDraft,
       }}

@@ -1,10 +1,15 @@
-// TODO: replace with GET /api/document-requests once a real backend exists.
 // Unified status vocabulary shared by admin, lawyer, and client portals —
 // do not fork a second parallel enum; map to friendlier labels at the display layer instead.
+// received/generating/generated/pending_review are the pre-Phase-3 mock's
+// vocabulary, kept only because old demo/seed data on file still uses
+// them; the real `document_requests` table (Phase 3+) only ever produces
+// 'submitted' | 'in_review' | 'approved' | 'rejected' | 'escalated' |
+// 'delivered' — see shared/lib/dbRows.ts's RequestStatus.
 export type DocStatus =
   | 'received'
   | 'generating'
   | 'generated'
+  | 'submitted'
   | 'pending_review'
   | 'in_review'
   | 'approved'
@@ -13,8 +18,13 @@ export type DocStatus =
   | 'delivered';
 
 // Client-selected verification level, chosen in the wizard's Verification
-// step. 'none' skips the internal lawyer queue entirely — see
-// DocumentStoreContext.addDocument and admin/queue/$id.tsx's canClose.
+// step. NOTE (Phase 4): 'none' was meant to skip the internal lawyer queue
+// entirely, but the real transition graph (document-transition edge
+// function) has no path from 'submitted' straight to 'delivered' — every
+// document currently must go through assign → in_review → approve →
+// deliver regardless of review_type. A 'none' document has no way to
+// reach 'delivered' yet. Flagged for Phase 5, which is expected to give
+// 'none' documents an auto-deliver path once generation completes.
 export type ReviewType = 'included' | 'extra_requested' | 'none';
 
 export interface StatusHistoryEntry {
@@ -71,6 +81,7 @@ export interface JurisDocument {
 
 export interface Lawyer {
   id: string;
+  auth_user_id: string | null; // null until Phase 6 gives lawyers real Supabase accounts
   name: string;
   email: string;
   role: 'lawyer';
