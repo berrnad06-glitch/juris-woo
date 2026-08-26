@@ -18,8 +18,10 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminClientsRouteImport } from './routes/admin/clients'
+import { Route as AdminEnterpriseInquiriesRouteImport } from './routes/admin/enterprise-inquiries'
 import { Route as AdminEscalationsRouteImport } from './routes/admin/escalations'
 import { Route as AdminLawyersRouteImport } from './routes/admin/lawyers'
+import { Route as AdminPlansRouteImport } from './routes/admin/plans'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAccountRouteImport } from './routes/dashboard/account'
@@ -80,6 +82,12 @@ const AdminClientsRoute = AdminClientsRouteImport.update({
   path: '/clients',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminEnterpriseInquiriesRoute =
+  AdminEnterpriseInquiriesRouteImport.update({
+    id: '/enterprise-inquiries',
+    path: '/enterprise-inquiries',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminEscalationsRoute = AdminEscalationsRouteImport.update({
   id: '/escalations',
   path: '/escalations',
@@ -88,6 +96,11 @@ const AdminEscalationsRoute = AdminEscalationsRouteImport.update({
 const AdminLawyersRoute = AdminLawyersRouteImport.update({
   id: '/lawyers',
   path: '/lawyers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlansRoute = AdminPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
@@ -171,8 +184,10 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
@@ -195,8 +210,10 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
@@ -223,8 +240,10 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/signup': typeof SignupRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
@@ -252,8 +271,10 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/signup'
     | '/admin/clients'
+    | '/admin/enterprise-inquiries'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
@@ -276,8 +297,10 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/signup'
     | '/admin/clients'
+    | '/admin/enterprise-inquiries'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
@@ -303,8 +326,10 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/signup'
     | '/admin/clients'
+    | '/admin/enterprise-inquiries'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
@@ -397,6 +422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminClientsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/enterprise-inquiries': {
+      id: '/admin/enterprise-inquiries'
+      path: '/enterprise-inquiries'
+      fullPath: '/admin/enterprise-inquiries'
+      preLoaderRoute: typeof AdminEnterpriseInquiriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/escalations': {
       id: '/admin/escalations'
       path: '/escalations'
@@ -409,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/lawyers'
       fullPath: '/admin/lawyers'
       preLoaderRoute: typeof AdminLawyersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/plans': {
+      id: '/admin/plans'
+      path: '/plans'
+      fullPath: '/admin/plans'
+      preLoaderRoute: typeof AdminPlansRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/settings': {
@@ -514,8 +553,10 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminClientsRoute: typeof AdminClientsRoute
+  AdminEnterpriseInquiriesRoute: typeof AdminEnterpriseInquiriesRoute
   AdminEscalationsRoute: typeof AdminEscalationsRoute
   AdminLawyersRoute: typeof AdminLawyersRoute
+  AdminPlansRoute: typeof AdminPlansRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminQueueIdRoute: typeof AdminQueueIdRoute
@@ -524,8 +565,10 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminClientsRoute: AdminClientsRoute,
+  AdminEnterpriseInquiriesRoute: AdminEnterpriseInquiriesRoute,
   AdminEscalationsRoute: AdminEscalationsRoute,
   AdminLawyersRoute: AdminLawyersRoute,
+  AdminPlansRoute: AdminPlansRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminQueueIdRoute: AdminQueueIdRoute,

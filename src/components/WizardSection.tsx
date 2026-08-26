@@ -79,7 +79,10 @@ export type WizardAuth =
   | { mode: "public" } // anonymous visitor on the marketing site — always gated to login
   | {
       mode: "dashboard";
-      plan: string;
+      // null: no active subscription (signup no longer implies a free
+      // plan) — checkAccess() below routes this to the existing
+      // gate_no_plan UI instead of a confusing "quota exceeded" message.
+      plan: string | null;
       docsUsedStandard: number;
       docsQuotaStandard: number;
       docsUsedPremium: number;
@@ -115,6 +118,9 @@ function parseAmount(raw: string): number | null {
 function checkAccess(auth: WizardAuth, isPremium: boolean): AccessResult {
   if (auth.mode === "public") {
     return { status: "not_logged_in" };
+  }
+  if (!auth.plan) {
+    return { status: "no_plan" };
   }
   const docsUsed = isPremium ? auth.docsUsedPremium : auth.docsUsedStandard;
   const docsQuota = isPremium ? auth.docsQuotaPremium : auth.docsQuotaStandard;

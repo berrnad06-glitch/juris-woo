@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
+import { fetchPlans, formatAmount, type PlanRow } from "../shared/lib/plans";
 import "../i18n";
 
 // ⚠️ All add-on prices from internal prototype.
@@ -56,6 +58,19 @@ function PricingPage() {
   const opts = { returnObjects: true } as const;
 
   const plans = PLAN_KEYS.map((k) => t(`pricing.plans.${k}`, opts) as unknown as Plan);
+
+  // Real prices/quotas come from the plans table (Phase 10) — editorial
+  // copy (badge, desc, feature bullets, cta label, comparison rows) stays
+  // static/localized.
+  const [planRows, setPlanRows] = useState<PlanRow[] | null>(null);
+  useEffect(() => {
+    void fetchPlans().then(setPlanRows);
+  }, []);
+  const priceFor = (key: PlanKey): string | null => {
+    const row = planRows?.find((r) => r.id === key);
+    return row ? formatAmount(row) : null;
+  };
+
   const rows = t("pricing.comparison.rows", opts) as unknown as Row[];
   const addons = t("pricing.addons.cards", opts) as unknown as AddonCard[];
   const neverItems = t("pricing.addons.never.items", opts) as unknown as string[];
@@ -109,7 +124,7 @@ function PricingPage() {
                     <h3>{key.toUpperCase()}</h3>
                     <div className="jwp-price">
                       <b className={custom ? "sm" : undefined}>
-                        {custom ? plan.price : `€${plan.price}`}
+                        {custom ? plan.price : priceFor(key) !== null ? `€${priceFor(key)}` : "…"}
                       </b>
                       {plan.period && <span>{plan.period}</span>}
                     </div>

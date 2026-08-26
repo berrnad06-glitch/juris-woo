@@ -17,6 +17,10 @@ export interface ProfileRow {
   docs_quota_standard: number;
   docs_quota_premium: number;
   status: Profile['status'];
+  stripe_customer_id: string | null;
+  stripe_subscription_id: string | null;
+  subscription_status: string | null;
+  current_period_end: string | null;
 }
 
 export function profileFromRow(row: ProfileRow): Profile {

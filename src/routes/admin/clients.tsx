@@ -5,6 +5,13 @@ import { ConfirmModal } from '../../shared/components/ConfirmModal';
 import { EmptyState } from '../../shared/components/EmptyState';
 import type { Profile } from '../../shared/types/profile';
 import { PLAN_KEYS, PLAN_NAMES } from '../dashboard/billing';
+import {
+  callListInvoices,
+  formatInvoiceAmount,
+  formatInvoiceDate,
+  invoiceStatusClass,
+  type Invoice,
+} from '../../shared/lib/invoices';
 
 export const Route = createFileRoute('/admin/clients')({
   component: Clients,
@@ -16,6 +23,8 @@ type FormState = {
   company: string;
   country: string;
   plan: Profile['plan'];
+  docs_quota_standard: string;
+  docs_quota_premium: string;
 };
 
 function toForm(client: Profile): FormState {
@@ -25,6 +34,8 @@ function toForm(client: Profile): FormState {
     company: client.company ?? '',
     country: client.country ?? '',
     plan: client.plan,
+    docs_quota_standard: String(client.docs_quota_standard),
+    docs_quota_premium: String(client.docs_quota_premium),
   };
 }
 
@@ -38,6 +49,12 @@ function Clients() {
   const [form, setForm] = useState<FormState | null>(null);
   const [deactivateTarget, setDeactivateTarget] = useState<Profile | null>(null);
   const [statusError, setStatusError] = useState('');
+  // Read-only invoice visibility per client (this phase's item 7) — no
+  // nav item/page, just a contained addition to the existing edit modal.
+  // null = not fetched yet for this open modal; [] = fetched, none found.
+  const [invoices, setInvoices] = useState<Invoice[] | null>(null);
+  const [invoicesLoading, setInvoicesLoading] = useState(false);
+  const [invoicesError, setInvoicesError] = useState('');
 
   const filtered = clients.filter(
     c =>
@@ -53,17 +70,36 @@ function Clients() {
   function openEdit(client: Profile) {
     setEditing(client);
     setForm(toForm(client));
+    setInvoices(null);
+    setInvoicesError('');
+  }
+
+  async function handleViewInvoices(clientId: string) {
+    setInvoicesLoading(true);
+    setInvoicesError('');
+    const result = await callListInvoices(clientId);
+    setInvoicesLoading(false);
+    if (!result.ok) {
+      setInvoicesError(result.message);
+      return;
+    }
+    setInvoices(result.invoices);
   }
 
   async function handleSave() {
     if (!editing || !form) return;
     if (!form.name.trim() || !form.email.trim()) return;
+    const standard = Number(form.docs_quota_standard);
+    const premium = Number(form.docs_quota_premium);
+    if (!Number.isInteger(standard) || standard < 0 || !Number.isInteger(premium) || premium < 0) return;
     await updateClient(editing.id, {
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim() || null,
       country: form.country.trim() || null,
       plan: form.plan,
+      docs_quota_standard: standard,
+      docs_quota_premium: premium,
     });
     setEditing(null);
     setForm(null);
@@ -104,6 +140,7 @@ function Clients() {
                 <th>Country</th>
                 <th>Plan</th>
                 <th>Docs used</th>
+                <th>Subscription</th>
                 <th>Status</th>
                 <th></th>
               </tr>
@@ -120,15 +157,19 @@ function Clients() {
                   <td>{client.company ?? '—'}</td>
                   <td>{client.country ?? '—'}</td>
                   <td>
-                    <span className="adm-badge-plan">{PLAN_NAMES[client.plan]}</span>
+                    <span className="adm-badge-plan">{client.plan ? PLAN_NAMES[client.plan] : 'No plan'}</span>
                   </td>
                   <td>
                     <div className="adm-quota-cell">
                       <span>{docCount(client.id)} total</span>
                       <span className="adm-muted">
-                        {client.docs_used_standard}/{client.docs_quota_standard} std
+                        {client.docs_used_standard}/{client.docs_quota_standard} std ·{' '}
+                        {client.docs_used_premium}/{client.docs_quota_premium} prem
                       </span>
                     </div>
+                  </td>
+                  <td>
+                    <span className="adm-muted">{client.subscription_status ?? 'none'}</span>
                   </td>
                   <td>
                     <span className={`adm-badge adm-badge--${client.status === 'active' ? 'approved' : 'rejected'}`}>
@@ -196,15 +237,91 @@ function Clients() {
               <label>Plan</label>
               <select
                 className="adm-login-input"
-                value={form.plan}
-                onChange={e => setForm(f => (f ? { ...f, plan: e.target.value as Profile['plan'] } : f))}
+                value={form.plan ?? ''}
+                onChange={e => setForm(f => (f ? { ...f, plan: (e.target.value || null) as Profile['plan'] } : f))}
               >
+                <option value="">No plan (no active subscription)</option>
                 {PLAN_KEYS.map(key => (
                   <option key={key} value={key}>
                     {PLAN_NAMES[key]}
                   </option>
                 ))}
               </select>
+            </div>
+            <div className="adm-login-field">
+              <label>Standard docs quota / month</label>
+              <input
+                className="adm-login-input"
+                type="number"
+                min={0}
+                value={form.docs_quota_standard}
+                onChange={e => setForm(f => (f ? { ...f, docs_quota_standard: e.target.value } : f))}
+              />
+              <p className="adm-muted" style={{ marginTop: 4 }}>
+                {editing.docs_used_standard} used this cycle already.
+              </p>
+            </div>
+            <div className="adm-login-field">
+              <label>Premium docs quota / month</label>
+              <input
+                className="adm-login-input"
+                type="number"
+                min={0}
+                value={form.docs_quota_premium}
+                onChange={e => setForm(f => (f ? { ...f, docs_quota_premium: e.target.value } : f))}
+              />
+              <p className="adm-muted" style={{ marginTop: 4 }}>
+                {editing.docs_used_premium} used this cycle already.
+              </p>
+            </div>
+            <div className="adm-login-field">
+              <label>Subscription status</label>
+              <p className="adm-muted">{editing.subscription_status ?? 'No Stripe subscription yet'}</p>
+            </div>
+            <div className="adm-login-field">
+              <label>Invoices</label>
+              {invoices === null ? (
+                <button
+                  className="adm-btn adm-btn--sm adm-btn--ghost"
+                  disabled={invoicesLoading}
+                  onClick={() => void handleViewInvoices(editing.id)}
+                >
+                  {invoicesLoading ? 'Loading…' : 'View invoices'}
+                </button>
+              ) : invoicesError ? (
+                <p className="adm-login-error">{invoicesError}</p>
+              ) : invoices.length === 0 ? (
+                <p className="adm-muted">No invoices yet.</p>
+              ) : (
+                <div className="adm-table-wrap">
+                  <table className="adm-table">
+                    <thead>
+                      <tr>
+                        <th>Invoice</th>
+                        <th>Date</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {invoices.map(inv => (
+                        <tr key={inv.id}>
+                          <td><code style={{ fontSize: 12 }}>{inv.number ?? inv.id}</code></td>
+                          <td>{formatInvoiceDate(inv.created)}</td>
+                          <td>{inv.planLabel ?? '—'}</td>
+                          <td>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</td>
+                          <td>
+                            <span className={`clt-status ${invoiceStatusClass(inv.status)}`}>
+                              {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
             <div className="adm-modal__actions">
               <button className="adm-btn adm-btn--ghost" onClick={() => setEditing(null)}>Cancel</button>

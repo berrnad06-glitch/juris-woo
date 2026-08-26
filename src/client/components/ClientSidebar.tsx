@@ -67,7 +67,9 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
               <div className="clt-sidebar__user-avatar">{initials}</div>
               <div className="clt-sidebar__user-info">
                 <span className="clt-sidebar__user-name">{user.name}</span>
-                <span className="clt-sidebar__user-plan">{PLAN_NAMES[user.plan]} plan</span>
+                <span className="clt-sidebar__user-plan">
+                  {user.plan ? `${PLAN_NAMES[user.plan]} plan` : 'No active plan'}
+                </span>
               </div>
             </div>
           )}

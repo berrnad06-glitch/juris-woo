@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { fetchPlans, formatAmount, type PlanRow } from "../shared/lib/plans";
 
 type PlanKey = "essential" | "business" | "premium" | "enterprise";
 const PLAN_KEYS: PlanKey[] = ["essential", "business", "premium", "enterprise"];
@@ -30,6 +32,17 @@ export function PricingSection() {
   const opts = { returnObjects: true } as const;
   const plans = PLAN_KEYS.map((k) => t(`pricing.plans.${k}`, opts) as unknown as Plan);
 
+  // Real prices/quotas come from the plans table (Phase 10) — editorial
+  // copy (badge, desc, feature bullets, cta label) stays static/localized.
+  const [planRows, setPlanRows] = useState<PlanRow[] | null>(null);
+  useEffect(() => {
+    void fetchPlans().then(setPlanRows);
+  }, []);
+  const priceFor = (key: PlanKey): string | null => {
+    const row = planRows?.find((r) => r.id === key);
+    return row ? formatAmount(row) : null;
+  };
+
   return (
     <section className="jw-section jwp-plans" id="pricing" style={{ paddingTop: 60, paddingBottom: 60 }}>
       <div className="jw-container">
@@ -53,7 +66,7 @@ export function PricingSection() {
                 <h3>{key.toUpperCase()}</h3>
                 <div className="jwp-price">
                   <b className={custom ? "sm" : undefined}>
-                    {custom ? plan.price : `€${plan.price}`}
+                    {custom ? plan.price : priceFor(key) !== null ? `€${priceFor(key)}` : "…"}
                   </b>
                   {plan.period && <span>{plan.period}</span>}
                 </div>

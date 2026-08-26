@@ -39,7 +39,7 @@ export interface DocumentClient {
   id: string;
   name: string;
   email: string;
-  plan: string;
+  plan: string | null;
   docs_used_standard: number;
   docs_quota_standard: number;
   docs_used_premium: number;

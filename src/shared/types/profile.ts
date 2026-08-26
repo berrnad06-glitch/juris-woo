@@ -9,10 +9,16 @@ export interface Profile {
   company: string | null;
   country: string | null;
   role: 'client';
-  plan: PlanKey;
+  // null: signup hasn't implied a plan since real billing (Phase 9) went
+  // live — no active subscription yet, not "on Essential for free".
+  plan: PlanKey | null;
   docs_used_standard: number;
   docs_quota_standard: number;
   docs_used_premium: number;
   docs_quota_premium: number;
   status: 'active' | 'deactivated';
+  stripe_customer_id: string | null;
+  stripe_subscription_id: string | null;
+  subscription_status: string | null;
+  current_period_end: string | null;
 }

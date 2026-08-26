@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
 import { QuotaBar } from '../../client/components/QuotaBar';
+import { fetchPlans, formatAmount, type PlanRow } from '../../shared/lib/plans';
 import { PLAN_NAMES, type LocalePlan } from './billing';
 
 export const Route = createFileRoute('/dashboard/account')({
@@ -26,6 +27,11 @@ function AccountPage() {
   const [company, setCompany] = useState(user?.company ?? '');
   const [country, setCountry] = useState(user?.country ?? '');
   const [profileSaved, setProfileSaved] = useState(false);
+  // Real price comes from the plans table (Phase 10).
+  const [planRows, setPlanRows] = useState<PlanRow[] | null>(null);
+  useEffect(() => {
+    void fetchPlans().then(setPlanRows);
+  }, []);
 
   if (!user) return null;
 
@@ -73,8 +79,16 @@ function AccountPage() {
     .toUpperCase();
 
   const planKey = user.plan;
-  const planLocale = t(`pricing.plans.${planKey}`, { returnObjects: true }) as unknown as LocalePlan;
-  const planPrice = planKey === 'enterprise' ? planLocale.price : `€${planLocale.price}`;
+  const planLocale = planKey ? (t(`pricing.plans.${planKey}`, { returnObjects: true }) as unknown as LocalePlan) : null;
+  const planRow = planKey ? planRows?.find(r => r.id === planKey) : null;
+  const realAmount = planRow ? formatAmount(planRow) : null;
+  const planPrice = planLocale
+    ? planKey === 'enterprise'
+      ? planLocale.price
+      : realAmount !== null
+        ? `€${realAmount}`
+        : null
+    : null;
 
   return (
     <div className="clt-account-page">
@@ -86,7 +100,9 @@ function AccountPage() {
           <div className="clt-account-profile__info">
             <span className="clt-account-profile__name">{user.name}</span>
             <span className="clt-account-profile__email">{user.email}</span>
-            <span className="clt-account-profile__plan">{PLAN_NAMES[user.plan]} plan</span>
+            <span className="clt-account-profile__plan">
+              {user.plan ? `${PLAN_NAMES[user.plan]} plan` : 'No active plan'}
+            </span>
           </div>
         </div>
       </div>
@@ -124,40 +140,55 @@ function AccountPage() {
       <div>
         <h3 className="acct-card__heading">{t('dashboard.account.subscriptionTitle')}</h3>
         <div className="acct-billing-card">
-          <div className="acct-billing-card__header">
-            <span className="clt-quota-card__plan-tag">{user.plan}</span>
-            <span className="acct-billing-card__price">
-              {planPrice}
-              {planLocale.period && <span className="acct-billing-card__unit">{planLocale.period}</span>}
-            </span>
-          </div>
-
-          <div className="acct-billing-card__quotas">
-            <div className="clt-quota-card">
-              <div className="clt-quota-card__header">
-                <span className="clt-quota-card__label">{t('dashboard.quota.standard')}</span>
-                <span className="clt-quota-card__count">
-                  {user.docs_used_standard} {t('dashboard.quota.of')} {user.docs_quota_standard}
+          {!user.plan || !planLocale ? (
+            <>
+              <p className="acct-subtext">
+                You don't have an active plan yet — choose one to start generating documents.
+              </p>
+              <div className="acct-billing-card__actions">
+                <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
+                  Choose a plan →
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="acct-billing-card__header">
+                <span className="clt-quota-card__plan-tag">{user.plan}</span>
+                <span className="acct-billing-card__price">
+                  {planPrice}
+                  {planLocale.period && <span className="acct-billing-card__unit">{planLocale.period}</span>}
                 </span>
               </div>
-              <QuotaBar used={user.docs_used_standard} total={user.docs_quota_standard} />
-            </div>
-            <div className="clt-quota-card">
-              <div className="clt-quota-card__header">
-                <span className="clt-quota-card__label">{t('dashboard.quota.premium')}</span>
-                <span className="clt-quota-card__count">
-                  {user.docs_used_premium} {t('dashboard.quota.of')} {user.docs_quota_premium}
-                </span>
-              </div>
-              <QuotaBar used={user.docs_used_premium} total={user.docs_quota_premium} />
-            </div>
-          </div>
 
-          <div className="acct-billing-card__actions">
-            <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
-              {t('dashboard.account.manageBilling')} →
-            </Link>
-          </div>
+              <div className="acct-billing-card__quotas">
+                <div className="clt-quota-card">
+                  <div className="clt-quota-card__header">
+                    <span className="clt-quota-card__label">{t('dashboard.quota.standard')}</span>
+                    <span className="clt-quota-card__count">
+                      {user.docs_used_standard} {t('dashboard.quota.of')} {user.docs_quota_standard}
+                    </span>
+                  </div>
+                  <QuotaBar used={user.docs_used_standard} total={user.docs_quota_standard} />
+                </div>
+                <div className="clt-quota-card">
+                  <div className="clt-quota-card__header">
+                    <span className="clt-quota-card__label">{t('dashboard.quota.premium')}</span>
+                    <span className="clt-quota-card__count">
+                      {user.docs_used_premium} {t('dashboard.quota.of')} {user.docs_quota_premium}
+                    </span>
+                  </div>
+                  <QuotaBar used={user.docs_used_premium} total={user.docs_quota_premium} />
+                </div>
+              </div>
+
+              <div className="acct-billing-card__actions">
+                <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
+                  {t('dashboard.account.manageBilling')} →
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
 

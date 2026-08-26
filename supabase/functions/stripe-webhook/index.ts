@@ -1,0 +1,274 @@
+// Phase 9: Stripe calls this directly — no user JWT, so signature
+// verification against STRIPE_WEBHOOK_SECRET is mandatory before trusting
+// anything in the payload. Every write here uses the service role, same
+// pattern as every prior phase's system-driven writes.
+//
+// Phase 10: plan→quota mapping and price→plan lookups now read from the
+// real public.plans table instead of a hardcoded PLAN_QUOTAS object or
+// STRIPE_PRICE_* env lookups — this is the only place those numbers come
+// from now.
+import { createClient } from "npm:@supabase/supabase-js@2";
+import Stripe from "npm:stripe@17";
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+}
+
+interface ProfileMatch {
+  id: string;
+  stripe_customer_id: string | null;
+}
+
+interface PlanRow {
+  id: string;
+  quota_standard: number;
+  quota_premium: number;
+  self_serve_checkout: boolean;
+}
+
+const PLAN_COLUMNS = "id, quota_standard, quota_premium, self_serve_checkout";
+
+async function planRowById(admin: ReturnType<typeof createClient>, planId: string): Promise<PlanRow | null> {
+  const { data } = await admin.from("plans").select(PLAN_COLUMNS).eq("id", planId).maybeSingle<PlanRow>();
+  return data ?? null;
+}
+
+async function planRowByPriceId(admin: ReturnType<typeof createClient>, priceId: string | undefined): Promise<PlanRow | null> {
+  if (!priceId) return null;
+  const { data } = await admin.from("plans").select(PLAN_COLUMNS).eq("stripe_price_id", priceId).maybeSingle<PlanRow>();
+  return data ?? null;
+}
+
+async function findProfileByCustomerId(
+  admin: ReturnType<typeof createClient>,
+  customerId: string,
+): Promise<ProfileMatch | null> {
+  const { data } = await admin
+    .from("profiles")
+    .select("id, stripe_customer_id")
+    .eq("stripe_customer_id", customerId)
+    .maybeSingle<ProfileMatch>();
+  return data ?? null;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  const stripeSecretKey = Deno.env.get("STRIPE_SECRET_KEY");
+  const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
+  if (!stripeSecretKey || !webhookSecret) {
+    console.error("[stripe-webhook] Missing STRIPE_SECRET_KEY or STRIPE_WEBHOOK_SECRET — cannot verify signatures.");
+    return json({ error: "Webhook not configured" }, 500);
+  }
+  const stripe = new Stripe(stripeSecretKey, { apiVersion: "2024-06-20" });
+
+  const signature = req.headers.get("stripe-signature");
+  const rawBody = await req.text();
+  if (!signature) return json({ error: "Missing stripe-signature header" }, 400);
+
+  let event: Stripe.Event;
+  try {
+    // constructEventAsync (not constructEvent) — the sync version relies
+    // on Node's crypto module, which isn't available in the Deno edge
+    // runtime; the async variant uses SubtleCrypto instead.
+    event = await stripe.webhooks.constructEventAsync(rawBody, signature, webhookSecret);
+  } catch (err) {
+    console.error(`[stripe-webhook] Signature verification failed: ${err instanceof Error ? err.message : String(err)}`);
+    return json({ error: "Invalid signature" }, 400);
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const admin = createClient(supabaseUrl, serviceKey);
+
+  switch (event.type) {
+    case "checkout.session.completed": {
+      const session = event.data.object as Stripe.Checkout.Session;
+      const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
+      const planId = session.metadata?.["jw_plan"];
+      if (!customerId || !planId) {
+        console.error(`[stripe-webhook] checkout.session.completed missing customer/plan metadata (session ${session.id})`);
+        break;
+      }
+      const plan = await planRowById(admin, planId);
+      if (!plan) {
+        console.error(`[stripe-webhook] checkout.session.completed referenced unknown plan '${planId}' (session ${session.id})`);
+        break;
+      }
+      const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id ?? null;
+      const { error } = await admin
+        .from("profiles")
+        .update({
+          plan: plan.id,
+          stripe_subscription_id: subscriptionId,
+          subscription_status: "active",
+          docs_quota_standard: plan.quota_standard,
+          docs_quota_premium: plan.quota_premium,
+        })
+        .eq("stripe_customer_id", customerId);
+      if (error) console.error(`[stripe-webhook] Failed to apply checkout.session.completed: ${error.message}`);
+      break;
+    }
+
+    case "invoice.paid": {
+      const invoice = event.data.object as Stripe.Invoice;
+      const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
+      if (!customerId) break;
+      // New billing period = fresh quota. current_period_end comes from
+      // the invoice's line item period (the subscription's renewed period).
+      const periodEnd = invoice.lines.data[0]?.period?.end;
+      const patch: Record<string, unknown> = { docs_used_standard: 0, docs_used_premium: 0 };
+      if (periodEnd) patch["current_period_end"] = new Date(periodEnd * 1000).toISOString();
+      const { error } = await admin.from("profiles").update(patch).eq("stripe_customer_id", customerId);
+      if (error) console.error(`[stripe-webhook] Failed to apply invoice.paid: ${error.message}`);
+      break;
+    }
+
+    case "customer.subscription.updated": {
+      const subscription = event.data.object as Stripe.Subscription;
+      const customerId = typeof subscription.customer === "string" ? subscription.customer : subscription.customer?.id;
+      if (!customerId) break;
+      const priceId = subscription.items.data[0]?.price?.id;
+      const plan = await planRowByPriceId(admin, priceId);
+      // Deliberate choice (documented, revisit if wrong): docs_used_*
+      // stays as-is on a plan change — it resets only on the next
+      // invoice.paid renewal, not immediately on upgrade/downgrade. This
+      // is the simpler, more defensible default: it avoids granting a
+      // free reset via a quick upgrade-then-downgrade, at the cost of a
+      // downgrading client possibly starting the new (lower) quota
+      // already partway used for the rest of the current cycle.
+      const patch: Record<string, unknown> = {
+        subscription_status: subscription.status,
+      };
+      if (plan) {
+        patch["plan"] = plan.id;
+        patch["docs_quota_standard"] = plan.quota_standard;
+        patch["docs_quota_premium"] = plan.quota_premium;
+      }
+      const { error } = await admin.from("profiles").update(patch).eq("stripe_customer_id", customerId);
+      if (error) console.error(`[stripe-webhook] Failed to apply customer.subscription.updated: ${error.message}`);
+      break;
+    }
+
+    case "customer.subscription.deleted": {
+      const subscription = event.data.object as Stripe.Subscription;
+      const customerId = typeof subscription.customer === "string" ? subscription.customer : subscription.customer?.id;
+      if (!customerId) break;
+      // Cancellation affects billing status only — same soft-delete
+      // philosophy as Phase 7. Documents/history are never touched here.
+      const { error } = await admin
+        .from("profiles")
+        .update({ subscription_status: "canceled" })
+        .eq("stripe_customer_id", customerId);
+      if (error) console.error(`[stripe-webhook] Failed to apply customer.subscription.deleted: ${error.message}`);
+      break;
+    }
+
+    case "customer.subscription.created": {
+      // Manual Enterprise onboarding: admin creates a subscription
+      // directly in the Stripe dashboard (no Checkout involved). To set
+      // this up correctly, when creating the subscription in Stripe's
+      // dashboard, admin must add these key/value pairs under the
+      // subscription's "Metadata" section:
+      //   jw_plan             -> "enterprise" (or whichever plan applies)
+      //   jw_quota_standard   -> e.g. "20"  (standard docs/month, as a plain number string)
+      //   jw_quota_premium    -> e.g. "10"  (premium docs/month, as a plain number string)
+      // If metadata is omitted, this falls back to the matching plans
+      // row's quota_standard/quota_premium (logged as a warning) — admin
+      // corrects it afterward via the admin client-detail quota editor.
+      const subscription = event.data.object as Stripe.Subscription;
+      const customerId = typeof subscription.customer === "string" ? subscription.customer : subscription.customer?.id;
+      if (!customerId) {
+        console.error(`[stripe-webhook] customer.subscription.created with no customer id (subscription ${subscription.id})`);
+        break;
+      }
+
+      // customer.subscription.created fires for EVERY new subscription,
+      // including the ones self-serve Checkout just created — those are
+      // already fully handled by checkout.session.completed above, and
+      // don't carry jw_plan metadata (that's only set on the Checkout
+      // Session, not copied onto the resulting subscription). Without
+      // this guard, this handler would treat that "no metadata" case as
+      // an implicit Enterprise-onboarding signal and clobber the plan
+      // checkout.session.completed just set — confirmed live during
+      // Phase 9 testing (a Business checkout got overwritten to
+      // Enterprise 50/50 immediately after). Skip entirely when the
+      // subscription's price belongs to a self-serve plan.
+      const selfServePriceId = subscription.items.data[0]?.price?.id;
+      const selfServePlan = await planRowByPriceId(admin, selfServePriceId);
+      if (selfServePlan?.self_serve_checkout) {
+        break;
+      }
+
+      let profile = await findProfileByCustomerId(admin, customerId);
+      if (!profile) {
+        // Expected for a brand-new manually-created customer — fall back
+        // to matching by the Stripe customer's email against profiles.email.
+        const customer = await stripe.customers.retrieve(customerId);
+        const email = "email" in customer ? customer.email : null;
+        if (email) {
+          const { data: byEmail } = await admin
+            .from("profiles")
+            .select("id, stripe_customer_id")
+            .eq("email", email)
+            .maybeSingle<ProfileMatch>();
+          if (byEmail) {
+            profile = byEmail;
+            const { error: backfillError } = await admin
+              .from("profiles")
+              .update({ stripe_customer_id: customerId })
+              .eq("id", byEmail.id);
+            if (backfillError) console.error(`[stripe-webhook] Failed to backfill stripe_customer_id: ${backfillError.message}`);
+          }
+        }
+      }
+
+      if (!profile) {
+        console.error(
+          `[stripe-webhook] customer.subscription.created for Stripe customer ${customerId} matched no JurisWoo profile by customer id or email — likely an operational mistake (subscription created for an email with no matching client). Subscription ${subscription.id} was NOT applied to any profile.`,
+        );
+        break;
+      }
+
+      const metadata = subscription.metadata ?? {};
+      const jwPlan = metadata["jw_plan"];
+      const planId = jwPlan && jwPlan.trim() ? jwPlan : "enterprise";
+
+      let standard: number;
+      let premium: number;
+      const metaStandard = metadata["jw_quota_standard"];
+      const metaPremium = metadata["jw_quota_premium"];
+      if (metaStandard && metaPremium && !Number.isNaN(Number(metaStandard)) && !Number.isNaN(Number(metaPremium))) {
+        standard = Number(metaStandard);
+        premium = Number(metaPremium);
+      } else {
+        const fallback = (await planRowById(admin, planId)) ?? (await planRowById(admin, "enterprise"));
+        standard = fallback?.quota_standard ?? 0;
+        premium = fallback?.quota_premium ?? 0;
+        console.warn(
+          `[stripe-webhook] customer.subscription.created (subscription ${subscription.id}, profile ${profile.id}) had no/invalid jw_quota_standard/jw_quota_premium metadata — applied plans table default ${standard}/${premium}. Admin must correct this via the client quota editor.`,
+        );
+      }
+
+      const { error: applyError } = await admin
+        .from("profiles")
+        .update({
+          plan: planId,
+          stripe_subscription_id: subscription.id,
+          subscription_status: "active",
+          docs_quota_standard: standard,
+          docs_quota_premium: premium,
+        })
+        .eq("id", profile.id);
+      if (applyError) console.error(`[stripe-webhook] Failed to apply customer.subscription.created: ${applyError.message}`);
+      break;
+    }
+
+    default:
+      // Unhandled event types are fine to ignore — Stripe sends many more
+      // than we act on.
+      break;
+  }
+
+  return json({ received: true });
+});

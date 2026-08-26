@@ -60,10 +60,12 @@ function DashboardOverview() {
             </div>
 
             <div className="clt-quota-card clt-quota-card--plan">
-              <span className="clt-quota-card__plan-tag">{user.plan}</span>
-              <span className="clt-quota-card__plan-label">Current plan</span>
+              <span className="clt-quota-card__plan-tag">{user.plan ?? 'No plan'}</span>
+              <span className="clt-quota-card__plan-label">
+                {user.plan ? 'Current plan' : 'No active subscription'}
+              </span>
               <Link to="/dashboard/billing" className="clt-quota-card__plan-link">
-                Upgrade →
+                {user.plan ? 'Upgrade →' : 'Choose a plan →'}
               </Link>
             </div>
           </div>

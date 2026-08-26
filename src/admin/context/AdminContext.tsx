@@ -16,7 +16,7 @@ import {
 } from '../../shared/lib/dbRows';
 
 const PROFILE_COLUMNS =
-  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status';
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end';
 
 const REQUEST_COLUMNS_WITH_CLIENT =
   'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, profiles!client_id(name, email, plan, docs_used_standard, docs_quota_standard, docs_used_premium, docs_quota_premium)';
@@ -46,7 +46,10 @@ interface AdminContextValue {
   provisionLawyer: (lawyerId: string) => Promise<AdminLawyerAccountResult>;
   updateLawyer: (id: string, patch: Partial<Pick<Lawyer, 'name' | 'email' | 'specialization' | 'jurisdictions' | 'languages' | 'avatar_initials'>>) => Promise<void>;
   setLawyerStatus: (id: string, status: Lawyer['status']) => Promise<AdminLawyerAccountResult>;
-  updateClient: (id: string, patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan'>>) => Promise<void>;
+  updateClient: (
+    id: string,
+    patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan' | 'docs_quota_standard' | 'docs_quota_premium'>>,
+  ) => Promise<void>;
   setClientStatus: (id: string, status: Profile['status']) => Promise<AdminClientAccountResult>;
 }
 

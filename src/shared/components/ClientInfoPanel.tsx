@@ -13,7 +13,7 @@ export function ClientInfoPanel({ client, showBilling }: Props) {
       <label>Client</label>
       <strong>{client.name}</strong>
       <span className="adm-muted">{client.email}</span>
-      {showBilling && <span className="adm-badge-plan">{client.plan}</span>}
+      {showBilling && <span className="adm-badge-plan">{client.plan ?? 'No plan'}</span>}
     </div>
   );
 }

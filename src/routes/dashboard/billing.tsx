@@ -1,16 +1,31 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { QuotaBar } from '../../client/components/QuotaBar';
+import { EnterpriseInquiryModal } from '../../client/components/EnterpriseInquiryModal';
+import { callCreateBillingPortalSession, callCreateCheckoutSession, type SelfServePlan } from '../../shared/lib/billing';
+import { fetchPlans, formatAmount, type PlanRow } from '../../shared/lib/plans';
+import { callListInvoices, formatInvoiceAmount, formatInvoiceDate, invoiceStatusClass, type Invoice } from '../../shared/lib/invoices';
 import type { PlanKey } from '../../shared/types/profile';
 
 export const Route = createFileRoute('/dashboard/billing')({
   component: BillingPage,
 });
 
+// TanStack Router's search-param validation isn't set up for this route,
+// and this is just a one-time redirect banner — reading the raw query
+// string directly is simpler than adding a validateSearch schema for one
+// throwaway flag.
+function checkoutResultFromUrl(): 'success' | 'cancelled' | null {
+  if (typeof window === 'undefined') return null;
+  const v = new URLSearchParams(window.location.search).get('checkout');
+  return v === 'success' || v === 'cancelled' ? v : null;
+}
+
 export type { PlanKey };
 export const PLAN_KEYS: PlanKey[] = ['essential', 'business', 'premium', 'enterprise'];
-export type LocalePlan = { badge: string; name: string; price: string; period: string; desc: string; g1: string[]; g1x: string[]; g2: string[]; cta: string };
+export type LocalePlan = { badge: string; name: string; price: string; period: string; desc: string; g1: string[]; g1x: string[]; g2ai: string[]; g2: string[]; cta: string };
 
 export const PLAN_NAMES: Record<PlanKey, string> = {
   essential: 'Essential',
@@ -30,15 +45,9 @@ const ADDONS = [
   { label: 'Bilingual output', price: '€15', icon: '🌐' },
 ];
 
-const MOCK_INVOICES = [
-  { id: 'INV-2026-008', date: '2026-08-01', amount: '€149.00', status: 'Paid', plan: 'Business' },
-  { id: 'INV-2026-007', date: '2026-07-01', amount: '€149.00', status: 'Paid', plan: 'Business' },
-  { id: 'INV-2026-006', date: '2026-06-01', amount: '€149.00', status: 'Paid', plan: 'Business' },
-];
-
-function PlanFeature({ text, no }: { text: string; no?: boolean }) {
+function PlanFeature({ text, no, ai }: { text: string; no?: boolean; ai?: boolean }) {
   return (
-    <li className={`clt-plan-feat-item${no ? ' no' : ''}`}>
+    <li className={`clt-plan-feat-item${no ? ' no' : ai ? ' ai' : ''}`}>
       <span className="clt-plan-feat-tick" aria-hidden="true">{no ? '✕' : '✓'}</span>
       <span>{text}</span>
     </li>
@@ -48,8 +57,39 @@ function PlanFeature({ text, no }: { text: string; no?: boolean }) {
 function BillingPage() {
   const { t } = useTranslation();
   const { user } = useClientAuth();
+  const [checkoutResult] = useState(checkoutResultFromUrl);
+  const [pendingPlan, setPendingPlan] = useState<SelfServePlan | null>(null);
+  const [portalPending, setPortalPending] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [enterpriseModalOpen, setEnterpriseModalOpen] = useState(false);
+  // Real prices come from the plans table (Phase 10) — editorial copy
+  // (badge, desc, feature bullets) stays static/localized.
+  const [planRows, setPlanRows] = useState<PlanRow[] | null>(null);
+  useEffect(() => {
+    void fetchPlans().then(setPlanRows);
+  }, []);
+
+  // Real invoices, read live from Stripe — no local table (Audit 7 /
+  // this phase). null = still loading; [] = loaded, genuinely none yet.
+  const [invoices, setInvoices] = useState<Invoice[] | null>(null);
+  const [invoicesError, setInvoicesError] = useState('');
+  useEffect(() => {
+    void callListInvoices().then(result => {
+      if (!result.ok) {
+        setInvoicesError(result.message);
+        setInvoices([]);
+        return;
+      }
+      setInvoices(result.invoices);
+    });
+  }, []);
 
   if (!user) return null;
+
+  const priceFor = (key: PlanKey): string | null => {
+    const row = planRows?.find(r => r.id === key);
+    return row ? formatAmount(row) : null;
+  };
 
   const opts = { returnObjects: true } as const;
   const plans = PLAN_KEYS.map(k => ({
@@ -58,53 +98,142 @@ function BillingPage() {
     locale: t(`pricing.plans.${k}`, opts) as unknown as LocalePlan,
   }));
 
-  const currentPlanIdx = plans.findIndex(p => p.key === user.plan);
-  const currentPlanEntry = plans[currentPlanIdx < 0 ? 1 : currentPlanIdx]!;
-  const currentLocale = currentPlanEntry.locale;
-  const renewalDate = 'September 1, 2026';
+  const currentPlanIdx = user.plan ? plans.findIndex(p => p.key === user.plan) : -1;
+  // No fallback plan index for a null plan — showing e.g. Business by
+  // default would falsely imply an active subscription. currentPlanEntry
+  // is only defined (and only read) when user.plan is set; see the
+  // no-active-plan branch below for the null case.
+  const currentPlanEntry = currentPlanIdx >= 0 ? plans[currentPlanIdx]! : null;
+  const currentLocale = currentPlanEntry?.locale ?? null;
+  const renewalDate = user.current_period_end
+    ? new Date(user.current_period_end).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+    : null;
+
+  // Real current billing period, derived from the most recent invoice's
+  // period_start/period_end (Stripe returns invoices newest-first) —
+  // deliberately not a new profiles.current_period_start column, since
+  // the most recent invoice already carries this without adding schema.
+  // Omitted entirely (not a guessed placeholder) when there's no invoice
+  // to derive it from yet.
+  const latestInvoice = invoices?.[0] ?? null;
+  const billingPeriodLabel = latestInvoice
+    ? `Billing period: ${formatInvoiceDate(latestInvoice.periodStart)} – ${formatInvoiceDate(latestInvoice.periodEnd)}`
+    : null;
+
+  async function handleChoosePlan(plan: SelfServePlan) {
+    setActionError('');
+    setPendingPlan(plan);
+    const result = await callCreateCheckoutSession(plan);
+    setPendingPlan(null);
+    if (!result.ok) {
+      setActionError(result.message);
+      return;
+    }
+    window.location.href = result.url;
+  }
+
+  async function handleManageSubscription() {
+    setActionError('');
+    setPortalPending(true);
+    const result = await callCreateBillingPortalSession();
+    setPortalPending(false);
+    if (!result.ok) {
+      setActionError(result.message);
+      return;
+    }
+    window.location.href = result.url;
+  }
 
   return (
     <div className="clt-billing">
 
+      {checkoutResult === 'success' && (
+        <div className="jw-success" style={{ marginBottom: 16 }}>
+          Subscription updated. It can take a few moments for your plan and quota to refresh here — reload the
+          page if you don't see the change yet.
+        </div>
+      )}
+      {checkoutResult === 'cancelled' && (
+        <div className="clt-billing-section__sub" style={{ marginBottom: 16 }}>
+          Checkout was cancelled — your plan hasn't changed.
+        </div>
+      )}
+      {actionError && (
+        <div className="jw-auth-error" style={{ marginBottom: 16 }}>
+          {actionError}
+        </div>
+      )}
+
       {/* Current plan */}
       <section className="clt-billing-section">
         <h2 className="clt-section-title">{t('dashboard.billing.currentPlan')}</h2>
-        <div className="clt-plan-current">
-          <div className="clt-plan-current__left">
-            <div className="clt-plan-current__badge">{currentLocale.badge}</div>
-            <div className="clt-plan-current__name">{currentPlanEntry.name}</div>
-            <div className="clt-plan-current__price">
-              <span className="clt-plan-current__amount">
-                {currentPlanEntry.key === 'enterprise' ? currentLocale.price : `€${currentLocale.price}`}
-              </span>
-              {currentLocale.period && <span className="clt-plan-current__period">{currentLocale.period}</span>}
+        {!currentPlanEntry || !currentLocale ? (
+          <div className="clt-plan-current">
+            <div className="clt-plan-current__left">
+              <div className="clt-plan-current__name">No active plan</div>
+              <p className="clt-plan-current__desc">
+                You don't have an active plan yet — choose one below to start generating documents.
+              </p>
             </div>
-            <p className="clt-plan-current__desc">{currentLocale.desc}</p>
-            <p className="clt-plan-current__renew">
-              Renews on <strong>{renewalDate}</strong>
-            </p>
           </div>
-          <div className="clt-plan-current__right">
-            <p className="clt-plan-current__group-label">{t('pricing.groups.monitoring')}</p>
-            <ul className="clt-plan-current__flist">
-              {currentLocale.g1.map(f => <PlanFeature key={f} text={f} />)}
-              {currentLocale.g1x.map(f => <PlanFeature key={f} text={f} no />)}
-            </ul>
-            <p className="clt-plan-current__group-label" style={{ marginTop: 12 }}>{t('pricing.groups.ai')}</p>
-            <ul className="clt-plan-current__flist">
-              {currentLocale.g2.map(f => <PlanFeature key={f} text={f} />)}
-            </ul>
+        ) : (
+          <div className="clt-plan-current">
+            <div className="clt-plan-current__left">
+              <div className="clt-plan-current__badge">{currentLocale.badge}</div>
+              <div className="clt-plan-current__name">{currentPlanEntry.name}</div>
+              <div className="clt-plan-current__price">
+                <span className="clt-plan-current__amount">
+                  {currentPlanEntry.key === 'enterprise'
+                    ? currentLocale.price
+                    : priceFor(currentPlanEntry.key) !== null
+                      ? `€${priceFor(currentPlanEntry.key)}`
+                      : '…'}
+                </span>
+                {currentLocale.period && <span className="clt-plan-current__period">{currentLocale.period}</span>}
+              </div>
+              <p className="clt-plan-current__desc">{currentLocale.desc}</p>
+              {renewalDate ? (
+                <p className="clt-plan-current__renew">
+                  Renews on <strong>{renewalDate}</strong>
+                </p>
+              ) : (
+                <p className="clt-plan-current__renew">No active billing subscription yet.</p>
+              )}
+              {user.subscription_status && (
+                <p className="clt-plan-current__renew">
+                  Subscription status: <strong>{user.subscription_status}</strong>
+                </p>
+              )}
+            </div>
+            <div className="clt-plan-current__right">
+              <p className="clt-plan-current__group-label">{t('pricing.groups.monitoring')}</p>
+              <ul className="clt-plan-current__flist">
+                {currentLocale.g1.map(f => <PlanFeature key={f} text={f} />)}
+                {currentLocale.g1x.map(f => <PlanFeature key={f} text={f} no />)}
+              </ul>
+              <p className="clt-plan-current__group-label" style={{ marginTop: 12 }}>{t('pricing.groups.ai')}</p>
+              <ul className="clt-plan-current__flist">
+                {currentLocale.g2ai.map(f => <PlanFeature key={f} text={f} ai />)}
+                {currentLocale.g2.map(f => <PlanFeature key={f} text={f} />)}
+              </ul>
+            </div>
+            <div className="clt-plan-current__actions">
+              <button
+                className="jw-btn jw-btn-outline jw-btn-sm"
+                disabled={portalPending || !user.stripe_customer_id}
+                onClick={() => void handleManageSubscription()}
+              >
+                {portalPending ? 'Opening…' : 'Manage subscription'}
+              </button>
+            </div>
           </div>
-          <div className="clt-plan-current__actions">
-            <button className="jw-btn jw-btn-outline jw-btn-sm">Cancel plan</button>
-          </div>
-        </div>
+        )}
       </section>
 
       {/* Usage this cycle */}
       <section className="clt-billing-section">
         <h2 className="clt-section-title">{t('dashboard.billing.usageThisCycle')}</h2>
-        <p className="clt-billing-section__sub">Billing period: August 2026</p>
+        {billingPeriodLabel && <p className="clt-billing-section__sub">{billingPeriodLabel}</p>}
         <div className="clt-quota-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
           <div className="clt-quota-card">
             <div className="clt-quota-card__header">
@@ -154,7 +283,9 @@ function BillingPage() {
                 <div className="clt-plan-card__badge">{lp.badge}</div>
                 <h3 className="clt-plan-card__name">{plan.name}</h3>
                 <div className="clt-plan-card__price">
-                  <strong>{isEnterprise ? lp.price : `€${lp.price}`}</strong>
+                  <strong>
+                    {isEnterprise ? lp.price : priceFor(plan.key) !== null ? `€${priceFor(plan.key)}` : '…'}
+                  </strong>
                   {lp.period && <span>{lp.period}</span>}
                 </div>
                 <p className="clt-plan-card__desc">{lp.desc}</p>
@@ -169,21 +300,35 @@ function BillingPage() {
                 <div className="clt-plan-card__sep" />
                 <p className="clt-plan-card__group">{t('pricing.groups.ai')}</p>
                 <ul className="clt-plan-card__flist">
+                  {lp.g2ai.map(f => <PlanFeature key={f} text={f} ai />)}
                   {lp.g2.map(f => <PlanFeature key={f} text={f} />)}
                 </ul>
 
                 <div className="clt-plan-card__cta">
                   {isEnterprise ? (
-                    <a href="mailto:global@juriswoo.com" className="jw-btn jw-btn-outline jw-btn-sm clt-plan-card__cta-btn">
+                    <button
+                      className="jw-btn jw-btn-outline jw-btn-sm clt-plan-card__cta-btn"
+                      onClick={() => setEnterpriseModalOpen(true)}
+                    >
                       Contact us
-                    </a>
+                    </button>
                   ) : isCurrent ? (
                     <button className="jw-btn jw-btn-outline jw-btn-sm clt-plan-card__cta-btn" disabled>
                       Current plan
                     </button>
                   ) : (
-                    <button className={`jw-btn jw-btn-sm clt-plan-card__cta-btn${plan.key === 'premium' ? ' jw-btn-primary' : ' jw-btn-outline'}`}>
-                      {idx > (currentPlanIdx < 0 ? 1 : currentPlanIdx) ? 'Upgrade' : 'Downgrade'}
+                    <button
+                      className={`jw-btn jw-btn-sm clt-plan-card__cta-btn${plan.key === 'premium' ? ' jw-btn-primary' : ' jw-btn-outline'}`}
+                      disabled={pendingPlan !== null}
+                      onClick={() => void handleChoosePlan(plan.key as SelfServePlan)}
+                    >
+                      {pendingPlan === plan.key
+                        ? 'Redirecting…'
+                        : currentPlanIdx < 0
+                          ? 'Choose'
+                          : idx > currentPlanIdx
+                            ? 'Upgrade'
+                            : 'Downgrade'}
                     </button>
                   )}
                 </div>
@@ -213,40 +358,77 @@ function BillingPage() {
         </div>
       </section>
 
-      {/* Invoice history */}
+      {/* Invoice history — real Stripe invoices, no local table (Audit 7) */}
       <section className="clt-billing-section">
         <h2 className="clt-section-title">{t('dashboard.billing.invoices')}</h2>
-        <div className="clt-table-wrap">
-          <table className="clt-table">
-            <thead>
-              <tr>
-                <th>Invoice</th>
-                <th>Date</th>
-                <th>Plan</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {MOCK_INVOICES.map(inv => (
-                <tr key={inv.id}>
-                  <td><code style={{ fontSize: 12 }}>{inv.id}</code></td>
-                  <td>{new Date(inv.date).toLocaleDateString()}</td>
-                  <td>{inv.plan}</td>
-                  <td><strong>{inv.amount}</strong></td>
-                  <td><span className="clt-status clt-status--delivered">{inv.status}</span></td>
-                  <td>
-                    <button className="jw-btn jw-btn-outline jw-btn-sm" style={{ fontSize: 12 }}>
-                      Download
-                    </button>
-                  </td>
+        {invoicesError && <p className="jw-auth-error">{invoicesError}</p>}
+        {invoices === null ? (
+          <p className="clt-billing-section__sub">Loading invoices…</p>
+        ) : invoices.length === 0 ? (
+          <p className="clt-billing-section__sub">No invoices yet.</p>
+        ) : (
+          <div className="clt-table-wrap">
+            <table className="clt-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Date</th>
+                  <th>Plan</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {invoices.map(inv => (
+                  <tr key={inv.id}>
+                    <td><code style={{ fontSize: 12 }}>{inv.number ?? inv.id}</code></td>
+                    <td>{formatInvoiceDate(inv.created)}</td>
+                    <td>{inv.planLabel ?? '—'}</td>
+                    <td><strong>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</strong></td>
+                    <td>
+                      <span className={`clt-status ${invoiceStatusClass(inv.status)}`}>
+                        {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        {inv.invoicePdf && (
+                          <button
+                            className="jw-btn jw-btn-outline jw-btn-sm"
+                            style={{ fontSize: 12 }}
+                            onClick={() => window.open(inv.invoicePdf!, '_blank', 'noopener,noreferrer')}
+                          >
+                            Download
+                          </button>
+                        )}
+                        {inv.hostedInvoiceUrl && (
+                          <button
+                            className="jw-btn jw-btn-outline jw-btn-sm"
+                            style={{ fontSize: 12 }}
+                            onClick={() => window.open(inv.hostedInvoiceUrl!, '_blank', 'noopener,noreferrer')}
+                          >
+                            View
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
+
+      {enterpriseModalOpen && (
+        <EnterpriseInquiryModal
+          defaultName={user.name}
+          defaultEmail={user.email}
+          defaultCompany={user.company ?? ''}
+          onClose={() => setEnterpriseModalOpen(false)}
+        />
+      )}
 
     </div>
   );
