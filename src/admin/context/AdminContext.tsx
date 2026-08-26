@@ -3,6 +3,7 @@ import { useAdminAuth } from '../../shared/context/AuthContext';
 import { supabase } from '../../lib/supabaseClient';
 import { callDocumentTransition, type TransitionResult } from '../../shared/lib/documentTransition';
 import { callAdminLawyerAccount, type AdminLawyerAccountResult } from '../../shared/lib/adminLawyerAccount';
+import { callAdminClientAccount, type AdminClientAccountResult } from '../../shared/lib/adminClientAccount';
 import type { JurisDocument, Lawyer } from '../../shared/types/document';
 import type { Profile } from '../../shared/types/profile';
 import {
@@ -15,7 +16,7 @@ import {
 } from '../../shared/lib/dbRows';
 
 const PROFILE_COLUMNS =
-  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium';
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status';
 
 const REQUEST_COLUMNS_WITH_CLIENT =
   'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, profiles!client_id(name, email, plan, docs_used_standard, docs_quota_standard, docs_used_premium, docs_quota_premium)';
@@ -46,6 +47,7 @@ interface AdminContextValue {
   updateLawyer: (id: string, patch: Partial<Pick<Lawyer, 'name' | 'email' | 'specialization' | 'jurisdictions' | 'languages' | 'avatar_initials'>>) => Promise<void>;
   setLawyerStatus: (id: string, status: Lawyer['status']) => Promise<AdminLawyerAccountResult>;
   updateClient: (id: string, patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan'>>) => Promise<void>;
+  setClientStatus: (id: string, status: Profile['status']) => Promise<AdminClientAccountResult>;
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
@@ -132,6 +134,16 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     return result;
   }
 
+  async function setClientStatus(id: string, status: Profile['status']) {
+    // Real ban/unban at the auth layer, not just a table column — see
+    // supabase/functions/admin-client-account. Does not touch
+    // document_requests: a deactivated client's documents stay exactly
+    // as they were.
+    const result = await callAdminClientAccount(status === 'active' ? 'reactivate' : 'deactivate', { clientId: id });
+    if (result.ok) await refetchClients();
+    return result;
+  }
+
   async function assignDoc(docId: string, lawyerId: string): Promise<TransitionResult> {
     const result = await callDocumentTransition(docId, 'assign', { lawyerId });
     if (result.ok) await refetchDocuments();
@@ -154,6 +166,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         updateLawyer,
         setLawyerStatus,
         updateClient,
+        setClientStatus,
       }}
     >
       {children}

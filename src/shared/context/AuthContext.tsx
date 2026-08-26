@@ -95,7 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     supabase
       .from('profiles')
-      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status')
       .eq('id', userId)
       .single()
       .then(({ data, error }) => {
@@ -226,7 +226,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .from('profiles')
       .update(patch)
       .eq('id', userId)
-      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status')
       .single();
     if (error || !data) return { ok: false, message: error?.message ?? 'Update failed.' };
     setClient(profileFromRow(data as ProfileRow));

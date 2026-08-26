@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useAdmin } from '../../admin/context/AdminContext';
+import { ConfirmModal } from '../../shared/components/ConfirmModal';
 import { EmptyState } from '../../shared/components/EmptyState';
 import type { Profile } from '../../shared/types/profile';
 import { PLAN_KEYS, PLAN_NAMES } from '../dashboard/billing';
@@ -28,12 +29,15 @@ function toForm(client: Profile): FormState {
 }
 
 function Clients() {
-  // Phase 2: real `profiles` rows via AdminContext — client soft-delete
-  // is explicitly deferred to Phase 7, so there's no delete action here.
-  const { clients, clientsLoading, documents, updateClient } = useAdmin();
+  // Phase 7: soft-delete/deactivate via admin-client-account — real
+  // hard-delete never existed and isn't added here, this replaces the
+  // idea entirely.
+  const { clients, clientsLoading, documents, updateClient, setClientStatus } = useAdmin();
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<Profile | null>(null);
   const [form, setForm] = useState<FormState | null>(null);
+  const [deactivateTarget, setDeactivateTarget] = useState<Profile | null>(null);
+  const [statusError, setStatusError] = useState('');
 
   const filtered = clients.filter(
     c =>
@@ -65,6 +69,15 @@ function Clients() {
     setForm(null);
   }
 
+  async function confirmDeactivate() {
+    if (!deactivateTarget) return;
+    setStatusError('');
+    const nextStatus = deactivateTarget.status === 'active' ? 'deactivated' : 'active';
+    const result = await setClientStatus(deactivateTarget.id, nextStatus);
+    if (!result.ok) setStatusError(result.message);
+    setDeactivateTarget(null);
+  }
+
   return (
     <div className="adm-clients">
       <div className="adm-search-bar">
@@ -76,6 +89,8 @@ function Clients() {
           onChange={e => setSearch(e.target.value)}
         />
       </div>
+
+      {statusError && <p className="adm-login-error">{statusError}</p>}
 
       {!clientsLoading && filtered.length === 0 ? (
         <EmptyState icon="👤" title="No clients found" body="Try adjusting your search." />
@@ -89,6 +104,7 @@ function Clients() {
                 <th>Country</th>
                 <th>Plan</th>
                 <th>Docs used</th>
+                <th>Status</th>
                 <th></th>
               </tr>
             </thead>
@@ -114,10 +130,21 @@ function Clients() {
                       </span>
                     </div>
                   </td>
+                  <td>
+                    <span className={`adm-badge adm-badge--${client.status === 'active' ? 'approved' : 'rejected'}`}>
+                      {client.status === 'active' ? 'Active' : 'Deactivated'}
+                    </span>
+                  </td>
                   <td className="adm-table__actions-cell">
                     <div className="adm-row-actions">
                       <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(client)}>
                         Edit
+                      </button>
+                      <button
+                        className="adm-btn adm-btn--sm adm-btn--ghost"
+                        onClick={() => setDeactivateTarget(client)}
+                      >
+                        {client.status === 'active' ? 'Deactivate' : 'Reactivate'}
                       </button>
                     </div>
                   </td>
@@ -191,6 +218,21 @@ function Clients() {
             </div>
           </div>
         </div>
+      )}
+
+      {deactivateTarget && (
+        <ConfirmModal
+          title={deactivateTarget.status === 'active' ? 'Deactivate this client?' : 'Reactivate this client?'}
+          body={
+            deactivateTarget.status === 'active'
+              ? "They will no longer be able to sign in at all — this bans their account at the auth layer, not just a status flag. Their documents and history are kept exactly as they are, still visible to lawyers/admin."
+              : 'They will be able to sign in again.'
+          }
+          confirmLabel={deactivateTarget.status === 'active' ? 'Deactivate' : 'Reactivate'}
+          danger={deactivateTarget.status === 'active'}
+          onConfirm={() => void confirmDeactivate()}
+          onCancel={() => setDeactivateTarget(null)}
+        />
       )}
     </div>
   );

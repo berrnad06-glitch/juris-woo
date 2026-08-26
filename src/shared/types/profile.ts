@@ -14,4 +14,5 @@ export interface Profile {
   docs_quota_standard: number;
   docs_used_premium: number;
   docs_quota_premium: number;
+  status: 'active' | 'deactivated';
 }

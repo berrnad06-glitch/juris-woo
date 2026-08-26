@@ -16,6 +16,7 @@ export interface ProfileRow {
   docs_used_premium: number;
   docs_quota_standard: number;
   docs_quota_premium: number;
+  status: Profile['status'];
 }
 
 export function profileFromRow(row: ProfileRow): Profile {
