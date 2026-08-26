@@ -21,4 +21,12 @@ export interface Profile {
   stripe_subscription_id: string | null;
   subscription_status: string | null;
   current_period_end: string | null;
+  // Client's own picks toward plans.choosable_jurisdiction_count (e.g.
+  // Business's "2 jurisdictions of your choice") — server-enforced against
+  // the plan by enforce_selected_jurisdictions (Phase 11).
+  selected_jurisdictions: string[];
+  // null normally; an admin-set custom jurisdiction list (Enterprise "custom
+  // scope") that bypasses plan defaults entirely when non-null. Admin-only
+  // write, enforced by enforce_profile_column_restrictions.
+  jurisdiction_override: string[] | null;
 }

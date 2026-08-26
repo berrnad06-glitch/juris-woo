@@ -208,7 +208,11 @@
       "documentType": "نوع المستند",
       "jurisdiction": "الولاية القضائية الرئيسية",
       "objective": "الغرض من المستند",
-      "objectivePlaceholder": "اشرح ببساطة ما ترغب في تأمينه أو إضفاء الطابع الرسمي عليه."
+      "objectivePlaceholder": "اشرح ببساطة ما ترغب في تأمينه أو إضفاء الطابع الرسمي عليه.",
+      "tierStandard": "قياسي",
+      "tierPremium": "مميز",
+      "quotaWarningTitle": "لم يتبق أي مستندات {{tier}}",
+      "quotaWarningBody": "لقد استخدمت جميع مستندات {{tier}} البالغ عددها {{quota}} والمضمّنة في خطتك هذا الشهر. يمكنك متابعة تعبئة هذا النموذج، لكن لن تتمكن من إرساله حتى تقوم بترقية خطتك أو إضافة مستند إضافي."
     },
     "step2": {
       "title": "الأطراف المعنية",
@@ -961,6 +965,12 @@
       "subscriptionTitle": "الاشتراك",
       "manageBilling": "إدارة الفواتير",
       "upgradePlan": "تغيير الخطة",
+      "jurisdictionsTitle": "اختر ولاياتك القضائية",
+      "jurisdictionsSub": "تشمل خطتك فرنسا افتراضيًا. اختر {{count}} ولايات قضائية إضافية لاستخدامها في مستنداتك.",
+      "jurisdictionsIncluded": "مشمول في خطتك",
+      "jurisdictionsChoose": "اختياراتك ({{picked}}/{{cap}})",
+      "jurisdictionsSaved": "تم حفظ الولايات القضائية.",
+      "jurisdictionsError": "تعذر حفظ الولايات القضائية. حاول مرة أخرى.",
       "passwordTitle": "كلمة المرور",
       "passwordSub": "اختر كلمة مرور قوية لا تستخدمها في أي مكان آخر.",
       "currentPassword": "كلمة المرور الحالية",

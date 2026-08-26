@@ -416,6 +416,28 @@ p.jw-sub {
   font-weight: 800;
 }
 
+/* wizard document-type tier badge (Standard/Premium) */
+.jw-doctype-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.jw-doctype-badge--standard {
+  background: var(--jw-accent-soft);
+  color: var(--jw-accent);
+}
+.jw-doctype-badge--premium {
+  background: rgba(201, 163, 74, 0.16);
+  color: var(--jw-gold, #c9a34a);
+}
+
 /* hero card */
 .jw-hero-card {
   background: rgba(255, 255, 255, 0.86);
@@ -4572,6 +4594,77 @@ p.jw-sub {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+/* Choose-your-jurisdictions (Phase 11) */
+.acct-jurisdiction-section {
+  margin-bottom: 22px;
+}
+.acct-jurisdiction-section:last-of-type {
+  margin-bottom: 0;
+}
+.acct-jurisdiction-section-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--jw-muted);
+  margin-bottom: 10px;
+}
+.acct-jurisdiction-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acct-jurisdiction-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acct-jurisdiction-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 1px solid var(--jw-border);
+  border-radius: 999px;
+  background: var(--jw-white);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--jw-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.acct-jurisdiction-check:hover {
+  border-color: var(--jw-accent);
+}
+.acct-jurisdiction-check input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.acct-jurisdiction-check:has(input:checked) {
+  background: var(--jw-accent-soft);
+  border-color: var(--jw-accent);
+  color: var(--jw-accent);
+}
+.acct-jurisdiction-check:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.acct-jurisdiction-check:has(input:disabled):hover {
+  border-color: var(--jw-border);
+}
+.acct-jurisdiction-message {
+  margin-bottom: 16px;
+}
+.acct-jurisdiction-actions {
+  display: flex;
+  align-items: center;
+  padding-top: 4px;
 }
 
 /* Current plan card */

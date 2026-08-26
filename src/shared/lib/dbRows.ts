@@ -21,6 +21,8 @@ export interface ProfileRow {
   stripe_subscription_id: string | null;
   subscription_status: string | null;
   current_period_end: string | null;
+  selected_jurisdictions: string[];
+  jurisdiction_override: string[] | null;
 }
 
 export function profileFromRow(row: ProfileRow): Profile {

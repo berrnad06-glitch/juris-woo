@@ -15,6 +15,13 @@ export interface PlanRow {
   quota_premium: number;
   self_serve_checkout: boolean;
   active: boolean;
+  // Phase 11: real entitlement data behind what the pricing cards only used
+  // to describe as copy (Audit 8) — the base languages this plan allows
+  // (e.g. ["French","English"]) and the jurisdictions included by default.
+  allowed_languages: string[];
+  fixed_jurisdictions: string[];
+  // e.g. 2 for Business ("2 jurisdictions of your choice"); 0 elsewhere.
+  choosable_jurisdiction_count: number;
 }
 
 const PLAN_ORDER: PlanKey[] = ['essential', 'business', 'premium', 'enterprise'];
@@ -25,7 +32,9 @@ const PLAN_ORDER: PlanKey[] = ['essential', 'business', 'premium', 'enterprise']
 export async function fetchPlans(includeInactive = false): Promise<PlanRow[]> {
   let query = supabase
     .from('plans')
-    .select('id, display_name, amount_cents, currency, interval, quota_standard, quota_premium, self_serve_checkout, active');
+    .select(
+      'id, display_name, amount_cents, currency, interval, quota_standard, quota_premium, self_serve_checkout, active, allowed_languages, fixed_jurisdictions, choosable_jurisdiction_count',
+    );
   if (!includeInactive) query = query.eq('active', true);
   const { data, error } = await query;
   if (error || !data) return [];

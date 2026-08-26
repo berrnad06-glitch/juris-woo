@@ -16,7 +16,7 @@ import {
 } from '../../shared/lib/dbRows';
 
 const PROFILE_COLUMNS =
-  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end';
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override';
 
 const REQUEST_COLUMNS_WITH_CLIENT =
   'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, profiles!client_id(name, email, plan, docs_used_standard, docs_quota_standard, docs_used_premium, docs_quota_premium)';
@@ -48,7 +48,19 @@ interface AdminContextValue {
   setLawyerStatus: (id: string, status: Lawyer['status']) => Promise<AdminLawyerAccountResult>;
   updateClient: (
     id: string,
-    patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan' | 'docs_quota_standard' | 'docs_quota_premium'>>,
+    patch: Partial<
+      Pick<
+        Profile,
+        | 'name'
+        | 'email'
+        | 'company'
+        | 'country'
+        | 'plan'
+        | 'docs_quota_standard'
+        | 'docs_quota_premium'
+        | 'jurisdiction_override'
+      >
+    >,
   ) => Promise<void>;
   setClientStatus: (id: string, status: Profile['status']) => Promise<AdminClientAccountResult>;
 }
@@ -98,7 +110,22 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     void refetchLawyers();
   }, [isAuthed, refetchDocuments, refetchClients, refetchLawyers]);
 
-  async function updateClient(id: string, patch: Partial<Pick<Profile, 'name' | 'email' | 'company' | 'country' | 'plan'>>) {
+  async function updateClient(
+    id: string,
+    patch: Partial<
+      Pick<
+        Profile,
+        | 'name'
+        | 'email'
+        | 'company'
+        | 'country'
+        | 'plan'
+        | 'docs_quota_standard'
+        | 'docs_quota_premium'
+        | 'jurisdiction_override'
+      >
+    >,
+  ) {
     const { error } = await supabase.from('profiles').update(patch).eq('id', id);
     if (!error) setClients(cs => cs.map(c => (c.id === id ? { ...c, ...patch } : c)));
   }

@@ -6,6 +6,7 @@ import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
 import { QuotaBar } from '../../client/components/QuotaBar';
 import { fetchPlans, formatAmount, type PlanRow } from '../../shared/lib/plans';
 import { PLAN_NAMES, type LocalePlan } from './billing';
+import { JURISDICTIONS } from '../../constants/wizardOptions';
 
 export const Route = createFileRoute('/dashboard/account')({
   component: AccountPage,
@@ -33,7 +34,33 @@ function AccountPage() {
     void fetchPlans().then(setPlanRows);
   }, []);
 
+  // Phase 11: "choose your jurisdictions" — only meaningful when the plan
+  // allows picking any (currently just Business). Initialized once from the
+  // real column, same pattern as company/country above.
+  const [jurisdictionPicks, setJurisdictionPicks] = useState<string[]>(user?.selected_jurisdictions ?? []);
+  const [jurisdictionSaved, setJurisdictionSaved] = useState(false);
+  const [jurisdictionError, setJurisdictionError] = useState('');
+
   if (!user) return null;
+
+  function toggleJurisdiction(jurisdiction: string, cap: number) {
+    setJurisdictionSaved(false);
+    setJurisdictionPicks(picks => {
+      if (picks.includes(jurisdiction)) return picks.filter(j => j !== jurisdiction);
+      if (picks.length >= cap) return picks;
+      return [...picks, jurisdiction];
+    });
+  }
+
+  async function handleSaveJurisdictions() {
+    setJurisdictionError('');
+    const result = await updateProfile({ selected_jurisdictions: jurisdictionPicks });
+    if (!result.ok) {
+      setJurisdictionError(t('dashboard.account.jurisdictionsError'));
+      return;
+    }
+    setJurisdictionSaved(true);
+  }
 
   async function handleProfileSave(e: FormEvent) {
     e.preventDefault();
@@ -191,6 +218,69 @@ function AccountPage() {
           )}
         </div>
       </div>
+
+      {planRow && planRow.choosable_jurisdiction_count > 0 && (
+        <div className="acct-card">
+          <h3 className="acct-card__heading">{t('dashboard.account.jurisdictionsTitle')}</h3>
+          <p className="acct-subtext">
+            {t('dashboard.account.jurisdictionsSub', { count: planRow.choosable_jurisdiction_count })}
+          </p>
+
+          <div className="acct-jurisdiction-section">
+            <span className="acct-jurisdiction-section-label">
+              {t('dashboard.account.jurisdictionsIncluded')}
+            </span>
+            <div className="acct-jurisdiction-chips">
+              {planRow.fixed_jurisdictions.map(j => (
+                <span key={j} className="jw-doctype-badge jw-doctype-badge--standard">{j}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="acct-jurisdiction-section">
+            <span className="acct-jurisdiction-section-label">
+              {t('dashboard.account.jurisdictionsChoose', {
+                picked: jurisdictionPicks.length,
+                cap: planRow.choosable_jurisdiction_count,
+              })}
+            </span>
+            <div className="acct-jurisdiction-checks">
+              {JURISDICTIONS.filter(j => !planRow.fixed_jurisdictions.includes(j)).map(j => {
+                const checked = jurisdictionPicks.includes(j);
+                const disabled = !checked && jurisdictionPicks.length >= planRow.choosable_jurisdiction_count;
+                return (
+                  <label key={j} className="acct-jurisdiction-check">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={disabled}
+                      onChange={() => toggleJurisdiction(j, planRow.choosable_jurisdiction_count)}
+                    />
+                    <span>{j}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          {jurisdictionError && (
+            <div className="jw-auth-error acct-jurisdiction-message">{jurisdictionError}</div>
+          )}
+          {jurisdictionSaved && (
+            <div className="jw-success acct-jurisdiction-message">{t('dashboard.account.jurisdictionsSaved')}</div>
+          )}
+
+          <div className="acct-jurisdiction-actions">
+            <button
+              type="button"
+              className="jw-btn jw-btn-primary jw-btn-sm"
+              onClick={() => void handleSaveJurisdictions()}
+            >
+              {t('dashboard.account.saveButton')}
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="acct-card">
         <h3 className="acct-card__heading">{t('dashboard.account.passwordTitle')}</h3>

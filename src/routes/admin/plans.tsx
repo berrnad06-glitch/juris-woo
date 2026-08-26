@@ -77,6 +77,22 @@ function AdminPlans() {
                   {lp.g2.map(f => <PlanFeature key={f} text={f} />)}
                 </ul>
 
+                <div className="clt-plan-card__sep" />
+                <p className="clt-plan-card__group">Entitlements</p>
+                <ul className="clt-plan-card__flist">
+                  <PlanFeature text={`Languages: ${row.allowed_languages.join(', ') || '—'}`} />
+                  <PlanFeature
+                    text={`Jurisdictions: ${row.fixed_jurisdictions.join(', ') || '(custom per client)'}`}
+                  />
+                  <PlanFeature
+                    text={
+                      row.choosable_jurisdiction_count > 0
+                        ? `+ ${row.choosable_jurisdiction_count} client-chosen jurisdiction(s)`
+                        : 'No client-chosen jurisdictions'
+                    }
+                  />
+                </ul>
+
                 <div className="clt-plan-card__cta" style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
                   <span className={`adm-badge adm-badge--${row.self_serve_checkout ? 'approved' : 'pending'}`}>
                     {row.self_serve_checkout ? 'Self-serve' : 'Manual onboarding'}

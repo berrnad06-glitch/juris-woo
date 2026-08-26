@@ -208,7 +208,11 @@
       "documentType": "Document type",
       "jurisdiction": "Main jurisdiction",
       "objective": "Document objective",
-      "objectivePlaceholder": "Simply explain what you want to secure or formalize."
+      "objectivePlaceholder": "Simply explain what you want to secure or formalize.",
+      "tierStandard": "Standard",
+      "tierPremium": "Premium",
+      "quotaWarningTitle": "No {{tier}} documents remaining",
+      "quotaWarningBody": "You've used all {{quota}} {{tier}} documents included in your plan this month. You can keep filling out this form, but you won't be able to submit until you upgrade your plan or add an extra document."
     },
     "step2": {
       "title": "Parties involved",
@@ -969,6 +973,12 @@
       "subscriptionTitle": "Subscription",
       "manageBilling": "Manage billing",
       "upgradePlan": "Upgrade plan",
+      "jurisdictionsTitle": "Choose your jurisdictions",
+      "jurisdictionsSub": "Your plan includes France by default. Pick {{count}} additional jurisdictions to use across your documents.",
+      "jurisdictionsIncluded": "Included in your plan",
+      "jurisdictionsChoose": "Your picks ({{picked}}/{{cap}})",
+      "jurisdictionsSaved": "Jurisdictions saved.",
+      "jurisdictionsError": "Could not save your jurisdictions. Please try again.",
       "passwordTitle": "Password",
       "passwordSub": "Choose a strong password you don't use anywhere else.",
       "currentPassword": "Current password",

@@ -46,7 +46,12 @@ interface AuthContextValue {
   signup: (email: string, password: string, name: string) => Promise<SignupResult>;
   logout: () => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<ChangePasswordResult>;
-  updateProfile: (patch: { company?: string; country?: string; name?: string }) => Promise<UpdateProfileResult>;
+  updateProfile: (patch: {
+    company?: string;
+    country?: string;
+    name?: string;
+    selected_jurisdictions?: string[];
+  }) => Promise<UpdateProfileResult>;
 }
 
 function roleFromSession(session: Session | null): Role | null {
@@ -95,7 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     supabase
       .from('profiles')
-      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override')
       .eq('id', userId)
       .single()
       .then(({ data, error }) => {
@@ -220,13 +225,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     company?: string;
     country?: string;
     name?: string;
+    selected_jurisdictions?: string[];
   }): Promise<UpdateProfileResult> {
     if (!userId) return { ok: false, message: 'Not authenticated.' };
     const { data, error } = await supabase
       .from('profiles')
       .update(patch)
       .eq('id', userId)
-      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override')
       .single();
     if (error || !data) return { ok: false, message: error?.message ?? 'Update failed.' };
     setClient(profileFromRow(data as ProfileRow));

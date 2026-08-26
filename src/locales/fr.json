@@ -208,7 +208,11 @@
       "documentType": "Type de document",
       "jurisdiction": "Juridiction principale",
       "objective": "Objectif du document",
-      "objectivePlaceholder": "Expliquez simplement ce que vous souhaitez sécuriser ou formaliser."
+      "objectivePlaceholder": "Expliquez simplement ce que vous souhaitez sécuriser ou formaliser.",
+      "tierStandard": "Standard",
+      "tierPremium": "Premium",
+      "quotaWarningTitle": "Plus de documents {{tier}} disponibles",
+      "quotaWarningBody": "Vous avez utilisé les {{quota}} documents {{tier}} inclus dans votre formule ce mois-ci. Vous pouvez continuer à remplir ce formulaire, mais vous ne pourrez pas le soumettre tant que vous n'aurez pas changé de formule ou ajouté un document supplémentaire."
     },
     "step2": {
       "title": "Parties concernées",
@@ -961,6 +965,12 @@
       "subscriptionTitle": "Abonnement",
       "manageBilling": "Gérer la facturation",
       "upgradePlan": "Changer de forfait",
+      "jurisdictionsTitle": "Choisissez vos juridictions",
+      "jurisdictionsSub": "Votre forfait inclut la France par défaut. Choisissez {{count}} juridictions supplémentaires à utiliser dans vos documents.",
+      "jurisdictionsIncluded": "Inclus dans votre forfait",
+      "jurisdictionsChoose": "Vos choix ({{picked}}/{{cap}})",
+      "jurisdictionsSaved": "Juridictions enregistrées.",
+      "jurisdictionsError": "Impossible d'enregistrer vos juridictions. Veuillez réessayer.",
       "passwordTitle": "Mot de passe",
       "passwordSub": "Choisissez un mot de passe fort que vous n'utilisez nulle part ailleurs.",
       "currentPassword": "Mot de passe actuel",

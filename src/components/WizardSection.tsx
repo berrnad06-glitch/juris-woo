@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -15,6 +16,7 @@ import {
 import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { generateDocument } from "../shared/lib/generateDocument";
+import { languageOptionsForPlan } from "../shared/lib/entitlements";
 import { ClientStatusTimeline } from "../client/components/ClientStatusTimeline";
 import type { ReviewType } from "../shared/types/document";
 
@@ -95,6 +97,12 @@ export type WizardAuth =
       // public marketing page, outside ClientProvider).
       hasSubmittedBefore: boolean;
       onSubmitted?: () => void;
+      // Phase 11: the client's real plan entitlements, precomputed by the
+      // caller (which has both the profile and the `plans` row) — this
+      // component filters the language/jurisdiction dropdowns down to
+      // these rather than recomputing effectiveJurisdictions() itself.
+      allowedLanguages: string[];
+      allowedJurisdictions: string[];
     }; // authenticated client, real quota
 
 // Best-effort parse of the wizard's free-text amount field into the
@@ -187,10 +195,31 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   const isPremiumDoc = DOCUMENT_TYPE_IS_PREMIUM[form.documentType] ?? false;
 
+  // Phase 11: on the public marketing wizard there's no real client plan yet
+  // (it always gates to login before anything is submitted), so the full,
+  // unfiltered lists are shown there — filtering only applies once a real
+  // plan's entitlements are known.
+  const languageOptions =
+    auth.mode === "dashboard" ? languageOptionsForPlan(LANGUAGES, auth.allowedLanguages) : LANGUAGES;
+  const jurisdictionOptions = auth.mode === "dashboard" ? auth.allowedJurisdictions : JURISDICTIONS;
+
   // First-document-free offer built per client's own prototype file — flagging
   // for explicit business sign-off before this goes live, since it wasn't
   // separately confirmed in writing beyond the prototype itself.
   const isFirstDocument = auth.mode === "dashboard" && !auth.hasSubmittedBefore;
+
+  // Surfaces the same tier the client will actually be blocked on at
+  // submission (checkAccess() below), but at the Need step instead —
+  // no point filling out the rest of the wizard first. Only checked
+  // against plan quota; there's no bonus/add-on quota column yet.
+  const selectedTierQuotaExhausted =
+    auth.mode === "dashboard" && !!form.documentType
+      ? isPremiumDoc
+        ? auth.docsUsedPremium >= auth.docsQuotaPremium
+        : auth.docsUsedStandard >= auth.docsQuotaStandard
+      : false;
+  const selectedTierQuotaTotal =
+    auth.mode === "dashboard" ? (isPremiumDoc ? auth.docsQuotaPremium : auth.docsQuotaStandard) : 0;
 
   const handleGenerate = () => {
     setGenState("checking");
@@ -267,8 +296,25 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
         ? t("wizard.verification.extraRequested.title")
         : t("wizard.verification.included.title");
 
-  const summary: Array<[string, string]> = [
-    [t("wizard.summary.documentType"), form.documentType || "—"],
+  const summary: Array<[string, ReactNode]> = [
+    [
+      t("wizard.summary.documentType"),
+      form.documentType ? (
+        <>
+          {form.documentType}{" "}
+          <span
+            className={
+              "jw-doctype-badge " +
+              (isPremiumDoc ? "jw-doctype-badge--premium" : "jw-doctype-badge--standard")
+            }
+          >
+            {isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard")}
+          </span>
+        </>
+      ) : (
+        "—"
+      ),
+    ],
     [t("wizard.summary.jurisdiction"), form.jurisdiction || "—"],
     [t("wizard.summary.objective"), form.objective || "—"],
     [t("wizard.summary.language"), form.language || "—"],
@@ -343,9 +389,38 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     >
                       <option value="">{t("wizard.select")}</option>
                       {DOCUMENT_TYPES.map((o) => (
-                        <option key={o}>{o}</option>
+                        <option key={o} value={o}>
+                          {o} —{" "}
+                          {DOCUMENT_TYPE_IS_PREMIUM[o]
+                            ? t("wizard.step1.tierPremium")
+                            : t("wizard.step1.tierStandard")}
+                        </option>
                       ))}
                     </select>
+                    {!!form.documentType && (
+                      <span
+                        className={
+                          "jw-doctype-badge " +
+                          (isPremiumDoc ? "jw-doctype-badge--premium" : "jw-doctype-badge--standard")
+                        }
+                        style={{ marginTop: 8 }}
+                      >
+                        {isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard")}
+                      </span>
+                    )}
+                    {selectedTierQuotaExhausted && (
+                      <div className="jw-notice" style={{ marginTop: 10 }}>
+                        <b>
+                          {t("wizard.step1.quotaWarningTitle", {
+                            tier: isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard"),
+                          })}
+                        </b>
+                        {t("wizard.step1.quotaWarningBody", {
+                          quota: selectedTierQuotaTotal,
+                          tier: isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard"),
+                        })}
+                      </div>
+                    )}
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step1.jurisdiction")}</label>
@@ -355,7 +430,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       onChange={(e) => set("jurisdiction", e.target.value)}
                     >
                       <option value="">{t("wizard.select")}</option>
-                      {JURISDICTIONS.map((o) => (
+                      {jurisdictionOptions.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
@@ -402,7 +477,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       onChange={(e) => set("partyACountry", e.target.value)}
                     >
                       <option value="">{t("wizard.select")}</option>
-                      {JURISDICTIONS.map((o) => (
+                      {jurisdictionOptions.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
@@ -415,7 +490,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       onChange={(e) => set("partyBCountry", e.target.value)}
                     >
                       <option value="">{t("wizard.select")}</option>
-                      {JURISDICTIONS.map((o) => (
+                      {jurisdictionOptions.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
@@ -454,7 +529,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       value={form.language}
                       onChange={(e) => set("language", e.target.value)}
                     >
-                      {LANGUAGES.map((o) => (
+                      {languageOptions.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>

@@ -208,7 +208,11 @@
       "documentType": "Tipo de documento",
       "jurisdiction": "Jurisdicción principal",
       "objective": "Objetivo del documento",
-      "objectivePlaceholder": "Explica simplemente qué deseas asegurar o formalizar."
+      "objectivePlaceholder": "Explica simplemente qué deseas asegurar o formalizar.",
+      "tierStandard": "Estándar",
+      "tierPremium": "Premium",
+      "quotaWarningTitle": "No quedan documentos {{tier}}",
+      "quotaWarningBody": "Has utilizado los {{quota}} documentos {{tier}} incluidos en tu plan este mes. Puedes seguir completando este formulario, pero no podrás enviarlo hasta que actualices tu plan o añadas un documento adicional."
     },
     "step2": {
       "title": "Partes involucradas",
@@ -961,6 +965,12 @@
       "subscriptionTitle": "Suscripción",
       "manageBilling": "Gestionar facturación",
       "upgradePlan": "Cambiar de plan",
+      "jurisdictionsTitle": "Elige tus jurisdicciones",
+      "jurisdictionsSub": "Tu plan incluye Francia de forma predeterminada. Elige {{count}} jurisdicciones adicionales para usar en tus documentos.",
+      "jurisdictionsIncluded": "Incluido en tu plan",
+      "jurisdictionsChoose": "Tus selecciones ({{picked}}/{{cap}})",
+      "jurisdictionsSaved": "Jurisdicciones guardadas.",
+      "jurisdictionsError": "No se pudieron guardar tus jurisdicciones. Inténtalo de nuevo.",
       "passwordTitle": "Contraseña",
       "passwordSub": "Elige una contraseña segura que no uses en otro lugar.",
       "currentPassword": "Contraseña actual",
