@@ -9,6 +9,7 @@
 // from now.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17";
+import { DOCUMENT_COLUMNS, type DocumentRow, runGeneration } from "../_shared/generationCore.ts";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -84,6 +85,88 @@ Deno.serve(async (req: Request) => {
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object as Stripe.Checkout.Session;
+
+      // R2: this event now fires for both the old subscription Checkout
+      // (mode: 'subscription', jw_plan metadata) and the new one-time
+      // document-generation Checkout (mode: 'payment', metadata.kind).
+      // Branch on metadata.kind rather than assuming every occurrence is
+      // a subscription — that assumption stopped being safe once this
+      // second Checkout kind existed.
+      if (session.mode === "payment" && session.metadata?.["kind"] === "document_generation") {
+        const documentId = session.metadata?.["document_id"];
+        const clientId = session.metadata?.["client_id"];
+        if (!documentId || !clientId) {
+          console.error(
+            `[stripe-webhook] document_generation checkout.session.completed missing document_id/client_id metadata (session ${session.id})`,
+          );
+          break;
+        }
+
+        const { data: doc, error: docError } = await admin
+          .from("document_requests")
+          .select(DOCUMENT_COLUMNS)
+          .eq("id", documentId)
+          .maybeSingle<DocumentRow>();
+        if (docError || !doc) {
+          console.error(
+            `[stripe-webhook] document_generation checkout.session.completed referenced unknown document ${documentId} (session ${session.id})`,
+          );
+          break;
+        }
+        if (doc.client_id !== clientId) {
+          console.error(
+            `[stripe-webhook] document_generation checkout.session.completed client mismatch for document ${documentId} (session ${session.id})`,
+          );
+          break;
+        }
+        // Idempotency: Stripe can redeliver this event. Don't re-charge
+        // the payment record or re-run (and re-bill nothing, but still
+        // waste an OpenAI call on) generation for a document already
+        // marked paid/generated.
+        if (doc.payment_status === "paid" || doc.generated_draft !== null) {
+          console.warn(
+            `[stripe-webhook] document_generation checkout.session.completed for document ${documentId} already paid/generated — skipping (session ${session.id})`,
+          );
+          break;
+        }
+
+        const paymentIntentId =
+          typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null;
+        const { error: paymentUpdateError } = await admin
+          .from("document_requests")
+          .update({
+            payment_status: "paid",
+            price_paid_cents: session.amount_total ?? null,
+            stripe_payment_intent_id: paymentIntentId,
+          })
+          .eq("id", documentId);
+        if (paymentUpdateError) {
+          console.error(`[stripe-webhook] Failed to record payment for document ${documentId}: ${paymentUpdateError.message}`);
+          break;
+        }
+
+        // Logged status transition (audited via status_history, same
+        // path every prior phase uses) — separate from the generation
+        // transition below so 'paid' is visible even if generation is
+        // still running or the function is interrupted after this point.
+        const { error: paidTransitionError } = await admin.rpc("apply_document_transition", {
+          p_document_id: documentId,
+          p_to_status: "paid",
+          p_changed_by: null,
+          p_note: "Payment confirmed via Stripe checkout",
+        });
+        if (paidTransitionError) {
+          console.error(`[stripe-webhook] Failed to transition document ${documentId} to 'paid': ${paidTransitionError.message}`);
+          break;
+        }
+
+        const result = await runGeneration(admin, { ...doc, payment_status: "paid" }, { toStatus: "generated" });
+        if ("error" in result) {
+          console.error(`[stripe-webhook] Generation failed for document ${documentId}: ${result.error}`);
+        }
+        break;
+      }
+
       const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
       const planId = session.metadata?.["jw_plan"];
       if (!customerId || !planId) {

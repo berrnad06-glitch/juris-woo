@@ -202,9 +202,16 @@
       "subtitle": "Completa la información esencial antes de generar el documento."
     },
     "select": "Seleccionar…",
+    "jurisdiction": {
+      "title": "¿Para qué país es?",
+      "subtitle": "Elige la jurisdicción con la que debe cumplir tu documento.",
+      "selectCta": "Elegir →",
+      "otherLabel": "Otra jurisdicción",
+      "otherCta": "Contáctanos →"
+    },
     "step1": {
       "title": "Tu necesidad",
-      "subtitle": "Empieza por identificar el documento y la jurisdicción concernida.",
+      "subtitle": "Ahora identifica el documento que necesitas.",
       "documentType": "Tipo de documento",
       "jurisdiction": "Jurisdicción principal",
       "objective": "Objetivo del documento",
@@ -302,15 +309,18 @@
       "quotaCta": "Comprar un documento adicional"
     },
     "actions": {
-      "stepsNote": "Pasos: necesidad • partes • contexto • verificación • validación",
+      "stepsNote": "Pasos: jurisdicción • necesidad • partes • contexto • validación",
       "previous": "Anterior",
       "next": "Siguiente",
       "checking": "Comprobando…",
       "building": "Generando tu borrador…",
       "previewDraft": "Vista previa del borrador",
       "submitForReview": "Iniciar mi documento",
+      "proceedToPayment": "Proceder al pago",
       "submitError": "Algo salió mal al enviar tu documento. Inténtalo de nuevo.",
-      "generatingDraft": "Generando tu borrador…"
+      "generatingDraft": "Generando tu borrador…",
+      "redirectingToPayment": "Redirigiéndote al pago seguro…",
+      "retryPayment": "Reintentar el pago"
     },
     "preview": {
       "document": "Documento",
@@ -933,7 +943,11 @@
       "close": "Cerrar",
       "noDraft": "No hay borrador disponible.",
       "empty": "Sin documentos",
-      "emptySubtitle": "Crea tu primer documento legal para empezar."
+      "emptySubtitle": "Crea tu primer documento legal para empezar.",
+      "resumePayment": "Reanudar el pago",
+      "checkoutSuccess": "Pago confirmado. Generar tu documento puede tardar unos instantes — recarga la página si aún no lo ves.",
+      "checkoutCancelled": "El pago fue cancelado — no se te ha cobrado. Usa el botón «Reanudar el pago» en ese documento para intentarlo de nuevo.",
+      "requestReview": "Solicitar revisión profesional"
     },
     "status": {
       "submitted": "Enviado",
@@ -945,7 +959,10 @@
       "escalated": "Escalado",
       "approved": "Aprobado",
       "rejected": "Rechazado",
-      "delivered": "Entregado"
+      "delivered": "Entregado",
+      "pending_payment": "Pago requerido",
+      "paid": "Pago confirmado",
+      "review_requested": "Revisión solicitada"
     },
     "track": {
       "close": "Cerrar",

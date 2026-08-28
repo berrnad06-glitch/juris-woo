@@ -1,12 +1,26 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchPlans, formatAmount, type PlanRow } from '../../shared/lib/plans';
-import { PLAN_KEYS, PLAN_NAMES, type LocalePlan } from '../dashboard/billing';
+import { PLAN_KEYS, PLAN_NAMES, type LocalePlan } from '../../shared/lib/planConstants';
 
 export const Route = createFileRoute('/admin/plans')({
-  component: AdminPlans,
+  component: AdminPlansRouteGate,
 });
+
+// Billing cleanup phase: plans/subscriptions are no longer the generation
+// gate (pay-per-document, R2), so this page is gated off rather than
+// deleted outright — same "comment out, don't delete" spirit as
+// dashboard/billing.tsx's own gate. The full `AdminPlans` implementation
+// below is left completely intact so it can be restored by simply
+// removing this redirect if plans/subscriptions come back later.
+function AdminPlansRouteGate() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    void navigate({ to: '/admin', replace: true });
+  }, [navigate]);
+  return null;
+}
 
 // Same small presentational bullet as the client Billing page's plan
 // cards (src/routes/dashboard/billing.tsx) — duplicated rather than

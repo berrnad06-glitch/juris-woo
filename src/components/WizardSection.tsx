@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -7,7 +7,9 @@ import {
   CLAUSES,
   DEFAULT_CLAUSES,
   DOCUMENT_TYPE_IS_PREMIUM,
+  DOCUMENT_TYPE_TO_CATALOG_ID,
   DOCUMENT_TYPES,
+  JURISDICTION_CARDS,
   JURISDICTIONS,
   LANGUAGES,
   RELATIONSHIP_TYPES,
@@ -15,10 +17,9 @@ import {
 } from "../constants/wizardOptions";
 import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
-import { generateDocument } from "../shared/lib/generateDocument";
+import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
 import { languageOptionsForPlan } from "../shared/lib/entitlements";
-import { ClientStatusTimeline } from "../client/components/ClientStatusTimeline";
-import type { ReviewType } from "../shared/types/document";
+import { EnterpriseInquiryModal } from "../client/components/EnterpriseInquiryModal";
 
 type GenState =
   | "idle"
@@ -46,7 +47,6 @@ type Form = {
   amount: string;
   paymentTerms: string;
   notes: string;
-  reviewType: ReviewType;
 };
 
 const EMPTY_FORM: Form = {
@@ -65,9 +65,15 @@ const EMPTY_FORM: Form = {
   amount: "",
   paymentTerms: "",
   notes: "",
-  reviewType: "included",
 };
 
+// R2: Verification step removed.
+// Flat-pricing phase: jurisdiction split into its own first step — 5
+// steps now (index 0-4).
+const STEP_JURISDICTION = 0;
+const STEP_NEED = 1;
+const STEP_PARTIES = 2;
+const STEP_CONTEXT = 3;
 const LAST_STEP = 4;
 
 type AccessResult = {
@@ -117,25 +123,17 @@ function parseAmount(raw: string): number | null {
 }
 
 /**
- * TODO: once Supabase Auth is wired, this becomes a real session + quota check.
- * For now: public mode always requires login; dashboard mode uses the
- * authenticated client's real plan/quota (passed down from ClientAuthContext).
- * isPremium routes the check to the standard or premium counter based on the
- * selected document type.
+ * R2: generation is gated by per-document Stripe payment now, not by
+ * subscription plan/quota — a client with no active plan (or an
+ * exhausted quota) can still buy and generate a single document via
+ * checkout. Only the public marketing wizard still gates on login here;
+ * any authenticated dashboard client always passes straight through.
  */
-function checkAccess(auth: WizardAuth, isPremium: boolean): AccessResult {
+function checkAccess(auth: WizardAuth): AccessResult {
   if (auth.mode === "public") {
     return { status: "not_logged_in" };
   }
-  if (!auth.plan) {
-    return { status: "no_plan" };
-  }
-  const docsUsed = isPremium ? auth.docsUsedPremium : auth.docsUsedStandard;
-  const docsQuota = isPremium ? auth.docsQuotaPremium : auth.docsQuotaStandard;
-  if (docsUsed >= docsQuota) {
-    return { status: "quota_exceeded", plan: auth.plan, docsUsed, docsQuota };
-  }
-  return { status: "ok", plan: auth.plan, docsUsed, docsQuota };
+  return { status: "ok" };
 }
 
 function buildPreview(form: Form, selectedClauses: string[], t: TFunction) {
@@ -177,16 +175,35 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   const [confirmChecked, setConfirmChecked] = useState(false);
   const [submittedDocId, setSubmittedDocId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState("");
-  // Phase 5: generate-document runs as part of the same submit action, not
-  // a separate user-facing step — these track its own loading/result so
-  // the confirmation screen can show progress and surface a quota error
-  // without leaving the document stuck with no draft and no explanation.
-  const [generatingDraft, setGeneratingDraft] = useState(false);
-  const [generateError, setGenerateError] = useState("");
-  const [finalStatus, setFinalStatus] = useState<"submitted" | "delivered" | null>(null);
+  // R2: create-document-checkout runs as part of the same submit action,
+  // not a separate user-facing step — these track its own loading/result
+  // so the confirmation screen can show progress and let the client retry
+  // if starting checkout fails, without leaving the document stuck with
+  // no way forward. Generation itself no longer happens here at all — it
+  // only runs from the webhook once payment actually confirms.
+  const [checkoutPending, setCheckoutPending] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+  // "Other jurisdiction" routes into the existing enterprise_inquiries
+  // flow (EnterpriseInquiryModal) rather than a new inquiry mechanism —
+  // same underlying need (something outside the standard catalog,
+  // handled manually).
+  const [otherJurisdictionOpen, setOtherJurisdictionOpen] = useState(false);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
+
+  // Pre-fill both party country fields with the chosen jurisdiction once
+  // the Parties step is reached — only when still empty, so an edit made
+  // after navigating back and forth is never silently overwritten.
+  useEffect(() => {
+    if (currentStep !== STEP_PARTIES || !form.jurisdiction) return;
+    setForm((f) => ({
+      ...f,
+      partyACountry: f.partyACountry || f.jurisdiction,
+      partyBCountry: f.partyBCountry || f.jurisdiction,
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStep]);
 
   const toggleClause = (clause: string) =>
     setSelectedClauses((cs) =>
@@ -208,27 +225,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // separately confirmed in writing beyond the prototype itself.
   const isFirstDocument = auth.mode === "dashboard" && !auth.hasSubmittedBefore;
 
-  // Surfaces the same tier the client will actually be blocked on at
-  // submission (checkAccess() below), but at the Need step instead —
-  // no point filling out the rest of the wizard first. Only checked
-  // against plan quota; there's no bonus/add-on quota column yet.
-  const selectedTierQuotaExhausted =
-    auth.mode === "dashboard" && !!form.documentType
-      ? isPremiumDoc
-        ? auth.docsUsedPremium >= auth.docsQuotaPremium
-        : auth.docsUsedStandard >= auth.docsQuotaStandard
-      : false;
-  const selectedTierQuotaTotal =
-    auth.mode === "dashboard" ? (isPremiumDoc ? auth.docsQuotaPremium : auth.docsQuotaStandard) : 0;
-
   const handleGenerate = () => {
     setGenState("checking");
     window.setTimeout(() => {
-      const result = checkAccess(auth, isPremiumDoc);
+      const result = checkAccess(auth);
       setAccess(result);
       if (result.status === "not_logged_in") return setGenState("gate_login");
-      if (result.status === "no_plan") return setGenState("gate_no_plan");
-      if (result.status === "quota_exceeded") return setGenState("gate_quota");
       setGenState("generating");
       window.setTimeout(() => {
         setGeneratedPreview(buildPreview(form, selectedClauses, t));
@@ -237,8 +239,26 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     }, 500);
   };
 
+  // R2: submitting now inserts the document as 'pending_payment' (no
+  // more review_type — that column is left at its unused column default
+  // going forward) and immediately starts a Stripe Checkout redirect.
+  // generate-document is never called from here anymore — generation
+  // only happens once the webhook sees payment confirm.
+  const startCheckout = async (documentId: string) => {
+    setCheckoutPending(true);
+    setCheckoutError("");
+    const result = await callCreateDocumentCheckout(documentId);
+    if (!result.ok) {
+      setCheckoutPending(false);
+      setCheckoutError(result.message);
+      return;
+    }
+    window.location.href = result.url;
+  };
+
   const handleSubmitForReview = async () => {
     if (auth.mode === "dashboard") {
+      const catalogId = DOCUMENT_TYPE_TO_CATALOG_ID[form.documentType] ?? null;
       const { data, error } = await supabase
         .from("document_requests")
         .insert({
@@ -259,8 +279,10 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
           business_context: form.businessContext || null,
           clauses: selectedClauses,
           notes: form.notes || null,
-          review_type: form.reviewType,
           is_premium: isPremiumDoc,
+          catalog_id: catalogId,
+          status: "pending_payment",
+          payment_status: "unpaid",
         })
         .select("id")
         .single();
@@ -274,27 +296,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       setGenState("submitted");
       auth.onSubmitted?.();
 
-      setGeneratingDraft(true);
-      const genResult = await generateDocument(data.id);
-      setGeneratingDraft(false);
-      if (!genResult.ok) {
-        setGenerateError(genResult.message);
-      } else {
-        setFinalStatus(genResult.status === "delivered" ? "delivered" : "submitted");
-        auth.onSubmitted?.();
-      }
+      await startCheckout(data.id);
       return;
     }
     setSubmitError("");
     setGenState("submitted");
   };
-
-  const reviewTypeLabel =
-    form.reviewType === "none"
-      ? t("wizard.verification.none.title")
-      : form.reviewType === "extra_requested"
-        ? t("wizard.verification.extraRequested.title")
-        : t("wizard.verification.included.title");
 
   const summary: Array<[string, ReactNode]> = [
     [
@@ -329,16 +336,10 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     [t("wizard.summary.clauses"), selectedClauses.length ? selectedClauses.join(", ") : "—"],
     [t("wizard.summary.context"), form.businessContext || "—"],
     [t("wizard.summary.notes"), form.notes || "—"],
-    [t("wizard.summary.reviewType"), reviewTypeLabel],
   ];
 
   const busy = genState === "checking" || genState === "generating";
   const submitted = genState === "submitted";
-  // Reflects the real outcome once generate-document resolves — 'delivered'
-  // for review_type:'none' (auto-delivered, skips the lawyer queue
-  // entirely), 'submitted' otherwise. Falls back to 'submitted' while
-  // still in flight or if generation hasn't been attempted.
-  const submittedStatus = finalStatus ?? (submittedDocId ? "submitted" : "pending_review");
 
   return (
     <section className="jw-section" id="wizard" style={{ padding: "40px 0" }}>
@@ -375,7 +376,40 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               ))}
             </div>
 
-            {currentStep === 0 && (
+            {currentStep === STEP_JURISDICTION && (
+              <div className="jw-pane" key="s-jurisdiction">
+                <h4 className="jw-h4">{t("wizard.jurisdiction.title")}</h4>
+                <p className="jw-subcopy">{t("wizard.jurisdiction.subtitle")}</p>
+                <div className="jw-juris-grid">
+                  {JURISDICTION_CARDS.map((card) => (
+                    <button
+                      type="button"
+                      key={card.country}
+                      className={`jw-juris-card${form.jurisdiction === card.country ? " on" : ""}`}
+                      onClick={() => {
+                        set("jurisdiction", card.country);
+                        setCurrentStep(STEP_NEED);
+                      }}
+                    >
+                      <span className="jw-juris-card__flag" aria-hidden="true">{card.flag}</span>
+                      <span className="jw-juris-card__name">{card.country}</span>
+                      <span className="jw-juris-card__cta">{t("wizard.jurisdiction.selectCta")}</span>
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="jw-juris-card"
+                    onClick={() => setOtherJurisdictionOpen(true)}
+                  >
+                    <span className="jw-juris-card__flag" aria-hidden="true">🌍</span>
+                    <span className="jw-juris-card__name">{t("wizard.jurisdiction.otherLabel")}</span>
+                    <span className="jw-juris-card__cta">{t("wizard.jurisdiction.otherCta")}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {currentStep === STEP_NEED && (
               <div className="jw-pane" key="s1">
                 <h4 className="jw-h4">{t("wizard.step1.title")}</h4>
                 <p className="jw-subcopy">{t("wizard.step1.subtitle")}</p>
@@ -408,32 +442,6 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         {isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard")}
                       </span>
                     )}
-                    {selectedTierQuotaExhausted && (
-                      <div className="jw-notice" style={{ marginTop: 10 }}>
-                        <b>
-                          {t("wizard.step1.quotaWarningTitle", {
-                            tier: isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard"),
-                          })}
-                        </b>
-                        {t("wizard.step1.quotaWarningBody", {
-                          quota: selectedTierQuotaTotal,
-                          tier: isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard"),
-                        })}
-                      </div>
-                    )}
-                  </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step1.jurisdiction")}</label>
-                    <select
-                      className="jw-select"
-                      value={form.jurisdiction}
-                      onChange={(e) => set("jurisdiction", e.target.value)}
-                    >
-                      <option value="">{t("wizard.select")}</option>
-                      {jurisdictionOptions.map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
                   </div>
                   <div className="jw-field full">
                     <label className="jw-label">{t("wizard.step1.objective")}</label>
@@ -448,7 +456,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               </div>
             )}
 
-            {currentStep === 1 && (
+            {currentStep === STEP_PARTIES && (
               <div className="jw-pane" key="s2">
                 <h4 className="jw-h4">{t("wizard.step2.title")}</h4>
                 <p className="jw-subcopy">{t("wizard.step2.subtitle")}</p>
@@ -517,7 +525,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               </div>
             )}
 
-            {currentStep === 2 && (
+            {currentStep === STEP_CONTEXT && (
               <div className="jw-pane" key="s3">
                 <h4 className="jw-h4">{t("wizard.step3.title")}</h4>
                 <p className="jw-subcopy">{t("wizard.step3.subtitle")}</p>
@@ -606,57 +614,6 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               </div>
             )}
 
-            {currentStep === 3 && (
-              <div className="jw-pane" key="s4">
-                <h4 className="jw-h4">{t("wizard.verification.title")}</h4>
-                <p className="jw-subcopy">{t("wizard.verification.subtitle")}</p>
-
-                <label className={`jw-choice${form.reviewType === "included" ? " on" : ""}`}>
-                  <input
-                    type="radio"
-                    name="reviewType"
-                    checked={form.reviewType === "included"}
-                    onChange={() => set("reviewType", "included")}
-                  />
-                  <div className="jw-choice-body">
-                    <b>{t("wizard.verification.included.title")}</b>
-                    <span>{t("wizard.verification.included.body")}</span>
-                  </div>
-                </label>
-
-                <label className={`jw-choice${form.reviewType === "extra_requested" ? " on" : ""}`}>
-                  <input
-                    type="radio"
-                    name="reviewType"
-                    checked={form.reviewType === "extra_requested"}
-                    onChange={() => set("reviewType", "extra_requested")}
-                  />
-                  <div className="jw-choice-body">
-                    <b>{t("wizard.verification.extraRequested.title")}</b>
-                    <span>{t("wizard.verification.extraRequested.body")}</span>
-                  </div>
-                </label>
-
-                <label className={`jw-choice${form.reviewType === "none" ? " on" : ""}`}>
-                  <input
-                    type="radio"
-                    name="reviewType"
-                    checked={form.reviewType === "none"}
-                    onChange={() => set("reviewType", "none")}
-                  />
-                  <div className="jw-choice-body">
-                    <b>{t("wizard.verification.none.title")}</b>
-                    <span>{t("wizard.verification.none.body")}</span>
-                  </div>
-                </label>
-
-                <div className="jw-notice">
-                  <b>{t("wizard.verification.transparencyTitle")}</b>
-                  {t("wizard.verification.transparencyBody")}
-                </div>
-              </div>
-            )}
-
             {currentStep === LAST_STEP && (
               <div className="jw-pane" key="s5">
                 {genState === "submitted" ? (
@@ -666,20 +623,25 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     </div>
                     <h4 className="jw-h4">{t("wizard.step5.submittedTitle")}</h4>
                     <p className="jw-subcopy">{t("wizard.step5.submittedBody")}</p>
-                    {generatingDraft && (
+                    {auth.mode === "dashboard" && checkoutPending && (
                       <div className="jw-notice">
-                        <span className="jw-spinner" /> {t("wizard.actions.generatingDraft")}
+                        <span className="jw-spinner" /> {t("wizard.actions.redirectingToPayment")}
                       </div>
                     )}
-                    {generateError && (
+                    {auth.mode === "dashboard" && checkoutError && (
                       <div className="jw-auth-error" style={{ marginTop: 12 }}>
-                        {generateError}
+                        {checkoutError}
+                        <div style={{ marginTop: 10 }}>
+                          <button
+                            type="button"
+                            className="jw-btn jw-btn-primary jw-btn-sm"
+                            onClick={() => submittedDocId && startCheckout(submittedDocId)}
+                          >
+                            {t("wizard.actions.retryPayment")}
+                          </button>
+                        </div>
                       </div>
                     )}
-                    <ClientStatusTimeline
-                      status={submittedStatus}
-                      reviewType={form.reviewType}
-                    />
                     <button
                       className="jw-btn-text"
                       style={{ marginTop: 18 }}
@@ -690,9 +652,8 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         setSelectedClauses(DEFAULT_CLAUSES);
                         setConfirmChecked(false);
                         setSubmittedDocId(null);
-                        setGeneratingDraft(false);
-                        setGenerateError("");
-                        setFinalStatus(null);
+                        setCheckoutPending(false);
+                        setCheckoutError("");
                         setCurrentStep(0);
                       }}
                     >
@@ -810,7 +771,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               <div className="jw-actions-group">
                 {!submitted && (
                   <button
-                    className={`jw-btn jw-btn-outline${currentStep === 0 ? " jw-hidden-keep" : ""}`}
+                    className={`jw-btn jw-btn-outline${currentStep === STEP_JURISDICTION ? " jw-hidden-keep" : ""}`}
                     onClick={() => {
                       if (genState === "preview") {
                         setGenState("idle");
@@ -826,6 +787,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                 {currentStep < LAST_STEP && (
                   <button
                     className="jw-btn jw-btn-primary"
+                    disabled={currentStep === STEP_JURISDICTION && !form.jurisdiction}
                     onClick={() => setCurrentStep((s) => Math.min(LAST_STEP, s + 1))}
                   >
                     {t("wizard.actions.next")}
@@ -855,7 +817,9 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     className="jw-btn jw-btn-primary"
                     onClick={handleSubmitForReview}
                   >
-                    {t("wizard.actions.submitForReview")}
+                    {auth.mode === "dashboard"
+                      ? t("wizard.actions.proceedToPayment")
+                      : t("wizard.actions.submitForReview")}
                   </button>
                 )}
               </div>
@@ -863,6 +827,14 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
           </div>
         </div>
       </div>
+
+      {otherJurisdictionOpen && (
+        <EnterpriseInquiryModal
+          defaultName={auth.mode === "dashboard" ? auth.clientName : ""}
+          defaultEmail={auth.mode === "dashboard" ? auth.clientEmail : ""}
+          onClose={() => setOtherJurisdictionOpen(false)}
+        />
+      )}
     </section>
   );
 }

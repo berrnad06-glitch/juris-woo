@@ -9,7 +9,6 @@ const navItems = [
   { to: '/admin/lawyers', label: 'Lawyers', icon: '⚖', exact: false },
   { to: '/admin/escalations', label: 'Escalations', icon: '⚠', exact: false },
   { to: '/admin/enterprise-inquiries', label: 'Enterprise Inquiries', icon: '🏢', exact: false },
-  { to: '/admin/plans', label: 'Plans', icon: '💳', exact: false },
   { to: '/admin/settings', label: 'Settings', icon: '⚙', exact: false },
 ];
 

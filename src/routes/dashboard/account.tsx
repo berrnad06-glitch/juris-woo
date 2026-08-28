@@ -1,11 +1,11 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
 import { QuotaBar } from '../../client/components/QuotaBar';
 import { fetchPlans, formatAmount, type PlanRow } from '../../shared/lib/plans';
-import { PLAN_NAMES, type LocalePlan } from './billing';
+import { PLAN_NAMES, type LocalePlan } from '../../shared/lib/planConstants';
 import { JURISDICTIONS } from '../../constants/wizardOptions';
 
 export const Route = createFileRoute('/dashboard/account')({
@@ -164,60 +164,48 @@ function AccountPage() {
         </form>
       </div>
 
-      <div>
-        <h3 className="acct-card__heading">{t('dashboard.account.subscriptionTitle')}</h3>
-        <div className="acct-billing-card">
-          {!user.plan || !planLocale ? (
-            <>
-              <p className="acct-subtext">
-                You don't have an active plan yet — choose one to start generating documents.
-              </p>
-              <div className="acct-billing-card__actions">
-                <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
-                  Choose a plan →
-                </Link>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="acct-billing-card__header">
-                <span className="clt-quota-card__plan-tag">{user.plan}</span>
-                <span className="acct-billing-card__price">
-                  {planPrice}
-                  {planLocale.period && <span className="acct-billing-card__unit">{planLocale.period}</span>}
-                </span>
-              </div>
+      {/* Billing cleanup phase: documents are billed per-document now (R2),
+          not gated by a subscription plan, so a no-plan client sees no
+          subscription section at all here rather than a "choose a plan to
+          unlock documents" message that would now be false. A client who
+          does still have a legacy active plan sees it for informational
+          accuracy (real quota, real plan name) — just without a link to
+          the now-hidden Billing page. */}
+      {user.plan && planLocale && (
+        <div>
+          <h3 className="acct-card__heading">{t('dashboard.account.subscriptionTitle')}</h3>
+          <div className="acct-billing-card">
+            <div className="acct-billing-card__header">
+              <span className="clt-quota-card__plan-tag">{user.plan}</span>
+              <span className="acct-billing-card__price">
+                {planPrice}
+                {planLocale.period && <span className="acct-billing-card__unit">{planLocale.period}</span>}
+              </span>
+            </div>
 
-              <div className="acct-billing-card__quotas">
-                <div className="clt-quota-card">
-                  <div className="clt-quota-card__header">
-                    <span className="clt-quota-card__label">{t('dashboard.quota.standard')}</span>
-                    <span className="clt-quota-card__count">
-                      {user.docs_used_standard} {t('dashboard.quota.of')} {user.docs_quota_standard}
-                    </span>
-                  </div>
-                  <QuotaBar used={user.docs_used_standard} total={user.docs_quota_standard} />
+            <div className="acct-billing-card__quotas">
+              <div className="clt-quota-card">
+                <div className="clt-quota-card__header">
+                  <span className="clt-quota-card__label">{t('dashboard.quota.standard')}</span>
+                  <span className="clt-quota-card__count">
+                    {user.docs_used_standard} {t('dashboard.quota.of')} {user.docs_quota_standard}
+                  </span>
                 </div>
-                <div className="clt-quota-card">
-                  <div className="clt-quota-card__header">
-                    <span className="clt-quota-card__label">{t('dashboard.quota.premium')}</span>
-                    <span className="clt-quota-card__count">
-                      {user.docs_used_premium} {t('dashboard.quota.of')} {user.docs_quota_premium}
-                    </span>
-                  </div>
-                  <QuotaBar used={user.docs_used_premium} total={user.docs_quota_premium} />
+                <QuotaBar used={user.docs_used_standard} total={user.docs_quota_standard} />
+              </div>
+              <div className="clt-quota-card">
+                <div className="clt-quota-card__header">
+                  <span className="clt-quota-card__label">{t('dashboard.quota.premium')}</span>
+                  <span className="clt-quota-card__count">
+                    {user.docs_used_premium} {t('dashboard.quota.of')} {user.docs_quota_premium}
+                  </span>
                 </div>
+                <QuotaBar used={user.docs_used_premium} total={user.docs_quota_premium} />
               </div>
-
-              <div className="acct-billing-card__actions">
-                <Link to="/dashboard/billing" className="jw-btn jw-btn-primary jw-btn-sm">
-                  {t('dashboard.account.manageBilling')} →
-                </Link>
-              </div>
-            </>
-          )}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {planRow && planRow.choosable_jurisdiction_count > 0 && (
         <div className="acct-card">

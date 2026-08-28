@@ -202,9 +202,16 @@
       "subtitle": "Complétez les informations essentielles avant de générer le document."
     },
     "select": "Sélectionner…",
+    "jurisdiction": {
+      "title": "Pour quel pays ?",
+      "subtitle": "Choisissez la juridiction à laquelle votre document doit se conformer.",
+      "selectCta": "Choisir →",
+      "otherLabel": "Autre juridiction",
+      "otherCta": "Nous contacter →"
+    },
     "step1": {
       "title": "Votre besoin",
-      "subtitle": "Commencez par identifier le document et la juridiction concernée.",
+      "subtitle": "Identifiez maintenant le document dont vous avez besoin.",
       "documentType": "Type de document",
       "jurisdiction": "Juridiction principale",
       "objective": "Objectif du document",
@@ -302,15 +309,18 @@
       "quotaCta": "Acheter un document supplémentaire"
     },
     "actions": {
-      "stepsNote": "Étapes : besoin • parties • contexte • vérification • validation",
+      "stepsNote": "Étapes : juridiction • besoin • parties • contexte • validation",
       "previous": "Précédent",
       "next": "Suivant",
       "checking": "Vérification…",
       "building": "Génération de votre brouillon…",
       "previewDraft": "Aperçu du brouillon",
       "submitForReview": "Lancer mon document",
+      "proceedToPayment": "Procéder au paiement",
       "submitError": "Une erreur est survenue lors de l'envoi de votre document. Veuillez réessayer.",
-      "generatingDraft": "Génération de votre brouillon…"
+      "generatingDraft": "Génération de votre brouillon…",
+      "redirectingToPayment": "Redirection vers le paiement sécurisé…",
+      "retryPayment": "Réessayer le paiement"
     },
     "preview": {
       "document": "Document",
@@ -933,7 +943,11 @@
       "close": "Fermer",
       "noDraft": "Aucun brouillon disponible.",
       "empty": "Aucun document",
-      "emptySubtitle": "Créez votre premier document juridique pour commencer."
+      "emptySubtitle": "Créez votre premier document juridique pour commencer.",
+      "resumePayment": "Reprendre le paiement",
+      "checkoutSuccess": "Paiement confirmé. La génération de votre document peut prendre quelques instants — rechargez la page si vous ne le voyez pas encore.",
+      "checkoutCancelled": "Le paiement a été annulé — vous n'avez pas été débité. Utilisez le bouton « Reprendre le paiement » sur ce document pour réessayer.",
+      "requestReview": "Demander une révision professionnelle"
     },
     "status": {
       "submitted": "Soumis",
@@ -945,7 +959,10 @@
       "escalated": "Escaladé",
       "approved": "Approuvé",
       "rejected": "Rejeté",
-      "delivered": "Livré"
+      "delivered": "Livré",
+      "pending_payment": "Paiement requis",
+      "paid": "Paiement confirmé",
+      "review_requested": "Révision demandée"
     },
     "track": {
       "close": "Fermer",

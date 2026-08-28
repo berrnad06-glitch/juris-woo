@@ -15,6 +15,7 @@ const STATUS_FILTERS: { label: string; value: DocStatus | 'all' }[] = [
   { label: 'Pending review', value: 'pending_review' },
   { label: 'In review', value: 'in_review' },
   { label: 'Generated', value: 'generated' },
+  { label: 'Review requested', value: 'review_requested' },
   { label: 'Escalated', value: 'escalated' },
   { label: 'Approved', value: 'approved' },
   { label: 'Rejected', value: 'rejected' },

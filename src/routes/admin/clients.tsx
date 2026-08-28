@@ -4,7 +4,6 @@ import { useAdmin } from '../../admin/context/AdminContext';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
 import { EmptyState } from '../../shared/components/EmptyState';
 import type { Profile } from '../../shared/types/profile';
-import { PLAN_KEYS, PLAN_NAMES } from '../dashboard/billing';
 import { JURISDICTIONS } from '../../constants/wizardOptions';
 import {
   callListInvoices,
@@ -147,7 +146,6 @@ function Clients() {
                 <th>Name</th>
                 <th>Company</th>
                 <th>Country</th>
-                <th>Plan</th>
                 <th>Docs used</th>
                 <th>Subscription</th>
                 <th>Status</th>
@@ -165,9 +163,6 @@ function Clients() {
                   </td>
                   <td>{client.company ?? '—'}</td>
                   <td>{client.country ?? '—'}</td>
-                  <td>
-                    <span className="adm-badge-plan">{client.plan ? PLAN_NAMES[client.plan] : 'No plan'}</span>
-                  </td>
                   <td>
                     <div className="adm-quota-cell">
                       <span>{docCount(client.id)} total</span>
@@ -241,21 +236,6 @@ function Clients() {
                 value={form.country}
                 onChange={e => setForm(f => (f ? { ...f, country: e.target.value } : f))}
               />
-            </div>
-            <div className="adm-login-field">
-              <label>Plan</label>
-              <select
-                className="adm-login-input"
-                value={form.plan ?? ''}
-                onChange={e => setForm(f => (f ? { ...f, plan: (e.target.value || null) as Profile['plan'] } : f))}
-              >
-                <option value="">No plan (no active subscription)</option>
-                {PLAN_KEYS.map(key => (
-                  <option key={key} value={key}>
-                    {PLAN_NAMES[key]}
-                  </option>
-                ))}
-              </select>
             </div>
             <div className="adm-login-field">
               <label>Standard docs quota / month</label>

@@ -1,10 +1,20 @@
 // Unified status vocabulary shared by admin, lawyer, and client portals —
 // do not fork a second parallel enum; map to friendlier labels at the display layer instead.
-// received/generating/generated/pending_review are the pre-Phase-3 mock's
-// vocabulary, kept only because old demo/seed data on file still uses
-// them; the real `document_requests` table (Phase 3+) only ever produces
-// 'submitted' | 'in_review' | 'approved' | 'rejected' | 'escalated' |
-// 'delivered' — see shared/lib/dbRows.ts's RequestStatus.
+// received/pending_review are the pre-Phase-3 mock's vocabulary, kept
+// only because old demo/seed data on file still uses them. The real
+// `document_requests` table (Phase 3+) produces 'submitted' | 'in_review'
+// | 'approved' | 'rejected' | 'escalated' | 'delivered' for the old
+// subscription flow, plus (R2) 'pending_payment' | 'paid' | 'generated'
+// for the new payment-gated catalog flow, plus (R3, simplified)
+// 'review_requested' for the post-generation professional-review entry
+// path — assigning a review_requested document sends it straight to
+// 'in_review' (review is included free, no lawyer-priced step), so
+// 'in_review' onward (approved/rejected/delivered) is shared with the
+// pre-existing lawyer pipeline, reused unchanged — see
+// shared/lib/dbRows.ts's RequestStatus. ('review_priced'/'review_declined'
+// existed briefly for a paid-review design that was reversed before
+// launch — see AUDIT_10.md / the R3 Simplification prompt — and were
+// removed from this vocabulary since nothing ever produces them.)
 export type DocStatus =
   | 'received'
   | 'generating'
@@ -15,7 +25,10 @@ export type DocStatus =
   | 'approved'
   | 'rejected'
   | 'escalated'
-  | 'delivered';
+  | 'delivered'
+  | 'pending_payment'
+  | 'paid'
+  | 'review_requested';
 
 // Client-selected verification level, chosen in the wizard's Verification
 // step. NOTE (Phase 4): 'none' was meant to skip the internal lawyer queue
@@ -77,6 +90,25 @@ export interface JurisDocument {
   reviewed_at: string | null;
   delivered_at: string | null;
   status_history: StatusHistoryEntry[];
+  // professional_review_available comes from the matched document_catalog
+  // row (false/absent for pre-catalog documents, which have no catalog_id
+  // at all) — drives the "Request professional review" button.
+  // review_requested_at is set when that request happens.
+  //
+  // The remaining fields (review_fee_cents, review_decision,
+  // review_fee_paid_cents, lawyer_payout_status, lawyer_payout_at) are
+  // dead: they backed a paid, lawyer-priced review design (R3) that was
+  // reversed before launch — review is included free in the document's
+  // price. Nothing sets or reads them anymore. Kept on the type only
+  // because the underlying document_requests columns were deliberately
+  // left in place rather than dropped (see the R3 Simplification prompt).
+  professional_review_available: boolean;
+  review_requested_at: string | null;
+  review_fee_cents: number | null;
+  review_decision: 'pending' | 'accepted' | 'declined' | null;
+  review_fee_paid_cents: number | null;
+  lawyer_payout_status: 'unpaid' | 'paid';
+  lawyer_payout_at: string | null;
 }
 
 export interface Lawyer {

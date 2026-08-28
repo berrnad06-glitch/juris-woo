@@ -2,13 +2,24 @@
 // status transition (assign/approve/reject/escalate/deliver) plus the two
 // field edits (updateDraft/updateReviewNotes) that ride along with review.
 //
+// R3 (simplified): `requestReview` (client-only, generated -> review_requested,
+// availability-checked against document_catalog.professional_review_available)
+// is the one review-entry piece that survives — review is included free in
+// the document's price, not separately priced by the lawyer, so the
+// setReviewFee/declineReview/markPayout actions and the review_priced/
+// review_declined statuses this function originally also handled were
+// removed (see the client's pricing clarification, R3 Simplification
+// prompt). `assign` now sends a review_requested document straight to
+// in_review, same as submitted/escalated — there's no price-setting step
+// to wait for anymore, so the existing Phase 4 approve/reject/escalate/
+// deliver pipeline takes over immediately and completely unchanged.
+//
 // Runs with the service role — this is the ONLY place allowed to write to
 // document_requests/status_history for these actions. Phase 3's client/
 // lawyer/admin RLS policies stay in place as the safety net if this
 // function is ever bypassed, but the frontend always goes through here so
-// "lawyer can only touch their own assigned documents" and "every
-// transition gets an audit row" are enforced in one spot instead of
-// trusted to every call site separately.
+// ownership checks and "every transition gets an audit row" are enforced
+// in one spot instead of trusted to every call site separately.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 type Action =
@@ -18,7 +29,8 @@ type Action =
   | "escalate"
   | "deliver"
   | "updateDraft"
-  | "updateReviewNotes";
+  | "updateReviewNotes"
+  | "requestReview";
 
 interface RequestBody {
   documentId?: string;
@@ -39,19 +51,24 @@ const ACTIONS: Action[] = [
   "deliver",
   "updateDraft",
   "updateReviewNotes",
+  "requestReview",
 ];
 
 // Explicit transition graph — only the status-changing actions appear
 // here. updateDraft/updateReviewNotes are field edits, not transitions:
 // they leave `status` untouched (handled below by falling back to the
-// document's current status).
+// document's current status). `assign` is handled separately below since
+// it accepts more than one `from` status but always targets the same
+// `to` status regardless of which one it came from.
 const TRANSITIONS: Partial<Record<Action, { from: string[]; to: string }>> = {
-  assign: { from: ["submitted", "escalated"], to: "in_review" },
   approve: { from: ["in_review"], to: "approved" },
   reject: { from: ["in_review"], to: "rejected" },
   escalate: { from: ["in_review"], to: "escalated" },
   deliver: { from: ["approved"], to: "delivered" },
+  requestReview: { from: ["generated"], to: "review_requested" },
 };
+
+const ASSIGN_FROM = ["submitted", "escalated", "review_requested"];
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -105,7 +122,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: doc, error: docError } = await admin
     .from("document_requests")
-    .select("id, status, assigned_lawyer_id")
+    .select("id, client_id, status, assigned_lawyer_id, catalog_id")
     .eq("id", documentId)
     .maybeSingle();
   if (docError) return json({ error: docError.message }, 500);
@@ -125,6 +142,9 @@ Deno.serve(async (req: Request) => {
   if (action === "assign") {
     if (role !== "admin") return json({ error: "Forbidden — admin only" }, 403);
     if (!payload.lawyerId) return json({ error: "payload.lawyerId is required" }, 400);
+  } else if (action === "requestReview") {
+    if (role !== "client") return json({ error: "Forbidden — client only" }, 403);
+    if (doc.client_id !== caller.id) return json({ error: "Forbidden — not your document" }, 403);
   } else {
     if (role !== "lawyer") return json({ error: "Forbidden — lawyer only" }, 403);
     if (!(await callerIsAssignedLawyer())) {
@@ -132,19 +152,61 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  // --- Transition graph validation ---
-  const transition = TRANSITIONS[action];
-  if (transition && !transition.from.includes(doc.status)) {
-    return json(
-      { error: `Illegal transition: cannot '${action}' a document with status '${doc.status}'` },
-      409,
-    );
-  }
   if ((action === "reject" || action === "escalate") && !payload.reason?.trim()) {
     return json({ error: "payload.reason is required for this action" }, 400);
   }
 
-  const toStatus = transition ? transition.to : doc.status;
+  // requestReview additionally requires the matched catalog entry to
+  // offer professional review at all.
+  if (action === "requestReview") {
+    const catalogRow = doc.catalog_id
+      ? (
+          await admin
+            .from("document_catalog")
+            .select("professional_review_available")
+            .eq("id", doc.catalog_id)
+            .maybeSingle<{ professional_review_available: boolean }>()
+        ).data
+      : null;
+    if (!catalogRow?.professional_review_available) {
+      return json({ error: "Professional review is not available for this document." }, 409);
+    }
+  }
+
+  // --- Transition graph validation + target status resolution ---
+  let toStatus: string;
+  if (action === "assign") {
+    if (!ASSIGN_FROM.includes(doc.status)) {
+      return json({ error: `Illegal transition: cannot 'assign' a document with status '${doc.status}'` }, 409);
+    }
+    // review_requested documents go straight to in_review too — review is
+    // included free, so there's no lawyer-price-setting step to leave
+    // room for anymore. From here the existing approve/reject/escalate/
+    // deliver pipeline is completely unaware this document ever passed
+    // through review_requested.
+    toStatus = "in_review";
+  } else {
+    const transition = TRANSITIONS[action];
+    if (transition && !transition.from.includes(doc.status)) {
+      return json(
+        { error: `Illegal transition: cannot '${action}' a document with status '${doc.status}'` },
+        409,
+      );
+    }
+    toStatus = transition ? transition.to : doc.status;
+  }
+
+  // requestReview sets a field beyond what apply_document_transition's
+  // existing optional params cover (review_requested_at) — a plain
+  // update for that field, then the RPC call below still records the
+  // status change + audit row.
+  if (action === "requestReview") {
+    const { error } = await admin
+      .from("document_requests")
+      .update({ review_requested_at: new Date().toISOString() })
+      .eq("id", documentId);
+    if (error) return json({ error: error.message }, 500);
+  }
 
   const { data: updated, error: rpcError } = await admin.rpc("apply_document_transition", {
     p_document_id: documentId,

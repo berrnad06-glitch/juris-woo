@@ -202,9 +202,16 @@
       "subtitle": "Complete the essential information before generating the document."
     },
     "select": "Select…",
+    "jurisdiction": {
+      "title": "Where is this for?",
+      "subtitle": "Choose the jurisdiction your document needs to comply with.",
+      "selectCta": "Select →",
+      "otherLabel": "Other jurisdiction",
+      "otherCta": "Contact us →"
+    },
     "step1": {
       "title": "Your need",
-      "subtitle": "Start by identifying the document and the jurisdiction concerned.",
+      "subtitle": "Now identify the document you need.",
       "documentType": "Document type",
       "jurisdiction": "Main jurisdiction",
       "objective": "Document objective",
@@ -302,15 +309,18 @@
       "quotaCta": "Buy an additional document"
     },
     "actions": {
-      "stepsNote": "Steps: need • parties • context • verification • validation",
+      "stepsNote": "Steps: jurisdiction • need • parties • context • validation",
       "previous": "Previous",
       "next": "Next",
       "checking": "Checking…",
       "building": "Building your draft…",
       "previewDraft": "Preview draft",
       "submitForReview": "Launch my document",
+      "proceedToPayment": "Proceed to payment",
       "submitError": "Something went wrong submitting your document. Please try again.",
-      "generatingDraft": "Generating your draft…"
+      "generatingDraft": "Generating your draft…",
+      "redirectingToPayment": "Redirecting you to secure payment…",
+      "retryPayment": "Try payment again"
     },
     "preview": {
       "document": "Document",
@@ -933,7 +943,11 @@
       "close": "Close",
       "noDraft": "No draft available.",
       "empty": "No documents yet",
-      "emptySubtitle": "Create your first legal document to get started."
+      "emptySubtitle": "Create your first legal document to get started.",
+      "resumePayment": "Resume payment",
+      "checkoutSuccess": "Payment confirmed. It can take a few moments for your document to finish generating — reload the page if you don't see it yet.",
+      "checkoutCancelled": "Checkout was cancelled — you haven't been charged. Use the \"Resume payment\" button on that document to try again.",
+      "requestReview": "Request professional review"
     },
     "status": {
       "submitted": "Submitted",
@@ -945,7 +959,10 @@
       "escalated": "Escalated",
       "approved": "Approved",
       "rejected": "Rejected",
-      "delivered": "Delivered"
+      "delivered": "Delivered",
+      "pending_payment": "Payment required",
+      "paid": "Payment confirmed",
+      "review_requested": "Review requested"
     },
     "track": {
       "close": "Close",

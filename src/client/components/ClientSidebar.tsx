@@ -1,7 +1,7 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
-import { PLAN_NAMES } from '../../routes/dashboard/billing';
+import { PLAN_NAMES } from '../../shared/lib/planConstants';
 
 const navItems = [
   { to: '/dashboard',              label: 'dashboard.sidebar.dashboard',    icon: '◼', exact: true  },

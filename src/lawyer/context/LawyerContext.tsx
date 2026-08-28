@@ -12,7 +12,7 @@ import { jurisDocumentFromRequestRow, type DocumentRequestRow } from '../../shar
 // get_document_client_basic, a security-definer function that reveals
 // only those two columns, and only for a lawyer's own assigned documents.
 const REQUEST_COLUMNS =
-  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at';
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at';
 
 interface LawyerContextValue {
   // Only this lawyer's own assigned documents — RLS (Phase 3) already
@@ -79,6 +79,11 @@ export function LawyerProvider({ children }: { children: React.ReactNode }) {
     void refetchDocuments();
   }, [refetchDocuments]);
 
+  // R3 (simplified): review_requested documents are handed to a lawyer
+  // already sitting at 'in_review' (assign sends them straight there —
+  // review is included free, no priced hand-off to wait for), so a
+  // lawyer never actually sees a document at 'review_requested' in their
+  // own queue. No filter change needed here.
   const myActiveDocs = documents.filter(d => d.status === 'in_review' || d.status === 'escalated');
   const myCompletedDocs = documents.filter(
     d => d.status === 'approved' || d.status === 'rejected' || d.status === 'delivered',

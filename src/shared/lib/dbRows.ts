@@ -48,8 +48,22 @@ export function lawyerFromRow(row: LawyerRow): Lawyer {
   return { ...row, role: 'lawyer' };
 }
 
-// Shape of a row from the real `document_requests` table (Phase 3).
-export type RequestStatus = 'submitted' | 'in_review' | 'approved' | 'rejected' | 'escalated' | 'delivered';
+// Shape of a row from the real `document_requests` table (Phase 3),
+// extended (R2) with the new payment-gated catalog flow's statuses, and
+// (R3, simplified) with 'review_requested' — assigning a review_requested
+// document goes straight to 'in_review' (review is included free), so
+// that's the only new status this entry path actually produces.
+export type RequestStatus =
+  | 'submitted'
+  | 'in_review'
+  | 'approved'
+  | 'rejected'
+  | 'escalated'
+  | 'delivered'
+  | 'pending_payment'
+  | 'paid'
+  | 'generated'
+  | 'review_requested';
 
 export interface DocumentRequestRow {
   id: string;
@@ -78,6 +92,20 @@ export interface DocumentRequestRow {
   status: RequestStatus;
   created_at: string;
   updated_at: string;
+  catalog_id: string | null; // R2
+  payment_status: 'unpaid' | 'paid' | 'refunded'; // R2
+  // R3: professional-review entry path.
+  review_fee_cents: number | null;
+  review_requested_at: string | null;
+  review_decision: 'pending' | 'accepted' | 'declined' | null;
+  review_decision_at: string | null;
+  review_fee_paid_cents: number | null;
+  lawyer_payout_status: 'unpaid' | 'paid';
+  lawyer_payout_at: string | null;
+  // Postgrest embedded relation via the catalog_id FK — optional since
+  // not every select embeds it; absent/null means either no catalog_id
+  // (pre-catalog document) or the caller didn't ask for it.
+  document_catalog?: { professional_review_available: boolean } | null;
 }
 
 // document_requests has no separate reviewed_at/delivered_at columns —
@@ -138,6 +166,13 @@ export function jurisDocumentFromRequestRow(
     reviewed_at: approxReviewedAt(row),
     delivered_at: approxDeliveredAt(row),
     status_history: statusHistory,
+    professional_review_available: row.document_catalog?.professional_review_available ?? false,
+    review_fee_cents: row.review_fee_cents,
+    review_decision: row.review_decision,
+    review_requested_at: row.review_requested_at,
+    review_fee_paid_cents: row.review_fee_paid_cents,
+    lawyer_payout_status: row.lawyer_payout_status,
+    lawyer_payout_at: row.lawyer_payout_at,
   };
 }
 

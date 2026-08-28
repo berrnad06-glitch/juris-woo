@@ -48,7 +48,16 @@ function DocumentReview() {
   }
 
   const assignedLawyer = lawyers.find(l => l.id === doc.assigned_to);
-  const canAssign = doc.status === 'submitted' || doc.status === 'escalated' || doc.status === 'in_review';
+  // R3: review_requested documents get assigned exactly like submitted/
+  // escalated ones — assignment sends them straight to 'in_review' (review
+  // is included free, no lawyer-priced hand-off step to wait for), so the
+  // existing approve/reject/escalate/deliver pipeline takes over
+  // immediately, same as any other document.
+  const canAssign =
+    doc.status === 'submitted' ||
+    doc.status === 'escalated' ||
+    doc.status === 'in_review' ||
+    doc.status === 'review_requested';
   const docId = doc.id;
 
   async function handleAssign() {

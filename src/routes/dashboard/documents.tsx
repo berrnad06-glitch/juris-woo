@@ -1,11 +1,29 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Download } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
 import type { DocStatus, JurisDocument } from '../../shared/types/document';
 import { downloadPDF, downloadDOCX } from '../../shared/utils/documentExport';
 import { DocumentViewerModal } from '../../client/components/DocumentViewerModal';
+import { callCreateDocumentCheckout } from '../../shared/lib/documentCheckout';
+import { callDocumentTransition } from '../../shared/lib/documentTransition';
+import {
+  callListInvoices,
+  formatInvoiceAmount,
+  formatInvoiceDate,
+  invoiceStatusClass,
+  type Invoice,
+} from '../../shared/lib/invoices';
+
+// R2: reads the `?checkout=success|cancelled&doc=<id>` query params
+// create-document-checkout's success_url/cancel_url land on — same
+// pattern as dashboard/billing.tsx's checkoutResultFromUrl.
+function checkoutResultFromUrl(): 'success' | 'cancelled' | null {
+  if (typeof window === 'undefined') return null;
+  const v = new URLSearchParams(window.location.search).get('checkout');
+  return v === 'success' || v === 'cancelled' ? v : null;
+}
 
 export const Route = createFileRoute('/dashboard/documents')({
   component: DocumentsPage,
@@ -16,7 +34,7 @@ export const Route = createFileRoute('/dashboard/documents')({
 const STATUS_CONFIG: Record<DocStatus, { label: string; css: string; desc: string }> = {
   received:       { label: 'dashboard.status.received',       css: 'submitted',     desc: 'Received, queued for generation.' },
   generating:     { label: 'dashboard.status.generating',      css: 'generating',    desc: 'AI is drafting your document.' },
-  generated:      { label: 'dashboard.status.generated',       css: 'generated',     desc: 'Technical generation complete.' },
+  generated:      { label: 'dashboard.status.generated',       css: 'generated',     desc: 'Ready to view and download.' },
   // Phase 3: real document_requests rows start here regardless of
   // review_type — treated identically to pending_review below.
   submitted:      { label: 'dashboard.status.submitted',       css: 'submitted',     desc: 'Received, queued for legal review.' },
@@ -26,6 +44,12 @@ const STATUS_CONFIG: Record<DocStatus, { label: string; css: string; desc: strin
   approved:       { label: 'dashboard.status.approved',        css: 'approved',      desc: 'Approved — ready to download.' },
   rejected:       { label: 'dashboard.status.rejected',        css: 'rejected',      desc: 'Could not be processed. See note.' },
   delivered:      { label: 'dashboard.status.delivered',       css: 'delivered',     desc: 'Final document delivered.' },
+  // R2: new payment-gated catalog flow.
+  pending_payment: { label: 'dashboard.status.pending_payment', css: 'submitted',  desc: 'Payment required to start generation.' },
+  paid:             { label: 'dashboard.status.paid',           css: 'generating', desc: 'Payment confirmed — generating your document.' },
+  // R3: professional-review entry path. Review is included free in the
+  // document's price — requesting it just queues it for a lawyer.
+  review_requested: { label: 'dashboard.status.review_requested', css: 'under-review', desc: 'Waiting for a lawyer to start the review.' },
 };
 
 export function StatusBadge({ status }: { status: DocStatus }) {
@@ -38,7 +62,7 @@ export function StatusBadge({ status }: { status: DocStatus }) {
   );
 }
 
-type RowAction = 'open' | 'track' | 'plain';
+type RowAction = 'open' | 'track' | 'resume_payment' | 'review_waiting' | 'plain';
 
 // Mirrors the prototype's own table: approved/delivered rows get "Ouvrir",
 // documents still moving through generation/review (or flagged
@@ -46,8 +70,25 @@ type RowAction = 'open' | 'track' | 'plain';
 // been delivered yet have nothing to track (see AUDIT_3.md's superseding
 // note) — those, and any other unlisted status (e.g. rejected), fall back
 // to the existing plain status text.
+//
+// R2: the new payment-gated catalog flow adds two more terminal-ish
+// states outside that vocabulary — 'pending_payment' gets its own resume
+// action (there's nothing to "track" until payment happens), and
+// 'generated' (real, catalog-flow generation is complete) opens/downloads
+// just like approved/delivered. 'paid' has no review_type to key off of
+// (new-flow documents leave it at its unused column default) so it falls
+// through to the plain in-progress description below.
+//
+// R3 (simplified): 'review_requested' just waits for a lawyer to pick it
+// up — review is included free, so there's no priced/accept/decline step
+// to render here anymore.
 function rowAction(doc: JurisDocument): RowAction {
-  if (doc.status === 'approved' || doc.status === 'delivered') return 'open';
+  if (doc.status === 'pending_payment') return 'resume_payment';
+  if (doc.status === 'review_requested') return 'review_waiting';
+  if (doc.status === 'approved' || doc.status === 'delivered' || doc.status === 'generated') {
+    return 'open';
+  }
+  if (doc.status === 'paid') return 'plain';
   if (doc.review_type === 'none') return 'plain';
   if (
     doc.status === 'received' ||
@@ -66,9 +107,32 @@ function rowAction(doc: JurisDocument): RowAction {
 // "Ouvrir" views the document (opens a read-only preview modal) — a
 // separate action from the PDF/DOCX buttons next to it, which download a
 // file rather than display one.
+//
+// R3: a 'generated' document whose catalog entry offers professional
+// review also gets a "Request professional review" button alongside
+// Open/Download — requesting moves the document to 'review_requested'
+// (a different status, so this button naturally disappears once
+// requested; no extra guard needed beyond the status check itself).
 function OpenAction({ doc }: { doc: JurisDocument }) {
   const { t } = useTranslation();
+  const { refetchDocuments } = useClient();
   const [viewing, setViewing] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const [requestError, setRequestError] = useState('');
+
+  async function handleRequestReview() {
+    setRequesting(true);
+    setRequestError('');
+    const result = await callDocumentTransition(doc.id, 'requestReview');
+    setRequesting(false);
+    if (!result.ok) {
+      setRequestError(result.message);
+      return;
+    }
+    await refetchDocuments();
+  }
+
+  const canRequestReview = doc.status === 'generated' && doc.professional_review_available;
 
   return (
     <div className="clt-doc-actions-group">
@@ -76,7 +140,49 @@ function OpenAction({ doc }: { doc: JurisDocument }) {
         {t('dashboard.documents.open')}
       </button>
       <DownloadButtons doc={doc} />
+      {canRequestReview && (
+        <button
+          type="button"
+          className="jw-btn jw-btn-outline jw-btn-sm"
+          onClick={handleRequestReview}
+          disabled={requesting}
+        >
+          {requesting ? '…' : t('dashboard.documents.requestReview')}
+        </button>
+      )}
+      {requestError && <div className="clt-status-desc">{requestError}</div>}
       {viewing && <DocumentViewerModal doc={doc} onClose={() => setViewing(false)} />}
+    </div>
+  );
+}
+
+// R2: lets a client resume/retry checkout for a document still sitting
+// at 'pending_payment' — e.g. they abandoned the first Stripe Checkout
+// session (closed the tab, hit cancel). Calls the same edge function the
+// wizard calls right after submit.
+function ResumePaymentAction({ doc }: { doc: JurisDocument }) {
+  const { t } = useTranslation();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleResume() {
+    setPending(true);
+    setError('');
+    const result = await callCreateDocumentCheckout(doc.id);
+    if (!result.ok) {
+      setError(result.message);
+      setPending(false);
+      return;
+    }
+    window.location.href = result.url;
+  }
+
+  return (
+    <div className="clt-doc-actions-group">
+      <button type="button" className="jw-btn jw-btn-primary jw-btn-sm" onClick={handleResume} disabled={pending}>
+        {pending ? '…' : t('dashboard.documents.resumePayment')}
+      </button>
+      {error && <div className="clt-status-desc">{error}</div>}
     </div>
   );
 }
@@ -129,9 +235,98 @@ function DownloadButtons({ doc }: { doc: JurisDocument }) {
   );
 }
 
+// Relocated from the now-hidden Billing page — same real Stripe-backed
+// `list-invoices` call, formatting, and Download/View buttons, just
+// living on the page clients actually use now. Kept as its own
+// self-contained, self-fetching section (not interleaved with the
+// documents table) so it reads as a visually distinct card.
+function InvoiceHistory() {
+  const { t } = useTranslation();
+  const [invoices, setInvoices] = useState<Invoice[] | null>(null);
+  const [invoicesError, setInvoicesError] = useState('');
+
+  useEffect(() => {
+    void callListInvoices().then(result => {
+      if (!result.ok) {
+        setInvoicesError(result.message);
+        setInvoices([]);
+        return;
+      }
+      setInvoices(result.invoices);
+    });
+  }, []);
+
+  return (
+    <section className="clt-section" style={{ marginTop: 24 }}>
+      <div className="clt-section-header">
+        <h2 className="clt-section-title">{t('dashboard.billing.invoices')}</h2>
+      </div>
+      {invoicesError && <p className="jw-auth-error">{invoicesError}</p>}
+      {invoices === null ? (
+        <p className="clt-billing-section__sub">Loading invoices…</p>
+      ) : invoices.length === 0 ? (
+        <p className="clt-billing-section__sub">No invoices yet.</p>
+      ) : (
+        <div className="clt-table-wrap">
+          <table className="clt-table">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Date</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {invoices.map(inv => (
+                <tr key={inv.id}>
+                  <td><code style={{ fontSize: 12 }}>{inv.number ?? inv.id}</code></td>
+                  <td>{formatInvoiceDate(inv.created)}</td>
+                  <td>{inv.planLabel ?? '—'}</td>
+                  <td><strong>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</strong></td>
+                  <td>
+                    <span className={`clt-status ${invoiceStatusClass(inv.status)}`}>
+                      {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
+                    </span>
+                  </td>
+                  <td>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      {inv.invoicePdf && (
+                        <button
+                          className="jw-btn jw-btn-outline jw-btn-sm"
+                          style={{ fontSize: 12 }}
+                          onClick={() => window.open(inv.invoicePdf!, '_blank', 'noopener,noreferrer')}
+                        >
+                          Download
+                        </button>
+                      )}
+                      {inv.hostedInvoiceUrl && (
+                        <button
+                          className="jw-btn jw-btn-outline jw-btn-sm"
+                          style={{ fontSize: 12 }}
+                          onClick={() => window.open(inv.hostedInvoiceUrl!, '_blank', 'noopener,noreferrer')}
+                        >
+                          View
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function DocumentsPage() {
   const { t } = useTranslation();
   const { documents } = useClient();
+  const [checkoutResult] = useState(checkoutResultFromUrl);
 
   return (
     <div className="clt-dashboard">
@@ -142,6 +337,17 @@ function DocumentsPage() {
             + {t('dashboard.documents.newRequest')}
           </Link>
         </div>
+
+        {checkoutResult === 'success' && (
+          <div className="jw-success" style={{ marginBottom: 16 }}>
+            {t('dashboard.documents.checkoutSuccess')}
+          </div>
+        )}
+        {checkoutResult === 'cancelled' && (
+          <div className="clt-status-desc" style={{ marginBottom: 16 }}>
+            {t('dashboard.documents.checkoutCancelled')}
+          </div>
+        )}
 
         {documents.length === 0 ? (
           <div className="clt-empty">
@@ -191,6 +397,8 @@ function DocumentsPage() {
                           switch (rowAction(doc)) {
                             case 'open':
                               return <OpenAction doc={doc} />;
+                            case 'resume_payment':
+                              return <ResumePaymentAction doc={doc} />;
                             case 'track':
                               return (
                                 <Link
@@ -214,6 +422,8 @@ function DocumentsPage() {
           </div>
         )}
       </section>
+
+      <InvoiceHistory />
     </div>
   );
 }

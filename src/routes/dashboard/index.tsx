@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
-import { useClientAuth } from '../../shared/context/AuthContext';
-import { QuotaBar } from '../../client/components/QuotaBar';
 
 export const Route = createFileRoute('/dashboard/')({
   component: DashboardOverview,
@@ -16,7 +14,6 @@ const IN_VERIFICATION: readonly string[] = ['submitted', 'pending_review', 'in_r
 function DashboardOverview() {
   const { t } = useTranslation();
   const { documents } = useClient();
-  const { user } = useClientAuth();
 
   const inProgress = documents.filter(d => IN_PROGRESS.includes(d.status)).length;
   const finalized = documents.filter(d => d.status === 'approved' || d.status === 'delivered').length;
@@ -29,48 +26,11 @@ function DashboardOverview() {
         <p className="jw-h2-sub">{t('dashboard.overview.subtitle')}</p>
       </div>
 
-      {user && (
-        <section className="clt-quota-section">
-          <h2 className="clt-section-title">{t('dashboard.quota.title')}</h2>
-          <div className="clt-quota-grid">
-            <div className="clt-quota-card">
-              <div className="clt-quota-card__header">
-                <span className="clt-quota-card__label">{t('dashboard.quota.standard')}</span>
-                <span className="clt-quota-card__count">
-                  {user.docs_used_standard} {t('dashboard.quota.of')} {user.docs_quota_standard}
-                </span>
-              </div>
-              <QuotaBar used={user.docs_used_standard} total={user.docs_quota_standard} />
-              <span className="clt-quota-card__sub">
-                {user.docs_quota_standard - user.docs_used_standard} remaining
-              </span>
-            </div>
-
-            <div className="clt-quota-card">
-              <div className="clt-quota-card__header">
-                <span className="clt-quota-card__label">{t('dashboard.quota.premium')}</span>
-                <span className="clt-quota-card__count">
-                  {user.docs_used_premium} {t('dashboard.quota.of')} {user.docs_quota_premium}
-                </span>
-              </div>
-              <QuotaBar used={user.docs_used_premium} total={user.docs_quota_premium} />
-              <span className="clt-quota-card__sub">
-                {user.docs_quota_premium - user.docs_used_premium} remaining
-              </span>
-            </div>
-
-            <div className="clt-quota-card clt-quota-card--plan">
-              <span className="clt-quota-card__plan-tag">{user.plan ?? 'No plan'}</span>
-              <span className="clt-quota-card__plan-label">
-                {user.plan ? 'Current plan' : 'No active subscription'}
-              </span>
-              <Link to="/dashboard/billing" className="clt-quota-card__plan-link">
-                {user.plan ? 'Upgrade →' : 'Choose a plan →'}
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Billing cleanup phase: the subscription quota/plan card was removed
+          from here — documents are billed per-document now (R2), not gated
+          by a quota, so "0 of 0 remaining" + a "choose a plan" link would be
+          actively misleading for the common pay-per-document client. The
+          document-status stats below already reflect real activity. */}
 
       <div className="clt-overview-stats">
         <div className="clt-overview-card">

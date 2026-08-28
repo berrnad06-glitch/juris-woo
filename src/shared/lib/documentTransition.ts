@@ -7,7 +7,8 @@ export type TransitionAction =
   | 'escalate'
   | 'deliver'
   | 'updateDraft'
-  | 'updateReviewNotes';
+  | 'updateReviewNotes'
+  | 'requestReview';
 
 export interface TransitionPayload {
   lawyerId?: string;

@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -7,11 +7,27 @@ import { EnterpriseInquiryModal } from '../../client/components/EnterpriseInquir
 import { callCreateBillingPortalSession, callCreateCheckoutSession, type SelfServePlan } from '../../shared/lib/billing';
 import { fetchPlans, formatAmount, type PlanRow } from '../../shared/lib/plans';
 import { callListInvoices, formatInvoiceAmount, formatInvoiceDate, invoiceStatusClass, type Invoice } from '../../shared/lib/invoices';
-import type { PlanKey } from '../../shared/types/profile';
+import { PLAN_KEYS, PLAN_NAMES, type LocalePlan, type PlanKey } from '../../shared/lib/planConstants';
 
 export const Route = createFileRoute('/dashboard/billing')({
-  component: BillingPage,
+  component: BillingRouteGate,
 });
+
+// Billing cleanup phase: subscriptions/plans are no longer required to
+// generate documents (R2 made generation pay-per-document), so this page
+// is gated off rather than deleted outright — same "comment out, don't
+// delete" spirit as other retired-but-not-dropped pieces in this project
+// (e.g. the unused document_requests columns from R3). The full
+// `BillingPage` implementation below is left completely intact so it can
+// be restored by simply removing this redirect if plans/subscriptions
+// come back later.
+function BillingRouteGate() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    void navigate({ to: '/dashboard', replace: true });
+  }, [navigate]);
+  return null;
+}
 
 // TanStack Router's search-param validation isn't set up for this route,
 // and this is just a one-time redirect banner — reading the raw query
@@ -22,17 +38,6 @@ function checkoutResultFromUrl(): 'success' | 'cancelled' | null {
   const v = new URLSearchParams(window.location.search).get('checkout');
   return v === 'success' || v === 'cancelled' ? v : null;
 }
-
-export type { PlanKey };
-export const PLAN_KEYS: PlanKey[] = ['essential', 'business', 'premium', 'enterprise'];
-export type LocalePlan = { badge: string; name: string; price: string; period: string; desc: string; g1: string[]; g1x: string[]; g2ai: string[]; g2: string[]; cta: string };
-
-export const PLAN_NAMES: Record<PlanKey, string> = {
-  essential: 'Essential',
-  business: 'Business',
-  premium: 'Premium',
-  enterprise: 'Enterprise',
-};
 
 const ADDONS = [
   { label: 'Additional standard document', price: '€19', icon: '📄' },

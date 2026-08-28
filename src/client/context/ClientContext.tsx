@@ -5,7 +5,7 @@ import { useClientAuth } from '../../shared/context/AuthContext';
 import { jurisDocumentFromRequestRow, type DocumentRequestRow } from '../../shared/lib/dbRows';
 
 const REQUEST_COLUMNS =
-  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at';
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, document_catalog!catalog_id(professional_review_available)';
 
 interface ClientContextValue {
   documents: JurisDocument[];
@@ -48,7 +48,7 @@ export function ClientProvider({ children }: { children: React.ReactNode }) {
         docs_used_premium: user.docs_used_premium,
         docs_quota_premium: user.docs_quota_premium,
       };
-      setDocuments((data as DocumentRequestRow[]).map(row => jurisDocumentFromRequestRow(row, client)));
+      setDocuments((data as unknown as DocumentRequestRow[]).map(row => jurisDocumentFromRequestRow(row, client)));
     }
     setDocumentsLoading(false);
   }, [user]);

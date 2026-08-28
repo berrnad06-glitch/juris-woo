@@ -86,20 +86,25 @@ Deno.serve(async (req: Request) => {
     if (updateError) return json({ error: updateError.message }, 500);
   }
 
-  // success_url/cancel_url use placeholder routes — flagged for the user
-  // to confirm final UX copy/destination rather than guessed silently.
-  // Falls back to the known deployed app domain (not the Supabase
-  // functions URL itself, which is what new URL(req.url).origin would
-  // give — nonsensical as a redirect target) for callers that don't send
-  // an Origin header, e.g. a non-browser client; real browser calls via
-  // supabase-js always send one, so this fallback shouldn't normally fire.
+  // success_url/cancel_url — the Billing page (Billing cleanup phase) is
+  // now hidden (subscriptions are no longer required for documents), so
+  // this no longer redirects there. Plain /dashboard rather than
+  // /dashboard/documents?checkout=... — that query param is read by the
+  // documents page as a *document-generation* payment banner (R2), which
+  // would show confusing "your document is generating" copy for what is
+  // actually a subscription checkout. Falls back to the known deployed
+  // app domain (not the Supabase functions URL itself, which is what new
+  // URL(req.url).origin would give — nonsensical as a redirect target)
+  // for callers that don't send an Origin header, e.g. a non-browser
+  // client; real browser calls via supabase-js always send one, so this
+  // fallback shouldn't normally fire.
   const origin = req.headers.get("origin") || "https://juris-woo.vercel.app";
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: planRow.stripe_price_id, quantity: 1 }],
-    success_url: `${origin}/dashboard/billing?checkout=success`,
-    cancel_url: `${origin}/dashboard/billing?checkout=cancelled`,
+    success_url: `${origin}/dashboard`,
+    cancel_url: `${origin}/dashboard`,
     metadata: { jw_client_id: profile.id, jw_plan: planRow.id },
   });
 

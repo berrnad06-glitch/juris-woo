@@ -50,10 +50,12 @@ Deno.serve(async (req: Request) => {
 
   // See create-checkout-session for why this doesn't fall back to
   // new URL(req.url).origin (the Supabase functions URL itself).
+  // return_url: the Billing page is now hidden (Billing cleanup phase) —
+  // redirect to /dashboard instead of a page nobody can reach anymore.
   const origin = req.headers.get("origin") || "https://juris-woo.vercel.app";
   const session = await stripe.billingPortal.sessions.create({
     customer: profile.stripe_customer_id,
-    return_url: `${origin}/dashboard/billing`,
+    return_url: `${origin}/dashboard`,
   });
 
   return json({ url: session.url });

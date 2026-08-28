@@ -11,6 +11,9 @@ const labels: Record<DocStatus, string> = {
   rejected: 'Rejected',
   escalated: 'Escalated',
   delivered: 'Delivered',
+  pending_payment: 'Payment required',
+  paid: 'Payment confirmed',
+  review_requested: 'Review requested',
 };
 
 interface Props {
