@@ -4511,14 +4511,6 @@ p.jw-sub {
     font-size: 13px;
     max-height: 60vh;
   }
-  .acct-billing-card__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .acct-billing-card__quotas {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* â”€â”€ Wizard inside dashboard â”€â”€ */
@@ -4636,66 +4628,8 @@ p.jw-sub {
   color: var(--jw-muted);
   margin: -8px 0 16px;
 }
-.acct-billing-card {
-  background: linear-gradient(135deg, rgba(13, 59, 90, 0.03), rgba(34, 179, 136, 0.05));
-  border: 1px solid rgba(34, 179, 136, 0.35);
-  border-radius: var(--jw-radius-md);
-  box-shadow: var(--jw-shadow-sm);
-  padding: 22px;
-}
-.acct-billing-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.acct-billing-card__price {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--jw-primary);
-}
-.acct-billing-card__unit {
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--jw-muted);
-  margin-left: 4px;
-}
-.acct-billing-card__quotas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-.acct-billing-card__actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* Choose-your-jurisdictions (Phase 11) */
-.acct-jurisdiction-section {
-  margin-bottom: 22px;
-}
-.acct-jurisdiction-section:last-of-type {
-  margin-bottom: 0;
-}
-.acct-jurisdiction-section-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--jw-muted);
-  margin-bottom: 10px;
-}
-.acct-jurisdiction-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+/* Jurisdiction checkbox list — still used by admin/clients.tsx's own
+   jurisdiction_override editor. */
 .acct-jurisdiction-checks {
   display: flex;
   flex-wrap: wrap;
@@ -4737,15 +4671,6 @@ p.jw-sub {
 .acct-jurisdiction-check:has(input:disabled):hover {
   border-color: var(--jw-border);
 }
-.acct-jurisdiction-message {
-  margin-bottom: 16px;
-}
-.acct-jurisdiction-actions {
-  display: flex;
-  align-items: center;
-  padding-top: 4px;
-}
-
 /* Current plan card */
 .clt-plan-current {
   background: var(--jw-white);
