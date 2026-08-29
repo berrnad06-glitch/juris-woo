@@ -109,6 +109,15 @@ export interface JurisDocument {
   review_fee_paid_cents: number | null;
   lawyer_payout_status: 'unpaid' | 'paid';
   lawyer_payout_at: string | null;
+  // Phase 17: document-detail timeline — real payment reference (stage 1)
+  // and the lawyer's client-visible risk-flagging note + one-time minor-
+  // revision flag (stage 5). vigilance_note/price_paid_cents/
+  // stripe_payment_intent_id are nullable columns; minor_revision_used
+  // defaults false at the DB level so it's never actually null.
+  price_paid_cents: number | null;
+  stripe_payment_intent_id: string | null;
+  vigilance_note: string | null;
+  minor_revision_used: boolean;
 }
 
 export interface Lawyer {

@@ -205,13 +205,6 @@ function DocumentReview() {
                 <strong>{new Date(doc.delivered_at).toLocaleDateString()}</strong>
               </div>
             )}
-            <div className="adm-meta-row">
-              <span>Quota used</span>
-              <strong>
-                {doc.client.docs_used_standard}/{doc.client.docs_quota_standard} std ·{' '}
-                {doc.client.docs_used_premium}/{doc.client.docs_quota_premium} prem
-              </strong>
-            </div>
           </div>
         </aside>
       </div>

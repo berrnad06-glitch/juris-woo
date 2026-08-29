@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { useClient } from '../../client/context/ClientContext';
 import type { DocStatus, JurisDocument } from '../../shared/types/document';
 import { downloadPDF, downloadDOCX } from '../../shared/utils/documentExport';
 import { DocumentViewerModal } from '../../client/components/DocumentViewerModal';
+import { GeneratingModal } from '../../client/components/GeneratingModal';
 import { callCreateDocumentCheckout } from '../../shared/lib/documentCheckout';
 import { callDocumentTransition } from '../../shared/lib/documentTransition';
 import {
@@ -23,6 +24,19 @@ function checkoutResultFromUrl(): 'success' | 'cancelled' | null {
   if (typeof window === 'undefined') return null;
   const v = new URLSearchParams(window.location.search).get('checkout');
   return v === 'success' || v === 'cancelled' ? v : null;
+}
+
+function checkoutDocIdFromUrl(): string | null {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('doc');
+}
+
+// Strips ?checkout=...&doc=... back to a clean /dashboard/documents URL —
+// this is the "automatically navigate to My Documents" step once
+// generation finishes (the redirect already lands here, so clearing the
+// params is what closes out the post-payment flow).
+function clearCheckoutParams() {
+  window.history.replaceState({}, '', window.location.pathname);
 }
 
 export const Route = createFileRoute('/dashboard/documents')({
@@ -116,10 +130,15 @@ function rowAction(doc: JurisDocument): RowAction {
 function OpenAction({ doc }: { doc: JurisDocument }) {
   const { t } = useTranslation();
   const { refetchDocuments } = useClient();
+  const navigate = useNavigate();
   const [viewing, setViewing] = useState(false);
   const [requesting, setRequesting] = useState(false);
   const [requestError, setRequestError] = useState('');
 
+  // Navigates straight to this document's timeline afterward — the
+  // client should see it's entered verification immediately, not have to
+  // click back into it from this list to discover that (see the
+  // document-detail-timeline prompt's point 5).
   async function handleRequestReview() {
     setRequesting(true);
     setRequestError('');
@@ -130,6 +149,7 @@ function OpenAction({ doc }: { doc: JurisDocument }) {
       return;
     }
     await refetchDocuments();
+    void navigate({ to: '/dashboard/verification/$id', params: { id: doc.id } });
   }
 
   const canRequestReview = doc.status === 'generated' && doc.professional_review_available;
@@ -187,7 +207,7 @@ function ResumePaymentAction({ doc }: { doc: JurisDocument }) {
   );
 }
 
-function DownloadButtons({ doc }: { doc: JurisDocument }) {
+export function DownloadButtons({ doc }: { doc: JurisDocument }) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState<'pdf' | 'docx' | null>(null);
 
@@ -327,9 +347,25 @@ function DocumentsPage() {
   const { t } = useTranslation();
   const { documents } = useClient();
   const [checkoutResult] = useState(checkoutResultFromUrl);
+  const [checkoutDocId] = useState(checkoutDocIdFromUrl);
+  const [showGenerating, setShowGenerating] = useState(checkoutResult === 'success' && !!checkoutDocId);
 
   return (
     <div className="clt-dashboard">
+      {showGenerating && checkoutDocId && (
+        <GeneratingModal
+          documentId={checkoutDocId}
+          onGenerated={() => {
+            setShowGenerating(false);
+            clearCheckoutParams();
+          }}
+          onDismiss={() => {
+            setShowGenerating(false);
+            clearCheckoutParams();
+          }}
+        />
+      )}
+
       <section className="clt-section">
         <div className="clt-section-header">
           <h2 className="clt-section-title">{t('dashboard.documents.title')}</h2>
@@ -338,11 +374,6 @@ function DocumentsPage() {
           </Link>
         </div>
 
-        {checkoutResult === 'success' && (
-          <div className="jw-success" style={{ marginBottom: 16 }}>
-            {t('dashboard.documents.checkoutSuccess')}
-          </div>
-        )}
         {checkoutResult === 'cancelled' && (
           <div className="clt-status-desc" style={{ marginBottom: 16 }}>
             {t('dashboard.documents.checkoutCancelled')}

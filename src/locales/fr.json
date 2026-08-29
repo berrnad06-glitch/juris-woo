@@ -216,8 +216,6 @@
       "jurisdiction": "Juridiction principale",
       "objective": "Objectif du document",
       "objectivePlaceholder": "Expliquez simplement ce que vous souhaitez sécuriser ou formaliser.",
-      "tierStandard": "Standard",
-      "tierPremium": "Premium",
       "quotaWarningTitle": "Plus de documents {{tier}} disponibles",
       "quotaWarningBody": "Vous avez utilisé les {{quota}} documents {{tier}} inclus dans votre formule ce mois-ci. Vous pouvez continuer à remplir ce formulaire, mais vous ne pourrez pas le soumettre tant que vous n'aurez pas changé de formule ou ajouté un document supplémentaire."
     },
@@ -450,7 +448,7 @@
           "3 audits documentaires / mois",
           "2 rendez-vous de 45 min / mois",
           "Langues : Français, Anglais, Arabe",
-          "France, Espagne, Algérie, Tunisie, Émirats, UK, USA"
+          "France, Espagne, Italie, Algérie, Émirats, UK, USA"
         ],
         "g1x": [
           "Non inclus : représentation, contentieux, procédure locale sans partenaire habilité"
@@ -845,6 +843,9 @@
       "draftPlaceholder": "Aucun brouillon disponible.",
       "reviewNotesLabel": "Notes de révision",
       "reviewNotesPlaceholder": "Vos notes internes…",
+      "vigilanceNoteLabel": "Note de vigilance",
+      "vigilanceNoteHint": "Visible par le client une fois livré — un signal de risque, pas une partie du contrat.",
+      "vigilanceNotePlaceholder": "ex. Faire signer les deux parties avant de s'appuyer sur la section 6…",
       "actionsLabel": "Actions",
       "approve": "✓ Approuver le document",
       "escalate": "⚠ Escalader (envoyer à l'administrateur)",
@@ -903,17 +904,32 @@
       "emptySubtitle": "Vos documents en cours de vérification locale apparaîtront ici.",
       "backToList": "← Retour à la liste",
       "notFound": "Document introuvable.",
-      "step1": "1. Questionnaire",
-      "step2": "2. Génération technique",
-      "step3": "3. Intervention locale",
-      "completed": "Terminé",
-      "inProgress": "En cours",
-      "nextStepTitle": "Prochaine étape",
-      "nextStepBody": "Le professionnel local examine le contenu juridique dans le cadre de sa mission. Une demande d'information complémentaire peut être affichée ici si nécessaire.",
-      "viewExchanges": "Voir les messages",
-      "preview": "Prévisualiser",
-      "messagingStub": "Fonction de messagerie à connecter au back-end.",
-      "previewStub": "Dans la version connectée, le fichier final sera disponible ici."
+      "timeline": {
+        "stage1Title": "Commande reçue et paiement confirmé",
+        "stage1Amount": "{{amount}} payés",
+        "stage1Reference": "Référence de paiement : {{reference}}",
+        "stage2Title": "Document généré",
+        "stage3Title": "Attribué à votre juriste réviseur",
+        "stage3Jurisdictions": "Barreau / juridiction(s) : {{list}}",
+        "stage3Pending": "Pas encore attribué",
+        "stage4Title": "Vérification juridique en cours",
+        "stage4Estimate": "Livraison estimée : {{date}}",
+        "stage4EstimateCaption": "Estimation uniquement — pas une date de livraison garantie.",
+        "stage4Rejected": "Ce document n'a pas pu être approuvé",
+        "stage5Title": "Livraison du document final",
+        "stage5Pending": "En attente de la livraison finale.",
+        "stage5Formats": "Formats disponibles",
+        "vigilanceNoteTitle": "Note de vigilance de votre juriste réviseur",
+        "minorRevisionCta": "Demander une révision mineure",
+        "minorRevisionModalTitle": "Demander une révision mineure",
+        "minorRevisionModalBody": "Décrivez ce qui doit être modifié. Votre document retourne à votre juriste réviseur.",
+        "minorRevisionPlaceholder": "ex. Corriger les conditions de paiement à la section 4…",
+        "minorRevisionConfirm": "Envoyer la demande",
+        "minorRevisionCancel": "Annuler",
+        "minorRevisionSuccess": "Révision demandée — votre juriste va l'examiner sous peu.",
+        "minorRevisionClosedUsed": "Vous avez déjà utilisé votre révision mineure unique pour ce document.",
+        "minorRevisionClosedExpired": "Le délai de 7 jours pour demander une révision mineure est dépassé."
+      }
     },
     "quota": {
       "title": "Quota mensuel",
@@ -945,9 +961,14 @@
       "empty": "Aucun document",
       "emptySubtitle": "Créez votre premier document juridique pour commencer.",
       "resumePayment": "Reprendre le paiement",
-      "checkoutSuccess": "Paiement confirmé. La génération de votre document peut prendre quelques instants — rechargez la page si vous ne le voyez pas encore.",
       "checkoutCancelled": "Le paiement a été annulé — vous n'avez pas été débité. Utilisez le bouton « Reprendre le paiement » sur ce document pour réessayer.",
-      "requestReview": "Demander une révision professionnelle"
+      "requestReview": "Demander une révision professionnelle",
+      "generatingTitle": "Génération de votre document…",
+      "generatingBody": "Paiement confirmé — nous rédigeons votre document. Cela prend généralement moins d'une minute.",
+      "generatingErrorTitle": "Toujours en cours",
+      "generatingErrorBody": "Cela prend plus de temps que prévu, mais votre paiement a bien été confirmé. Vous pouvez continuer à attendre ou consulter « Mes documents » dans quelques instants.",
+      "generatingRetry": "Vérifier à nouveau",
+      "generatingContinue": "Aller à Mes documents"
     },
     "status": {
       "submitted": "Soumis",

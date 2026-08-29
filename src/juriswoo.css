@@ -416,7 +416,7 @@ p.jw-sub {
   font-weight: 800;
 }
 
-/* wizard document-type tier badge (Standard/Premium) */
+/* generic small pill badge (e.g. account page's jurisdiction tags) */
 .jw-doctype-badge {
   display: inline-flex;
   align-items: center;
@@ -432,10 +432,6 @@ p.jw-sub {
 .jw-doctype-badge--standard {
   background: var(--jw-accent-soft);
   color: var(--jw-accent);
-}
-.jw-doctype-badge--premium {
-  background: rgba(201, 163, 74, 0.16);
-  color: var(--jw-gold, #c9a34a);
 }
 
 /* hero card */
@@ -957,6 +953,44 @@ p.jw-sub {
   font-size: 12px;
   color: var(--jw-muted);
 }
+.jw-doctype-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.jw-doctype-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--jw-border);
+  border-radius: 14px;
+  padding: 18px 14px;
+  cursor: pointer;
+  background: none;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  font-family: inherit;
+}
+.jw-doctype-card:hover {
+  border-color: var(--jw-accent);
+  transform: translateY(-2px);
+}
+.jw-doctype-card.on {
+  border-color: var(--jw-accent);
+  background: var(--jw-success-soft);
+}
+.jw-doctype-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jw-text);
+}
+.jw-doctype-card__price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--jw-primary);
+}
 .jw-price-row {
   display: flex;
   justify-content: space-between;
@@ -1130,6 +1164,10 @@ p.jw-sub {
   border-top-color: #fff;
   animation: jwSpin 0.7s linear infinite;
   display: inline-block;
+}
+.jw-spinner--dark {
+  border-color: var(--jw-border);
+  border-top-color: var(--jw-accent);
 }
 @keyframes jwSpin {
   to {

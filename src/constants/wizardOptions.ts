@@ -35,9 +35,8 @@ export const DOCUMENT_TYPE_TO_CATALOG_ID: Record<string, string> = {
 
 export const JURISDICTIONS = [
   "France",
-  "Morocco",
   "Spain",
-  "Tunisia",
+  "Italy",
   "UAE",
   "United Kingdom",
   "United States",
@@ -47,16 +46,17 @@ export const JURISDICTIONS = [
 // Wizard's new dedicated jurisdiction step (card grid, not a dropdown) —
 // a deliberately narrower list than the full JURISDICTIONS array above
 // (which stays the source for party-country dropdowns elsewhere). Client
-// confirmed these 5 as the real supported set for now; anything else
-// routes to the "Other jurisdiction" card instead of a dropdown option.
-// No document count shown per card — document_catalog.jurisdictions is
-// null for every row today (Audit 11), so there's no real per-country
-// count to display, only invented ones.
+// confirmed these 5 as the real supported set for now (Morocco/Tunisia
+// swapped for Spain/Italy); anything else routes to the "Other
+// jurisdiction" card instead of a dropdown option. No document count
+// shown per card — document_catalog.jurisdictions is null for every row
+// today (Audit 11), so there's no real per-country count to display,
+// only invented ones.
 export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
   { country: "France", flag: "🇫🇷" },
   { country: "Algeria", flag: "🇩🇿" },
-  { country: "Morocco", flag: "🇲🇦" },
-  { country: "Tunisia", flag: "🇹🇳" },
+  { country: "Spain", flag: "🇪🇸" },
+  { country: "Italy", flag: "🇮🇹" },
   { country: "UAE", flag: "🇦🇪" },
 ];
 
@@ -86,9 +86,8 @@ export const WIZARD_STEPS = ["1. Jurisdiction", "2. Need", "3. Parties", "4. Con
 export const COUNTRY_TAGS_SHORT = [
   "France",
   "Spain",
-  "Morocco",
+  "Italy",
   "Algeria",
-  "Tunisia",
   "UAE",
   "UK",
   "USA",
@@ -97,9 +96,8 @@ export const COUNTRY_TAGS_SHORT = [
 export const COUNTRY_TAGS_LONG = [
   "France",
   "Spain",
-  "Morocco",
+  "Italy",
   "Algeria",
-  "Tunisia",
   "UAE",
   "United Kingdom",
   "United States",

@@ -19,7 +19,7 @@ export const Route = createFileRoute('/lawyer/queue/$id')({
 function LawyerDocReview() {
   const { t } = useTranslation();
   const { id } = Route.useParams();
-  const { getMyDoc, approveDoc, rejectDoc, escalateDoc, deliverDoc, updateReviewNotes, updateDraft } = useLawyer();
+  const { getMyDoc, approveDoc, rejectDoc, escalateDoc, deliverDoc, updateReviewNotes, updateDraft, updateVigilanceNote } = useLawyer();
   const { lawyer } = useLawyerAuth();
   const navigate = useNavigate();
 
@@ -34,6 +34,7 @@ function LawyerDocReview() {
   const [rejectReason, setRejectReason] = useState('');
   const [escalateNote, setEscalateNote] = useState('');
   const [localNotes, setLocalNotes] = useState(() => doc?.review_notes ?? '');
+  const [localVigilanceNote, setLocalVigilanceNote] = useState(() => doc?.vigilance_note ?? '');
   const [draftText, setDraftText] = useState(() => doc?.generated_draft ?? '');
   const [modal, setModal] = useState<'approve' | 'reject' | 'escalate' | 'deliver' | null>(null);
   const [actionError, setActionError] = useState('');
@@ -75,6 +76,10 @@ function LawyerDocReview() {
 
   function handleNotesBlur() {
     void updateReviewNotes(docId, localNotes);
+  }
+
+  function handleVigilanceNoteBlur() {
+    void updateVigilanceNote(docId, localVigilanceNote);
   }
 
   function handleDraftBlur() {
@@ -192,6 +197,22 @@ function LawyerDocReview() {
               value={localNotes}
               onChange={e => setLocalNotes(e.target.value)}
               onBlur={handleNotesBlur}
+              readOnly={isClosed}
+            />
+          </div>
+
+          <div className="adm-action-card">
+            <h3>{t('lawyer.review.vigilanceNoteLabel')}</h3>
+            <p className="adm-muted" style={{ marginTop: -4, marginBottom: 8, fontSize: 12.5 }}>
+              {t('lawyer.review.vigilanceNoteHint')}
+            </p>
+            <textarea
+              className="adm-textarea"
+              rows={3}
+              placeholder={t('lawyer.review.vigilanceNotePlaceholder')}
+              value={localVigilanceNote}
+              onChange={e => setLocalVigilanceNote(e.target.value)}
+              onBlur={handleVigilanceNoteBlur}
               readOnly={isClosed}
             />
           </div>

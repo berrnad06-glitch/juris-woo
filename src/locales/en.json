@@ -216,8 +216,6 @@
       "jurisdiction": "Main jurisdiction",
       "objective": "Document objective",
       "objectivePlaceholder": "Simply explain what you want to secure or formalize.",
-      "tierStandard": "Standard",
-      "tierPremium": "Premium",
       "quotaWarningTitle": "No {{tier}} documents remaining",
       "quotaWarningBody": "You've used all {{quota}} {{tier}} documents included in your plan this month. You can keep filling out this form, but you won't be able to submit until you upgrade your plan or add an extra document."
     },
@@ -450,7 +448,7 @@
           "3 document audits / month",
           "2 appointments of 45 min / month",
           "Languages: French, English, Arabic",
-          "France, Spain, Algeria, Tunisia, UAE, UK, USA"
+          "France, Spain, Italy, Algeria, UAE, UK, USA"
         ],
         "g1x": [
           "Not included: representation, litigation, local proceedings without an authorized partner"
@@ -845,6 +843,9 @@
       "draftPlaceholder": "No draft available.",
       "reviewNotesLabel": "Review notes",
       "reviewNotesPlaceholder": "Your internal notes…",
+      "vigilanceNoteLabel": "Vigilance note",
+      "vigilanceNoteHint": "Shown to the client once delivered — a risk flag, not part of the contract text.",
+      "vigilanceNotePlaceholder": "e.g. Have this signed by both parties before relying on Section 6…",
       "actionsLabel": "Actions",
       "approve": "✓ Approve document",
       "escalate": "⚠ Escalate (sends to Admin)",
@@ -903,17 +904,32 @@
       "emptySubtitle": "Documents undergoing local verification will appear here.",
       "backToList": "← Back to list",
       "notFound": "Document not found.",
-      "step1": "1. Questionnaire",
-      "step2": "2. Technical generation",
-      "step3": "3. Local intervention",
-      "completed": "Completed",
-      "inProgress": "In progress",
-      "nextStepTitle": "Next step",
-      "nextStepBody": "The local professional reviews the legal content as part of their assignment. A request for additional information may appear here if needed.",
-      "viewExchanges": "View messages",
-      "preview": "Preview",
-      "messagingStub": "Messaging feature to be connected to the backend.",
-      "previewStub": "In the connected version, the final file will be available here."
+      "timeline": {
+        "stage1Title": "Order received & payment confirmed",
+        "stage1Amount": "{{amount}} paid",
+        "stage1Reference": "Payment reference: {{reference}}",
+        "stage2Title": "Document generated",
+        "stage3Title": "Assigned to your reviewing lawyer",
+        "stage3Jurisdictions": "Bar / jurisdiction(s): {{list}}",
+        "stage3Pending": "Not yet assigned",
+        "stage4Title": "Legal verification in progress",
+        "stage4Estimate": "Estimated delivery: {{date}}",
+        "stage4EstimateCaption": "Estimate only — not a guaranteed delivery date.",
+        "stage4Rejected": "This document could not be approved",
+        "stage5Title": "Delivery of the final document",
+        "stage5Pending": "Waiting for final delivery.",
+        "stage5Formats": "Available formats",
+        "vigilanceNoteTitle": "Vigilance note from your reviewing lawyer",
+        "minorRevisionCta": "Request a minor revision",
+        "minorRevisionModalTitle": "Request a minor revision",
+        "minorRevisionModalBody": "Describe what needs to change. Your document goes back to your reviewing lawyer.",
+        "minorRevisionPlaceholder": "e.g. Fix the payment terms in Section 4…",
+        "minorRevisionConfirm": "Send request",
+        "minorRevisionCancel": "Cancel",
+        "minorRevisionSuccess": "Revision requested — your lawyer will review it shortly.",
+        "minorRevisionClosedUsed": "You've already used your one-time minor revision for this document.",
+        "minorRevisionClosedExpired": "The 7-day window to request a minor revision has closed."
+      }
     },
     "quota": {
       "title": "Monthly quota",
@@ -945,9 +961,14 @@
       "empty": "No documents yet",
       "emptySubtitle": "Create your first legal document to get started.",
       "resumePayment": "Resume payment",
-      "checkoutSuccess": "Payment confirmed. It can take a few moments for your document to finish generating — reload the page if you don't see it yet.",
       "checkoutCancelled": "Checkout was cancelled — you haven't been charged. Use the \"Resume payment\" button on that document to try again.",
-      "requestReview": "Request professional review"
+      "requestReview": "Request professional review",
+      "generatingTitle": "Generating your document…",
+      "generatingBody": "Payment confirmed — we're drafting your document now. This usually takes under a minute.",
+      "generatingErrorTitle": "Still working on it",
+      "generatingErrorBody": "This is taking longer than expected, but your payment was confirmed. You can keep waiting or head to My Documents and check back shortly.",
+      "generatingRetry": "Check again",
+      "generatingContinue": "Continue to My Documents"
     },
     "status": {
       "submitted": "Submitted",

@@ -133,6 +133,15 @@ Deno.serve(async (req: Request) => {
     success_url: `${origin}/dashboard/documents?checkout=success&doc=${doc.id}`,
     cancel_url: `${origin}/dashboard/documents?checkout=cancelled&doc=${doc.id}`,
     metadata: { kind: "document_generation", document_id: doc.id, client_id: profile.id },
+    // One-time (mode: 'payment') Checkout Sessions don't generate a real
+    // Stripe Invoice by default — only subscription-mode sessions do
+    // that automatically. Without this, list-invoices (which reads
+    // stripe.invoices.list) has nothing from document payments to
+    // return, so a client's invoice history silently showed only
+    // old subscription-era invoices. This makes Stripe generate a real
+    // Invoice (with PDF) for every document payment going forward, same
+    // as subscriptions already got — list-invoices needs no changes.
+    invoice_creation: { enabled: true },
   });
 
   return json({ url: session.url });

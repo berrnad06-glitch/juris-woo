@@ -8,13 +8,16 @@ export type TransitionAction =
   | 'deliver'
   | 'updateDraft'
   | 'updateReviewNotes'
-  | 'requestReview';
+  | 'requestReview'
+  | 'updateVigilanceNote'
+  | 'requestMinorRevision';
 
 export interface TransitionPayload {
   lawyerId?: string;
   draftText?: string;
   reviewNotes?: string;
   reason?: string;
+  vigilanceNote?: string;
 }
 
 export type TransitionResult = { ok: true } | { ok: false; message: string };

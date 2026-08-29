@@ -106,22 +106,34 @@ export interface DocumentRequestRow {
   // not every select embeds it; absent/null means either no catalog_id
   // (pre-catalog document) or the caller didn't ask for it.
   document_catalog?: { professional_review_available: boolean } | null;
+  // R2 (phase12), previously untyped despite being real DB columns.
+  price_paid_cents: number | null;
+  stripe_payment_intent_id: string | null;
+  // Phase 17: document-detail timeline.
+  delivered_at: string | null;
+  vigilance_note: string | null;
+  minor_revision_used: boolean;
 }
 
-// document_requests has no separate reviewed_at/delivered_at columns —
-// status_history is the real source of truth for "when did this change,"
-// but querying it for every row in a list view is more than this phase
-// needs. `updated_at` (bumped on every transition) is used as a stand-in:
-// accurate for the common case (no further edits after the terminal
-// status), approximate if a document is edited again afterward. Flagged
-// here rather than presented as exact history.
+// document_requests has no separate reviewed_at column — status_history
+// is the real source of truth for "when did this change," but querying it
+// for every row in a list view is more than this phase needs. `updated_at`
+// (bumped on every transition) is used as a stand-in: accurate for the
+// common case (no further edits after the terminal status), approximate
+// if a document is edited again afterward. Flagged here rather than
+// presented as exact history.
 function approxReviewedAt(row: DocumentRequestRow): string | null {
   return row.status === 'approved' || row.status === 'rejected' || row.status === 'delivered'
     ? row.updated_at
     : null;
 }
+// Phase 17: delivered_at is now a real column (backfilled from
+// status_history for pre-migration rows) — this approximation only
+// still matters for a select that doesn't include the real column at
+// all (falls back to `undefined`, not `null`, on such a row, so this
+// treats anything falsy the same way).
 function approxDeliveredAt(row: DocumentRequestRow): string | null {
-  return row.status === 'delivered' ? row.updated_at : null;
+  return row.delivered_at ?? (row.status === 'delivered' ? row.updated_at : null);
 }
 
 // Adapts a real `document_requests` row into the app-wide `JurisDocument`
@@ -173,6 +185,10 @@ export function jurisDocumentFromRequestRow(
     review_fee_paid_cents: row.review_fee_paid_cents,
     lawyer_payout_status: row.lawyer_payout_status,
     lawyer_payout_at: row.lawyer_payout_at,
+    price_paid_cents: row.price_paid_cents,
+    stripe_payment_intent_id: row.stripe_payment_intent_id,
+    vigilance_note: row.vigilance_note,
+    minor_revision_used: row.minor_revision_used,
   };
 }
 

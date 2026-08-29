@@ -4,6 +4,14 @@
 // subscription flow) and directly from stripe-webhook after a
 // document_generation Checkout Session completes (new payment-gated
 // flow) — no HTTP hop between edge functions.
+//
+// Phase 17: neither caller actually imports this file anymore — the
+// Supabase MCP deploy tool's bundler couldn't resolve the relative
+// `_shared` import across functions, so generate-document/index.ts and
+// stripe-webhook/index.ts each now inline this same logic directly
+// instead. This file stays as the canonical reference copy (keep all
+// three in sync by hand); switch back to a real import from both
+// callers if a future deploy method can resolve it.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 export interface DocumentRow {
@@ -170,16 +178,19 @@ async function callOpenAI(model: string, apiKey: string, doc: DocumentRow): Prom
   }
 }
 
-// Model routing: standard -> Luna, premium -> Terra, reusing the existing
-// is_premium flag — a deliberate bridge kept unchanged through the R2
-// payment cutover (see generate-document's own comment); no new
-// classification logic here. Calls OpenAI first; falls back to the
-// original template on any failure so `generated_draft` is never left
-// null. A missing/invalid key is logged loudly (it means the cutover
-// itself isn't working) but not retried, since retrying an auth failure
-// can't succeed.
+// Model routing: Luna for everything, for now — Terra is retired but not
+// deleted (is_premium/DOCUMENT_TYPE_IS_PREMIUM keep classifying documents
+// exactly as before; only the model choice ignores it). Re-adding Terra
+// for specific document types later is a one-line change back to
+// `doc.is_premium ? "gpt-5.6-terra" : "gpt-5.6-luna"`, same "leave it,
+// don't drop it" pattern as every other retired mechanism in this
+// project (quota columns, plan columns, etc.). Calls OpenAI first; falls
+// back to the original template on any failure so `generated_draft` is
+// never left null. A missing/invalid key is logged loudly (it means the
+// cutover itself isn't working) but not retried, since retrying an auth
+// failure can't succeed.
 export async function generateDraft(doc: DocumentRow): Promise<DraftResult> {
-  const model = doc.is_premium ? "gpt-5.6-terra" : "gpt-5.6-luna";
+  const model = "gpt-5.6-luna";
   const apiKey = Deno.env.get("OPENAI_API_KEY");
 
   if (!apiKey) {

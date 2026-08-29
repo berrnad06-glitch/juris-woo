@@ -18,6 +18,7 @@ import {
 import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
+import { fetchCatalog, formatCatalogPrice, type CatalogRow } from "../shared/lib/catalog";
 import { languageOptionsForPlan } from "../shared/lib/entitlements";
 import { EnterpriseInquiryModal } from "../client/components/EnterpriseInquiryModal";
 
@@ -188,6 +189,13 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // same underlying need (something outside the standard catalog,
   // handled manually).
   const [otherJurisdictionOpen, setOtherJurisdictionOpen] = useState(false);
+  // Document-type card grid (matching the jurisdiction step's style) needs
+  // real prices per card — document_catalog is the public, read-only
+  // source (same pattern as fetchPlans), keyed by DOCUMENT_TYPE_TO_CATALOG_ID.
+  const [catalogRows, setCatalogRows] = useState<CatalogRow[]>([]);
+  useEffect(() => {
+    void fetchCatalog().then(setCatalogRows);
+  }, []);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -304,24 +312,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   };
 
   const summary: Array<[string, ReactNode]> = [
-    [
-      t("wizard.summary.documentType"),
-      form.documentType ? (
-        <>
-          {form.documentType}{" "}
-          <span
-            className={
-              "jw-doctype-badge " +
-              (isPremiumDoc ? "jw-doctype-badge--premium" : "jw-doctype-badge--standard")
-            }
-          >
-            {isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard")}
-          </span>
-        </>
-      ) : (
-        "—"
-      ),
-    ],
+    [t("wizard.summary.documentType"), form.documentType || "—"],
     [t("wizard.summary.jurisdiction"), form.jurisdiction || "—"],
     [t("wizard.summary.objective"), form.objective || "—"],
     [t("wizard.summary.language"), form.language || "—"],
@@ -414,34 +405,26 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                 <h4 className="jw-h4">{t("wizard.step1.title")}</h4>
                 <p className="jw-subcopy">{t("wizard.step1.subtitle")}</p>
                 <div className="jw-form-grid">
-                  <div className="jw-field">
+                  <div className="jw-field full">
                     <label className="jw-label">{t("wizard.step1.documentType")}</label>
-                    <select
-                      className="jw-select"
-                      value={form.documentType}
-                      onChange={(e) => set("documentType", e.target.value)}
-                    >
-                      <option value="">{t("wizard.select")}</option>
-                      {DOCUMENT_TYPES.map((o) => (
-                        <option key={o} value={o}>
-                          {o} —{" "}
-                          {DOCUMENT_TYPE_IS_PREMIUM[o]
-                            ? t("wizard.step1.tierPremium")
-                            : t("wizard.step1.tierStandard")}
-                        </option>
-                      ))}
-                    </select>
-                    {!!form.documentType && (
-                      <span
-                        className={
-                          "jw-doctype-badge " +
-                          (isPremiumDoc ? "jw-doctype-badge--premium" : "jw-doctype-badge--standard")
-                        }
-                        style={{ marginTop: 8 }}
-                      >
-                        {isPremiumDoc ? t("wizard.step1.tierPremium") : t("wizard.step1.tierStandard")}
-                      </span>
-                    )}
+                    <div className="jw-doctype-grid">
+                      {DOCUMENT_TYPES.map((o) => {
+                        const catalogId = DOCUMENT_TYPE_TO_CATALOG_ID[o];
+                        const catalogRow = catalogRows.find((r) => r.id === catalogId);
+                        const price = catalogRow ? formatCatalogPrice(catalogRow) : null;
+                        return (
+                          <button
+                            type="button"
+                            key={o}
+                            className={`jw-doctype-card${form.documentType === o ? " on" : ""}`}
+                            onClick={() => set("documentType", o)}
+                          >
+                            <span className="jw-doctype-card__name">{o}</span>
+                            {price !== null && <span className="jw-doctype-card__price">€{price}</span>}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                   <div className="jw-field full">
                     <label className="jw-label">{t("wizard.step1.objective")}</label>

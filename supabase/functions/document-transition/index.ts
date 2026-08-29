@@ -14,6 +14,13 @@
 // to wait for anymore, so the existing Phase 4 approve/reject/escalate/
 // deliver pipeline takes over immediately and completely unchanged.
 //
+// Phase 17: `updateVigilanceNote` (lawyer-only field edit, same shape as
+// updateReviewNotes but writes the client-visible vigilance_note column
+// instead of the internal-only review_notes) and `requestMinorRevision`
+// (client-only, delivered -> in_review, gated on a 7-day window +
+// one-time-use — see the business-rule check below) round out the
+// document-detail timeline feature.
+//
 // Runs with the service role — this is the ONLY place allowed to write to
 // document_requests/status_history for these actions. Phase 3's client/
 // lawyer/admin RLS policies stay in place as the safety net if this
@@ -30,7 +37,9 @@ type Action =
   | "deliver"
   | "updateDraft"
   | "updateReviewNotes"
-  | "requestReview";
+  | "requestReview"
+  | "updateVigilanceNote"
+  | "requestMinorRevision";
 
 interface RequestBody {
   documentId?: string;
@@ -40,6 +49,7 @@ interface RequestBody {
     draftText?: string;
     reviewNotes?: string;
     reason?: string;
+    vigilanceNote?: string;
   };
 }
 
@@ -52,21 +62,31 @@ const ACTIONS: Action[] = [
   "updateDraft",
   "updateReviewNotes",
   "requestReview",
+  "updateVigilanceNote",
+  "requestMinorRevision",
 ];
 
 // Explicit transition graph — only the status-changing actions appear
-// here. updateDraft/updateReviewNotes are field edits, not transitions:
-// they leave `status` untouched (handled below by falling back to the
-// document's current status). `assign` is handled separately below since
-// it accepts more than one `from` status but always targets the same
-// `to` status regardless of which one it came from.
+// here. updateDraft/updateReviewNotes/updateVigilanceNote are field
+// edits, not transitions: they leave `status` untouched (handled below
+// by falling back to the document's current status). `assign` is
+// handled separately below since it accepts more than one `from` status
+// but always targets the same `to` status regardless of which one it
+// came from.
 const TRANSITIONS: Partial<Record<Action, { from: string[]; to: string }>> = {
   approve: { from: ["in_review"], to: "approved" },
   reject: { from: ["in_review"], to: "rejected" },
   escalate: { from: ["in_review"], to: "escalated" },
   deliver: { from: ["approved"], to: "delivered" },
   requestReview: { from: ["generated"], to: "review_requested" },
+  // Routes back to the same assigned lawyer (no p_set_assigned_lawyer
+  // flag passed, so assigned_lawyer_id is left untouched) — reuses the
+  // existing in_review pipeline (updateDraft, approve/reject/escalate/
+  // deliver) rather than a new status just for revisions.
+  requestMinorRevision: { from: ["delivered"], to: "in_review" },
 };
+
+const MINOR_REVISION_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 const ASSIGN_FROM = ["submitted", "escalated", "review_requested"];
 
@@ -122,7 +142,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: doc, error: docError } = await admin
     .from("document_requests")
-    .select("id, client_id, status, assigned_lawyer_id, catalog_id")
+    .select("id, client_id, status, assigned_lawyer_id, catalog_id, delivered_at, minor_revision_used")
     .eq("id", documentId)
     .maybeSingle();
   if (docError) return json({ error: docError.message }, 500);
@@ -142,7 +162,7 @@ Deno.serve(async (req: Request) => {
   if (action === "assign") {
     if (role !== "admin") return json({ error: "Forbidden — admin only" }, 403);
     if (!payload.lawyerId) return json({ error: "payload.lawyerId is required" }, 400);
-  } else if (action === "requestReview") {
+  } else if (action === "requestReview" || action === "requestMinorRevision") {
     if (role !== "client") return json({ error: "Forbidden — client only" }, 403);
     if (doc.client_id !== caller.id) return json({ error: "Forbidden — not your document" }, 403);
   } else {
@@ -170,6 +190,20 @@ Deno.serve(async (req: Request) => {
       : null;
     if (!catalogRow?.professional_review_available) {
       return json({ error: "Professional review is not available for this document." }, 409);
+    }
+  }
+
+  // requestMinorRevision additionally requires the one-time revision to
+  // be unused and the document to still be within its 7-day window —
+  // checked here (not just left to the TRANSITIONS `from` check below)
+  // since 'delivered' alone doesn't capture "already used" or "too late".
+  if (action === "requestMinorRevision") {
+    if (doc.minor_revision_used) {
+      return json({ error: "The one-time minor revision for this document has already been used." }, 409);
+    }
+    const deliveredAt = doc.delivered_at ? new Date(doc.delivered_at).getTime() : null;
+    if (deliveredAt === null || Date.now() - deliveredAt > MINOR_REVISION_WINDOW_MS) {
+      return json({ error: "The 7-day window to request a minor revision has closed for this document." }, 409);
     }
   }
 
@@ -219,6 +253,9 @@ Deno.serve(async (req: Request) => {
     p_draft_text: action === "updateDraft" ? payload.draftText ?? "" : null,
     p_set_review_notes: action === "updateReviewNotes",
     p_review_notes: action === "updateReviewNotes" ? payload.reviewNotes ?? "" : null,
+    p_set_vigilance_note: action === "updateVigilanceNote",
+    p_vigilance_note: action === "updateVigilanceNote" ? payload.vigilanceNote ?? "" : null,
+    p_mark_minor_revision_used: action === "requestMinorRevision",
   });
 
   if (rpcError) return json({ error: rpcError.message }, 500);
