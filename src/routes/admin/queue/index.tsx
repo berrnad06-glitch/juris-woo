@@ -10,6 +10,7 @@ import { StatusBadge } from '../../../shared/components/StatusBadge';
 import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PaginationControls } from '../../../shared/components/PaginationControls';
+import { TableSkeleton } from '../../../shared/components/TableSkeleton';
 import type { DocStatus, JurisDocument } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/')({
@@ -113,6 +114,9 @@ function ReviewQueue() {
               </tr>
             </thead>
             <tbody>
+              {rowsLoading && rows.length === 0 && (
+                <TableSkeleton columns={['stacked', 'text', 'text', 'text', 'badge', 'text', 'button']} />
+              )}
               {rows.map(doc => (
                 <tr key={doc.id}>
                   <td>

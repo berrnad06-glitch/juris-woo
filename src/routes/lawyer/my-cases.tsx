@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../lawyer/context/LawyerContext';
 import { StatusBadge } from '../../shared/components/StatusBadge';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { PaginationControls } from '../../shared/components/PaginationControls';
+import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import '../../i18n';
 
 export const Route = createFileRoute('/lawyer/my-cases')({
@@ -25,10 +26,21 @@ const PAGE_SIZE = 20;
 // lawyer views.
 function MyCases() {
   const { t } = useTranslation();
-  const { myActiveDocs } = useLawyer();
+  const { myActiveDocs, documentsLoading, refetchDocuments } = useLawyer();
   const [page, setPage] = useState(1);
   const pageStart = (page - 1) * PAGE_SIZE;
   const pageDocs = myActiveDocs.slice(pageStart, pageStart + PAGE_SIZE);
+
+  // LawyerContext fetches once at provider-mount (session-level), so
+  // without this, navigating away and back to this page would keep
+  // showing whatever was fetched at login — unlike the admin/client list
+  // pages, which each own a per-page query that reruns on every mount.
+  // Refetching here on mount keeps this list's staleness behavior
+  // consistent with the rest of the app's list views.
+  useEffect(() => {
+    void refetchDocuments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="adm-clients">
@@ -37,7 +49,7 @@ function MyCases() {
           <h2>{t('lawyer.myCases.title')}</h2>
         </div>
 
-        {myActiveDocs.length === 0 ? (
+        {!documentsLoading && myActiveDocs.length === 0 ? (
           <EmptyState icon="📂" title={t('lawyer.myCases.emptyTitle')} body={t('lawyer.myCases.emptyBody')} />
         ) : (
           <div className="adm-table-wrap">
@@ -53,6 +65,9 @@ function MyCases() {
                 </tr>
               </thead>
               <tbody>
+                {documentsLoading && myActiveDocs.length === 0 && (
+                  <TableSkeleton columns={['stacked', 'text', 'text', 'badge', 'text', 'button']} />
+                )}
                 {pageDocs.map(doc => (
                   <tr key={doc.id} className={doc.status === 'approved' ? 'adm-row--attention' : undefined}>
                     <td>

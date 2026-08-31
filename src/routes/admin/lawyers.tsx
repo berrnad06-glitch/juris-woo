@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabaseClient';
 import { lawyerFromRow, type LawyerRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
 import { PaginationControls } from '../../shared/components/PaginationControls';
+import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import type { Lawyer } from '../../shared/types/document';
 
 export const Route = createFileRoute('/admin/lawyers')({
@@ -192,6 +193,9 @@ function LawyersAdmin() {
             </tr>
           </thead>
           <tbody>
+            {rowsLoading && rows.length === 0 && (
+              <TableSkeleton columns={['stacked', 'text', 'text', 'text', 'text', 'badge', 'badge', 'buttons']} />
+            )}
             {rows.map(l => (
               <tr key={l.id}>
                 <td data-label="Lawyer">

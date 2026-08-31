@@ -6,6 +6,7 @@ import { profileFromRow, type ProfileRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { PaginationControls } from '../../shared/components/PaginationControls';
+import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import type { Profile } from '../../shared/types/profile';
 import { JURISDICTIONS } from '../../constants/wizardOptions';
 import {
@@ -203,6 +204,9 @@ function Clients() {
               </tr>
             </thead>
             <tbody>
+              {rowsLoading && rows.length === 0 && (
+                <TableSkeleton columns={['stacked', 'text', 'text', 'stacked', 'text', 'badge', 'buttons']} />
+              )}
               {rows.map(client => (
                 <tr key={client.id}>
                   <td>

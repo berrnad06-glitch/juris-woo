@@ -11,6 +11,7 @@ import { downloadPDF, downloadDOCX } from '../../shared/utils/documentExport';
 import { DocumentViewerModal } from '../../client/components/DocumentViewerModal';
 import { GeneratingModal } from '../../client/components/GeneratingModal';
 import { PaginationControls } from '../../shared/components/PaginationControls';
+import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import { callCreateDocumentCheckout } from '../../shared/lib/documentCheckout';
 import { callDocumentTransition } from '../../shared/lib/documentTransition';
 import {
@@ -485,6 +486,9 @@ function DocumentsPage() {
                 </tr>
               </thead>
               <tbody>
+                {rowsLoading && rows.length === 0 && (
+                  <TableSkeleton columns={['stacked', 'text', 'text', 'text', 'badge', 'buttons']} />
+                )}
                 {rows.map(doc => {
                   return (
                     <tr key={doc.id}>

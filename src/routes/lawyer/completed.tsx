@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../lawyer/context/LawyerContext';
 import { StatusBadge } from '../../shared/components/StatusBadge';
 import { EmptyState } from '../../shared/components/EmptyState';
 import { PaginationControls } from '../../shared/components/PaginationControls';
+import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import '../../i18n';
 
 export const Route = createFileRoute('/lawyer/completed')({
@@ -18,10 +19,18 @@ const PAGE_SIZE = 20;
 // this to just the signed-in lawyer's own completed documents.
 function Completed() {
   const { t } = useTranslation();
-  const { myCompletedDocs } = useLawyer();
+  const { myCompletedDocs, documentsLoading, refetchDocuments } = useLawyer();
   const [page, setPage] = useState(1);
   const pageStart = (page - 1) * PAGE_SIZE;
   const pageDocs = myCompletedDocs.slice(pageStart, pageStart + PAGE_SIZE);
+
+  // See my-cases.tsx (its sibling list) for why this refetches on mount:
+  // LawyerContext only fetches once at provider-mount, so without this,
+  // revisiting this page would keep showing stale, login-time data.
+  useEffect(() => {
+    void refetchDocuments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="adm-clients">
@@ -30,7 +39,7 @@ function Completed() {
           <h2>{t('lawyer.completed.title')}</h2>
         </div>
 
-        {myCompletedDocs.length === 0 ? (
+        {!documentsLoading && myCompletedDocs.length === 0 ? (
           <EmptyState icon="📋" title={t('lawyer.completed.emptyTitle')} />
         ) : (
           <div className="adm-table-wrap">
@@ -45,6 +54,9 @@ function Completed() {
                 </tr>
               </thead>
               <tbody>
+                {documentsLoading && myCompletedDocs.length === 0 && (
+                  <TableSkeleton columns={['stacked', 'text', 'badge', 'text', 'button']} />
+                )}
                 {pageDocs.map(doc => (
                   <tr key={doc.id}>
                     <td>

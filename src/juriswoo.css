@@ -2544,6 +2544,55 @@ p.jw-sub {
   max-width: 420px;
 }
 
+/* â”€â”€â”€ Table skeleton (loading placeholder, shape-matched per list) â”€â”€â”€ */
+.jw-skel-tr td { padding: 14px 16px; }
+
+.jw-skel-bar {
+  height: 13px;
+  border-radius: 5px;
+  background: var(--jw-border);
+  animation: jwSkelPulse 1.4s ease-in-out infinite;
+}
+
+.jw-skel-bar--sub {
+  height: 11px;
+  margin-top: 7px;
+  opacity: 0.7;
+}
+
+.jw-skel-stack { display: flex; flex-direction: column; }
+
+.jw-skel-pill {
+  height: 22px;
+  border-radius: 999px;
+  background: var(--jw-border);
+  animation: jwSkelPulse 1.4s ease-in-out infinite;
+}
+
+.jw-skel-btn {
+  height: 28px;
+  border-radius: 7px;
+  background: var(--jw-border);
+  animation: jwSkelPulse 1.4s ease-in-out infinite;
+}
+
+.jw-skel-row-actions { display: flex; gap: 8px; }
+
+.jw-skel-tr:nth-child(2n) .jw-skel-bar,
+.jw-skel-tr:nth-child(2n) .jw-skel-pill,
+.jw-skel-tr:nth-child(2n) .jw-skel-btn {
+  animation-delay: 0.12s;
+}
+
+@keyframes jwSkelPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jw-skel-bar, .jw-skel-pill, .jw-skel-btn { animation: none; opacity: 0.75; }
+}
+
 /* â”€â”€â”€ Pagination (shared across admin/client/lawyer list views) â”€â”€â”€ */
 .jw-pagination {
   display: flex;
