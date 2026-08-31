@@ -2600,9 +2600,12 @@ p.jw-sub {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--jw-border);
+  margin-top: 4px;
+  padding: 18px 16px;
+  /* --jw-border reads as near-invisible against these light surfaces
+     (same as the table's own row dividers) — a stronger neutral overlay
+     here is what actually reads as a section break, not just spacing. */
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
 }
 
 .jw-pagination__summary { font-size: 13px; color: var(--jw-muted); }
