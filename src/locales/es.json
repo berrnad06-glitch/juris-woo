@@ -811,7 +811,8 @@
     "myCases": {
       "title": "Mis casos",
       "emptyTitle": "Sin casos activos",
-      "emptyBody": "Los documentos aparecen aquí una vez que el administrador te los asigna."
+      "emptyBody": "Los documentos aparecen aquí una vez que el administrador te los asigna.",
+      "awaitingDelivery": "Pendiente de entrega"
     },
     "completed": {
       "title": "Completados",
@@ -831,6 +832,8 @@
       "pageTitle": "Revisión del documento",
       "back": "← Volver",
       "notAssignedTitle": "No te ha sido asignado.",
+      "revisionBadge": "Revisión menor solicitada",
+      "revisionNoteLabel": "Cambio solicitado por el cliente",
       "clientLabel": "Cliente",
       "partiesLabel": "Partes",
       "termsLabel": "Términos",
@@ -899,17 +902,19 @@
       "pageSubtitle": "Sigue la intervención prevista en tu recorrido.",
       "emptyTitle": "Sin verificación en curso.",
       "emptySubtitle": "Los documentos en verificación local aparecerán aquí.",
-      "backToList": "← Volver a la lista",
+      "backToList": "← Volver",
       "notFound": "Documento no encontrado.",
       "timeline": {
         "stage1Title": "Pedido recibido y pago confirmado",
         "stage1Amount": "{{amount}} pagados",
         "stage1Reference": "Referencia de pago: {{reference}}",
+        "stage1EmailSent": "Email de confirmación enviado",
         "stage2Title": "Documento generado",
         "stage3Title": "Asignado a tu abogado revisor",
         "stage3Jurisdictions": "Colegio / jurisdicción(es): {{list}}",
         "stage3Pending": "Aún no asignado",
-        "stage4Title": "Verificación legal en curso",
+        "stage3VerifyingCaption": "Verificación legal en curso",
+        "stage4Title": "Aprobado — preparando la entrega final",
         "stage4Estimate": "Entrega estimada: {{date}}",
         "stage4EstimateCaption": "Solo una estimación — no es una fecha de entrega garantizada.",
         "stage4Rejected": "Este documento no pudo ser aprobado",
@@ -920,6 +925,7 @@
         "minorRevisionCta": "Solicitar una revisión menor",
         "minorRevisionModalTitle": "Solicitar una revisión menor",
         "minorRevisionModalBody": "Describe qué debe cambiar. Tu documento vuelve a tu abogado revisor.",
+        "minorRevisionNoteLabel": "¿Qué te gustaría cambiar?",
         "minorRevisionPlaceholder": "ej. Corregir las condiciones de pago en la Sección 4…",
         "minorRevisionConfirm": "Enviar solicitud",
         "minorRevisionCancel": "Cancelar",

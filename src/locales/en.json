@@ -811,7 +811,8 @@
     "myCases": {
       "title": "My cases",
       "emptyTitle": "No active cases",
-      "emptyBody": "Documents appear here once Admin assigns them to you."
+      "emptyBody": "Documents appear here once Admin assigns them to you.",
+      "awaitingDelivery": "Awaiting delivery"
     },
     "completed": {
       "title": "Completed",
@@ -831,6 +832,8 @@
       "pageTitle": "Document Review",
       "back": "← Back",
       "notAssignedTitle": "Not assigned to you.",
+      "revisionBadge": "Minor revision requested",
+      "revisionNoteLabel": "Client's requested change",
       "clientLabel": "Client",
       "partiesLabel": "Parties",
       "termsLabel": "Terms",
@@ -902,17 +905,19 @@
       "pageSubtitle": "Track the intervention planned in your process.",
       "emptyTitle": "No verification in progress.",
       "emptySubtitle": "Documents undergoing local verification will appear here.",
-      "backToList": "← Back to list",
+      "backToList": "← Back",
       "notFound": "Document not found.",
       "timeline": {
         "stage1Title": "Order received & payment confirmed",
         "stage1Amount": "{{amount}} paid",
         "stage1Reference": "Payment reference: {{reference}}",
+        "stage1EmailSent": "Confirmation email sent",
         "stage2Title": "Document generated",
         "stage3Title": "Assigned to your reviewing lawyer",
         "stage3Jurisdictions": "Bar / jurisdiction(s): {{list}}",
         "stage3Pending": "Not yet assigned",
-        "stage4Title": "Legal verification in progress",
+        "stage3VerifyingCaption": "Legal verification in progress",
+        "stage4Title": "Approved — preparing final delivery",
         "stage4Estimate": "Estimated delivery: {{date}}",
         "stage4EstimateCaption": "Estimate only — not a guaranteed delivery date.",
         "stage4Rejected": "This document could not be approved",
@@ -923,6 +928,7 @@
         "minorRevisionCta": "Request a minor revision",
         "minorRevisionModalTitle": "Request a minor revision",
         "minorRevisionModalBody": "Describe what needs to change. Your document goes back to your reviewing lawyer.",
+        "minorRevisionNoteLabel": "What would you like changed?",
         "minorRevisionPlaceholder": "e.g. Fix the payment terms in Section 4…",
         "minorRevisionConfirm": "Send request",
         "minorRevisionCancel": "Cancel",

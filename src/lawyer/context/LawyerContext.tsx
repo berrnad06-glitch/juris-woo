@@ -12,7 +12,7 @@ import { jurisDocumentFromRequestRow, type DocumentRequestRow } from '../../shar
 // get_document_client_basic, a security-definer function that reveals
 // only those two columns, and only for a lawyer's own assigned documents.
 const REQUEST_COLUMNS =
-  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, delivered_at, vigilance_note, minor_revision_used';
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, delivered_at, vigilance_note, minor_revision_used, minor_revision_note';
 
 interface LawyerContextValue {
   // Only this lawyer's own assigned documents — RLS (Phase 3) already
@@ -85,10 +85,20 @@ export function LawyerProvider({ children }: { children: React.ReactNode }) {
   // review is included free, no priced hand-off to wait for), so a
   // lawyer never actually sees a document at 'review_requested' in their
   // own queue. No filter change needed here.
-  const myActiveDocs = documents.filter(d => d.status === 'in_review' || d.status === 'escalated');
-  const myCompletedDocs = documents.filter(
-    d => d.status === 'approved' || d.status === 'rejected' || d.status === 'delivered',
-  );
+  //
+  // Phase 20: 'approved' now stays in the ACTIVE list, not completed —
+  // approve and deliver are two separate actions, and a document that's
+  // approved but not yet delivered is genuinely unfinished business
+  // (paid, correct, and just never sent). Filtering it out the moment
+  // in_review ends risked it silently dropping out of view entirely. It
+  // only moves to "completed" once truly delivered (or rejected, which
+  // is terminal on its own). Approved docs are also sorted first within
+  // the active list so the reminder isn't just technically present in a
+  // long list — see the sort in myActiveDocs below.
+  const myActiveDocs = documents
+    .filter(d => d.status === 'in_review' || d.status === 'escalated' || d.status === 'approved')
+    .sort((a, b) => (a.status === 'approved' ? -1 : 0) - (b.status === 'approved' ? -1 : 0));
+  const myCompletedDocs = documents.filter(d => d.status === 'rejected' || d.status === 'delivered');
 
   function getMyDoc(docId: string) {
     return documents.find(d => d.id === docId);

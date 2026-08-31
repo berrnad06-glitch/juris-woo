@@ -118,6 +118,12 @@ export interface JurisDocument {
   stripe_payment_intent_id: string | null;
   vigilance_note: string | null;
   minor_revision_used: boolean;
+  // Phase 19: the client's own "what would you like changed" text,
+  // captured when requestMinorRevision is called — distinct from
+  // review_notes (internal-only lawyer notes) and vigilance_note (the
+  // lawyer's own risk-flagging note to the client). Null until a
+  // revision has actually been requested; never cleared afterward.
+  minor_revision_note: string | null;
 }
 
 export interface Lawyer {

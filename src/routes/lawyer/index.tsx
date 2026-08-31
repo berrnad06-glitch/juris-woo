@@ -27,9 +27,15 @@ function LawyerOverview() {
     return at ? now - new Date(at).getTime() <= weekMs : false;
   });
 
-  const sortedActive = [...myActiveDocs].sort(
-    (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
-  );
+  // Approved-but-undelivered documents sort first — same reminder intent
+  // as my-cases.tsx's row highlight below, so this overview (likely the
+  // first thing a lawyer sees after login) can't bury one in a long list.
+  const sortedActive = [...myActiveDocs].sort((a, b) => {
+    const aWaiting = a.status === 'approved' ? 0 : 1;
+    const bWaiting = b.status === 'approved' ? 0 : 1;
+    if (aWaiting !== bWaiting) return aWaiting - bWaiting;
+    return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+  });
 
   return (
     <div className="adm-dashboard">
@@ -62,7 +68,7 @@ function LawyerOverview() {
               </thead>
               <tbody>
                 {sortedActive.map(doc => (
-                  <tr key={doc.id}>
+                  <tr key={doc.id} className={doc.status === 'approved' ? 'adm-row--attention' : undefined}>
                     <td>
                       <div className="adm-client-cell">
                         <span className="adm-client-name">{doc.client.name}</span>
@@ -71,7 +77,16 @@ function LawyerOverview() {
                     </td>
                     <td>{doc.document_type}</td>
                     <td>{doc.jurisdiction}</td>
-                    <td><StatusBadge status={doc.status} /></td>
+                    <td>
+                      <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                        <StatusBadge status={doc.status} />
+                        {doc.status === 'approved' && (
+                          <span className="adm-tag adm-tag--warning">
+                            ⏰ {t('lawyer.myCases.awaitingDelivery')}
+                          </span>
+                        )}
+                      </div>
+                    </td>
                     <td>{new Date(doc.created_at).toLocaleDateString()}</td>
                     <td>
                       <Link

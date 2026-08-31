@@ -811,7 +811,8 @@
     "myCases": {
       "title": "قضاياي",
       "emptyTitle": "لا توجد قضايا نشطة",
-      "emptyBody": "تظهر المستندات هنا بعد أن يعينها المسؤول لك."
+      "emptyBody": "تظهر المستندات هنا بعد أن يعينها المسؤول لك.",
+      "awaitingDelivery": "بانتظار التسليم"
     },
     "completed": {
       "title": "المكتملة",
@@ -831,6 +832,8 @@
       "pageTitle": "مراجعة المستند",
       "back": "← رجوع",
       "notAssignedTitle": "غير معين لك.",
+      "revisionBadge": "تم طلب تعديل بسيط",
+      "revisionNoteLabel": "التغيير المطلوب من العميل",
       "clientLabel": "العميل",
       "partiesLabel": "الأطراف",
       "termsLabel": "الشروط",
@@ -899,17 +902,19 @@
       "pageSubtitle": "تابع التدخل المخطط له في مسارك.",
       "emptyTitle": "لا يوجد تحقق قيد التنفيذ.",
       "emptySubtitle": "ستظهر هنا المستندات قيد التحقق المحلي.",
-      "backToList": "← العودة إلى القائمة",
+      "backToList": "← رجوع",
       "notFound": "المستند غير موجود.",
       "timeline": {
         "stage1Title": "تم استلام الطلب وتأكيد الدفع",
         "stage1Amount": "تم دفع {{amount}}",
         "stage1Reference": "مرجع الدفع: {{reference}}",
+        "stage1EmailSent": "تم إرسال بريد التأكيد",
         "stage2Title": "تم إنشاء المستند",
         "stage3Title": "تم التعيين إلى محاميك المراجع",
         "stage3Jurisdictions": "نقابة / ولاية(ات) قضائية: {{list}}",
         "stage3Pending": "لم يتم التعيين بعد",
-        "stage4Title": "المراجعة القانونية قيد التنفيذ",
+        "stage3VerifyingCaption": "المراجعة القانونية قيد التنفيذ",
+        "stage4Title": "تمت الموافقة — جارٍ تجهيز التسليم النهائي",
         "stage4Estimate": "التسليم المقدّر: {{date}}",
         "stage4EstimateCaption": "تقدير فقط — ليس تاريخ تسليم مضمونًا.",
         "stage4Rejected": "تعذّرت الموافقة على هذا المستند",
@@ -920,6 +925,7 @@
         "minorRevisionCta": "طلب تعديل بسيط",
         "minorRevisionModalTitle": "طلب تعديل بسيط",
         "minorRevisionModalBody": "صف ما يحتاج إلى تغيير. سيعود مستندك إلى محاميك المراجع.",
+        "minorRevisionNoteLabel": "ما الذي تود تغييره؟",
         "minorRevisionPlaceholder": "مثال: تصحيح شروط الدفع في القسم 4…",
         "minorRevisionConfirm": "إرسال الطلب",
         "minorRevisionCancel": "إلغاء",

@@ -107,15 +107,26 @@ export function VerificationDetail({ doc }: Props) {
   const isPaid = doc.status !== 'pending_payment';
   const isGenerated = !!doc.generated_draft;
   const isAssigned = !!doc.assigned_to;
-  const reviewDone = doc.status === 'approved' || doc.status === 'rejected' || doc.status === 'delivered';
+  const isApproved = doc.status === 'approved';
   const isRejected = doc.status === 'rejected';
   const isDelivered = doc.status === 'delivered';
+  // 'review_requested' -> 'in_review' (the `assign` transition) is a
+  // single atomic write — there is no distinct real status for "just
+  // assigned" versus "lawyer actively verifying", so this used to be two
+  // separate stage nodes (3 "Assigned" / 4 "Verification in progress")
+  // that flipped done/current independently and looked out of sync. They
+  // now collapse into one node (stage3) that's 'current' for the whole
+  // in_review window and 'done' once the review concludes (approved,
+  // rejected, or delivered) — freeing stage4 to show the real, distinct
+  // 'approved' status instead, which previously had no visible moment of
+  // its own between "verifying" and "delivered".
+  const reviewConcluded = isApproved || isRejected || isDelivered;
 
   const stage1: StageState = isPaid ? 'done' : 'upcoming';
   const stage2: StageState = !isPaid ? 'upcoming' : isGenerated ? 'done' : 'current';
-  const stage3: StageState = !isGenerated ? 'upcoming' : isAssigned ? 'done' : 'current';
-  const stage4: StageState = !isAssigned ? 'upcoming' : reviewDone ? 'done' : 'current';
-  const stage5: StageState = !reviewDone || isRejected ? 'upcoming' : isDelivered ? 'done' : 'current';
+  const stage3: StageState = !isGenerated ? 'upcoming' : !isAssigned ? 'upcoming' : reviewConcluded ? 'done' : 'current';
+  const stage4: StageState = !isAssigned || isRejected ? 'upcoming' : isDelivered ? 'done' : isApproved ? 'current' : 'upcoming';
+  const stage5: StageState = isDelivered ? 'done' : 'upcoming';
 
   const estimatedDelivery = history.assignedAt
     ? new Date(new Date(history.assignedAt).getTime() + ESTIMATED_TURNAROUND_HOURS * 60 * 60 * 1000)
@@ -129,13 +140,10 @@ export function VerificationDetail({ doc }: Props) {
   const revisionWindowClosed = isDelivered && !revisionWindowOpen;
 
   async function handleRequestRevision() {
+    if (!revisionReason.trim()) return;
     setRevisionSending(true);
     setRevisionError('');
-    const result = await callDocumentTransition(
-      doc.id,
-      'requestMinorRevision',
-      revisionReason.trim() ? { reason: revisionReason } : {},
-    );
+    const result = await callDocumentTransition(doc.id, 'requestMinorRevision', { note: revisionReason.trim() });
     setRevisionSending(false);
     if (!result.ok) {
       setRevisionError(result.message);
@@ -167,6 +175,16 @@ export function VerificationDetail({ doc }: Props) {
                 {t('dashboard.verification.timeline.stage1Reference', {
                   reference: doc.stripe_payment_intent_id,
                 })}
+              </span>
+            )}
+            {isPaid && (
+              // The order-confirmation email fires in the same
+              // stripe-webhook call that sets payment_status: 'paid' —
+              // there's no separate delivery-tracking column for it, so
+              // "payment confirmed" is the honest signal to key this off
+              // of (see the timeline-mapping fix prompt, point 4).
+              <span className="clt-status-desc" style={{ display: 'block' }}>
+                ✓ {t('dashboard.verification.timeline.stage1EmailSent')}
               </span>
             )}
           </div>
@@ -204,6 +222,23 @@ export function VerificationDetail({ doc }: Props) {
                   </div>
                 )}
                 {history.assignedAt && <span style={{ display: 'block' }}>{formatDateTime(history.assignedAt)}</span>}
+                {stage3 === 'current' && (
+                  <span className="clt-status-desc" style={{ display: 'block', marginTop: 4 }}>
+                    {t('dashboard.verification.timeline.stage3VerifyingCaption')}
+                  </span>
+                )}
+                {stage3 === 'current' && estimatedDelivery && (
+                  <>
+                    <span style={{ display: 'block' }}>
+                      {t('dashboard.verification.timeline.stage4Estimate', {
+                        date: formatDateTime(estimatedDelivery.toISOString()),
+                      })}
+                    </span>
+                    <span className="clt-status-desc" style={{ display: 'block' }}>
+                      {t('dashboard.verification.timeline.stage4EstimateCaption')}
+                    </span>
+                  </>
+                )}
               </>
             ) : (
               <span style={{ display: 'block' }}>{t('dashboard.verification.timeline.stage3Pending')}</span>
@@ -215,18 +250,6 @@ export function VerificationDetail({ doc }: Props) {
           <span className="jw-timeline-dot" aria-hidden="true" />
           <div>
             <b>{t('dashboard.verification.timeline.stage4Title')}</b>
-            {stage4 === 'current' && estimatedDelivery && (
-              <>
-                <span style={{ display: 'block' }}>
-                  {t('dashboard.verification.timeline.stage4Estimate', {
-                    date: formatDateTime(estimatedDelivery.toISOString()),
-                  })}
-                </span>
-                <span className="clt-status-desc" style={{ display: 'block' }}>
-                  {t('dashboard.verification.timeline.stage4EstimateCaption')}
-                </span>
-              </>
-            )}
           </div>
         </div>
 
@@ -292,13 +315,17 @@ export function VerificationDetail({ doc }: Props) {
           <div className="clt-modal" onClick={e => e.stopPropagation()}>
             <h3 className="clt-modal__title">{t('dashboard.verification.timeline.minorRevisionModalTitle')}</h3>
             <p className="clt-modal__sub">{t('dashboard.verification.timeline.minorRevisionModalBody')}</p>
+            <label className="jw-label" style={{ display: 'block', marginTop: 14 }}>
+              {t('dashboard.verification.timeline.minorRevisionNoteLabel')} *
+            </label>
             <textarea
               className="jw-textarea"
               rows={4}
-              style={{ marginTop: 12, width: '100%' }}
+              style={{ marginTop: 6, width: '100%' }}
               placeholder={t('dashboard.verification.timeline.minorRevisionPlaceholder')}
               value={revisionReason}
               onChange={e => setRevisionReason(e.target.value)}
+              required
             />
             {revisionError && (
               <div className="jw-auth-error" style={{ marginTop: 10 }}>
@@ -318,7 +345,7 @@ export function VerificationDetail({ doc }: Props) {
                 type="button"
                 className="jw-btn jw-btn-primary jw-btn-sm"
                 onClick={handleRequestRevision}
-                disabled={revisionSending}
+                disabled={revisionSending || !revisionReason.trim()}
               >
                 {revisionSending ? '…' : t('dashboard.verification.timeline.minorRevisionConfirm')}
               </button>

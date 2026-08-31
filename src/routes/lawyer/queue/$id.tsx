@@ -86,7 +86,12 @@ function LawyerDocReview() {
     void updateDraft(docId, draftText);
   }
 
-  const backTo = doc.status === 'in_review' || doc.status === 'escalated' ? '/lawyer/my-cases' : '/lawyer/completed';
+  // Phase 20: 'approved' now belongs to the active-cases list, not
+  // completed — see LawyerContext's myActiveDocs/myCompletedDocs split.
+  const backTo =
+    doc.status === 'in_review' || doc.status === 'escalated' || doc.status === 'approved'
+      ? '/lawyer/my-cases'
+      : '/lawyer/completed';
 
   async function handleApprove() {
     const result = await approveDoc(doc!.id);
@@ -130,8 +135,26 @@ function LawyerDocReview() {
               <h2>{doc.document_type}</h2>
               <p className="adm-muted">{doc.jurisdiction} · {doc.language}</p>
             </div>
-            <StatusBadge status={doc.status} />
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              {doc.minor_revision_note && (
+                <span className="adm-tag adm-tag--warning">{t('lawyer.review.revisionBadge')}</span>
+              )}
+              <StatusBadge status={doc.status} />
+            </div>
           </div>
+
+          {doc.minor_revision_note && (
+            // Phase 19: kept visually and structurally separate from the
+            // draft, the internal review_notes, and the client-facing
+            // vigilance_note below — this is the client's own specific
+            // ask, not a merged/generic notes field, so it gets its own
+            // clearly-labeled card right under the header where it can't
+            // be missed or confused with the original first-pass review.
+            <div className="adm-doc-review__notes-block adm-doc-review__notes-block--revision">
+              <label>{t('lawyer.review.revisionNoteLabel')}</label>
+              <p>{doc.minor_revision_note}</p>
+            </div>
+          )}
 
           <div className="adm-doc-review__meta-grid">
             {/* Lawyers never see billing/quota/plan data — name + email + document fields only. */}

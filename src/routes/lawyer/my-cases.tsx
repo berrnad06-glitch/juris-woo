@@ -37,7 +37,7 @@ function MyCases() {
               </thead>
               <tbody>
                 {myActiveDocs.map(doc => (
-                  <tr key={doc.id}>
+                  <tr key={doc.id} className={doc.status === 'approved' ? 'adm-row--attention' : undefined}>
                     <td>
                       <div className="adm-client-cell">
                         <span className="adm-client-name">{doc.client.name}</span>
@@ -46,7 +46,16 @@ function MyCases() {
                     </td>
                     <td>{doc.document_type}</td>
                     <td>{doc.jurisdiction}</td>
-                    <td><StatusBadge status={doc.status} /></td>
+                    <td>
+                      <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                        <StatusBadge status={doc.status} />
+                        {doc.status === 'approved' && (
+                          <span className="adm-tag adm-tag--warning">
+                            ⏰ {t('lawyer.myCases.awaitingDelivery')}
+                          </span>
+                        )}
+                      </div>
+                    </td>
                     <td>{new Date(doc.created_at).toLocaleDateString()}</td>
                     <td>
                       <Link

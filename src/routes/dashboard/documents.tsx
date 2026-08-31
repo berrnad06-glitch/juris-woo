@@ -76,41 +76,63 @@ export function StatusBadge({ status }: { status: DocStatus }) {
   );
 }
 
-type RowAction = 'open' | 'track' | 'resume_payment' | 'review_waiting' | 'plain';
+type RowAction = 'open' | 'track' | 'resume_payment' | 'plain';
 
-// Mirrors the prototype's own table: approved/delivered rows get "Ouvrir",
-// documents still moving through generation/review (or flagged
-// extra_requested) get "Suivre", and review_type:'none' docs that haven't
-// been delivered yet have nothing to track (see AUDIT_3.md's superseding
-// note) — those, and any other unlisted status (e.g. rejected), fall back
-// to the existing plain status text.
+// Mirrors the prototype's own table: a document that has entered the
+// review pipeline (requested review, or already under/past it — through
+// approved/delivered) gets "Suivre"/Track for its *entire* remaining
+// lifecycle, since /dashboard/verification/$id (VerificationDetail) is
+// the only place the client can see who's reviewing it, the vigilance
+// note once delivered, and request a minor revision — it used to switch
+// to "Ouvrir" (view/download only, no Track link at all) the moment a
+// document reached 'approved' or 'delivered', which silently made both
+// the assigned-lawyer info and the minor-revision action unreachable
+// (see the timeline-mapping fix prompt, points 3 and 5). review_type:
+// 'none' docs that haven't been delivered yet, and any other unlisted
+// status (e.g. rejected), fall back to the existing plain status text.
 //
 // R2: the new payment-gated catalog flow adds two more terminal-ish
 // states outside that vocabulary — 'pending_payment' gets its own resume
 // action (there's nothing to "track" until payment happens), and
-// 'generated' (real, catalog-flow generation is complete) opens/downloads
-// just like approved/delivered. 'paid' has no review_type to key off of
+// 'generated' (real, catalog-flow generation is complete, review not yet
+// requested) opens/downloads. 'paid' has no review_type to key off of
 // (new-flow documents leave it at its unused column default) so it falls
 // through to the plain in-progress description below.
 //
-// R3 (simplified): 'review_requested' just waits for a lawyer to pick it
-// up — review is included free, so there's no priced/accept/decline step
-// to render here anymore.
+// R3 (simplified): 'review_requested' now tracks like the rest of the
+// pipeline — review is included free, so there's no priced/accept/decline
+// step to render here, just the same timeline every other in-review
+// document gets.
 function rowAction(doc: JurisDocument): RowAction {
   if (doc.status === 'pending_payment') return 'resume_payment';
-  if (doc.status === 'review_requested') return 'review_waiting';
-  if (doc.status === 'approved' || doc.status === 'delivered' || doc.status === 'generated') {
-    return 'open';
+
+  // review_type 'none' documents skip the lawyer pipeline entirely
+  // (auto-delivered straight from 'submitted') — nothing to track, same
+  // as before this fix.
+  if (doc.review_type === 'none') {
+    if (doc.status === 'approved' || doc.status === 'delivered' || doc.status === 'generated') return 'open';
+    return 'plain';
   }
+
+  if (doc.status === 'generated') return 'open';
+
+  if (
+    doc.status === 'review_requested' ||
+    doc.status === 'in_review' ||
+    doc.status === 'escalated' ||
+    doc.status === 'approved' ||
+    doc.status === 'delivered'
+  ) {
+    return 'track';
+  }
+
   if (doc.status === 'paid') return 'plain';
-  if (doc.review_type === 'none') return 'plain';
+
   if (
     doc.status === 'received' ||
     doc.status === 'generating' ||
     doc.status === 'submitted' ||
     doc.status === 'pending_review' ||
-    doc.status === 'in_review' ||
-    doc.status === 'escalated' ||
     doc.review_type === 'extra_requested'
   ) {
     return 'track';
@@ -432,13 +454,23 @@ function DocumentsPage() {
                               return <ResumePaymentAction doc={doc} />;
                             case 'track':
                               return (
-                                <Link
-                                  to="/dashboard/verification/$id"
-                                  params={{ id: doc.id }}
-                                  className="clt-track-btn"
-                                >
-                                  {t('dashboard.documents.track')}
-                                </Link>
+                                <div className="clt-doc-actions-group">
+                                  <Link
+                                    to="/dashboard/verification/$id"
+                                    params={{ id: doc.id }}
+                                    className="clt-track-btn"
+                                  >
+                                    {t('dashboard.documents.track')}
+                                  </Link>
+                                  {/* Same downloadable gate VerificationDetail itself uses
+                                      (isDelivered) — 'delivered' is the only status among the
+                                      'track' set where the file is actually final. Lets the
+                                      client grab PDF/DOCX straight from this row instead of
+                                      being forced to open Track first just for the file. */}
+                                  {doc.status === 'delivered' && doc.generated_draft && (
+                                    <DownloadButtons doc={doc} />
+                                  )}
+                                </div>
                               );
                             default:
                               return <span className="clt-status-desc">{STATUS_CONFIG[doc.status].desc}</span>;

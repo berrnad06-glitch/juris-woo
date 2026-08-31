@@ -27,7 +27,217 @@
 // function is ever bypassed, but the frontend always goes through here so
 // ownership checks and "every transition gets an audit row" are enforced
 // in one spot instead of trusted to every call site separately.
+//
+// Phase 18: sendEmail()/buildRefDossier()/buildVerificationStartedEmail()/
+// buildDeliveryEmail() below are inlined from
+// supabase/functions/_shared/sendEmail.ts, same cross-function-import
+// gotcha as generate-document's inlined generationCore.ts.
+// _shared/sendEmail.ts stays in the repo as the canonical reference copy.
 import { createClient } from "npm:@supabase/supabase-js@2";
+
+// ─── Inlined from _shared/sendEmail.ts (see comment above) ────────────────
+
+async function sendEmail({ to, subject, html }: { to: string; subject: string; html: string }): Promise<void> {
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  if (!apiKey) {
+    console.error(`[sendEmail] RESEND_API_KEY is not set — skipping send of "${subject}" to ${to}.`);
+    return;
+  }
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "JurisWoo <onboarding@resend.dev>", to, subject, html }),
+    });
+    if (!res.ok) {
+      const bodyText = await res.text().catch(() => "");
+      console.error(`[sendEmail] Resend send failed (${res.status}) for "${subject}" to ${to}: ${bodyText.slice(0, 500)}`);
+    }
+  } catch (err) {
+    console.error(`[sendEmail] Resend send threw for "${subject}" to ${to}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+function buildRefDossier(documentId: string, createdAt: string): string {
+  const d = new Date(createdAt);
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const num = (parseInt(documentId.replace(/-/g, "").slice(0, 8), 16) % 9000) + 1000;
+  return `JW-${yyyy}-${mm}-${num}`;
+}
+
+const DASHBOARD_DOCUMENTS_URL = "https://juris-woo.vercel.app/dashboard/documents";
+
+function emailShell(bodyHtml: string, footerNote: string): string {
+  return `<!doctype html>
+<html lang="fr"><body style="margin:0;padding:0;background:#e8eaee;font-family:Georgia,'Times New Roman',serif;color:#1E293B;">
+<div style="max-width:640px;margin:0 auto;background:#ffffff;">
+  <div style="background:#0A1C30;padding:24px 32px;text-align:left;">
+    <span style="font-family:Georgia,serif;font-size:26px;color:#ffffff;">Juris<em style="color:#CAA368;font-style:italic;">Woo</em></span>
+  </div>
+  <div style="padding:32px;font-size:15px;line-height:1.65;color:#1E293B;">
+    ${bodyHtml}
+    <p style="margin-top:26px;">Merci de votre confiance,</p>
+    <p style="font-family:Georgia,serif;color:#0A1C30;font-style:italic;font-size:15.5px;">L'équipe JurisWoo</p>
+  </div>
+  <div style="background:#0A1C30;color:rgba(255,255,255,.7);padding:28px 32px;font-size:12.5px;font-family:Arial,sans-serif;line-height:1.6;">
+    <div style="font-family:Georgia,serif;color:#ffffff;font-size:20px;margin-bottom:10px;">Juris<em style="color:#CAA368;font-style:italic;">Woo</em></div>
+    <p style="margin:0;">Point d'entrée unique pour vos projets juridiques et internationaux.<br/>
+    <a href="https://juriswoo.com" style="color:#CAA368;text-decoration:none;">juriswoo.com</a></p>
+    <div style="border-top:1px solid rgba(255,255,255,.15);margin-top:16px;padding-top:14px;color:rgba(255,255,255,.5);font-size:11.5px;">
+      ${footerNote}
+    </div>
+  </div>
+</div>
+</body></html>`;
+}
+
+function ctaButton(href: string, label: string): string {
+  return `<p style="text-align:center;margin:26px 0 12px;"><a href="${href}" style="display:inline-block;background:#CAA368;color:#0A1C30;padding:14px 28px;font-family:Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;text-decoration:none;">${label}</a></p>`;
+}
+
+function box(title: string, html: string, dark = false): string {
+  const bg = dark ? "#0A1C30" : "#F7F4EC";
+  const color = dark ? "rgba(255,255,255,.85)" : "#1E293B";
+  const titleColor = dark ? "#CAA368" : "#0A1C30";
+  return `<div style="background:${bg};border-left:3px solid #CAA368;padding:16px 22px;margin:18px 0;">
+    <div style="font-family:Georgia,serif;color:${titleColor};font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;margin-bottom:6px;">${title}</div>
+    <div style="color:${color};font-size:14.5px;">${html}</div>
+  </div>`;
+}
+
+function buildVerificationStartedEmail(opts: {
+  clientFirstName: string;
+  documentTitle: string;
+  refDossier: string;
+  lawyerName: string;
+  lawyerQualite: string;
+  lawyerSpecialites: string | null;
+}): { subject: string; html: string } {
+  const subject = `Un juriste examine votre document — Réf. ${opts.refDossier}`;
+  const body = `
+    <h2 style="font-family:Georgia,serif;color:#0A1C30;font-size:24px;font-weight:500;margin:0 0 14px;">Un juriste examine votre document.</h2>
+    <p style="margin:0 0 14px;">Bonjour ${opts.clientFirstName},</p>
+    <p style="margin:0 0 14px;">Votre document <b style="color:#0A1C30;">${opts.documentTitle}</b> a été attribué à un juriste de notre réseau, qui vient de commencer sa vérification.</p>
+    ${box(
+      "Juriste attribué",
+      `<b style="color:#0A1C30;">${opts.lawyerName}</b>${opts.lawyerQualite ? ` — ${opts.lawyerQualite}` : ""}${opts.lawyerSpecialites ? `<br/>Spécialités : ${opts.lawyerSpecialites}` : ""}`,
+    )}
+    <p style="margin:0 0 14px;">La vérification porte sur <b>quatre points</b> :</p>
+    <ul style="padding-left:20px;margin:8px 0 16px;">
+      <li style="margin-bottom:8px;"><b style="color:#0A1C30;">Conformité au droit applicable</b> dans la juridiction que vous avez sélectionnée</li>
+      <li style="margin-bottom:8px;"><b style="color:#0A1C30;">Cohérence des clauses</b> entre elles et absence de contradictions</li>
+      <li style="margin-bottom:8px;"><b style="color:#0A1C30;">Adaptation à votre situation</b> (forme juridique, secteur, objet de la mission)</li>
+      <li style="margin-bottom:8px;"><b style="color:#0A1C30;">Points de vigilance</b> à porter à votre attention avant signature</li>
+    </ul>
+    ${box("Livraison", `Vous serez notifié par email dès que la vérification sera terminée et le document disponible dans votre espace client.`, true)}
+    ${ctaButton(DASHBOARD_DOCUMENTS_URL, "Suivre mon dossier →")}
+  `;
+  return {
+    subject,
+    html: emailShell(body, "Email envoyé automatiquement lors du démarrage de la vérification juridique. Le juriste intervient dans le cadre de sa propre mission et sous sa propre responsabilité professionnelle."),
+  };
+}
+
+function buildDeliveryEmail(opts: {
+  clientFirstName: string;
+  documentTitle: string;
+  lawyerName: string;
+  vigilanceNote: string | null;
+}): { subject: string; html: string } {
+  const subject = `Votre document est prêt — vérifié et signé`;
+  const vigilanceBlock = opts.vigilanceNote
+    ? `<div style="background:#ffffff;border:1px solid #E8E2D3;border-radius:2px;padding:20px 24px;margin:18px 0;">
+        <h3 style="font-family:Georgia,serif;color:#0A1C30;font-size:17px;font-weight:600;margin:0 0 8px;">Points de vigilance identifiés par le juriste</h3>
+        <p style="color:#41506A;font-size:14px;white-space:pre-wrap;margin:6px 0 0;">${opts.vigilanceNote}</p>
+      </div>`
+    : "";
+  const body = `
+    <h2 style="font-family:Georgia,serif;color:#0A1C30;font-size:24px;font-weight:500;margin:0 0 14px;">Votre document est prêt — <span style="color:#CAA368;font-style:italic;">vérifié et signé.</span></h2>
+    <p style="margin:0 0 14px;">Bonjour ${opts.clientFirstName},</p>
+    <p style="margin:0 0 14px;">Excellente nouvelle : votre <b style="color:#0A1C30;">${opts.documentTitle}</b> vient d'être vérifié par ${opts.lawyerName} et livré dans votre espace client. Vous pouvez dès à présent télécharger votre document (Word et PDF) depuis votre tableau de bord.</p>
+    ${ctaButton(DASHBOARD_DOCUMENTS_URL, "Télécharger mon document →")}
+    ${vigilanceBlock}
+    ${box(
+      "Modification mineure — offerte",
+      `Vous disposez de <b>7 jours</b> à compter de cet email pour demander <b>une modification mineure</b> (correction d'une donnée, ajustement d'un montant, ajout d'un signataire) depuis votre espace client. Au-delà, une nouvelle commande sera nécessaire.`,
+    )}
+  `;
+  return {
+    subject,
+    html: emailShell(body, `Le document a été vérifié par ${opts.lawyerName} dans le cadre de sa propre mission et sous sa propre responsabilité professionnelle. La vérification porte sur le périmètre confié et ne constitue pas une garantie générale applicable à toutes les situations.`),
+  };
+}
+
+interface EmailDocRow {
+  id: string;
+  client_id: string;
+  document_type: string;
+  created_at: string;
+  vigilance_note: string | null;
+}
+
+interface EmailLawyerRow {
+  name: string;
+  specialization: string[] | null;
+  jurisdictions: string[] | null;
+}
+
+async function sendVerificationStartedEmail(
+  admin: ReturnType<typeof createClient>,
+  doc: EmailDocRow,
+  lawyerId: string,
+): Promise<void> {
+  const [{ data: profile }, { data: lawyer }] = await Promise.all([
+    admin.from("profiles").select("name, email").eq("id", doc.client_id).maybeSingle<{ name: string; email: string }>(),
+    admin.from("lawyers").select("name, specialization, jurisdictions").eq("id", lawyerId).maybeSingle<EmailLawyerRow>(),
+  ]);
+  if (!profile?.email) {
+    console.error(`[document-transition] Skipping verification-started email for document ${doc.id} — no profile/email found for client ${doc.client_id}.`);
+    return;
+  }
+  // Both fields are omitted from the email entirely when the lawyer's
+  // real record has nothing set — no invented default ("Droit des
+  // affaires" was a fabricated fallback previously shown even when the
+  // lawyer had zero specializations on file; removed).
+  const lawyerName = lawyer?.name ?? "Un juriste de notre réseau";
+  const jurisdictions = (lawyer?.jurisdictions ?? []).join(", ");
+  const specialites = (lawyer?.specialization ?? []).join(", ");
+  const { subject, html } = buildVerificationStartedEmail({
+    clientFirstName: (profile.name || "").split(" ")[0] || profile.name || "",
+    documentTitle: doc.document_type,
+    refDossier: buildRefDossier(doc.id, doc.created_at),
+    lawyerName,
+    lawyerQualite: jurisdictions ? `Juriste inscrit — ${jurisdictions}` : "Juriste inscrit",
+    lawyerSpecialites: specialites || null,
+  });
+  await sendEmail({ to: profile.email, subject, html });
+}
+
+async function sendDeliveryEmail(
+  admin: ReturnType<typeof createClient>,
+  doc: EmailDocRow,
+  lawyerId: string | null,
+): Promise<void> {
+  const [{ data: profile }, lawyerResult] = await Promise.all([
+    admin.from("profiles").select("name, email").eq("id", doc.client_id).maybeSingle<{ name: string; email: string }>(),
+    lawyerId
+      ? admin.from("lawyers").select("name").eq("id", lawyerId).maybeSingle<{ name: string }>()
+      : Promise.resolve({ data: null }),
+  ]);
+  if (!profile?.email) {
+    console.error(`[document-transition] Skipping delivery email for document ${doc.id} — no profile/email found for client ${doc.client_id}.`);
+    return;
+  }
+  const lawyerName = lawyerResult.data?.name ?? "notre juriste";
+  const { subject, html } = buildDeliveryEmail({
+    clientFirstName: (profile.name || "").split(" ")[0] || profile.name || "",
+    documentTitle: doc.document_type,
+    lawyerName,
+    vigilanceNote: doc.vigilance_note,
+  });
+  await sendEmail({ to: profile.email, subject, html });
+}
 
 type Action =
   | "assign"
@@ -50,6 +260,7 @@ interface RequestBody {
     reviewNotes?: string;
     reason?: string;
     vigilanceNote?: string;
+    note?: string;
   };
 }
 
@@ -142,9 +353,20 @@ Deno.serve(async (req: Request) => {
 
   const { data: doc, error: docError } = await admin
     .from("document_requests")
-    .select("id, client_id, status, assigned_lawyer_id, catalog_id, delivered_at, minor_revision_used")
+    .select("id, client_id, status, assigned_lawyer_id, catalog_id, delivered_at, minor_revision_used, document_type, created_at, vigilance_note")
     .eq("id", documentId)
-    .maybeSingle();
+    .maybeSingle<{
+      id: string;
+      client_id: string;
+      status: string;
+      assigned_lawyer_id: string | null;
+      catalog_id: string | null;
+      delivered_at: string | null;
+      minor_revision_used: boolean;
+      document_type: string;
+      created_at: string;
+      vigilance_note: string | null;
+    }>();
   if (docError) return json({ error: docError.message }, 500);
   if (!doc) return json({ error: "Document not found" }, 404);
 
@@ -174,6 +396,13 @@ Deno.serve(async (req: Request) => {
 
   if ((action === "reject" || action === "escalate") && !payload.reason?.trim()) {
     return json({ error: "payload.reason is required for this action" }, 400);
+  }
+
+  // Phase 19: a minor revision must say what the client actually wants
+  // changed — without this, the returning document looks identical to a
+  // fresh review request on the lawyer's side (the bug this phase fixes).
+  if (action === "requestMinorRevision" && !payload.note?.trim()) {
+    return json({ error: "payload.note is required for this action" }, 400);
   }
 
   // requestReview additionally requires the matched catalog entry to
@@ -246,7 +475,7 @@ Deno.serve(async (req: Request) => {
     p_document_id: documentId,
     p_to_status: toStatus,
     p_changed_by: caller.id,
-    p_note: payload.reason ?? null,
+    p_note: action === "requestMinorRevision" ? payload.note : payload.reason ?? null,
     p_set_assigned_lawyer: action === "assign",
     p_assigned_lawyer_id: action === "assign" ? payload.lawyerId : null,
     p_set_draft: action === "updateDraft",
@@ -256,9 +485,28 @@ Deno.serve(async (req: Request) => {
     p_set_vigilance_note: action === "updateVigilanceNote",
     p_vigilance_note: action === "updateVigilanceNote" ? payload.vigilanceNote ?? "" : null,
     p_mark_minor_revision_used: action === "requestMinorRevision",
+    p_set_minor_revision_note: action === "requestMinorRevision",
+    p_minor_revision_note: action === "requestMinorRevision" ? payload.note : null,
   });
 
   if (rpcError) return json({ error: rpcError.message }, 500);
+
+  // E2/E3 — fired after the transition already succeeded above.
+  // sendEmail() never throws (logs and swallows on failure), so a
+  // broken/misconfigured Resend key can never block or roll back the
+  // assignment/delivery that already committed.
+  const emailDoc = {
+    id: doc.id,
+    client_id: doc.client_id,
+    document_type: doc.document_type,
+    created_at: doc.created_at,
+    vigilance_note: doc.vigilance_note,
+  };
+  if (action === "assign") {
+    await sendVerificationStartedEmail(admin, emailDoc, payload.lawyerId!);
+  } else if (action === "deliver") {
+    await sendDeliveryEmail(admin, emailDoc, doc.assigned_lawyer_id);
+  }
 
   return json({ document: updated });
 });

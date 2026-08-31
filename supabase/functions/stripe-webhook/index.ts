@@ -15,6 +15,11 @@
 // bundler couldn't resolve the relative `_shared` import across
 // functions, so both callers inline it at deploy time instead.
 // generationCore.ts stays in the repo as the canonical reference copy.
+//
+// Phase 18: sendEmail()/buildRefDossier()/buildOrderConfirmationEmail()
+// below are inlined from supabase/functions/_shared/sendEmail.ts, same
+// cross-function-import gotcha as generationCore.ts above.
+// _shared/sendEmail.ts stays in the repo as the canonical reference copy.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17";
 
@@ -43,10 +48,145 @@ interface DocumentRow {
   notes: string | null;
   catalog_id: string | null;
   payment_status: string;
+  created_at: string;
 }
 
 const DOCUMENT_COLUMNS =
-  "id, client_id, status, generated_draft, is_premium, review_type, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, catalog_id, payment_status";
+  "id, client_id, status, generated_draft, is_premium, review_type, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, catalog_id, payment_status, created_at";
+
+// ─── Inlined from _shared/sendEmail.ts (see comment above) ────────────────
+
+async function sendEmail({ to, subject, html }: { to: string; subject: string; html: string }): Promise<void> {
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  if (!apiKey) {
+    console.error(`[sendEmail] RESEND_API_KEY is not set — skipping send of "${subject}" to ${to}.`);
+    return;
+  }
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "JurisWoo <onboarding@resend.dev>", to, subject, html }),
+    });
+    if (!res.ok) {
+      const bodyText = await res.text().catch(() => "");
+      console.error(`[sendEmail] Resend send failed (${res.status}) for "${subject}" to ${to}: ${bodyText.slice(0, 500)}`);
+    }
+  } catch (err) {
+    console.error(`[sendEmail] Resend send threw for "${subject}" to ${to}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+function buildRefDossier(documentId: string, createdAt: string): string {
+  const d = new Date(createdAt);
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const num = (parseInt(documentId.replace(/-/g, "").slice(0, 8), 16) % 9000) + 1000;
+  return `JW-${yyyy}-${mm}-${num}`;
+}
+
+function formatPriceEUR(cents: number | null): string {
+  if (cents === null) return "—";
+  return (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+const DASHBOARD_DOCUMENTS_URL = "https://juris-woo.vercel.app/dashboard/documents";
+
+function emailShell(bodyHtml: string, footerNote: string): string {
+  return `<!doctype html>
+<html lang="fr"><body style="margin:0;padding:0;background:#e8eaee;font-family:Georgia,'Times New Roman',serif;color:#1E293B;">
+<div style="max-width:640px;margin:0 auto;background:#ffffff;">
+  <div style="background:#0A1C30;padding:24px 32px;text-align:left;">
+    <span style="font-family:Georgia,serif;font-size:26px;color:#ffffff;">Juris<em style="color:#CAA368;font-style:italic;">Woo</em></span>
+  </div>
+  <div style="padding:32px;font-size:15px;line-height:1.65;color:#1E293B;">
+    ${bodyHtml}
+    <p style="margin-top:26px;">Merci de votre confiance,</p>
+    <p style="font-family:Georgia,serif;color:#0A1C30;font-style:italic;font-size:15.5px;">L'équipe JurisWoo</p>
+  </div>
+  <div style="background:#0A1C30;color:rgba(255,255,255,.7);padding:28px 32px;font-size:12.5px;font-family:Arial,sans-serif;line-height:1.6;">
+    <div style="font-family:Georgia,serif;color:#ffffff;font-size:20px;margin-bottom:10px;">Juris<em style="color:#CAA368;font-style:italic;">Woo</em></div>
+    <p style="margin:0;">Point d'entrée unique pour vos projets juridiques et internationaux.<br/>
+    <a href="https://juriswoo.com" style="color:#CAA368;text-decoration:none;">juriswoo.com</a></p>
+    <div style="border-top:1px solid rgba(255,255,255,.15);margin-top:16px;padding-top:14px;color:rgba(255,255,255,.5);font-size:11.5px;">
+      ${footerNote}
+    </div>
+  </div>
+</div>
+</body></html>`;
+}
+
+function ctaButton(href: string, label: string): string {
+  return `<p style="text-align:center;margin:26px 0 12px;"><a href="${href}" style="display:inline-block;background:#CAA368;color:#0A1C30;padding:14px 28px;font-family:Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;text-decoration:none;">${label}</a></p>`;
+}
+
+function box(title: string, html: string, dark = false): string {
+  const bg = dark ? "#0A1C30" : "#F7F4EC";
+  const color = dark ? "rgba(255,255,255,.85)" : "#1E293B";
+  const titleColor = dark ? "#CAA368" : "#0A1C30";
+  return `<div style="background:${bg};border-left:3px solid #CAA368;padding:16px 22px;margin:18px 0;">
+    <div style="font-family:Georgia,serif;color:${titleColor};font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;margin-bottom:6px;">${title}</div>
+    <div style="color:${color};font-size:14.5px;">${html}</div>
+  </div>`;
+}
+
+function buildOrderConfirmationEmail(opts: {
+  clientFirstName: string;
+  documentTitle: string;
+  jurisdiction: string;
+  refDossier: string;
+  priceTotal: string;
+}): { subject: string; html: string } {
+  const subject = `Votre document est en préparation — Réf. ${opts.refDossier}`;
+  const body = `
+    <h2 style="font-family:Georgia,serif;color:#0A1C30;font-size:24px;font-weight:500;margin:0 0 14px;">Merci, ${opts.clientFirstName} — votre commande est confirmée.</h2>
+    <p style="margin:0 0 14px;">Nous avons bien reçu votre commande et le paiement. Votre document est en cours de préparation technique. Une fois prêt, vous pourrez le télécharger depuis votre espace client — et demander à tout moment une vérification par un juriste inscrit si vous souhaitez une assurance supplémentaire.</p>
+    ${box(
+      "Récapitulatif de commande",
+      `<b style="color:#0A1C30;">${opts.documentTitle}</b> · ${opts.jurisdiction}<br/>
+       Référence dossier : <b style="color:#0A1C30;">${opts.refDossier}</b>`,
+    )}
+    <div style="background:#ffffff;border:1px solid #E8E2D3;border-radius:2px;margin:18px 0;">
+      <div style="display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #E8E2D3;font-size:14.5px;color:#41506A;font-family:Arial,sans-serif;"><span>Document + génération technique</span><b style="color:#0A1C30;">Inclus</b></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #E8E2D3;font-size:14.5px;color:#41506A;font-family:Arial,sans-serif;"><span>Livraison Word + PDF</span><b style="color:#0A1C30;">Incluse</b></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #E8E2D3;font-size:14.5px;color:#41506A;font-family:Arial,sans-serif;"><span>1 modification mineure sous 7 jours</span><b style="color:#0A1C30;">Incluse</b></div>
+      <div style="background:#FBF9F4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Georgia,serif;color:#0A1C30;font-size:20px;border-top:2px solid #CAA368;"><span>Montant payé</span><b>${opts.priceTotal} €</b></div>
+    </div>
+    <h3 style="font-family:Georgia,serif;color:#0A1C30;font-size:17px;font-weight:600;margin:22px 0 8px;">Ce qui va se passer maintenant</h3>
+    <ul style="list-style:none;padding:0;margin:16px 0;">
+      <li style="padding:10px 0;font-size:14px;"><b style="color:#0A1C30;font-family:Georgia,serif;">✓ Génération technique du document</b><br/><small style="color:#7B8698;font-family:Arial,sans-serif;font-size:12px;">Immédiat · Terminée</small></li>
+      <li style="padding:10px 0;font-size:14px;"><b style="color:#0A1C30;font-family:Georgia,serif;">○ Document disponible dans votre espace client</b><br/><small style="color:#7B8698;font-family:Arial,sans-serif;font-size:12px;">Sous quelques instants</small></li>
+    </ul>
+    ${ctaButton(DASHBOARD_DOCUMENTS_URL, "Suivre ma commande →")}
+  `;
+  return {
+    subject,
+    html: emailShell(
+      body,
+      "Vous recevez cet email suite à votre commande sur juriswoo.com. La vérification par un juriste, lorsqu'elle est demandée, porte sur le périmètre de la mission confiée et ne constitue pas une garantie générale applicable à toutes les situations.",
+    ),
+  };
+}
+
+async function sendOrderConfirmationEmail(admin: ReturnType<typeof createClient>, doc: DocumentRow): Promise<void> {
+  const { data: profile } = await admin
+    .from("profiles")
+    .select("name, email")
+    .eq("id", doc.client_id)
+    .maybeSingle<{ name: string; email: string }>();
+  if (!profile?.email) {
+    console.error(`[stripe-webhook] Skipping order-confirmation email for document ${doc.id} — no profile/email found for client ${doc.client_id}.`);
+    return;
+  }
+  const { subject, html } = buildOrderConfirmationEmail({
+    clientFirstName: (profile.name || "").split(" ")[0] || profile.name || "",
+    documentTitle: doc.document_type,
+    jurisdiction: doc.jurisdiction,
+    refDossier: buildRefDossier(doc.id, doc.created_at),
+    priceTotal: formatPriceEUR(doc.price_paid_cents),
+  });
+  await sendEmail({ to: profile.email, subject, html });
+}
 
 const dash = (v: string | null | undefined) => (v && v.trim() ? v : "—");
 
@@ -373,6 +513,13 @@ Deno.serve(async (req: Request) => {
           console.error(`[stripe-webhook] Failed to record payment for document ${documentId}: ${paymentUpdateError.message}`);
           break;
         }
+
+        // E1 — order confirmation. Fired right after payment_status is
+        // set to 'paid'. sendEmail() never throws (logs and swallows on
+        // failure), so a broken/misconfigured Resend key can never block
+        // or roll back the payment confirmation that already succeeded
+        // above.
+        await sendOrderConfirmationEmail(admin, { ...doc, payment_status: "paid" });
 
         // Logged status transition (audited via status_history, same
         // path every prior phase uses) — separate from the generation

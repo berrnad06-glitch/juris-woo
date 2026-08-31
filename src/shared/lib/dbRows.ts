@@ -113,6 +113,10 @@ export interface DocumentRequestRow {
   delivered_at: string | null;
   vigilance_note: string | null;
   minor_revision_used: boolean;
+  // Phase 19: optional — not every select requests it (e.g. ClientContext
+  // doesn't need to re-display the client's own note back to them), so
+  // this is undefined rather than null on rows that didn't select it.
+  minor_revision_note?: string | null;
 }
 
 // document_requests has no separate reviewed_at column — status_history
@@ -189,6 +193,7 @@ export function jurisDocumentFromRequestRow(
     stripe_payment_intent_id: row.stripe_payment_intent_id,
     vigilance_note: row.vigilance_note,
     minor_revision_used: row.minor_revision_used,
+    minor_revision_note: row.minor_revision_note ?? null,
   };
 }
 

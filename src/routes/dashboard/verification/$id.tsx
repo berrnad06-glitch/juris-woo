@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, useRouter } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../../client/context/ClientContext';
 import { VerificationDetail } from '../../../client/components/VerificationDetail';
@@ -16,6 +16,21 @@ function VerificationDetailPage() {
   const { id } = Route.useParams();
   const { documents } = useClient();
   const doc = documents.find(d => d.id === id);
+  const router = useRouter();
+
+  // Real history-based back, not a hardcoded destination — this page is
+  // reached from more than one place (a My Documents row, the sidebar's
+  // /dashboard/verification list, straight after "Request professional
+  // review"), and always landing on the fixed list regardless of origin
+  // was the bug. Falls back to My Documents only if there's genuinely no
+  // in-app history to go back to (e.g. a bookmarked/direct page load).
+  function handleBack() {
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      router.history.back();
+    } else {
+      void router.navigate({ to: '/dashboard/documents' });
+    }
+  }
 
   return (
     <div className="clt-dashboard">
@@ -24,9 +39,9 @@ function VerificationDetailPage() {
         <p className="jw-h2-sub">{t('dashboard.verification.pageSubtitle')}</p>
       </div>
 
-      <Link to="/dashboard/verification" className="jw-btn-text">
+      <button type="button" className="jw-btn-text" onClick={handleBack}>
         {t('dashboard.verification.backToList')}
-      </Link>
+      </button>
 
       {doc ? (
         <VerificationDetail doc={doc} />

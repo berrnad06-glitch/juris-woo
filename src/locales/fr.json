@@ -811,7 +811,8 @@
     "myCases": {
       "title": "Mes dossiers",
       "emptyTitle": "Aucun dossier actif",
-      "emptyBody": "Les documents apparaissent ici une fois assignés par l'administrateur."
+      "emptyBody": "Les documents apparaissent ici une fois assignés par l'administrateur.",
+      "awaitingDelivery": "En attente de livraison"
     },
     "completed": {
       "title": "Terminés",
@@ -831,6 +832,8 @@
       "pageTitle": "Révision du document",
       "back": "← Retour",
       "notAssignedTitle": "Non assigné à vous.",
+      "revisionBadge": "Révision mineure demandée",
+      "revisionNoteLabel": "Modification demandée par le client",
       "clientLabel": "Client",
       "partiesLabel": "Parties",
       "termsLabel": "Modalités",
@@ -902,17 +905,19 @@
       "pageSubtitle": "Suivez l'intervention prévue dans votre parcours.",
       "emptyTitle": "Aucune vérification en cours.",
       "emptySubtitle": "Vos documents en cours de vérification locale apparaîtront ici.",
-      "backToList": "← Retour à la liste",
+      "backToList": "← Retour",
       "notFound": "Document introuvable.",
       "timeline": {
         "stage1Title": "Commande reçue et paiement confirmé",
         "stage1Amount": "{{amount}} payés",
         "stage1Reference": "Référence de paiement : {{reference}}",
+        "stage1EmailSent": "Email de confirmation envoyé",
         "stage2Title": "Document généré",
         "stage3Title": "Attribué à votre juriste réviseur",
         "stage3Jurisdictions": "Barreau / juridiction(s) : {{list}}",
         "stage3Pending": "Pas encore attribué",
-        "stage4Title": "Vérification juridique en cours",
+        "stage3VerifyingCaption": "Vérification juridique en cours",
+        "stage4Title": "Approuvé — préparation de la livraison finale",
         "stage4Estimate": "Livraison estimée : {{date}}",
         "stage4EstimateCaption": "Estimation uniquement — pas une date de livraison garantie.",
         "stage4Rejected": "Ce document n'a pas pu être approuvé",
@@ -923,6 +928,7 @@
         "minorRevisionCta": "Demander une révision mineure",
         "minorRevisionModalTitle": "Demander une révision mineure",
         "minorRevisionModalBody": "Décrivez ce qui doit être modifié. Votre document retourne à votre juriste réviseur.",
+        "minorRevisionNoteLabel": "Que souhaitez-vous faire modifier ?",
         "minorRevisionPlaceholder": "ex. Corriger les conditions de paiement à la section 4…",
         "minorRevisionConfirm": "Envoyer la demande",
         "minorRevisionCancel": "Annuler",

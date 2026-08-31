@@ -18,6 +18,7 @@ export interface TransitionPayload {
   reviewNotes?: string;
   reason?: string;
   vigilanceNote?: string;
+  note?: string;
 }
 
 export type TransitionResult = { ok: true } | { ok: false; message: string };
