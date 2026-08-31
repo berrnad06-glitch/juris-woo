@@ -1,14 +1,25 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdmin } from '../../../admin/context/AdminContext';
+import { supabase } from '../../../lib/supabaseClient';
+import {
+  jurisDocumentFromRequestRowWithClient,
+  type DocumentRequestRowWithClient,
+} from '../../../shared/lib/dbRows';
 import { StatusBadge } from '../../../shared/components/StatusBadge';
 import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { EmptyState } from '../../../shared/components/EmptyState';
-import type { DocStatus } from '../../../shared/types/document';
+import { PaginationControls } from '../../../shared/components/PaginationControls';
+import type { DocStatus, JurisDocument } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/')({
   component: ReviewQueue,
 });
+
+const PAGE_SIZE = 20;
+
+const REQUEST_COLUMNS_WITH_CLIENT =
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, profiles!client_id(name, email, plan, docs_used_standard, docs_quota_standard, docs_used_premium, docs_quota_premium)';
 
 const STATUS_FILTERS: { label: string; value: DocStatus | 'all' }[] = [
   { label: 'All', value: 'all' },
@@ -23,15 +34,48 @@ const STATUS_FILTERS: { label: string; value: DocStatus | 'all' }[] = [
 ];
 
 function ReviewQueue() {
+  // Full unbounded `documents` stays only for the filter badge counts
+  // below (and is already fetched for other consumers — admin dashboard,
+  // escalations, doc detail) — the table itself is now its own paginated,
+  // filter-scoped query so no more than one page loads per request.
   const { documents } = useAdmin();
   const [filter, setFilter] = useState<DocStatus | 'all'>('all');
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState<JurisDocument[]>([]);
+  const [total, setTotal] = useState(0);
+  const [rowsLoading, setRowsLoading] = useState(true);
 
-  const filtered =
-    filter === 'all' ? documents : documents.filter(d => d.status === filter);
+  // Changing the status filter should land back on page 1 rather than
+  // leaving the client stuck on, say, page 3 of a filter that only has
+  // one page of results.
+  useEffect(() => {
+    setPage(1);
+  }, [filter]);
 
-  const sorted = [...filtered].sort(
-    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-  );
+  useEffect(() => {
+    let cancelled = false;
+    setRowsLoading(true);
+    const from = (page - 1) * PAGE_SIZE;
+    const to = from + PAGE_SIZE - 1;
+    let query = supabase.from('document_requests').select(REQUEST_COLUMNS_WITH_CLIENT, { count: 'exact' });
+    if (filter !== 'all') query = query.eq('status', filter);
+    query
+      .order('created_at', { ascending: false })
+      .range(from, to)
+      .then(({ data, error, count }) => {
+        if (cancelled) return;
+        setRows(
+          !error && data
+            ? (data as unknown as DocumentRequestRowWithClient[]).map(row => jurisDocumentFromRequestRowWithClient(row))
+            : [],
+        );
+        setTotal(count ?? 0);
+        setRowsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [page, filter]);
 
   return (
     <div className="adm-queue">
@@ -52,7 +96,7 @@ function ReviewQueue() {
         ))}
       </div>
 
-      {sorted.length === 0 ? (
+      {!rowsLoading && rows.length === 0 ? (
         <EmptyState icon="📭" title="No documents in this category" />
       ) : (
         <div className="adm-table-wrap">
@@ -69,7 +113,7 @@ function ReviewQueue() {
               </tr>
             </thead>
             <tbody>
-              {sorted.map(doc => (
+              {rows.map(doc => (
                 <tr key={doc.id}>
                   <td>
                     <div className="adm-client-cell">
@@ -98,6 +142,7 @@ function ReviewQueue() {
               ))}
             </tbody>
           </table>
+          <PaginationControls page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
         </div>
       )}
     </div>

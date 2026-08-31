@@ -7,16 +7,11 @@ import { callAdminClientAccount, type AdminClientAccountResult } from '../../sha
 import type { JurisDocument, Lawyer } from '../../shared/types/document';
 import type { Profile } from '../../shared/types/profile';
 import {
-  profileFromRow,
   lawyerFromRow,
   jurisDocumentFromRequestRowWithClient,
-  type ProfileRow,
   type LawyerRow,
   type DocumentRequestRowWithClient,
 } from '../../shared/lib/dbRows';
-
-const PROFILE_COLUMNS =
-  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override';
 
 const REQUEST_COLUMNS_WITH_CLIENT =
   'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, review_notes, is_premium, status, created_at, updated_at, profiles!client_id(name, email, plan, docs_used_standard, docs_quota_standard, docs_used_premium, docs_quota_premium)';
@@ -31,9 +26,7 @@ interface AdminContextValue {
   documents: JurisDocument[];
   documentsLoading: boolean;
   refetchDocuments: () => Promise<void>;
-  clients: Profile[];
   lawyers: Lawyer[];
-  clientsLoading: boolean;
   lawyersLoading: boolean;
   assignDoc: (docId: string, lawyerId: string) => Promise<TransitionResult>;
   addLawyer: (lawyer: {
@@ -61,7 +54,7 @@ interface AdminContextValue {
         | 'jurisdiction_override'
       >
     >,
-  ) => Promise<void>;
+  ) => Promise<{ ok: boolean }>;
   setClientStatus: (id: string, status: Profile['status']) => Promise<AdminClientAccountResult>;
 }
 
@@ -72,8 +65,6 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   const [documents, setDocuments] = useState<JurisDocument[]>([]);
   const [documentsLoading, setDocumentsLoading] = useState(true);
-  const [clients, setClients] = useState<Profile[]>([]);
-  const [clientsLoading, setClientsLoading] = useState(true);
   const [lawyers, setLawyers] = useState<Lawyer[]>([]);
   const [lawyersLoading, setLawyersLoading] = useState(true);
 
@@ -89,13 +80,6 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     setDocumentsLoading(false);
   }, []);
 
-  const refetchClients = useCallback(async () => {
-    setClientsLoading(true);
-    const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS);
-    setClients(!error && data ? (data as ProfileRow[]).map(profileFromRow) : []);
-    setClientsLoading(false);
-  }, []);
-
   const refetchLawyers = useCallback(async () => {
     setLawyersLoading(true);
     const { data, error } = await supabase.from('lawyers').select('*').order('created_at');
@@ -106,9 +90,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isAuthed) return;
     void refetchDocuments();
-    void refetchClients();
     void refetchLawyers();
-  }, [isAuthed, refetchDocuments, refetchClients, refetchLawyers]);
+  }, [isAuthed, refetchDocuments, refetchLawyers]);
 
   async function updateClient(
     id: string,
@@ -127,7 +110,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     >,
   ) {
     const { error } = await supabase.from('profiles').update(patch).eq('id', id);
-    if (!error) setClients(cs => cs.map(c => (c.id === id ? { ...c, ...patch } : c)));
+    return { ok: !error };
   }
 
   async function addLawyer(lawyer: {
@@ -169,9 +152,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     // supabase/functions/admin-client-account. Does not touch
     // document_requests: a deactivated client's documents stay exactly
     // as they were.
-    const result = await callAdminClientAccount(status === 'active' ? 'reactivate' : 'deactivate', { clientId: id });
-    if (result.ok) await refetchClients();
-    return result;
+    return callAdminClientAccount(status === 'active' ? 'reactivate' : 'deactivate', { clientId: id });
   }
 
   async function assignDoc(docId: string, lawyerId: string): Promise<TransitionResult> {
@@ -186,9 +167,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         documents,
         documentsLoading,
         refetchDocuments,
-        clients,
         lawyers,
-        clientsLoading,
         lawyersLoading,
         assignDoc,
         addLawyer,

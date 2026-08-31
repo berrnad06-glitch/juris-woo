@@ -2544,6 +2544,24 @@ p.jw-sub {
   max-width: 420px;
 }
 
+/* â”€â”€â”€ Pagination (shared across admin/client/lawyer list views) â”€â”€â”€ */
+.jw-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--jw-border);
+}
+
+.jw-pagination__summary { font-size: 13px; color: var(--jw-muted); }
+
+.jw-pagination__controls { display: flex; align-items: center; gap: 12px; }
+
+.jw-pagination__page { font-size: 13px; color: var(--jw-muted); white-space: nowrap; }
+
 /* â”€â”€â”€ Table â”€â”€â”€ */
 .adm-table-wrap { overflow-x: auto; }
 

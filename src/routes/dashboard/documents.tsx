@@ -3,10 +3,14 @@ import { Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
-import type { DocStatus, JurisDocument } from '../../shared/types/document';
+import { useClientAuth } from '../../shared/context/AuthContext';
+import { supabase } from '../../lib/supabaseClient';
+import { jurisDocumentFromRequestRow, type DocumentRequestRow } from '../../shared/lib/dbRows';
+import type { DocStatus, DocumentClient, JurisDocument } from '../../shared/types/document';
 import { downloadPDF, downloadDOCX } from '../../shared/utils/documentExport';
 import { DocumentViewerModal } from '../../client/components/DocumentViewerModal';
 import { GeneratingModal } from '../../client/components/GeneratingModal';
+import { PaginationControls } from '../../shared/components/PaginationControls';
 import { callCreateDocumentCheckout } from '../../shared/lib/documentCheckout';
 import { callDocumentTransition } from '../../shared/lib/documentTransition';
 import {
@@ -16,6 +20,16 @@ import {
   invoiceStatusClass,
   type Invoice,
 } from '../../shared/lib/invoices';
+
+const PAGE_SIZE = 20;
+
+// Mirrors ClientContext's own REQUEST_COLUMNS — kept as a separate,
+// page-owned query (with range()/count) rather than adding pagination
+// params to ClientContext itself, since other consumers (dashboard home,
+// the wizard, verification detail, GeneratingModal) still need this
+// client's *entire* document set, not one page of it.
+const REQUEST_COLUMNS =
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, document_catalog!catalog_id(professional_review_available), price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used';
 
 // R2: reads the `?checkout=success|cancelled&doc=<id>` query params
 // create-document-checkout's success_url/cancel_url land on — same
@@ -367,10 +381,56 @@ function InvoiceHistory() {
 
 function DocumentsPage() {
   const { t } = useTranslation();
-  const { documents } = useClient();
+  const { user } = useClientAuth();
   const [checkoutResult] = useState(checkoutResultFromUrl);
   const [checkoutDocId] = useState(checkoutDocIdFromUrl);
   const [showGenerating, setShowGenerating] = useState(checkoutResult === 'success' && !!checkoutDocId);
+
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState<JurisDocument[]>([]);
+  const [total, setTotal] = useState(0);
+  const [rowsLoading, setRowsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user) {
+      setRows([]);
+      setTotal(0);
+      setRowsLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setRowsLoading(true);
+    const from = (page - 1) * PAGE_SIZE;
+    const to = from + PAGE_SIZE - 1;
+    supabase
+      .from('document_requests')
+      .select(REQUEST_COLUMNS, { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .range(from, to)
+      .then(({ data, error, count }) => {
+        if (cancelled) return;
+        if (error || !data) {
+          setRows([]);
+        } else {
+          const client: DocumentClient = {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            plan: user.plan,
+            docs_used_standard: user.docs_used_standard,
+            docs_quota_standard: user.docs_quota_standard,
+            docs_used_premium: user.docs_used_premium,
+            docs_quota_premium: user.docs_quota_premium,
+          };
+          setRows((data as unknown as DocumentRequestRow[]).map(row => jurisDocumentFromRequestRow(row, client)));
+        }
+        setTotal(count ?? 0);
+        setRowsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, page]);
 
   return (
     <div className="clt-dashboard">
@@ -402,7 +462,7 @@ function DocumentsPage() {
           </div>
         )}
 
-        {documents.length === 0 ? (
+        {!rowsLoading && rows.length === 0 ? (
           <div className="clt-empty">
             <div className="clt-empty__icon">📄</div>
             <p className="clt-empty__title">{t('dashboard.documents.empty')}</p>
@@ -425,7 +485,7 @@ function DocumentsPage() {
                 </tr>
               </thead>
               <tbody>
-                {documents.map(doc => {
+                {rows.map(doc => {
                   return (
                     <tr key={doc.id}>
                       <td>
@@ -482,6 +542,7 @@ function DocumentsPage() {
                 })}
               </tbody>
             </table>
+            <PaginationControls page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} variant="client" />
           </div>
         )}
       </section>

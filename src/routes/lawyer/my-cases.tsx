@@ -1,17 +1,34 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../lawyer/context/LawyerContext';
 import { StatusBadge } from '../../shared/components/StatusBadge';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { PaginationControls } from '../../shared/components/PaginationControls';
 import '../../i18n';
 
 export const Route = createFileRoute('/lawyer/my-cases')({
   component: MyCases,
 });
 
+const PAGE_SIZE = 20;
+
+// Paginated in-memory over LawyerContext's `myActiveDocs` rather than a
+// separate range()/count() query: RLS already scopes this to just the
+// signed-in lawyer's own active cases (a small set by nature), and the
+// list carries a custom "approved cases float to the top" sort that
+// isn't expressible as a single PostgREST `order()` column — doing it
+// server-side would mean re-sorting/re-paginating around a status value
+// that isn't alphabetically first, so a genuine range() query would
+// actually lose that ordering. completed.tsx (no custom sort) follows
+// the same in-memory approach for consistency between the two sibling
+// lawyer views.
 function MyCases() {
   const { t } = useTranslation();
   const { myActiveDocs } = useLawyer();
+  const [page, setPage] = useState(1);
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageDocs = myActiveDocs.slice(pageStart, pageStart + PAGE_SIZE);
 
   return (
     <div className="adm-clients">
@@ -36,7 +53,7 @@ function MyCases() {
                 </tr>
               </thead>
               <tbody>
-                {myActiveDocs.map(doc => (
+                {pageDocs.map(doc => (
                   <tr key={doc.id} className={doc.status === 'approved' ? 'adm-row--attention' : undefined}>
                     <td>
                       <div className="adm-client-cell">
@@ -70,6 +87,7 @@ function MyCases() {
                 ))}
               </tbody>
             </table>
+            <PaginationControls page={page} pageSize={PAGE_SIZE} total={myActiveDocs.length} onPageChange={setPage} />
           </div>
         )}
       </section>

@@ -75,7 +75,7 @@ export function PricingSection() {
                 <div className="jwp-sep" />
                 <span className="jwp-glabel">{t("pricing.groups.monitoring")}</span>
                 <ul className="jwp-flist">
-                  {plan.g1.map((f) => <Feature key={f} text={f} />)}
+                  {plan.g1.map((f) => <Feature key={f} text={f} />)}x
                   {plan.g1x.map((f) => <Feature key={f} text={f} no />)}
                 </ul>
 

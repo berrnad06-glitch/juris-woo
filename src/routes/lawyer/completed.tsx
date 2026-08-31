@@ -1,17 +1,27 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLawyer } from '../../lawyer/context/LawyerContext';
 import { StatusBadge } from '../../shared/components/StatusBadge';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { PaginationControls } from '../../shared/components/PaginationControls';
 import '../../i18n';
 
 export const Route = createFileRoute('/lawyer/completed')({
   component: Completed,
 });
 
+const PAGE_SIZE = 20;
+
+// In-memory pagination over LawyerContext's `myCompletedDocs` — see the
+// comment on my-cases.tsx (its sibling list) for why: RLS already scopes
+// this to just the signed-in lawyer's own completed documents.
 function Completed() {
   const { t } = useTranslation();
   const { myCompletedDocs } = useLawyer();
+  const [page, setPage] = useState(1);
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageDocs = myCompletedDocs.slice(pageStart, pageStart + PAGE_SIZE);
 
   return (
     <div className="adm-clients">
@@ -35,7 +45,7 @@ function Completed() {
                 </tr>
               </thead>
               <tbody>
-                {myCompletedDocs.map(doc => (
+                {pageDocs.map(doc => (
                   <tr key={doc.id}>
                     <td>
                       <div className="adm-client-cell">
@@ -59,6 +69,7 @@ function Completed() {
                 ))}
               </tbody>
             </table>
+            <PaginationControls page={page} pageSize={PAGE_SIZE} total={myCompletedDocs.length} onPageChange={setPage} />
           </div>
         )}
       </section>

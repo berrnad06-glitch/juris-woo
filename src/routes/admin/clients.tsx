@@ -1,8 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdmin } from '../../admin/context/AdminContext';
+import { supabase } from '../../lib/supabaseClient';
+import { profileFromRow, type ProfileRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { PaginationControls } from '../../shared/components/PaginationControls';
 import type { Profile } from '../../shared/types/profile';
 import { JURISDICTIONS } from '../../constants/wizardOptions';
 import {
@@ -16,6 +19,11 @@ import {
 export const Route = createFileRoute('/admin/clients')({
   component: Clients,
 });
+
+const PAGE_SIZE = 20;
+
+const PROFILE_COLUMNS =
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override';
 
 type FormState = {
   name: string;
@@ -50,8 +58,16 @@ function Clients() {
   // Phase 7: soft-delete/deactivate via admin-client-account — real
   // hard-delete never existed and isn't added here, this replaces the
   // idea entirely.
-  const { clients, clientsLoading, documents, updateClient, setClientStatus } = useAdmin();
+  const { documents, updateClient, setClientStatus } = useAdmin();
   const [search, setSearch] = useState('');
+  // Debounced separately from `search` so the query only re-fires ~300ms
+  // after the user stops typing, instead of on every keystroke.
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState<Profile[]>([]);
+  const [total, setTotal] = useState(0);
+  const [rowsLoading, setRowsLoading] = useState(true);
+  const [reloadToken, setReloadToken] = useState(0);
   const [editing, setEditing] = useState<Profile | null>(null);
   const [form, setForm] = useState<FormState | null>(null);
   const [deactivateTarget, setDeactivateTarget] = useState<Profile | null>(null);
@@ -63,12 +79,44 @@ function Clients() {
   const [invoicesLoading, setInvoicesLoading] = useState(false);
   const [invoicesError, setInvoicesError] = useState('');
 
-  const filtered = clients.filter(
-    c =>
-      c.name.toLowerCase().includes(search.toLowerCase()) ||
-      c.email.toLowerCase().includes(search.toLowerCase()) ||
-      (c.company ?? '').toLowerCase().includes(search.toLowerCase()),
-  );
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(search), 300);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  // Reset to page 1 whenever the search term actually changes the query,
+  // not on every keystroke — this fires once the debounce above settles.
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setRowsLoading(true);
+    const from = (page - 1) * PAGE_SIZE;
+    const to = from + PAGE_SIZE - 1;
+    let query = supabase.from('profiles').select(PROFILE_COLUMNS, { count: 'exact' });
+    if (debouncedSearch.trim()) {
+      const term = debouncedSearch.trim().replace(/[%,]/g, '');
+      query = query.or(`name.ilike.%${term}%,email.ilike.%${term}%,company.ilike.%${term}%`);
+    }
+    query
+      .order('created_at', { ascending: false })
+      .range(from, to)
+      .then(({ data, error, count }) => {
+        if (cancelled) return;
+        setRows(!error && data ? (data as ProfileRow[]).map(profileFromRow) : []);
+        setTotal(count ?? 0);
+        setRowsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [page, debouncedSearch, reloadToken]);
+
+  function refetchCurrentPage() {
+    setReloadToken(t => t + 1);
+  }
 
   function docCount(clientId: string) {
     return documents.filter(d => d.client.id === clientId).length;
@@ -111,6 +159,7 @@ function Clients() {
     });
     setEditing(null);
     setForm(null);
+    refetchCurrentPage();
   }
 
   async function confirmDeactivate() {
@@ -120,6 +169,7 @@ function Clients() {
     const result = await setClientStatus(deactivateTarget.id, nextStatus);
     if (!result.ok) setStatusError(result.message);
     setDeactivateTarget(null);
+    refetchCurrentPage();
   }
 
   return (
@@ -136,7 +186,7 @@ function Clients() {
 
       {statusError && <p className="adm-login-error">{statusError}</p>}
 
-      {!clientsLoading && filtered.length === 0 ? (
+      {!rowsLoading && rows.length === 0 ? (
         <EmptyState icon="👤" title="No clients found" body="Try adjusting your search." />
       ) : (
         <div className="adm-table-wrap">
@@ -153,7 +203,7 @@ function Clients() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map(client => (
+              {rows.map(client => (
                 <tr key={client.id}>
                   <td>
                     <div className="adm-client-cell">
@@ -197,6 +247,7 @@ function Clients() {
               ))}
             </tbody>
           </table>
+          <PaginationControls page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
         </div>
       )}
 

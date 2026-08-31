@@ -1,12 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdmin } from '../../admin/context/AdminContext';
+import { supabase } from '../../lib/supabaseClient';
+import { lawyerFromRow, type LawyerRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
+import { PaginationControls } from '../../shared/components/PaginationControls';
 import type { Lawyer } from '../../shared/types/document';
 
 export const Route = createFileRoute('/admin/lawyers')({
   component: LawyersAdmin,
 });
+
+const PAGE_SIZE = 20;
 
 type FormState = {
   name: string;
@@ -32,7 +37,7 @@ function initials(name: string) {
 }
 
 function LawyersAdmin() {
-  const { lawyers, addLawyer, provisionLawyer, updateLawyer, setLawyerStatus } = useAdmin();
+  const { addLawyer, provisionLawyer, updateLawyer, setLawyerStatus } = useAdmin();
   const [modal, setModal] = useState<'create' | 'edit' | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -44,6 +49,37 @@ function LawyersAdmin() {
   // state only — never written to localStorage, never persisted, cleared
   // the moment the reveal modal is dismissed.
   const [revealedPassword, setRevealedPassword] = useState<{ name: string; email: string; password: string } | null>(null);
+
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState<Lawyer[]>([]);
+  const [total, setTotal] = useState(0);
+  const [rowsLoading, setRowsLoading] = useState(true);
+  const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    setRowsLoading(true);
+    const from = (page - 1) * PAGE_SIZE;
+    const to = from + PAGE_SIZE - 1;
+    supabase
+      .from('lawyers')
+      .select('*', { count: 'exact' })
+      .order('created_at')
+      .range(from, to)
+      .then(({ data, error, count }) => {
+        if (cancelled) return;
+        setRows(!error && data ? (data as LawyerRow[]).map(lawyerFromRow) : []);
+        setTotal(count ?? 0);
+        setRowsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [page, reloadToken]);
+
+  function refetchCurrentPage() {
+    setReloadToken(t => t + 1);
+  }
 
   function openCreate() {
     setForm(EMPTY_FORM);
@@ -65,7 +101,7 @@ function LawyersAdmin() {
     setModal('edit');
   }
 
-  const editingLawyer = editingId ? lawyers.find(l => l.id === editingId) : null;
+  const editingLawyer = editingId ? rows.find(l => l.id === editingId) : null;
   // Known gap (Phase 6, explicitly deferred): changing a lawyer's email
   // once they have a real account would need to update auth.users and
   // lawyers.email together, which this phase doesn't build. Editing is
@@ -97,11 +133,13 @@ function LawyersAdmin() {
       if ('tempPassword' in result) {
         setRevealedPassword({ name: payload.name, email: payload.email, password: result.tempPassword });
       }
+      refetchCurrentPage();
     } else if (editingId) {
       await updateLawyer(editingId, { ...payload, avatar_initials: initials(payload.name || '??') });
       setSaving(false);
       setModal(null);
       setEditingId(null);
+      refetchCurrentPage();
     }
   }
 
@@ -115,6 +153,7 @@ function LawyersAdmin() {
     if ('tempPassword' in result) {
       setRevealedPassword({ name: lawyer.name, email: lawyer.email, password: result.tempPassword });
     }
+    refetchCurrentPage();
   }
 
   async function confirmDeactivate() {
@@ -124,6 +163,7 @@ function LawyersAdmin() {
     const result = await setLawyerStatus(deactivateTarget.id, nextStatus);
     if (!result.ok) setStatusError(result.message);
     setDeactivateTarget(null);
+    refetchCurrentPage();
   }
 
   return (
@@ -152,7 +192,7 @@ function LawyersAdmin() {
             </tr>
           </thead>
           <tbody>
-            {lawyers.map(l => (
+            {rows.map(l => (
               <tr key={l.id}>
                 <td data-label="Lawyer">
                   <div className="adm-client-cell">
@@ -196,6 +236,7 @@ function LawyersAdmin() {
             ))}
           </tbody>
         </table>
+        <PaginationControls page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
       </div>
 
       {(modal === 'create' || modal === 'edit') && (
