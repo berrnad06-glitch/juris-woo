@@ -58,6 +58,29 @@
       "min12": "Au moins 12 caractères (plus fort)",
       "mixedCase": "Majuscules et minuscules",
       "numberSymbol": "Chiffre et caractère spécial"
+    },
+    "forgotPassword": {
+      "title": "Réinitialiser votre mot de passe",
+      "subtitle": "Saisissez votre email et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "submit": "Envoyer le lien",
+      "loading": "Envoi…",
+      "successTitle": "Vérifiez votre email",
+      "successSubtitle": "Si un compte existe pour cet email, nous avons envoyé un lien de réinitialisation.",
+      "failed": "Une erreur est survenue. Veuillez réessayer.",
+      "backToLogin": "Retour à la connexion"
+    },
+    "resetPassword": {
+      "title": "Définir un nouveau mot de passe",
+      "subtitle": "Choisissez un nouveau mot de passe pour votre compte.",
+      "submit": "Réinitialiser le mot de passe",
+      "loading": "Réinitialisation…",
+      "successTitle": "Mot de passe réinitialisé",
+      "successSubtitle": "Votre mot de passe a été mis à jour. Connectez-vous avec votre nouveau mot de passe.",
+      "goToLogin": "Aller à la connexion",
+      "failed": "Une erreur est survenue. Veuillez réessayer.",
+      "invalidTitle": "Ce lien a expiré",
+      "invalidSubtitle": "Ce lien de réinitialisation est invalide ou a expiré. Veuillez en demander un nouveau.",
+      "requestNew": "Demander un nouveau lien"
     }
   },
   "nav": {

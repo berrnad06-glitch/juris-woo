@@ -58,6 +58,29 @@
       "min12": "At least 12 characters (stronger)",
       "mixedCase": "Uppercase & lowercase letters",
       "numberSymbol": "Number & special character"
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a link to reset your password.",
+      "submit": "Send reset link",
+      "loading": "Sending…",
+      "successTitle": "Check your email",
+      "successSubtitle": "If an account exists for that email, we've sent a link to reset your password.",
+      "failed": "Something went wrong. Please try again.",
+      "backToLogin": "Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "subtitle": "Choose a new password for your account.",
+      "submit": "Reset password",
+      "loading": "Resetting…",
+      "successTitle": "Password reset",
+      "successSubtitle": "Your password has been updated. Sign in with your new password.",
+      "goToLogin": "Go to sign in",
+      "failed": "Something went wrong. Please try again.",
+      "invalidTitle": "This link has expired",
+      "invalidSubtitle": "This password reset link is invalid or has expired. Please request a new one.",
+      "requestNew": "Request a new link"
     }
   },
   "nav": {

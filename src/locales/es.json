@@ -58,6 +58,29 @@
       "min12": "Al menos 12 caracteres (más fuerte)",
       "mixedCase": "Letras mayúsculas y minúsculas",
       "numberSymbol": "Número y carácter especial"
+    },
+    "forgotPassword": {
+      "title": "Restablece tu contraseña",
+      "subtitle": "Introduce tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+      "submit": "Enviar enlace",
+      "loading": "Enviando…",
+      "successTitle": "Revisa tu correo",
+      "successSubtitle": "Si existe una cuenta con ese correo, te hemos enviado un enlace para restablecer tu contraseña.",
+      "failed": "Algo salió mal. Inténtalo de nuevo.",
+      "backToLogin": "Volver a iniciar sesión"
+    },
+    "resetPassword": {
+      "title": "Establece una nueva contraseña",
+      "subtitle": "Elige una nueva contraseña para tu cuenta.",
+      "submit": "Restablecer contraseña",
+      "loading": "Restableciendo…",
+      "successTitle": "Contraseña restablecida",
+      "successSubtitle": "Tu contraseña se ha actualizado. Inicia sesión con tu nueva contraseña.",
+      "goToLogin": "Ir a iniciar sesión",
+      "failed": "Algo salió mal. Inténtalo de nuevo.",
+      "invalidTitle": "Este enlace ha caducado",
+      "invalidSubtitle": "Este enlace de restablecimiento no es válido o ha caducado. Solicita uno nuevo.",
+      "requestNew": "Solicitar un nuevo enlace"
     }
   },
   "nav": {

@@ -27,6 +27,12 @@ export type ChangePasswordResult =
   | { ok: true }
   | { ok: false; reason: 'not_authenticated' | 'bad_current_password' };
 
+export type RequestPasswordResetResult = { ok: true } | { ok: false; message: string };
+
+export type ConfirmPasswordResetResult =
+  | { ok: true }
+  | { ok: false; reason: 'weak_password' | 'unknown'; message: string };
+
 export type UpdateProfileResult = { ok: true } | { ok: false; message: string };
 
 interface AuthContextValue {
@@ -46,6 +52,8 @@ interface AuthContextValue {
   signup: (email: string, password: string, name: string) => Promise<SignupResult>;
   logout: () => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<ChangePasswordResult>;
+  requestPasswordReset: (email: string) => Promise<RequestPasswordResetResult>;
+  confirmPasswordReset: (newPassword: string) => Promise<ConfirmPasswordResetResult>;
   updateProfile: (patch: {
     company?: string;
     country?: string;
@@ -221,6 +229,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { ok: true };
   }
 
+  async function requestPasswordReset(email: string): Promise<RequestPasswordResetResult> {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    // Supabase doesn't report whether the email exists (avoids account
+    // enumeration) — an error here is a real infra/rate-limit failure,
+    // not "no such user".
+    if (error) return { ok: false, message: error.message };
+    return { ok: true };
+  }
+
+  async function confirmPasswordReset(newPassword: string): Promise<ConfirmPasswordResetResult> {
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+      const reason = error.message.toLowerCase().includes('password') ? 'weak_password' : 'unknown';
+      return { ok: false, reason, message: error.message };
+    }
+    return { ok: true };
+  }
+
   async function updateProfile(patch: {
     company?: string;
     country?: string;
@@ -253,6 +281,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signup,
         logout,
         changePassword,
+        requestPasswordReset,
+        confirmPasswordReset,
         updateProfile,
       }}
     >

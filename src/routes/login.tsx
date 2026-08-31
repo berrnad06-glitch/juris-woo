@@ -84,7 +84,11 @@ function LoginPage() {
           autoComplete="current-password"
         />
 
-        <button type="button" className="jw-auth-link">
+        <button
+          type="button"
+          className="jw-auth-link"
+          onClick={() => void navigate({ to: "/forgot-password" })}
+        >
           {t("auth.login.forgot")}
         </button>
 
