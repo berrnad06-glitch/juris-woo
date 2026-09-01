@@ -8,12 +8,11 @@
 // editing the email logic; copy changes into every inlined caller by
 // hand.
 //
-// Sender stays the Resend sandbox address (`onboarding@resend.dev`)
-// until a verified domain is configured — that's a config change later,
-// not a code change. Known sandbox limitation: without a verified
-// domain, Resend only delivers to the email address the Resend account
-// itself is registered under. Any other recipient will fail to deliver;
-// that's expected, not a bug to chase.
+// Sender is the verified domain address (`no-reply@email.juriswoo.my`),
+// not the Resend sandbox address (`onboarding@resend.dev`). The sandbox
+// address only delivers to the email the Resend account itself is
+// registered under — every other recipient gets a 403. Do not revert to
+// it.
 //
 // Failure contract: sendEmail() must NEVER throw. A failed send is
 // logged (visible in Supabase function logs) and swallowed — it must
@@ -34,7 +33,7 @@ export async function sendEmail({ to, subject, html }: { to: string; subject: st
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "JurisWoo <onboarding@resend.dev>",
+        from: "JurisWoo <no-reply@email.juriswoo.my>",
         to,
         subject,
         html,

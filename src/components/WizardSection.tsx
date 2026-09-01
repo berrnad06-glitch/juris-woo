@@ -655,6 +655,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         </div>
                       ))}
                     </div>
+                    {/* Commented out for now — "first document free" discovery offer.
                     {isFirstDocument && (
                       <div className="jw-price-row">
                         <div>
@@ -664,6 +665,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         <strong>{t("wizard.step5.priceValue")}</strong>
                       </div>
                     )}
+                    */}
                     <label className="jw-confirm-row">
                       <input
                         type="checkbox"

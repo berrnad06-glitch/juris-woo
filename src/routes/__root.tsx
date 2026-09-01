@@ -73,6 +73,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Stops Chrome's browser-level auto-translate popup from offering to
+      // translate the page — unrelated to the app's own i18n language
+      // switcher, which keeps working independently of this.
+      { name: "google", content: "notranslate" },
       { title: "JurisWoo — Legal Documents for SMEs" },
       { name: "description", content: "AI-powered legal document generation for cross-border SMEs." },
       { name: "author", content: "JurisWoo" },

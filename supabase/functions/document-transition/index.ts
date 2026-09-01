@@ -33,6 +33,13 @@
 // supabase/functions/_shared/sendEmail.ts, same cross-function-import
 // gotcha as generate-document's inlined generationCore.ts.
 // _shared/sendEmail.ts stays in the repo as the canonical reference copy.
+//
+// Phase 19: requestMinorRevision now requires payload.note ("what would
+// you like changed") and stores it into the new minor_revision_note
+// column via apply_document_transition's p_set_minor_revision_note/
+// p_minor_revision_note params — lets the lawyer see a specific,
+// narrow ask instead of a document indistinguishable from a fresh
+// review request. The existing 7-day/one-time gating below is untouched.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 // ─── Inlined from _shared/sendEmail.ts (see comment above) ────────────────
@@ -47,7 +54,7 @@ async function sendEmail({ to, subject, html }: { to: string; subject: string; h
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "JurisWoo <onboarding@resend.dev>", to, subject, html }),
+      body: JSON.stringify({ from: "JurisWoo <no-reply@email.juriswoo.my>", to, subject, html }),
     });
     if (!res.ok) {
       const bodyText = await res.text().catch(() => "");

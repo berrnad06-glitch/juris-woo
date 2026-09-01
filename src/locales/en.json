@@ -99,7 +99,7 @@
       "description": "Generate contracts and everyday legal documents in a few guided steps, adapted to your jurisdictions and languages, with optional local expert review."
     },
     "hero": {
-      "badge": "Modern legaltech • Deep blue + soft green",
+      "badge": "Trusted by SMEs across Europe",
       "title": "Generate your legal documents in just a few steps",
       "subtitle": "JurisWoo helps SMEs create contracts and everyday legal documents through a guided flow tailored to their business, jurisdictions, and working languages, with optional review by a local expert.",
       "createDocument": "Create a document",
@@ -178,7 +178,7 @@
     },
     "howItWorks": {
       "title": "A simple 4-step flow",
-      "subtitle": "The right user feeling here is clarity: choose, fill in, review, generate.",
+      "subtitle": "Four steps, no detours: choose, fill in, review, generate.",
       "steps": [
         {
           "title": "Choose",
@@ -200,7 +200,7 @@
     },
     "international": {
       "title": "Built for cross-border operations",
-      "body": "JurisWoo can become a real operational layer between self-service document generation and a network of local experts. In my view, that is what can differentiate you in a lasting way."
+      "body": "JurisWoo can become a real operational layer between self-service document generation and a network of local experts — a lasting differentiator for your business."
     },
     "cta": {
       "title": "Need local legal review?",

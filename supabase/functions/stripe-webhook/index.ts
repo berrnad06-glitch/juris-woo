@@ -66,7 +66,7 @@ async function sendEmail({ to, subject, html }: { to: string; subject: string; h
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "JurisWoo <onboarding@resend.dev>", to, subject, html }),
+      body: JSON.stringify({ from: "JurisWoo <no-reply@email.juriswoo.my>", to, subject, html }),
     });
     if (!res.ok) {
       const bodyText = await res.text().catch(() => "");
