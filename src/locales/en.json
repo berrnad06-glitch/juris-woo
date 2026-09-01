@@ -240,7 +240,13 @@
       "objective": "Document objective",
       "objectivePlaceholder": "Simply explain what you want to secure or formalize.",
       "quotaWarningTitle": "No {{tier}} documents remaining",
-      "quotaWarningBody": "You've used all {{quota}} {{tier}} documents included in your plan this month. You can keep filling out this form, but you won't be able to submit until you upgrade your plan or add an extra document."
+      "quotaWarningBody": "You've used all {{quota}} {{tier}} documents included in your plan this month. You can keep filling out this form, but you won't be able to submit until you upgrade your plan or add an extra document.",
+      "searchPlaceholder": "Search for a document…",
+      "allCategories": "All categories",
+      "selected": "Selected:",
+      "noResults": "No documents match your search.",
+      "notSureTitle": "Not sure which document you need?",
+      "notSureBody": "Simply describe your situation in the objective field below — our team can point you toward the right document rather than requiring you to know its exact name."
     },
     "step2": {
       "title": "Parties involved",

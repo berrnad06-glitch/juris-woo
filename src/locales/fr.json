@@ -240,7 +240,13 @@
       "objective": "Objectif du document",
       "objectivePlaceholder": "Expliquez simplement ce que vous souhaitez sécuriser ou formaliser.",
       "quotaWarningTitle": "Plus de documents {{tier}} disponibles",
-      "quotaWarningBody": "Vous avez utilisé les {{quota}} documents {{tier}} inclus dans votre formule ce mois-ci. Vous pouvez continuer à remplir ce formulaire, mais vous ne pourrez pas le soumettre tant que vous n'aurez pas changé de formule ou ajouté un document supplémentaire."
+      "quotaWarningBody": "Vous avez utilisé les {{quota}} documents {{tier}} inclus dans votre formule ce mois-ci. Vous pouvez continuer à remplir ce formulaire, mais vous ne pourrez pas le soumettre tant que vous n'aurez pas changé de formule ou ajouté un document supplémentaire.",
+      "searchPlaceholder": "Rechercher un document…",
+      "allCategories": "Toutes les catégories",
+      "selected": "Sélectionné :",
+      "noResults": "Aucun document ne correspond à votre recherche.",
+      "notSureTitle": "Vous ne savez pas quel document choisir ?",
+      "notSureBody": "Décrivez simplement votre situation dans le champ objectif ci-dessous — notre équipe peut vous orienter vers le document adapté plutôt que de vous demander de connaître son nom exact."
     },
     "step2": {
       "title": "Parties concernées",

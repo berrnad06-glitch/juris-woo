@@ -964,23 +964,24 @@ p.jw-sub {
 }
 .jw-doctype-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 14px;
   margin-top: 8px;
 }
 .jw-doctype-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px;
   border: 1px solid var(--jw-border);
   border-radius: 14px;
-  padding: 18px 14px;
+  padding: 16px;
   cursor: pointer;
   background: none;
-  text-align: center;
+  text-align: left;
   transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
   font-family: inherit;
+  min-height: 108px;
 }
 .jw-doctype-card:hover {
   border-color: var(--jw-accent);
@@ -995,10 +996,71 @@ p.jw-sub {
   font-weight: 600;
   color: var(--jw-text);
 }
+.jw-doctype-card__desc {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--jw-muted);
+}
 .jw-doctype-card__price {
+  margin-top: auto;
+  padding-top: 4px;
   font-size: 15px;
   font-weight: 800;
   color: var(--jw-primary);
+}
+
+/* Phase 20: categorized document browse UI */
+.jw-doc-browse-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.jw-doc-browse-toolbar .jw-input {
+  flex: 1;
+  min-width: 200px;
+}
+.jw-doc-browse-toolbar .jw-select {
+  min-width: 180px;
+}
+.jw-doc-browse-selected {
+  font-size: 13px;
+  color: var(--jw-muted);
+  margin: -8px 0 16px;
+}
+.jw-doc-browse-selected strong {
+  color: var(--jw-primary);
+}
+.jw-doc-category {
+  margin-bottom: 26px;
+}
+.jw-doc-category:last-of-type {
+  margin-bottom: 8px;
+}
+.jw-doc-category__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--jw-text);
+  margin: 0 0 10px;
+}
+.jw-doc-browse-note {
+  background: var(--jw-bg-soft);
+  border: 1px solid var(--jw-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-top: 10px;
+}
+.jw-doc-browse-note strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--jw-text);
+  margin-bottom: 4px;
+}
+.jw-doc-browse-note p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--jw-muted);
+  margin: 0;
 }
 .jw-price-row {
   display: flex;

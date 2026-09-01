@@ -1,15 +1,10 @@
-export const DOCUMENT_TYPES = [
-  "Service agreement",
-  "Sales agreement",
-  "Partnership agreement",
-  "NDA – Confidentiality",
-  "Terms & Conditions",
-  "Freelance agreement",
-];
-
 // Placeholder standard/premium split, pending client confirmation (see
 // docs/PROJECT_REQUIREMENTS.md §11 — premium document criteria are not yet
-// confirmed). Used only to route quota checks to the right counter.
+// confirmed). Used only to route quota checks to the right counter, which
+// only the old pre-catalog subscription flow still does — every document
+// picked from the Phase 20 catalog browse UI goes through the payment-gated
+// flow instead, where this is inert. Kept exactly as-is (old English
+// display strings) rather than expanded for the ~20-entry catalog.
 export const DOCUMENT_TYPE_IS_PREMIUM: Record<string, boolean> = {
   "Service agreement": false,
   "Sales agreement": false,
@@ -19,18 +14,28 @@ export const DOCUMENT_TYPE_IS_PREMIUM: Record<string, boolean> = {
   "Freelance agreement": false,
 };
 
-// R2: static mapping from each existing wizard dropdown option to its
-// `document_catalog.id` — used at submit time to attach `catalog_id` so
-// the new payment-gated flow knows what to charge. IT Development
-// Agreement has no wizard entry yet (AI-recommendation phase adds it) so
-// it's deliberately absent here even though it's seeded in the catalog.
-export const DOCUMENT_TYPE_TO_CATALOG_ID: Record<string, string> = {
-  "Service agreement": "service_agreement",
-  "Sales agreement": "sales_agreement",
-  "Partnership agreement": "partnership_agreement",
-  "NDA – Confidentiality": "nda_confidentiality",
-  "Terms & Conditions": "terms_and_conditions",
-  "Freelance agreement": "freelance_agreement",
+// Phase 20: the wizard's document-type step is now a categorized browse UI
+// driven directly by `document_catalog` (id/name/description/category),
+// not a hardcoded list — see WizardSection's STEP_NEED. This is the
+// category filter's id -> label mapping (translated structure from
+// juriswoo-documents.html's own <select id="filter"> options, kept in
+// English to match the catalog's name/description fields — see Phase 20b).
+export const DOCUMENT_CATEGORIES: { id: string; label: string }[] = [
+  { id: "Creation", label: "Company Formation" },
+  { id: "Commercial", label: "Commercial" },
+  { id: "Employment", label: "Employment" },
+  { id: "Compliance", label: "GDPR & Compliance" },
+  { id: "International", label: "International" },
+];
+
+// Full category heading text (used above each grouped grid) — a bit longer
+// than the filter dropdown's short labels above, matching the HTML's <h2>s.
+export const DOCUMENT_CATEGORY_HEADINGS: Record<string, string> = {
+  Creation: "Company Formation & Governance",
+  Commercial: "Commercial Contracts",
+  Employment: "Employment & HR",
+  Compliance: "GDPR & Compliance",
+  International: "International",
 };
 
 export const JURISDICTIONS = [

@@ -6,9 +6,9 @@ import type { TFunction } from "i18next";
 import {
   CLAUSES,
   DEFAULT_CLAUSES,
+  DOCUMENT_CATEGORIES,
+  DOCUMENT_CATEGORY_HEADINGS,
   DOCUMENT_TYPE_IS_PREMIUM,
-  DOCUMENT_TYPE_TO_CATALOG_ID,
-  DOCUMENT_TYPES,
   JURISDICTION_CARDS,
   JURISDICTIONS,
   LANGUAGES,
@@ -33,6 +33,7 @@ type GenState =
 
 type Form = {
   documentType: string;
+  catalogId: string;
   jurisdiction: string;
   objective: string;
   language: string;
@@ -51,6 +52,7 @@ type Form = {
 
 const EMPTY_FORM: Form = {
   documentType: "",
+  catalogId: "",
   jurisdiction: "",
   objective: "",
   language: "French", // client confirmed: French by default
@@ -189,16 +191,32 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // same underlying need (something outside the standard catalog,
   // handled manually).
   const [otherJurisdictionOpen, setOtherJurisdictionOpen] = useState(false);
-  // Document-type card grid (matching the jurisdiction step's style) needs
-  // real prices per card — document_catalog is the public, read-only
-  // source (same pattern as fetchPlans), keyed by DOCUMENT_TYPE_TO_CATALOG_ID.
+  // Phase 20: document-type step is a categorized browse UI (matching
+  // juriswoo-documents.html) driven directly by document_catalog — the
+  // public, read-only source (same pattern as fetchPlans).
   const [catalogRows, setCatalogRows] = useState<CatalogRow[]>([]);
   useEffect(() => {
     void fetchCatalog().then(setCatalogRows);
   }, []);
+  const [docSearch, setDocSearch] = useState("");
+  const [docCategoryFilter, setDocCategoryFilter] = useState("all");
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
+
+  // Same live-filter behavior as the HTML's script: match against name +
+  // description (no separate tags column in the catalog), then hide any
+  // category left with zero visible cards.
+  const filteredCatalogRows = catalogRows.filter((row) => {
+    const q = docSearch.trim().toLowerCase();
+    const matchesQuery = !q || `${row.name} ${row.description ?? ""}`.toLowerCase().includes(q);
+    const matchesCategory = docCategoryFilter === "all" || row.category === docCategoryFilter;
+    return matchesQuery && matchesCategory;
+  });
+  const catalogByCategory = DOCUMENT_CATEGORIES.map((cat) => ({
+    ...cat,
+    rows: filteredCatalogRows.filter((row) => row.category === cat.id),
+  })).filter((cat) => cat.rows.length > 0);
 
   // Pre-fill both party country fields with the chosen jurisdiction once
   // the Parties step is reached — only when still empty, so an edit made
@@ -266,7 +284,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   const handleSubmitForReview = async () => {
     if (auth.mode === "dashboard") {
-      const catalogId = DOCUMENT_TYPE_TO_CATALOG_ID[form.documentType] ?? null;
+      const catalogId = form.catalogId || null;
       const { data, error } = await supabase
         .from("document_requests")
         .insert({
@@ -407,23 +425,68 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                 <div className="jw-form-grid">
                   <div className="jw-field full">
                     <label className="jw-label">{t("wizard.step1.documentType")}</label>
-                    <div className="jw-doctype-grid">
-                      {DOCUMENT_TYPES.map((o) => {
-                        const catalogId = DOCUMENT_TYPE_TO_CATALOG_ID[o];
-                        const catalogRow = catalogRows.find((r) => r.id === catalogId);
-                        const price = catalogRow ? formatCatalogPrice(catalogRow) : null;
-                        return (
-                          <button
-                            type="button"
-                            key={o}
-                            className={`jw-doctype-card${form.documentType === o ? " on" : ""}`}
-                            onClick={() => set("documentType", o)}
-                          >
-                            <span className="jw-doctype-card__name">{o}</span>
-                            {price !== null && <span className="jw-doctype-card__price">€{price}</span>}
-                          </button>
-                        );
-                      })}
+
+                    <div className="jw-doc-browse-toolbar">
+                      <input
+                        type="search"
+                        className="jw-input"
+                        placeholder={t("wizard.step1.searchPlaceholder")}
+                        value={docSearch}
+                        onChange={(e) => setDocSearch(e.target.value)}
+                      />
+                      <select
+                        className="jw-select"
+                        value={docCategoryFilter}
+                        onChange={(e) => setDocCategoryFilter(e.target.value)}
+                      >
+                        <option value="all">{t("wizard.step1.allCategories")}</option>
+                        {DOCUMENT_CATEGORIES.map((cat) => (
+                          <option key={cat.id} value={cat.id}>{cat.label}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {form.documentType && (
+                      <p className="jw-doc-browse-selected">
+                        {t("wizard.step1.selected")} <strong>{form.documentType}</strong>
+                      </p>
+                    )}
+
+                    {catalogByCategory.length === 0 ? (
+                      <p className="jw-subcopy">{t("wizard.step1.noResults")}</p>
+                    ) : (
+                      catalogByCategory.map((cat) => (
+                        <div className="jw-doc-category" key={cat.id}>
+                          <h5 className="jw-doc-category__title">{DOCUMENT_CATEGORY_HEADINGS[cat.id] ?? cat.label}</h5>
+                          <div className="jw-doctype-grid">
+                            {cat.rows.map((row) => {
+                              const price = formatCatalogPrice(row);
+                              return (
+                                <button
+                                  type="button"
+                                  key={row.id}
+                                  className={`jw-doctype-card${form.catalogId === row.id ? " on" : ""}`}
+                                  onClick={() => {
+                                    set("documentType", row.name);
+                                    set("catalogId", row.id);
+                                  }}
+                                >
+                                  <span className="jw-doctype-card__name">{row.name}</span>
+                                  {row.description && (
+                                    <span className="jw-doctype-card__desc">{row.description}</span>
+                                  )}
+                                  {price !== null && <span className="jw-doctype-card__price">€{price}</span>}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))
+                    )}
+
+                    <div className="jw-doc-browse-note">
+                      <strong>{t("wizard.step1.notSureTitle")}</strong>
+                      <p>{t("wizard.step1.notSureBody")}</p>
                     </div>
                   </div>
                   <div className="jw-field full">

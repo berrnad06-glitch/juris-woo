@@ -240,7 +240,13 @@
       "objective": "Objetivo del documento",
       "objectivePlaceholder": "Explica simplemente qué deseas asegurar o formalizar.",
       "quotaWarningTitle": "No quedan documentos {{tier}}",
-      "quotaWarningBody": "Has utilizado los {{quota}} documentos {{tier}} incluidos en tu plan este mes. Puedes seguir completando este formulario, pero no podrás enviarlo hasta que actualices tu plan o añadas un documento adicional."
+      "quotaWarningBody": "Has utilizado los {{quota}} documentos {{tier}} incluidos en tu plan este mes. Puedes seguir completando este formulario, pero no podrás enviarlo hasta que actualices tu plan o añadas un documento adicional.",
+      "searchPlaceholder": "Buscar un documento…",
+      "allCategories": "Todas las categorías",
+      "selected": "Seleccionado:",
+      "noResults": "Ningún documento coincide con tu búsqueda.",
+      "notSureTitle": "¿No sabes qué documento elegir?",
+      "notSureBody": "Simplemente describe tu situación en el campo de objetivo más abajo — nuestro equipo puede orientarte hacia el documento adecuado sin que tengas que conocer su nombre exacto."
     },
     "step2": {
       "title": "Partes involucradas",
