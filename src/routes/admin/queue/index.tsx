@@ -101,7 +101,7 @@ function ReviewQueue() {
         <EmptyState icon="📭" title="No documents in this category" />
       ) : (
         <div className="adm-table-wrap">
-          <table className="adm-table">
+          <table className="adm-table adm-table--cards">
             <thead>
               <tr>
                 <th>Client</th>
@@ -119,21 +119,21 @@ function ReviewQueue() {
               )}
               {rows.map(doc => (
                 <tr key={doc.id}>
-                  <td>
+                  <td data-label="Client">
                     <div className="adm-client-cell">
                       <span className="adm-client-name">{doc.client.name}</span>
                       <span className="adm-client-email">{doc.client.email}</span>
                     </div>
                   </td>
-                  <td>{doc.document_type}</td>
-                  <td>{doc.language}</td>
-                  <td>{doc.jurisdiction}</td>
-                  <td>
+                  <td data-label="Type">{doc.document_type}</td>
+                  <td data-label="Language">{doc.language}</td>
+                  <td data-label="Jurisdiction">{doc.jurisdiction}</td>
+                  <td data-label="Status">
                     <StatusBadge status={doc.status} />
                     <ReviewTypeBadge reviewType={doc.review_type} />
                   </td>
-                  <td>{new Date(doc.created_at).toLocaleDateString()}</td>
-                  <td>
+                  <td data-label="Submitted">{new Date(doc.created_at).toLocaleDateString()}</td>
+                  <td className="adm-table__actions-cell">
                     <Link
                       to="/admin/queue/$id"
                       params={{ id: doc.id }}

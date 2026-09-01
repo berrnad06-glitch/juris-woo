@@ -2,6 +2,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
+import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
 
 const navItems = [
   { to: '/dashboard',              label: 'dashboard.sidebar.dashboard',    icon: '◼', exact: true  },
@@ -20,6 +21,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
   const { t } = useTranslation();
   const { user, logout } = useClientAuth();
   const navigate = useNavigate();
+  const { collapsed, toggle } = useSidebarCollapse('jw-sidebar-collapsed-client');
 
   function handleLogout() {
     logout();
@@ -37,10 +39,23 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
   return (
     <>
       {open && <div className="clt-sidebar-overlay" onClick={onClose} />}
-      <aside className={`clt-sidebar${open ? ' clt-sidebar--open' : ''}`}>
+      <aside className={`clt-sidebar${open ? ' clt-sidebar--open' : ''}${collapsed ? ' clt-sidebar--collapsed' : ''}`}>
         <div className="clt-sidebar__brand">
-          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
-          <span className="clt-sidebar__tag">{t('dashboard.sidebar.tag')}</span>
+          <div className="clt-sidebar__brand-main">
+            <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
+            <span className="clt-sidebar__tag">{t('dashboard.sidebar.tag')}</span>
+          </div>
+          <button
+            type="button"
+            className="clt-sidebar__collapse-toggle"
+            onClick={toggle}
+            aria-label={collapsed ? t('dashboard.sidebar.expand') : t('dashboard.sidebar.collapse')}
+            title={collapsed ? t('dashboard.sidebar.expand') : t('dashboard.sidebar.collapse')}
+          >
+            <svg className="clt-sidebar__collapse-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
 
         <div className="clt-sidebar__section-label">Menu</div>

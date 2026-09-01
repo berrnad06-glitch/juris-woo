@@ -778,12 +778,24 @@
     }
   },
   "admin": {
+    "brand": {
+      "title": "Admin"
+    },
     "nav": {
       "dashboard": "Panel de control",
       "queue": "Cola de revisión",
       "clients": "Clientes",
+      "lawyers": "Abogados",
       "escalations": "Escalaciones",
-      "back": "Volver al sitio"
+      "enterpriseInquiries": "Consultas empresariales",
+      "settings": "Configuración",
+      "back": "Volver al sitio",
+      "signOut": "Cerrar sesión",
+      "tag": "Portal de administrador",
+      "sectionLabel": "Navegación",
+      "documentReview": "Revisión del documento",
+      "collapse": "Contraer barra lateral",
+      "expand": "Expandir barra lateral"
     },
     "status": {
       "pending_review": "Pendiente de revisión",
@@ -820,7 +832,9 @@
       "queue": "Cola",
       "myProfile": "Mi perfil",
       "back": "Volver al sitio",
-      "signOut": "Cerrar sesión"
+      "signOut": "Cerrar sesión",
+      "collapse": "Contraer barra lateral",
+      "expand": "Expandir barra lateral"
     },
     "overview": {
       "activeCases": "Casos activos asignados",
@@ -903,7 +917,9 @@
       "billing": "Facturación",
       "account": "Mi espacio",
       "backToSite": "← Volver al sitio",
-      "signOut": "Cerrar sesión"
+      "signOut": "Cerrar sesión",
+      "collapse": "Contraer barra lateral",
+      "expand": "Expandir barra lateral"
     },
     "overview": {
       "title": "Hola, bienvenido a JurisWoo.",

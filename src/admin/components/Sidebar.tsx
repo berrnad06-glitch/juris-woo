@@ -1,16 +1,9 @@
 import { Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../context/AdminContext';
 import { useAdminAuth } from '../../shared/context/AuthContext';
-
-const navItems = [
-  { to: '/admin', label: 'Dashboard', icon: '▤', exact: true },
-  { to: '/admin/queue', label: 'Review Queue', icon: '⏳', exact: false },
-  { to: '/admin/clients', label: 'Clients', icon: '👥', exact: false },
-  { to: '/admin/lawyers', label: 'Lawyers', icon: '⚖', exact: false },
-  { to: '/admin/escalations', label: 'Escalations', icon: '⚠', exact: false },
-  { to: '/admin/enterprise-inquiries', label: 'Enterprise Inquiries', icon: '🏢', exact: false },
-  { to: '/admin/settings', label: 'Settings', icon: '⚙', exact: false },
-];
+import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
+import '../../i18n';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -18,8 +11,20 @@ interface SidebarProps {
 }
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
+  const { t } = useTranslation();
   const { documents } = useAdmin();
   const { logout } = useAdminAuth();
+  const { collapsed, toggle } = useSidebarCollapse('jw-sidebar-collapsed-admin');
+
+  const navItems = [
+    { to: '/admin', label: t('admin.nav.dashboard'), icon: '▤', exact: true },
+    { to: '/admin/queue', label: t('admin.nav.queue'), icon: '⏳', exact: false },
+    { to: '/admin/clients', label: t('admin.nav.clients'), icon: '👥', exact: false },
+    { to: '/admin/lawyers', label: t('admin.nav.lawyers'), icon: '⚖', exact: false },
+    { to: '/admin/escalations', label: t('admin.nav.escalations'), icon: '⚠', exact: false },
+    { to: '/admin/enterprise-inquiries', label: t('admin.nav.enterpriseInquiries'), icon: '🏢', exact: false },
+    { to: '/admin/settings', label: t('admin.nav.settings'), icon: '⚙', exact: false },
+  ];
 
   const pendingCount = documents.filter(d => d.status === 'pending_review').length;
   const escalatedCount = documents.filter(d => d.status === 'escalated').length;
@@ -34,13 +39,26 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* Mobile backdrop */}
       {isOpen && <div className="adm-nav-overlay" onClick={onClose} />}
 
-      <aside className={`adm-sidebar${isOpen ? ' adm-sidebar--open' : ''}`}>
+      <aside className={`adm-sidebar${isOpen ? ' adm-sidebar--open' : ''}${collapsed ? ' adm-sidebar--collapsed' : ''}`}>
         <div className="adm-sidebar__brand">
-          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
-          <span className="adm-sidebar__tag">Admin Portal</span>
+          <div className="adm-sidebar__brand-main">
+            <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
+            <span className="adm-sidebar__tag">{t('admin.nav.tag')}</span>
+          </div>
+          <button
+            type="button"
+            className="adm-sidebar__collapse-toggle"
+            onClick={toggle}
+            aria-label={collapsed ? t('admin.nav.expand') : t('admin.nav.collapse')}
+            title={collapsed ? t('admin.nav.expand') : t('admin.nav.collapse')}
+          >
+            <svg className="adm-sidebar__collapse-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
 
-        <div className="adm-sidebar__section-label">Navigation</div>
+        <div className="adm-sidebar__section-label">{t('admin.nav.sectionLabel')}</div>
 
         <nav className="adm-sidebar__nav">
           {navItems.map(item => (
@@ -70,10 +88,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           </div>
           <div className="adm-sidebar__footer-links">
             <Link to="/" className="adm-sidebar__back">
-              ← Back to site
+              ← {t('admin.nav.back')}
             </Link>
             <button className="adm-sidebar__logout" onClick={logout}>
-              Sign out
+              {t('admin.nav.signOut')}
             </button>
           </div>
         </div>

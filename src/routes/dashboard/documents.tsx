@@ -325,7 +325,7 @@ function InvoiceHistory() {
         <p className="clt-billing-section__sub">No invoices yet.</p>
       ) : (
         <div className="clt-table-wrap">
-          <table className="clt-table">
+          <table className="clt-table clt-table--cards">
             <thead>
               <tr>
                 <th>Invoice</th>
@@ -339,17 +339,17 @@ function InvoiceHistory() {
             <tbody>
               {invoices.map(inv => (
                 <tr key={inv.id}>
-                  <td><code style={{ fontSize: 12 }}>{inv.number ?? inv.id}</code></td>
-                  <td>{formatInvoiceDate(inv.created)}</td>
-                  <td>{inv.planLabel ?? '—'}</td>
-                  <td><strong>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</strong></td>
-                  <td>
+                  <td data-label="Invoice"><code style={{ fontSize: 12 }}>{inv.number ?? inv.id}</code></td>
+                  <td data-label="Date">{formatInvoiceDate(inv.created)}</td>
+                  <td data-label="Plan">{inv.planLabel ?? '—'}</td>
+                  <td data-label="Amount"><strong>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</strong></td>
+                  <td data-label="Status">
                     <span className={`clt-status ${invoiceStatusClass(inv.status)}`}>
                       {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
                     </span>
                   </td>
-                  <td>
-                    <div style={{ display: 'flex', gap: 6 }}>
+                  <td data-label="Actions" className="clt-table__actions-cell">
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                       {inv.invoicePdf && (
                         <button
                           className="jw-btn jw-btn-outline jw-btn-sm"
@@ -474,7 +474,7 @@ function DocumentsPage() {
           </div>
         ) : (
           <div className="clt-table-wrap">
-            <table className="clt-table">
+            <table className="clt-table clt-table--cards">
               <thead>
                 <tr>
                   <th>{t('dashboard.documents.type')}</th>
@@ -492,7 +492,7 @@ function DocumentsPage() {
                 {rows.map(doc => {
                   return (
                     <tr key={doc.id}>
-                      <td>
+                      <td data-label={t('dashboard.documents.type')}>
                         <div className="clt-doc-type">
                           <strong>{doc.document_type}</strong>
                           <span className="clt-doc-parties">
@@ -501,15 +501,15 @@ function DocumentsPage() {
                           </span>
                         </div>
                       </td>
-                      <td>{doc.jurisdiction}</td>
-                      <td>{doc.language}</td>
-                      <td>{new Date(doc.created_at).toLocaleDateString()}</td>
-                      <td>
+                      <td data-label={t('dashboard.documents.jurisdiction')}>{doc.jurisdiction}</td>
+                      <td data-label={t('dashboard.documents.language')}>{doc.language}</td>
+                      <td data-label={t('dashboard.documents.submitted')}>{new Date(doc.created_at).toLocaleDateString()}</td>
+                      <td data-label={t('dashboard.documents.status')}>
                         <div className="clt-status-cell">
                           <StatusBadge status={doc.status} />
                         </div>
                       </td>
-                      <td>
+                      <td data-label={t('dashboard.documents.actions')} className="clt-table__actions-cell">
                         {(() => {
                           switch (rowAction(doc)) {
                             case 'open':

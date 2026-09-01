@@ -191,7 +191,7 @@ function Clients() {
         <EmptyState icon="👤" title="No clients found" body="Try adjusting your search." />
       ) : (
         <div className="adm-table-wrap">
-          <table className="adm-table">
+          <table className="adm-table adm-table--cards">
             <thead>
               <tr>
                 <th>Name</th>
@@ -209,15 +209,15 @@ function Clients() {
               )}
               {rows.map(client => (
                 <tr key={client.id}>
-                  <td>
+                  <td data-label="Name">
                     <div className="adm-client-cell">
                       <span className="adm-client-name">{client.name}</span>
                       <span className="adm-client-email">{client.email}</span>
                     </div>
                   </td>
-                  <td>{client.company ?? '—'}</td>
-                  <td>{client.country ?? '—'}</td>
-                  <td>
+                  <td data-label="Company">{client.company ?? '—'}</td>
+                  <td data-label="Country">{client.country ?? '—'}</td>
+                  <td data-label="Docs used">
                     <div className="adm-quota-cell">
                       <span>{docCount(client.id)} total</span>
                       <span className="adm-muted">
@@ -226,10 +226,10 @@ function Clients() {
                       </span>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Subscription">
                     <span className="adm-muted">{client.subscription_status ?? 'none'}</span>
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <span className={`adm-badge adm-badge--${client.status === 'active' ? 'approved' : 'rejected'}`}>
                       {client.status === 'active' ? 'Active' : 'Deactivated'}
                     </span>

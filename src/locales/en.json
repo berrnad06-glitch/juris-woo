@@ -778,12 +778,24 @@
     }
   },
   "admin": {
+    "brand": {
+      "title": "Admin"
+    },
     "nav": {
       "dashboard": "Dashboard",
       "queue": "Review Queue",
       "clients": "Clients",
+      "lawyers": "Lawyers",
       "escalations": "Escalations",
-      "back": "Back to site"
+      "enterpriseInquiries": "Enterprise Inquiries",
+      "settings": "Settings",
+      "back": "Back to site",
+      "signOut": "Sign out",
+      "tag": "Admin Portal",
+      "sectionLabel": "Navigation",
+      "documentReview": "Document Review",
+      "collapse": "Collapse sidebar",
+      "expand": "Expand sidebar"
     },
     "status": {
       "pending_review": "Pending review",
@@ -820,7 +832,9 @@
       "queue": "Queue",
       "myProfile": "My profile",
       "back": "Back to site",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "collapse": "Collapse sidebar",
+      "expand": "Expand sidebar"
     },
     "overview": {
       "activeCases": "Active assigned cases",
@@ -903,7 +917,9 @@
       "billing": "Billing",
       "account": "My account",
       "backToSite": "← Back to site",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "collapse": "Collapse sidebar",
+      "expand": "Expand sidebar"
     },
     "topbar": {
       "greeting": "Hello"

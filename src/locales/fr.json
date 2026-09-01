@@ -778,12 +778,24 @@
     }
   },
   "admin": {
+    "brand": {
+      "title": "Admin"
+    },
     "nav": {
       "dashboard": "Tableau de bord",
       "queue": "File de révision",
       "clients": "Clients",
+      "lawyers": "Avocats",
       "escalations": "Escalades",
-      "back": "Retour au site"
+      "enterpriseInquiries": "Demandes entreprise",
+      "settings": "Paramètres",
+      "back": "Retour au site",
+      "signOut": "Déconnexion",
+      "tag": "Portail admin",
+      "sectionLabel": "Navigation",
+      "documentReview": "Révision du document",
+      "collapse": "Réduire la barre latérale",
+      "expand": "Développer la barre latérale"
     },
     "status": {
       "pending_review": "En attente de révision",
@@ -820,7 +832,9 @@
       "queue": "File",
       "myProfile": "Mon profil",
       "back": "Retour au site",
-      "signOut": "Se déconnecter"
+      "signOut": "Se déconnecter",
+      "collapse": "Réduire la barre latérale",
+      "expand": "Développer la barre latérale"
     },
     "overview": {
       "activeCases": "Dossiers actifs assignés",
@@ -903,7 +917,9 @@
       "billing": "Facturation",
       "account": "Mon espace",
       "backToSite": "← Retour au site",
-      "signOut": "Déconnexion"
+      "signOut": "Déconnexion",
+      "collapse": "Réduire la barre latérale",
+      "expand": "Développer la barre latérale"
     },
     "topbar": {
       "greeting": "Bonjour"

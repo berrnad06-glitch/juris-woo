@@ -1,6 +1,7 @@
 import { useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../../shared/context/AuthContext';
+import { LanguageSwitcher } from '../../shared/components/LanguageSwitcher';
 import '../../i18n';
 
 interface LawyerTopBarProps {
@@ -32,6 +33,7 @@ export function LawyerTopBar({ onMenuClick }: LawyerTopBarProps) {
         <h1 className="adm-topbar__title">{title}</h1>
       </div>
       <div className="adm-topbar__right">
+        <LanguageSwitcher />
         {lawyer && (
           <div className="lwr-topbar-user">
             <span className="lwr-topbar-name">{lawyer.name}</span>

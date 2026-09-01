@@ -1,24 +1,30 @@
 import { useRouterState } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useAdminAuth } from '../../shared/context/AuthContext';
-
-const pageTitles: Record<string, string> = {
-  '/admin': 'Dashboard',
-  '/admin/queue': 'Review Queue',
-  '/admin/clients': 'Clients',
-  '/admin/escalations': 'Escalations',
-  '/admin/settings': 'Settings',
-};
+import { LanguageSwitcher } from '../../shared/components/LanguageSwitcher';
+import '../../i18n';
 
 interface TopBarProps {
   onMenuClick: () => void;
 }
 
 export function TopBar({ onMenuClick }: TopBarProps) {
+  const { t } = useTranslation();
   const { admin } = useAdminAuth();
   const pathname = useRouterState({ select: s => s.location.pathname });
 
+  const pageTitles: Record<string, string> = {
+    '/admin':             t('admin.nav.dashboard'),
+    '/admin/queue':       t('admin.nav.queue'),
+    '/admin/clients':     t('admin.nav.clients'),
+    '/admin/lawyers':     t('admin.nav.lawyers'),
+    '/admin/escalations': t('admin.nav.escalations'),
+    '/admin/enterprise-inquiries': t('admin.nav.enterpriseInquiries'),
+    '/admin/settings':    t('admin.nav.settings'),
+  };
+
   const isDocReview = /^\/admin\/queue\/.+/.test(pathname);
-  const title = isDocReview ? 'Document Review' : (pageTitles[pathname] ?? 'Admin');
+  const title = isDocReview ? t('admin.nav.documentReview') : (pageTitles[pathname] ?? t('admin.brand.title'));
 
   const initials = admin?.name
     .split(' ')
@@ -38,6 +44,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
         <h1 className="adm-topbar__title">{title}</h1>
       </div>
       <div className="adm-topbar__right">
+        <LanguageSwitcher />
         {admin && (
           <div className="lwr-topbar-user">
             <span className="lwr-topbar-name">{admin.name}</span>

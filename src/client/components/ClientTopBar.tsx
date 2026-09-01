@@ -1,6 +1,7 @@
 import { useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
+import { LanguageSwitcher } from '../../shared/components/LanguageSwitcher';
 
 const pageTitles: Record<string, string> = {
   '/dashboard':              'dashboard.sidebar.dashboard',
@@ -44,6 +45,7 @@ export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
         <h1 className="clt-topbar__title">{t(titleKey)}</h1>
       </div>
       <div className="clt-topbar__right">
+        <LanguageSwitcher />
         <span className="clt-topbar__greeting">
           {t('dashboard.topbar.greeting')}, {firstName}
         </span>

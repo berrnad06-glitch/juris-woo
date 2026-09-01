@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../../shared/context/AuthContext';
 import { useLawyer } from '../context/LawyerContext';
+import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
 import '../../i18n';
 
 interface LawyerSidebarProps {
@@ -13,6 +14,7 @@ export function LawyerSidebar({ isOpen, onClose }: LawyerSidebarProps) {
   const { t } = useTranslation();
   const { lawyer, logout } = useLawyerAuth();
   const { myActiveDocs } = useLawyer();
+  const { collapsed, toggle } = useSidebarCollapse('jw-sidebar-collapsed-lawyer');
 
   const activeCount = myActiveDocs.length;
 
@@ -21,10 +23,23 @@ export function LawyerSidebar({ isOpen, onClose }: LawyerSidebarProps) {
   return (
     <>
       {isOpen && <div className="adm-nav-overlay" onClick={onClose} />}
-      <aside className={`adm-sidebar lwr-sidebar${isOpen ? ' adm-sidebar--open' : ''}`}>
+      <aside className={`adm-sidebar lwr-sidebar${isOpen ? ' adm-sidebar--open' : ''}${collapsed ? ' adm-sidebar--collapsed' : ''}`}>
       <div className="adm-sidebar__brand">
-        <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
-        <span className="adm-sidebar__tag lwr-tag">{t('lawyer.brand.title')}</span>
+        <div className="adm-sidebar__brand-main">
+          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="adm-sidebar__logo-img" />
+          <span className="adm-sidebar__tag lwr-tag">{t('lawyer.brand.title')}</span>
+        </div>
+        <button
+          type="button"
+          className="adm-sidebar__collapse-toggle"
+          onClick={toggle}
+          aria-label={collapsed ? t('lawyer.nav.expand') : t('lawyer.nav.collapse')}
+          title={collapsed ? t('lawyer.nav.expand') : t('lawyer.nav.collapse')}
+        >
+          <svg className="adm-sidebar__collapse-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
 
       <div className="adm-sidebar__section-label">{t('lawyer.nav.queue')}</div>
