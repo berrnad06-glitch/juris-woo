@@ -14,13 +14,3 @@ export function effectiveJurisdictions(
   if (jurisdictionOverride) return jurisdictionOverride;
   return Array.from(new Set([...fixedJurisdictions, ...selectedJurisdictions]));
 }
-
-// A language option like "French + Arabic" is only offered if every one of
-// its "+"-joined parts is in the plan's allowed_languages — this is generic
-// over whatever combo strings LANGUAGES happens to contain, rather than
-// hardcoding "French"/"English"/"Arabic" checks here.
-export function languageOptionsForPlan(allOptions: string[], allowedLanguages: string[]): string[] {
-  return allOptions.filter((option) =>
-    option.split("+").every((part) => allowedLanguages.includes(part.trim())),
-  );
-}

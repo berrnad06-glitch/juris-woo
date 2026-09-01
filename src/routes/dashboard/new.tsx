@@ -27,9 +27,8 @@ function NewDocument() {
   if (!user) return null;
 
   const planRow = user.plan ? planRows?.find(p => p.id === user.plan) : null;
-  // Until planRows has loaded, fall back to the full unfiltered lists rather
+  // Until planRows has loaded, fall back to the full unfiltered list rather
   // than an empty one — avoids a flash of "no options" on first render.
-  const allowedLanguages = planRow?.allowed_languages ?? ['French', 'English', 'Arabic'];
   const allowedJurisdictions = planRow
     ? effectiveJurisdictions(user.selected_jurisdictions, user.jurisdiction_override, planRow.fixed_jurisdictions)
     : JURISDICTIONS;
@@ -49,7 +48,6 @@ function NewDocument() {
           clientEmail: user.email,
           hasSubmittedBefore: documents.length > 0,
           onSubmitted: refetchDocuments,
-          allowedLanguages,
           allowedJurisdictions,
         }}
       />

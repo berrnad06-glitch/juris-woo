@@ -19,7 +19,6 @@ import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
 import { fetchCatalog, formatCatalogPrice, type CatalogRow } from "../shared/lib/catalog";
-import { languageOptionsForPlan } from "../shared/lib/entitlements";
 import { EnterpriseInquiryModal } from "../client/components/EnterpriseInquiryModal";
 
 type GenState =
@@ -104,11 +103,12 @@ export type WizardAuth =
       // public marketing page, outside ClientProvider).
       hasSubmittedBefore: boolean;
       onSubmitted?: () => void;
-      // Phase 11: the client's real plan entitlements, precomputed by the
-      // caller (which has both the profile and the `plans` row) — this
-      // component filters the language/jurisdiction dropdowns down to
-      // these rather than recomputing effectiveJurisdictions() itself.
-      allowedLanguages: string[];
+      // Phase 11: the client's real plan jurisdiction entitlements,
+      // precomputed by the caller (which has both the profile and the
+      // `plans` row) — this component filters the jurisdiction dropdown
+      // down to these rather than recomputing effectiveJurisdictions()
+      // itself. Language is unrestricted for everyone (documents are
+      // pay-per-generation, not plan-gated) — see LANGUAGES below.
       allowedJurisdictions: string[];
     }; // authenticated client, real quota
 
@@ -220,12 +220,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   const isPremiumDoc = DOCUMENT_TYPE_IS_PREMIUM[form.documentType] ?? false;
 
+  // Language is unrestricted for every client — all 5 options always shown.
   // Phase 11: on the public marketing wizard there's no real client plan yet
   // (it always gates to login before anything is submitted), so the full,
-  // unfiltered lists are shown there — filtering only applies once a real
-  // plan's entitlements are known.
-  const languageOptions =
-    auth.mode === "dashboard" ? languageOptionsForPlan(LANGUAGES, auth.allowedLanguages) : LANGUAGES;
+  // unfiltered jurisdiction list is shown there — filtering only applies
+  // once a real plan's entitlements are known.
+  const languageOptions = LANGUAGES;
   const jurisdictionOptions = auth.mode === "dashboard" ? auth.allowedJurisdictions : JURISDICTIONS;
 
   // First-document-free offer built per client's own prototype file — flagging

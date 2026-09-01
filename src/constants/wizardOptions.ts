@@ -60,8 +60,9 @@ export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
   { country: "UAE", flag: "🇦🇪" },
 ];
 
-// Client confirmed: French by default.
-export const LANGUAGES = ["French", "English", "French + English", "French + Arabic"];
+// Client confirmed: French by default. Single-choice only — no combined
+// "X + Y" values (retired in favor of 5 standalone languages).
+export const LANGUAGES = ["French", "English", "Arabic", "Spanish", "Italian"];
 
 export const RELATIONSHIP_TYPES = ["B2B", "B2C", "Mixed partnership"];
 
