@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../../admin/context/AdminContext';
 import { supabase } from '../../../lib/supabaseClient';
 import { StatusBadge } from '../../../shared/components/StatusBadge';
@@ -18,6 +19,7 @@ export const Route = createFileRoute('/admin/queue/$id')({
 // document-transition edge function — an admin "override" panel here
 // would just 403, so it's gone rather than left as dead buttons.
 function DocumentReview() {
+  const { t } = useTranslation();
   const { id } = Route.useParams();
   const { documents, lawyers, assignDoc } = useAdmin();
 
@@ -41,8 +43,8 @@ function DocumentReview() {
   if (!doc) {
     return (
       <div className="adm-not-found">
-        <p>Document not found.</p>
-        <Link to="/admin/queue" className="adm-link">← Back to queue</Link>
+        <p>{t('admin.queue.notFound')}</p>
+        <Link to="/admin/queue" className="adm-link">{t('admin.queue.backToQueue')}</Link>
       </div>
     );
   }
@@ -70,7 +72,7 @@ function DocumentReview() {
   return (
     <div className="adm-doc-review">
       <div className="adm-doc-review__nav">
-        <Link to="/admin/queue" className="adm-link">← Queue</Link>
+        <Link to="/admin/queue" className="adm-link">{t('admin.queue.backShort')}</Link>
       </div>
 
       <div className="adm-doc-review__layout">
@@ -90,21 +92,21 @@ function DocumentReview() {
           <div className="adm-doc-review__meta-grid">
             <ClientInfoPanel client={doc.client} showBilling />
             <div className="adm-meta-block">
-              <label>Parties</label>
+              <label>{t('lawyer.review.partiesLabel')}</label>
               <strong>{doc.parties.party_a}</strong>
               {doc.parties.party_b && (
                 <span className="adm-muted">↔ {doc.parties.party_b} ({doc.parties.party_b_country})</span>
               )}
             </div>
             <div className="adm-meta-block">
-              <label>Terms</label>
-              <span>Effective: {doc.terms.effective_date}</span>
-              {doc.terms.duration && <span>Duration: {doc.terms.duration}</span>}
-              {doc.terms.amount && <span>Amount: {doc.terms.amount}</span>}
-              {doc.terms.payment_terms && <span>Payment: {doc.terms.payment_terms}</span>}
+              <label>{t('lawyer.review.termsLabel')}</label>
+              <span>{t('lawyer.review.effectiveLabel')}: {doc.terms.effective_date}</span>
+              {doc.terms.duration && <span>{t('lawyer.review.durationLabel')}: {doc.terms.duration}</span>}
+              {doc.terms.amount && <span>{t('lawyer.review.amountLabel')}: {doc.terms.amount}</span>}
+              {doc.terms.payment_terms && <span>{t('lawyer.review.paymentLabel')}: {doc.terms.payment_terms}</span>}
             </div>
             <div className="adm-meta-block">
-              <label>Clauses requested</label>
+              <label>{t('lawyer.review.clausesLabel')}</label>
               <div className="adm-tag-list">
                 {doc.clauses.map(c => (
                   <span key={c} className="adm-tag">{c}</span>
@@ -115,30 +117,30 @@ function DocumentReview() {
 
           {doc.business_context && (
             <div className="adm-doc-review__context">
-              <label>Business context</label>
+              <label>{t('lawyer.review.contextLabel')}</label>
               <p>{doc.business_context}</p>
             </div>
           )}
 
           {doc.notes && (
             <div className="adm-doc-review__notes-block">
-              <label>Client notes</label>
+              <label>{t('lawyer.review.notesLabel')}</label>
               <p>{doc.notes}</p>
             </div>
           )}
 
           <div className="adm-doc-review__draft-section">
-            <label>AI-generated draft (read-only — lawyer edits this)</label>
+            <label>{t('admin.queue.draftReadOnlyLabel')}</label>
             {doc.generated_draft ? (
               <pre className="adm-draft">{doc.generated_draft}</pre>
             ) : (
-              <p className="adm-muted">No draft generated.</p>
+              <p className="adm-muted">{t('admin.queue.noDraft')}</p>
             )}
           </div>
 
           {doc.review_notes && (
             <div className="adm-doc-review__notes-block">
-              <label>Reviewer notes</label>
+              <label>{t('admin.queue.reviewerNotesLabel')}</label>
               <p>{doc.review_notes}</p>
             </div>
           )}
@@ -147,7 +149,7 @@ function DocumentReview() {
         {/* RIGHT — assignment + status history */}
         <aside className="adm-doc-review__sidebar">
           <div className="adm-action-card">
-            <h3>Assignment</h3>
+            <h3>{t('admin.queue.assignmentTitle')}</h3>
             {assignedLawyer ? (
               <div className="adm-lawyer-pill">
                 <span className="adm-lawyer-avatar-sm">{assignedLawyer.avatar_initials}</span>
@@ -157,7 +159,7 @@ function DocumentReview() {
                 </div>
               </div>
             ) : (
-              <p className="adm-muted">Unassigned</p>
+              <p className="adm-muted">{t('admin.queue.unassigned')}</p>
             )}
 
             {canAssign && (
@@ -167,10 +169,10 @@ function DocumentReview() {
                   value={selectedLawyer}
                   onChange={e => setSelectedLawyer(e.target.value)}
                 >
-                  <option value="">Select lawyer…</option>
+                  <option value="">{t('admin.queue.selectLawyer')}</option>
                   {lawyers.filter(l => l.status === 'active').map(l => (
                     <option key={l.id} value={l.id}>
-                      {l.name} ({l.active_cases} active)
+                      {l.name} ({l.active_cases} {t('admin.queue.activeSuffix')})
                     </option>
                   ))}
                 </select>
@@ -179,7 +181,7 @@ function DocumentReview() {
                   disabled={!selectedLawyer || selectedLawyer === doc.assigned_to}
                   onClick={handleAssign}
                 >
-                  {doc.status === 'escalated' ? 'Reassign' : assignedLawyer ? 'Reassign' : 'Assign'}
+                  {doc.status === 'escalated' ? t('admin.queue.reassign') : assignedLawyer ? t('admin.queue.reassign') : t('admin.queue.assign')}
                 </button>
               </div>
             )}
@@ -190,18 +192,18 @@ function DocumentReview() {
 
           <div className="adm-action-card adm-action-card--meta">
             <div className="adm-meta-row">
-              <span>Submitted</span>
+              <span>{t('lawyer.review.submittedLabel')}</span>
               <strong>{new Date(doc.created_at).toLocaleDateString()}</strong>
             </div>
             {doc.reviewed_at && (
               <div className="adm-meta-row">
-                <span>Reviewed</span>
+                <span>{t('lawyer.review.reviewedLabel')}</span>
                 <strong>{new Date(doc.reviewed_at).toLocaleDateString()}</strong>
               </div>
             )}
             {doc.delivered_at && (
               <div className="adm-meta-row">
-                <span>Delivered</span>
+                <span>{t('lawyer.review.deliveredLabel')}</span>
                 <strong>{new Date(doc.delivered_at).toLocaleDateString()}</strong>
               </div>
             )}

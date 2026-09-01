@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
-import { StatusBadge } from '../../shared/components/StatusBadge';
 import { EmptyState } from '../../shared/components/EmptyState';
 
 export const Route = createFileRoute('/admin/escalations')({
@@ -8,6 +8,7 @@ export const Route = createFileRoute('/admin/escalations')({
 });
 
 function Escalations() {
+  const { t } = useTranslation();
   const { documents, lawyers } = useAdmin();
 
   const escalated = documents
@@ -22,52 +23,52 @@ function Escalations() {
   return (
     <div className="adm-escalations">
       {escalated.length === 0 ? (
-        <EmptyState icon="✅" title="No escalated documents" body="All cases are handled within the standard review flow." />
+        <EmptyState icon="✅" title={t('admin.escalationsPage.emptyTitle')} body={t('admin.escalationsPage.emptyBody')} />
       ) : (
         <>
           <p className="adm-escalations__count">
-            {escalated.length} case{escalated.length !== 1 ? 's' : ''} awaiting partner review
+            {escalated.length} {t('admin.escalationsPage.countSuffix', { count: escalated.length })}
           </p>
           <div className="adm-table-wrap">
             <table className="adm-table adm-table--cards">
               <thead>
                 <tr>
-                  <th>Client</th>
-                  <th>Document type</th>
-                  <th>Jurisdiction</th>
-                  <th>Assigned to</th>
-                  <th>Note</th>
-                  <th>Submitted</th>
+                  <th>{t('lawyer.table.client')}</th>
+                  <th>{t('dashboard.documents.type')}</th>
+                  <th>{t('lawyer.table.jurisdiction')}</th>
+                  <th>{t('admin.escalationsPage.table.assignedTo')}</th>
+                  <th>{t('admin.escalationsPage.table.note')}</th>
+                  <th>{t('lawyer.table.submitted')}</th>
                   <th></th>
                 </tr>
               </thead>
               <tbody>
                 {escalated.map(doc => (
                   <tr key={doc.id}>
-                    <td data-label="Client">
+                    <td data-label={t('lawyer.table.client')}>
                       <div className="adm-client-cell">
                         <span className="adm-client-name">{doc.client.name}</span>
                         <span className="adm-client-email">{doc.client.email}</span>
                       </div>
                     </td>
-                    <td data-label="Document type">{doc.document_type}</td>
-                    <td data-label="Jurisdiction">{doc.jurisdiction}</td>
-                    <td data-label="Assigned to">{lawyerName(doc.assigned_to)}</td>
-                    <td data-label="Note">
+                    <td data-label={t('dashboard.documents.type')}>{doc.document_type}</td>
+                    <td data-label={t('lawyer.table.jurisdiction')}>{doc.jurisdiction}</td>
+                    <td data-label={t('admin.escalationsPage.table.assignedTo')}>{lawyerName(doc.assigned_to)}</td>
+                    <td data-label={t('admin.escalationsPage.table.note')}>
                       <span className="adm-escalation-note" title={doc.review_notes}>
                         {doc.review_notes.length > 60
                           ? doc.review_notes.slice(0, 60) + '…'
                           : doc.review_notes || '—'}
                       </span>
                     </td>
-                    <td data-label="Submitted">{new Date(doc.created_at).toLocaleDateString()}</td>
+                    <td data-label={t('lawyer.table.submitted')}>{new Date(doc.created_at).toLocaleDateString()}</td>
                     <td className="adm-table__actions-cell">
                       <Link
                         to="/admin/queue/$id"
                         params={{ id: doc.id }}
                         className="adm-btn adm-btn--sm adm-btn--ghost"
                       >
-                        Open →
+                        {t('admin.queue.open')}
                       </Link>
                     </td>
                   </tr>

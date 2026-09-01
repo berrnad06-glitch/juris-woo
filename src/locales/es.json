@@ -812,10 +812,167 @@
       "deliver": "Entregar al cliente",
       "start_review": "Iniciar revisión",
       "assign": "Asignar"
+    },
+    "reviewType": {
+      "none": "Sin revisión solicitada",
+      "extraRequested": "El cliente preguntó por una verificación adicional"
+    },
+    "clientInfo": {
+      "noPlan": "Sin plan"
+    },
+    "history": {
+      "title": "Historial de estado"
+    },
+    "dashboard": {
+      "recentRequests": "Solicitudes recientes",
+      "viewAll": "Ver todo →",
+      "legalTeam": "Equipo legal",
+      "manageLawyers": "Gestionar abogados →",
+      "activeSuffix": "activo(s)"
+    },
+    "queue": {
+      "allFilter": "Todos",
+      "open": "Abrir →",
+      "emptyTitle": "No hay documentos en esta categoría",
+      "notFound": "Documento no encontrado.",
+      "backToQueue": "← Volver a la cola",
+      "backShort": "← Cola",
+      "assignmentTitle": "Asignación",
+      "unassigned": "Sin asignar",
+      "selectLawyer": "Seleccionar abogado…",
+      "activeSuffix": "activo(s)",
+      "reassign": "Reasignar",
+      "assign": "Asignar",
+      "noDraft": "No se ha generado ningún borrador.",
+      "draftReadOnlyLabel": "Borrador generado por IA (solo lectura — lo edita el abogado)",
+      "reviewerNotesLabel": "Notas del revisor"
+    },
+    "clients": {
+      "searchPlaceholder": "Buscar clientes…",
+      "table": {
+        "name": "Nombre",
+        "company": "Empresa",
+        "country": "País",
+        "docsUsed": "Documentos usados",
+        "subscription": "Suscripción",
+        "status": "Estado"
+      },
+      "docsTotal": "en total",
+      "subscriptionNone": "ninguna",
+      "active": "Activo",
+      "deactivated": "Desactivado",
+      "deactivate": "Desactivar",
+      "reactivate": "Reactivar",
+      "emptyTitle": "No se encontraron clientes",
+      "emptyBody": "Intenta ajustar tu búsqueda.",
+      "modalTitle": "Editar cliente",
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "company": "Empresa",
+        "country": "País"
+      },
+      "invoicesLabel": "Facturas",
+      "viewInvoices": "Ver facturas",
+      "noInvoicesYet": "Aún no hay facturas.",
+      "invoiceTable": {
+        "invoice": "Factura",
+        "date": "Fecha",
+        "plan": "Plan",
+        "amount": "Importe",
+        "status": "Estado"
+      },
+      "deactivateConfirmTitle": "¿Desactivar este cliente?",
+      "deactivateConfirmBody": "Ya no podrá iniciar sesión en absoluto: esto bloquea su cuenta a nivel de autenticación, no solo cambia un estado. Sus documentos e historial se conservan tal cual, y siguen siendo visibles para abogados/administración.",
+      "reactivateConfirmTitle": "¿Reactivar este cliente?",
+      "reactivateConfirmBody": "Podrá volver a iniciar sesión.",
+      "stdAbbr": "estánd.",
+      "premAbbr": "prem."
+    },
+    "lawyersPage": {
+      "title": "Abogados",
+      "addLawyer": "+ Añadir abogado",
+      "table": {
+        "lawyer": "Abogado",
+        "specialization": "Especialización",
+        "jurisdictions": "Jurisdicciones",
+        "languages": "Idiomas",
+        "activeCases": "Casos activos",
+        "account": "Cuenta",
+        "status": "Estado"
+      },
+      "provisioned": "Cuenta creada",
+      "noLoginYet": "Sin acceso aún",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "provisionLogin": "Crear acceso",
+      "addLawyerModalTitle": "Añadir abogado",
+      "editLawyerModalTitle": "Editar abogado",
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "emailLockedSuffix": " (bloqueado — cuenta ya creada)",
+        "emailLockedTitle": "Cambiar el correo de un abogado ya aprovisionado aún no es compatible — también habría que actualizar su cuenta de autenticación.",
+        "specializations": "Especializaciones (separadas por comas)",
+        "jurisdictions": "Jurisdicciones (separadas por comas)",
+        "languages": "Idiomas (separados por comas)"
+      },
+      "tempPasswordTitle": "Contraseña temporal para {{name}}",
+      "shareInstructions": "Compártela con {{email}} por un canal seguro. No volverá a mostrarse — deberá establecer una contraseña real en su primer inicio de sesión.",
+      "copy": "Copiar",
+      "doneSaved": "Listo — ya la guardé",
+      "deactivateConfirmTitle": "¿Desactivar este abogado?",
+      "deactivateConfirmBody": "Ya no podrá iniciar sesión en el portal de revisores en absoluto: esto bloquea su cuenta a nivel de autenticación, no solo cambia un estado. Se conserva el historial de casos asignados.",
+      "reactivateConfirmTitle": "¿Reactivar este abogado?",
+      "reactivateConfirmBody": "Podrá volver a iniciar sesión en el portal de revisores."
+    },
+    "escalationsPage": {
+      "countSuffix_one": "caso a la espera de revisión de un socio",
+      "countSuffix_other": "casos a la espera de revisión de un socio",
+      "table": {
+        "assignedTo": "Asignado a",
+        "note": "Nota"
+      },
+      "emptyTitle": "No hay documentos escalados",
+      "emptyBody": "Todos los casos se gestionan dentro del flujo de revisión estándar."
+    },
+    "enterpriseInquiries": {
+      "title": "Consultas empresariales",
+      "table": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "company": "Empresa",
+        "message": "Mensaje",
+        "date": "Fecha",
+        "status": "Estado"
+      },
+      "statusNew": "Nuevo",
+      "statusContacted": "Contactado",
+      "statusClosed": "Cerrado",
+      "emptyTitle": "Aún no hay consultas",
+      "emptyBody": "Las solicitudes de \"Contáctanos\" empresarial aparecerán aquí."
+    },
+    "settingsPage": {
+      "adminProfile": "Perfil de administrador",
+      "password": "Contraseña",
+      "currentPassword": "Contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar nueva contraseña",
+      "updatePassword": "Actualizar contraseña",
+      "errorEnterCurrent": "Introduce tu contraseña actual.",
+      "errorWeakPassword": "Elige una nueva contraseña más segura.",
+      "errorMismatch": "Las nuevas contraseñas no coinciden.",
+      "errorIncorrectCurrent": "La contraseña actual es incorrecta.",
+      "success": "Tu contraseña se ha actualizado.",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
     }
   },
   "lawyer": {
-    "brand": { "title": "Portal del revisor", "subtitle": "Equipo legal — solo revisores autorizados" },
+    "brand": {
+      "title": "Portal del revisor",
+      "subtitle": "Equipo legal — solo revisores autorizados"
+    },
     "login": {
       "emailLabel": "Correo del revisor",
       "emailPlaceholder": "tu.nombre@juriswoo.com",
@@ -904,7 +1061,28 @@
       "escalateModalBody": "Añade una nota explicando por qué se necesita revisión especializada. El administrador reasignará este caso — no puedes transferirlo directamente a otro revisor.",
       "escalatePlaceholder": "Nota de escalado…",
       "escalateConfirm": "Escalar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "effectiveLabel": "Vigencia",
+      "durationLabel": "Duración",
+      "amountLabel": "Importe",
+      "paymentLabel": "Pago",
+      "deliver": "Entregar al cliente",
+      "deliverModalTitle": "¿Entregar este documento al cliente?",
+      "deliverModalBody": "El cliente verá este documento como entregado. Esta acción no se puede deshacer.",
+      "deliverConfirm": "Entregar"
+    },
+    "setPassword": {
+      "title": "Establece tu contraseña",
+      "subtitle": "Este es tu primer inicio de sesión. Elige una contraseña real antes de continuar — no podrás acceder al portal de revisores hasta que lo hagas.",
+      "temporaryPasswordLabel": "Contraseña temporal",
+      "newPasswordLabel": "Nueva contraseña",
+      "confirmPasswordLabel": "Confirmar nueva contraseña",
+      "errorEnterTemp": "Introduce la contraseña temporal que te dieron.",
+      "errorWeak": "Elige una nueva contraseña más segura.",
+      "errorMismatch": "Las nuevas contraseñas no coinciden.",
+      "errorIncorrectTemp": "Tu contraseña temporal era incorrecta.",
+      "submitting": "Estableciendo contraseña…",
+      "submit": "Establecer contraseña y continuar"
     }
   },
   "dashboard": {
@@ -1069,6 +1247,20 @@
     },
     "new": {
       "title": "Nuevo documento"
+    }
+  },
+  "common": {
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "edit": "Editar",
+    "loading": "Cargando…",
+    "pagination": {
+      "previous": "← Anterior",
+      "next": "Siguiente →",
+      "pageOf": "Página {{page}} de {{total}}",
+      "summary": "{{from}}–{{to}} de {{total}}"
     }
   }
 }

@@ -168,10 +168,10 @@ function LawyerDocReview() {
             </div>
             <div className="adm-meta-block">
               <label>{t('lawyer.review.termsLabel')}</label>
-              <span>Effective: {doc.terms.effective_date}</span>
-              {doc.terms.duration && <span>Duration: {doc.terms.duration}</span>}
-              {doc.terms.amount && <span>Amount: {doc.terms.amount}</span>}
-              {doc.terms.payment_terms && <span>Payment: {doc.terms.payment_terms}</span>}
+              <span>{t('lawyer.review.effectiveLabel')}: {doc.terms.effective_date}</span>
+              {doc.terms.duration && <span>{t('lawyer.review.durationLabel')}: {doc.terms.duration}</span>}
+              {doc.terms.amount && <span>{t('lawyer.review.amountLabel')}: {doc.terms.amount}</span>}
+              {doc.terms.payment_terms && <span>{t('lawyer.review.paymentLabel')}: {doc.terms.payment_terms}</span>}
             </div>
             <div className="adm-meta-block">
               <label>{t('lawyer.review.clausesLabel')}</label>
@@ -261,7 +261,7 @@ function LawyerDocReview() {
                 )}
                 {canDeliver && (
                   <button className="adm-btn adm-btn--primary" onClick={() => setModal('deliver')}>
-                    Deliver to client
+                    {t('lawyer.review.deliver')}
                   </button>
                 )}
               </div>
@@ -305,9 +305,9 @@ function LawyerDocReview() {
 
       {modal === 'deliver' && (
         <ConfirmModal
-          title="Deliver this document to the client?"
-          body="The client will see this document as delivered. This cannot be undone."
-          confirmLabel="Deliver"
+          title={t('lawyer.review.deliverModalTitle')}
+          body={t('lawyer.review.deliverModalBody')}
+          confirmLabel={t('lawyer.review.deliverConfirm')}
           cancelLabel={t('lawyer.review.cancel')}
           onConfirm={handleDeliver}
           onCancel={() => setModal(null)}

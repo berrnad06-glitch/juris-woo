@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
 import { supabase } from '../../lib/supabaseClient';
 import { lawyerFromRow, type LawyerRow } from '../../shared/lib/dbRows';
@@ -38,6 +39,7 @@ function initials(name: string) {
 }
 
 function LawyersAdmin() {
+  const { t } = useTranslation();
   const { addLawyer, provisionLawyer, updateLawyer, setLawyerStatus } = useAdmin();
   const [modal, setModal] = useState<'create' | 'edit' | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -170,9 +172,9 @@ function LawyersAdmin() {
   return (
     <div className="adm-clients">
       <div className="adm-section-header">
-        <h2>Lawyers</h2>
+        <h2>{t('admin.lawyersPage.title')}</h2>
         <button className="adm-btn adm-btn--primary adm-btn--sm" onClick={openCreate}>
-          + Add lawyer
+          {t('admin.lawyersPage.addLawyer')}
         </button>
       </div>
 
@@ -182,13 +184,13 @@ function LawyersAdmin() {
         <table className="adm-table adm-table--cards">
           <thead>
             <tr>
-              <th>Lawyer</th>
-              <th>Specialization</th>
-              <th>Jurisdictions</th>
-              <th>Languages</th>
-              <th>Active cases</th>
-              <th>Account</th>
-              <th>Status</th>
+              <th>{t('admin.lawyersPage.table.lawyer')}</th>
+              <th>{t('admin.lawyersPage.table.specialization')}</th>
+              <th>{t('admin.lawyersPage.table.jurisdictions')}</th>
+              <th>{t('admin.lawyersPage.table.languages')}</th>
+              <th>{t('admin.lawyersPage.table.activeCases')}</th>
+              <th>{t('admin.lawyersPage.table.account')}</th>
+              <th>{t('admin.lawyersPage.table.status')}</th>
               <th></th>
             </tr>
           </thead>
@@ -198,41 +200,41 @@ function LawyersAdmin() {
             )}
             {rows.map(l => (
               <tr key={l.id}>
-                <td data-label="Lawyer">
+                <td data-label={t('admin.lawyersPage.table.lawyer')}>
                   <div className="adm-client-cell">
                     <span className="adm-client-name">{l.name}</span>
                     <span className="adm-client-email">{l.email}</span>
                   </div>
                 </td>
-                <td data-label="Specialization">{l.specialization.join(', ')}</td>
-                <td data-label="Jurisdictions">{l.jurisdictions.join(', ')}</td>
-                <td data-label="Languages">{l.languages.join(', ')}</td>
-                <td data-label="Active cases">{l.active_cases}</td>
-                <td data-label="Account">
+                <td data-label={t('admin.lawyersPage.table.specialization')}>{l.specialization.join(', ')}</td>
+                <td data-label={t('admin.lawyersPage.table.jurisdictions')}>{l.jurisdictions.join(', ')}</td>
+                <td data-label={t('admin.lawyersPage.table.languages')}>{l.languages.join(', ')}</td>
+                <td data-label={t('admin.lawyersPage.table.activeCases')}>{l.active_cases}</td>
+                <td data-label={t('admin.lawyersPage.table.account')}>
                   <span className={`adm-badge adm-badge--${l.auth_user_id ? 'approved' : 'pending'}`}>
-                    {l.auth_user_id ? 'Provisioned' : 'No login yet'}
+                    {l.auth_user_id ? t('admin.lawyersPage.provisioned') : t('admin.lawyersPage.noLoginYet')}
                   </span>
                 </td>
-                <td data-label="Status">
+                <td data-label={t('admin.lawyersPage.table.status')}>
                   <span className={`adm-badge adm-badge--${l.status === 'active' ? 'approved' : 'rejected'}`}>
-                    {l.status === 'active' ? 'Active' : 'Inactive'}
+                    {l.status === 'active' ? t('admin.lawyersPage.active') : t('admin.lawyersPage.inactive')}
                   </span>
                 </td>
                 <td className="adm-table__actions-cell">
                   <div className="adm-row-actions">
                     <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(l)}>
-                      Edit
+                      {t('common.edit')}
                     </button>
                     {!l.auth_user_id && (
                       <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => void handleProvision(l)}>
-                        Provision login
+                        {t('admin.lawyersPage.provisionLogin')}
                       </button>
                     )}
                     <button
                       className="adm-btn adm-btn--sm adm-btn--ghost"
                       onClick={() => setDeactivateTarget(l)}
                     >
-                      {l.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                      {l.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
                     </button>
                   </div>
                 </td>
@@ -246,9 +248,9 @@ function LawyersAdmin() {
       {(modal === 'create' || modal === 'edit') && (
         <div className="adm-modal-overlay" onClick={() => setModal(null)}>
           <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">{modal === 'create' ? 'Add lawyer' : 'Edit lawyer'}</h3>
+            <h3 className="adm-modal__title">{modal === 'create' ? t('admin.lawyersPage.addLawyerModalTitle') : t('admin.lawyersPage.editLawyerModalTitle')}</h3>
             <div className="adm-login-field">
-              <label>Name</label>
+              <label>{t('admin.lawyersPage.fields.name')}</label>
               <input
                 className="adm-login-input"
                 value={form.name}
@@ -256,18 +258,18 @@ function LawyersAdmin() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Email{emailLocked ? ' (locked — account already provisioned)' : ''}</label>
+              <label>{t('admin.lawyersPage.fields.email')}{emailLocked ? t('admin.lawyersPage.fields.emailLockedSuffix') : ''}</label>
               <input
                 className="adm-login-input"
                 type="email"
                 value={form.email}
                 readOnly={emailLocked}
-                title={emailLocked ? "Changing a provisioned lawyer's email isn't supported yet — it would need to update their auth account too." : undefined}
+                title={emailLocked ? t('admin.lawyersPage.fields.emailLockedTitle') : undefined}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
               />
             </div>
             <div className="adm-login-field">
-              <label>Specializations (comma-separated)</label>
+              <label>{t('admin.lawyersPage.fields.specializations')}</label>
               <input
                 className="adm-login-input"
                 value={form.specialization}
@@ -275,7 +277,7 @@ function LawyersAdmin() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Jurisdictions (comma-separated)</label>
+              <label>{t('admin.lawyersPage.fields.jurisdictions')}</label>
               <input
                 className="adm-login-input"
                 value={form.jurisdictions}
@@ -283,7 +285,7 @@ function LawyersAdmin() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Languages (comma-separated)</label>
+              <label>{t('admin.lawyersPage.fields.languages')}</label>
               <input
                 className="adm-login-input"
                 value={form.languages}
@@ -292,13 +294,13 @@ function LawyersAdmin() {
             </div>
             {formError && <p className="adm-login-error">{formError}</p>}
             <div className="adm-modal__actions">
-              <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>Cancel</button>
+              <button className="adm-btn adm-btn--ghost" onClick={() => setModal(null)}>{t('common.cancel')}</button>
               <button
                 className="adm-btn adm-btn--primary"
                 disabled={!form.name.trim() || !form.email.trim() || saving}
                 onClick={() => void handleSave()}
               >
-                {saving ? 'Saving…' : 'Save'}
+                {saving ? t('common.saving') : t('common.save')}
               </button>
             </div>
           </div>
@@ -308,10 +310,9 @@ function LawyersAdmin() {
       {revealedPassword && (
         <div className="adm-modal-overlay" onClick={() => setRevealedPassword(null)}>
           <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">Temporary password for {revealedPassword.name}</h3>
+            <h3 className="adm-modal__title">{t('admin.lawyersPage.tempPasswordTitle', { name: revealedPassword.name })}</h3>
             <p className="adm-modal__body">
-              Share this with {revealedPassword.email} through a secure channel. It will not be shown again —
-              they'll be forced to set a real password on first login.
+              {t('admin.lawyersPage.shareInstructions', { email: revealedPassword.email })}
             </p>
             <div className="adm-login-field">
               <input
@@ -326,10 +327,10 @@ function LawyersAdmin() {
                 className="adm-btn adm-btn--ghost"
                 onClick={() => void navigator.clipboard.writeText(revealedPassword.password)}
               >
-                Copy
+                {t('admin.lawyersPage.copy')}
               </button>
               <button className="adm-btn adm-btn--primary" onClick={() => setRevealedPassword(null)}>
-                Done — I've saved it
+                {t('admin.lawyersPage.doneSaved')}
               </button>
             </div>
           </div>
@@ -338,13 +339,13 @@ function LawyersAdmin() {
 
       {deactivateTarget && (
         <ConfirmModal
-          title={deactivateTarget.status === 'active' ? 'Deactivate this lawyer?' : 'Reactivate this lawyer?'}
+          title={deactivateTarget.status === 'active' ? t('admin.lawyersPage.deactivateConfirmTitle') : t('admin.lawyersPage.reactivateConfirmTitle')}
           body={
             deactivateTarget.status === 'active'
-              ? "They will no longer be able to sign in to the reviewer portal at all — this bans their account at the auth layer, not just a status flag. Existing assignment history is kept."
-              : 'They will be able to sign in to the reviewer portal again.'
+              ? t('admin.lawyersPage.deactivateConfirmBody')
+              : t('admin.lawyersPage.reactivateConfirmBody')
           }
-          confirmLabel={deactivateTarget.status === 'active' ? 'Deactivate' : 'Reactivate'}
+          confirmLabel={deactivateTarget.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
           danger={deactivateTarget.status === 'active'}
           onConfirm={() => void confirmDeactivate()}
           onCancel={() => setDeactivateTarget(null)}

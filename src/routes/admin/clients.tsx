@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
 import { supabase } from '../../lib/supabaseClient';
 import { profileFromRow, type ProfileRow } from '../../shared/lib/dbRows';
@@ -44,6 +45,7 @@ function toForm(client: Profile): FormState {
 }
 
 function Clients() {
+  const { t } = useTranslation();
   // Phase 7: soft-delete/deactivate via admin-client-account — real
   // hard-delete never existed and isn't added here, this replaces the
   // idea entirely.
@@ -161,7 +163,7 @@ function Clients() {
         <input
           className="adm-input"
           type="search"
-          placeholder="Search clients…"
+          placeholder={t('admin.clients.searchPlaceholder')}
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
@@ -170,18 +172,18 @@ function Clients() {
       {statusError && <p className="adm-login-error">{statusError}</p>}
 
       {!rowsLoading && rows.length === 0 ? (
-        <EmptyState icon="👤" title="No clients found" body="Try adjusting your search." />
+        <EmptyState icon="👤" title={t('admin.clients.emptyTitle')} body={t('admin.clients.emptyBody')} />
       ) : (
         <div className="adm-table-wrap">
           <table className="adm-table adm-table--cards">
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Company</th>
-                <th>Country</th>
-                <th>Docs used</th>
-                <th>Subscription</th>
-                <th>Status</th>
+                <th>{t('admin.clients.table.name')}</th>
+                <th>{t('admin.clients.table.company')}</th>
+                <th>{t('admin.clients.table.country')}</th>
+                <th>{t('admin.clients.table.docsUsed')}</th>
+                <th>{t('admin.clients.table.subscription')}</th>
+                <th>{t('admin.clients.table.status')}</th>
                 <th></th>
               </tr>
             </thead>
@@ -191,41 +193,41 @@ function Clients() {
               )}
               {rows.map(client => (
                 <tr key={client.id}>
-                  <td data-label="Name">
+                  <td data-label={t('admin.clients.table.name')}>
                     <div className="adm-client-cell">
                       <span className="adm-client-name">{client.name}</span>
                       <span className="adm-client-email">{client.email}</span>
                     </div>
                   </td>
-                  <td data-label="Company">{client.company ?? '—'}</td>
-                  <td data-label="Country">{client.country ?? '—'}</td>
-                  <td data-label="Docs used">
+                  <td data-label={t('admin.clients.table.company')}>{client.company ?? '—'}</td>
+                  <td data-label={t('admin.clients.table.country')}>{client.country ?? '—'}</td>
+                  <td data-label={t('admin.clients.table.docsUsed')}>
                     <div className="adm-quota-cell">
-                      <span>{docCount(client.id)} total</span>
+                      <span>{docCount(client.id)} {t('admin.clients.docsTotal')}</span>
                       <span className="adm-muted">
-                        {client.docs_used_standard}/{client.docs_quota_standard} std ·{' '}
-                        {client.docs_used_premium}/{client.docs_quota_premium} prem
+                        {client.docs_used_standard}/{client.docs_quota_standard} {t('admin.clients.stdAbbr')} ·{' '}
+                        {client.docs_used_premium}/{client.docs_quota_premium} {t('admin.clients.premAbbr')}
                       </span>
                     </div>
                   </td>
-                  <td data-label="Subscription">
-                    <span className="adm-muted">{client.subscription_status ?? 'none'}</span>
+                  <td data-label={t('admin.clients.table.subscription')}>
+                    <span className="adm-muted">{client.subscription_status ?? t('admin.clients.subscriptionNone')}</span>
                   </td>
-                  <td data-label="Status">
+                  <td data-label={t('admin.clients.table.status')}>
                     <span className={`adm-badge adm-badge--${client.status === 'active' ? 'approved' : 'rejected'}`}>
-                      {client.status === 'active' ? 'Active' : 'Deactivated'}
+                      {client.status === 'active' ? t('admin.clients.active') : t('admin.clients.deactivated')}
                     </span>
                   </td>
                   <td className="adm-table__actions-cell">
                     <div className="adm-row-actions">
                       <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(client)}>
-                        Edit
+                        {t('common.edit')}
                       </button>
                       <button
                         className="adm-btn adm-btn--sm adm-btn--ghost"
                         onClick={() => setDeactivateTarget(client)}
                       >
-                        {client.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                        {client.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
                       </button>
                     </div>
                   </td>
@@ -240,9 +242,9 @@ function Clients() {
       {editing && form && (
         <div className="adm-modal-overlay" onClick={() => setEditing(null)}>
           <div className="adm-modal" onClick={e => e.stopPropagation()}>
-            <h3 className="adm-modal__title">Edit client</h3>
+            <h3 className="adm-modal__title">{t('admin.clients.modalTitle')}</h3>
             <div className="adm-login-field">
-              <label>Name</label>
+              <label>{t('admin.clients.fields.name')}</label>
               <input
                 className="adm-login-input"
                 value={form.name}
@@ -250,7 +252,7 @@ function Clients() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Email</label>
+              <label>{t('admin.clients.fields.email')}</label>
               <input
                 className="adm-login-input"
                 type="email"
@@ -259,7 +261,7 @@ function Clients() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Company</label>
+              <label>{t('admin.clients.fields.company')}</label>
               <input
                 className="adm-login-input"
                 value={form.company}
@@ -267,7 +269,7 @@ function Clients() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Country</label>
+              <label>{t('admin.clients.fields.country')}</label>
               <input
                 className="adm-login-input"
                 value={form.country}
@@ -275,29 +277,29 @@ function Clients() {
               />
             </div>
             <div className="adm-login-field">
-              <label>Invoices</label>
+              <label>{t('admin.clients.invoicesLabel')}</label>
               {invoices === null ? (
                 <button
                   className="adm-btn adm-btn--sm adm-btn--ghost"
                   disabled={invoicesLoading}
                   onClick={() => void handleViewInvoices(editing.id)}
                 >
-                  {invoicesLoading ? 'Loading…' : 'View invoices'}
+                  {invoicesLoading ? t('common.loading') : t('admin.clients.viewInvoices')}
                 </button>
               ) : invoicesError ? (
                 <p className="adm-login-error">{invoicesError}</p>
               ) : invoices.length === 0 ? (
-                <p className="adm-muted">No invoices yet.</p>
+                <p className="adm-muted">{t('admin.clients.noInvoicesYet')}</p>
               ) : (
                 <div className="adm-table-wrap">
                   <table className="adm-table">
                     <thead>
                       <tr>
-                        <th>Invoice</th>
-                        <th>Date</th>
-                        <th>Plan</th>
-                        <th>Amount</th>
-                        <th>Status</th>
+                        <th>{t('admin.clients.invoiceTable.invoice')}</th>
+                        <th>{t('admin.clients.invoiceTable.date')}</th>
+                        <th>{t('admin.clients.invoiceTable.plan')}</th>
+                        <th>{t('admin.clients.invoiceTable.amount')}</th>
+                        <th>{t('admin.clients.invoiceTable.status')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -320,13 +322,13 @@ function Clients() {
               )}
             </div>
             <div className="adm-modal__actions">
-              <button className="adm-btn adm-btn--ghost" onClick={() => setEditing(null)}>Cancel</button>
+              <button className="adm-btn adm-btn--ghost" onClick={() => setEditing(null)}>{t('common.cancel')}</button>
               <button
                 className="adm-btn adm-btn--primary"
                 disabled={!form.name.trim() || !form.email.trim()}
                 onClick={handleSave}
               >
-                Save
+                {t('common.save')}
               </button>
             </div>
           </div>
@@ -335,13 +337,13 @@ function Clients() {
 
       {deactivateTarget && (
         <ConfirmModal
-          title={deactivateTarget.status === 'active' ? 'Deactivate this client?' : 'Reactivate this client?'}
+          title={deactivateTarget.status === 'active' ? t('admin.clients.deactivateConfirmTitle') : t('admin.clients.reactivateConfirmTitle')}
           body={
             deactivateTarget.status === 'active'
-              ? "They will no longer be able to sign in at all — this bans their account at the auth layer, not just a status flag. Their documents and history are kept exactly as they are, still visible to lawyers/admin."
-              : 'They will be able to sign in again.'
+              ? t('admin.clients.deactivateConfirmBody')
+              : t('admin.clients.reactivateConfirmBody')
           }
-          confirmLabel={deactivateTarget.status === 'active' ? 'Deactivate' : 'Reactivate'}
+          confirmLabel={deactivateTarget.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
           danger={deactivateTarget.status === 'active'}
           onConfirm={() => void confirmDeactivate()}
           onCancel={() => setDeactivateTarget(null)}

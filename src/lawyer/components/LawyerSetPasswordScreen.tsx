@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
 import { useAuth } from '../../shared/context/AuthContext';
 
@@ -9,6 +10,7 @@ import { useAuth } from '../../shared/context/AuthContext';
 // from AuthContext (Phase 1) rather than duplicating its logic; that
 // function also clears the must_change_password flag on success.
 export function LawyerSetPasswordScreen() {
+  const { t } = useTranslation();
   const { changePassword } = useAuth();
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
@@ -24,15 +26,15 @@ export function LawyerSetPasswordScreen() {
     setError('');
 
     if (!current) {
-      setError('Enter the temporary password you were given.');
+      setError(t('lawyer.setPassword.errorEnterTemp'));
       return;
     }
     if (passwordScore(next) < 3) {
-      setError('Choose a stronger new password.');
+      setError(t('lawyer.setPassword.errorWeak'));
       return;
     }
     if (next !== confirm) {
-      setError('New passwords do not match.');
+      setError(t('lawyer.setPassword.errorMismatch'));
       return;
     }
 
@@ -40,7 +42,7 @@ export function LawyerSetPasswordScreen() {
     const result = await changePassword(current, next);
     setSubmitting(false);
     if (!result.ok) {
-      setError('Your temporary password was incorrect.');
+      setError(t('lawyer.setPassword.errorIncorrectTemp'));
       return;
     }
     // No further action needed — clearing must_change_password refreshes
@@ -52,15 +54,14 @@ export function LawyerSetPasswordScreen() {
     <div className="jw-auth-split">
       <div className="jw-auth-form-side" style={{ margin: '0 auto' }}>
         <div className="jw-auth-card">
-          <h1 className="jw-auth-title">Set your password</h1>
+          <h1 className="jw-auth-title">{t('lawyer.setPassword.title')}</h1>
           <p className="jw-auth-sub">
-            This is your first sign-in. Choose a real password before continuing — you won't be able to
-            access the reviewer portal until this is done.
+            {t('lawyer.setPassword.subtitle')}
           </p>
 
           <form className="jw-auth-form" onSubmit={handleSubmit} noValidate>
             <PasswordField
-              label="Temporary password"
+              label={t('lawyer.setPassword.temporaryPasswordLabel')}
               value={current}
               onChange={v => { setCurrent(v); setError(''); }}
               visible={showCurrent}
@@ -68,7 +69,7 @@ export function LawyerSetPasswordScreen() {
               autoComplete="current-password"
             />
             <PasswordField
-              label="New password"
+              label={t('lawyer.setPassword.newPasswordLabel')}
               value={next}
               onChange={v => { setNext(v); setError(''); }}
               visible={showNext}
@@ -76,7 +77,7 @@ export function LawyerSetPasswordScreen() {
               autoComplete="new-password"
             />
             <PasswordField
-              label="Confirm new password"
+              label={t('lawyer.setPassword.confirmPasswordLabel')}
               value={confirm}
               onChange={v => { setConfirm(v); setError(''); }}
               visible={showConfirm}
@@ -87,7 +88,7 @@ export function LawyerSetPasswordScreen() {
             {error && <div className="jw-auth-error">{error}</div>}
 
             <button className="jw-btn jw-btn-primary jw-btn-full" type="submit" disabled={submitting}>
-              {submitting ? 'Setting password…' : 'Set password and continue'}
+              {submitting ? t('lawyer.setPassword.submitting') : t('lawyer.setPassword.submit')}
             </button>
           </form>
         </div>

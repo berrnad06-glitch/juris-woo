@@ -1,6 +1,7 @@
+import { useTranslation } from 'react-i18next';
+
 // One shared pagination pattern across every list view (admin
-// clients/lawyers/queue, client documents, lawyer cases/completed):
-// page-number based with Previous/Next and a "X-Y of Z" summary.
+// clients/lawyers/queue, client documents, lawyer cases/completed).
 // `variant` just borrows each surface's existing button classes so
 // the controls read as native rather than a bolted-on new style.
 export function PaginationControls({
@@ -16,6 +17,7 @@ export function PaginationControls({
   onPageChange: (page: number) => void;
   variant?: 'admin' | 'client';
 }) {
+  const { t } = useTranslation();
   if (total === 0) return null;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const from = (page - 1) * pageSize + 1;
@@ -25,14 +27,14 @@ export function PaginationControls({
   return (
     <div className="jw-pagination">
       <span className="jw-pagination__summary">
-        {from}–{to} of {total}
+        {t('common.pagination.summary', { from, to, total })}
       </span>
       <div className="jw-pagination__controls">
         <button type="button" className={btnClass} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
-          ← Previous
+          {t('common.pagination.previous')}
         </button>
         <span className="jw-pagination__page">
-          Page {page} of {totalPages}
+          {t('common.pagination.pageOf', { page, total: totalPages })}
         </span>
         <button
           type="button"
@@ -40,7 +42,7 @@ export function PaginationControls({
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
         >
-          Next →
+          {t('common.pagination.next')}
         </button>
       </div>
     </div>

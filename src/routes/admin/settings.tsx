@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAdminAuth } from '../../shared/context/AuthContext';
 import { passwordScore } from '../../components/auth/AuthShell';
 
@@ -23,6 +24,7 @@ function AdmPasswordField({
   onToggle: () => void;
   autoComplete: string;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="adm-login-field">
       <label>{label}</label>
@@ -38,7 +40,7 @@ function AdmPasswordField({
           type="button"
           className="adm-login-toggle"
           onClick={onToggle}
-          aria-label={visible ? 'Hide password' : 'Show password'}
+          aria-label={visible ? t('admin.settingsPage.hidePassword') : t('admin.settingsPage.showPassword')}
         >
           {visible ? <EyeOff size={17} /> : <Eye size={17} />}
         </button>
@@ -48,6 +50,7 @@ function AdmPasswordField({
 }
 
 function AdminSettings() {
+  const { t } = useTranslation();
   const { admin, changePassword } = useAdminAuth();
 
   const [current, setCurrent] = useState('');
@@ -66,21 +69,21 @@ function AdminSettings() {
     setSuccess(false);
 
     if (!current) {
-      setError('Enter your current password.');
+      setError(t('admin.settingsPage.errorEnterCurrent'));
       return;
     }
     if (passwordScore(next) < 3) {
-      setError('Choose a stronger new password.');
+      setError(t('admin.settingsPage.errorWeakPassword'));
       return;
     }
     if (next !== confirm) {
-      setError('New passwords do not match.');
+      setError(t('admin.settingsPage.errorMismatch'));
       return;
     }
 
     const result = await changePassword(current, next);
     if (!result.ok) {
-      setError('Current password is incorrect.');
+      setError(t('admin.settingsPage.errorIncorrectCurrent'));
       return;
     }
 
@@ -103,7 +106,7 @@ function AdminSettings() {
 
       <section className="adm-section">
         <div className="adm-section-header">
-          <h2>Admin profile</h2>
+          <h2>{t('admin.settingsPage.adminProfile')}</h2>
         </div>
         <div className="adm-account-profile">
           <div className="adm-account-profile__avatar">{initials}</div>
@@ -117,11 +120,11 @@ function AdminSettings() {
 
       <section className="adm-section">
         <div className="adm-section-header">
-          <h2>Password</h2>
+          <h2>{t('admin.settingsPage.password')}</h2>
         </div>
         <form className="adm-settings-form" onSubmit={handleSubmit}>
           <AdmPasswordField
-            label="Current password"
+            label={t('admin.settingsPage.currentPassword')}
             value={current}
             onChange={v => { setCurrent(v); setError(''); }}
             visible={showCurrent}
@@ -129,7 +132,7 @@ function AdminSettings() {
             autoComplete="current-password"
           />
           <AdmPasswordField
-            label="New password"
+            label={t('admin.settingsPage.newPassword')}
             value={next}
             onChange={v => { setNext(v); setError(''); }}
             visible={showNext}
@@ -137,7 +140,7 @@ function AdminSettings() {
             autoComplete="new-password"
           />
           <AdmPasswordField
-            label="Confirm new password"
+            label={t('admin.settingsPage.confirmPassword')}
             value={confirm}
             onChange={v => { setConfirm(v); setError(''); }}
             visible={showConfirm}
@@ -146,10 +149,10 @@ function AdminSettings() {
           />
 
           {error && <p className="adm-login-error">{error}</p>}
-          {success && <p className="adm-login-success">Your password has been updated.</p>}
+          {success && <p className="adm-login-success">{t('admin.settingsPage.success')}</p>}
 
           <button type="submit" className="adm-btn adm-btn--primary">
-            Update password
+            {t('admin.settingsPage.updatePassword')}
           </button>
         </form>
       </section>

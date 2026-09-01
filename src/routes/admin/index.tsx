@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
 import { StatCard } from '../../shared/components/StatCard';
 import { StatusBadge } from '../../shared/components/StatusBadge';
@@ -8,6 +9,7 @@ export const Route = createFileRoute('/admin/')({
 });
 
 function Dashboard() {
+  const { t } = useTranslation();
   const { documents, lawyers } = useAdmin();
 
   const pending = documents.filter(d => d.status === 'pending_review').length;
@@ -22,26 +24,26 @@ function Dashboard() {
   return (
     <div className="adm-dashboard">
       <div className="adm-stats-grid">
-        <StatCard label="Pending review" value={pending} icon="⏳" variant="pending" />
-        <StatCard label="In review" value={inReview} icon="🔍" variant="review" />
-        <StatCard label="Escalated" value={escalated} icon="⚠" variant="escalated" />
-        <StatCard label="Delivered" value={delivered} icon="✅" variant="delivered" />
+        <StatCard label={t('dashboard.status.pending_review')} value={pending} icon="⏳" variant="pending" />
+        <StatCard label={t('dashboard.status.in_review')} value={inReview} icon="🔍" variant="review" />
+        <StatCard label={t('dashboard.status.escalated')} value={escalated} icon="⚠" variant="escalated" />
+        <StatCard label={t('dashboard.status.delivered')} value={delivered} icon="✅" variant="delivered" />
       </div>
 
       <section className="adm-section">
         <div className="adm-section-header">
-          <h2>Recent requests</h2>
-          <Link to="/admin/queue" className="adm-link">View all →</Link>
+          <h2>{t('admin.dashboard.recentRequests')}</h2>
+          <Link to="/admin/queue" className="adm-link">{t('admin.dashboard.viewAll')}</Link>
         </div>
         <div className="adm-table-wrap">
           <table className="adm-table">
             <thead>
               <tr>
-                <th>Client</th>
-                <th>Document type</th>
-                <th>Jurisdiction</th>
-                <th>Status</th>
-                <th>Submitted</th>
+                <th>{t('lawyer.table.client')}</th>
+                <th>{t('lawyer.table.documentType')}</th>
+                <th>{t('lawyer.table.jurisdiction')}</th>
+                <th>{t('lawyer.table.status')}</th>
+                <th>{t('lawyer.table.submitted')}</th>
                 <th></th>
               </tr>
             </thead>
@@ -60,7 +62,7 @@ function Dashboard() {
                   <td>{new Date(doc.created_at).toLocaleDateString()}</td>
                   <td>
                     <Link to="/admin/queue/$id" params={{ id: doc.id }} className="adm-link">
-                      Review →
+                      {t('lawyer.table.review')}
                     </Link>
                   </td>
                 </tr>
@@ -72,8 +74,8 @@ function Dashboard() {
 
       <section className="adm-section">
         <div className="adm-section-header">
-          <h2>Legal team</h2>
-          <Link to="/admin/lawyers" className="adm-link">Manage lawyers →</Link>
+          <h2>{t('admin.dashboard.legalTeam')}</h2>
+          <Link to="/admin/lawyers" className="adm-link">{t('admin.dashboard.manageLawyers')}</Link>
         </div>
         <div className="adm-lawyers-grid">
           {lawyers.filter(l => l.status === 'active').map(l => (
@@ -82,7 +84,7 @@ function Dashboard() {
               <div className="adm-lawyer-info">
                 <strong>{l.name}</strong>
                 <span>{l.specialization.join(', ')}</span>
-                <span className="adm-muted">{l.active_cases} active</span>
+                <span className="adm-muted">{l.active_cases} {t('admin.dashboard.activeSuffix')}</span>
               </div>
             </div>
           ))}

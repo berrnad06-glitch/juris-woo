@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { StatusHistoryEntry } from '../types/document';
 import { StatusBadge } from './StatusBadge';
 
@@ -8,10 +9,11 @@ interface Props {
 // Read-only in both admin and lawyer views — this is an audit trail, not an
 // editable field.
 export function StatusHistoryTimeline({ history }: Props) {
+  const { t } = useTranslation();
   if (history.length === 0) return null;
   return (
     <div className="adm-action-card">
-      <h3>Status history</h3>
+      <h3>{t('admin.history.title')}</h3>
       <div className="adm-history-list">
         {history.map((entry, i) => (
           <div className="adm-history-row" key={i}>

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 interface Props {
   title: string;
   body?: string;
@@ -11,12 +13,13 @@ interface Props {
 export function ConfirmModal({
   title,
   body,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   danger = false,
   onConfirm,
   onCancel,
 }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="adm-modal-overlay" onClick={onCancel}>
       <div className="adm-modal" onClick={e => e.stopPropagation()}>
@@ -24,13 +27,13 @@ export function ConfirmModal({
         {body && <p className="adm-modal__body">{body}</p>}
         <div className="adm-modal__actions">
           <button className="adm-btn adm-btn--ghost" onClick={onCancel}>
-            {cancelLabel}
+            {cancelLabel ?? t('common.cancel')}
           </button>
           <button
             className={`adm-btn ${danger ? 'adm-btn--danger' : 'adm-btn--primary'}`}
             onClick={onConfirm}
           >
-            {confirmLabel}
+            {confirmLabel ?? t('common.confirm')}
           </button>
         </div>
       </div>

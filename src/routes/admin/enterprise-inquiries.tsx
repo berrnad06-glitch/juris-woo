@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabaseClient';
 import { EmptyState } from '../../shared/components/EmptyState';
 
@@ -23,6 +24,7 @@ interface Inquiry {
 // genuinely simple by design, just a table + a status dropdown, no
 // pagination/filtering beyond what's asked for this phase.
 function EnterpriseInquiries() {
+  const { t } = useTranslation();
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -59,24 +61,24 @@ function EnterpriseInquiries() {
   return (
     <div className="adm-clients">
       <div className="adm-section-header">
-        <h2>Enterprise Inquiries</h2>
+        <h2>{t('admin.enterpriseInquiries.title')}</h2>
       </div>
 
       {error && <p className="adm-login-error">{error}</p>}
 
       {!loading && inquiries.length === 0 ? (
-        <EmptyState icon="🏢" title="No inquiries yet" body="Enterprise 'Contact us' submissions will appear here." />
+        <EmptyState icon="🏢" title={t('admin.enterpriseInquiries.emptyTitle')} body={t('admin.enterpriseInquiries.emptyBody')} />
       ) : (
         <div className="adm-table-wrap">
           <table className="adm-table">
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Company</th>
-                <th>Message</th>
-                <th>Date</th>
-                <th>Status</th>
+                <th>{t('admin.enterpriseInquiries.table.name')}</th>
+                <th>{t('admin.enterpriseInquiries.table.email')}</th>
+                <th>{t('admin.enterpriseInquiries.table.company')}</th>
+                <th>{t('admin.enterpriseInquiries.table.message')}</th>
+                <th>{t('admin.enterpriseInquiries.table.date')}</th>
+                <th>{t('admin.enterpriseInquiries.table.status')}</th>
               </tr>
             </thead>
             <tbody>
@@ -93,9 +95,9 @@ function EnterpriseInquiries() {
                       value={inq.status}
                       onChange={e => void updateStatus(inq.id, e.target.value as InquiryStatus)}
                     >
-                      <option value="new">New</option>
-                      <option value="contacted">Contacted</option>
-                      <option value="closed">Closed</option>
+                      <option value="new">{t('admin.enterpriseInquiries.statusNew')}</option>
+                      <option value="contacted">{t('admin.enterpriseInquiries.statusContacted')}</option>
+                      <option value="closed">{t('admin.enterpriseInquiries.statusClosed')}</option>
                     </select>
                   </td>
                 </tr>

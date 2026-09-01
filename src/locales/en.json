@@ -812,10 +812,167 @@
       "deliver": "Deliver to client",
       "start_review": "Start review",
       "assign": "Assign"
+    },
+    "reviewType": {
+      "none": "No review requested",
+      "extraRequested": "Client asked about extra verification"
+    },
+    "clientInfo": {
+      "noPlan": "No plan"
+    },
+    "history": {
+      "title": "Status history"
+    },
+    "dashboard": {
+      "recentRequests": "Recent requests",
+      "viewAll": "View all →",
+      "legalTeam": "Legal team",
+      "manageLawyers": "Manage lawyers →",
+      "activeSuffix": "active"
+    },
+    "queue": {
+      "allFilter": "All",
+      "open": "Open →",
+      "emptyTitle": "No documents in this category",
+      "notFound": "Document not found.",
+      "backToQueue": "← Back to queue",
+      "backShort": "← Queue",
+      "assignmentTitle": "Assignment",
+      "unassigned": "Unassigned",
+      "selectLawyer": "Select lawyer…",
+      "activeSuffix": "active",
+      "reassign": "Reassign",
+      "assign": "Assign",
+      "noDraft": "No draft generated.",
+      "draftReadOnlyLabel": "AI-generated draft (read-only — lawyer edits this)",
+      "reviewerNotesLabel": "Reviewer notes"
+    },
+    "clients": {
+      "searchPlaceholder": "Search clients…",
+      "table": {
+        "name": "Name",
+        "company": "Company",
+        "country": "Country",
+        "docsUsed": "Docs used",
+        "subscription": "Subscription",
+        "status": "Status"
+      },
+      "docsTotal": "total",
+      "subscriptionNone": "none",
+      "active": "Active",
+      "deactivated": "Deactivated",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "emptyTitle": "No clients found",
+      "emptyBody": "Try adjusting your search.",
+      "modalTitle": "Edit client",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "company": "Company",
+        "country": "Country"
+      },
+      "invoicesLabel": "Invoices",
+      "viewInvoices": "View invoices",
+      "noInvoicesYet": "No invoices yet.",
+      "invoiceTable": {
+        "invoice": "Invoice",
+        "date": "Date",
+        "plan": "Plan",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "deactivateConfirmTitle": "Deactivate this client?",
+      "deactivateConfirmBody": "They will no longer be able to sign in at all — this bans their account at the auth layer, not just a status flag. Their documents and history are kept exactly as they are, still visible to lawyers/admin.",
+      "reactivateConfirmTitle": "Reactivate this client?",
+      "reactivateConfirmBody": "They will be able to sign in again.",
+      "stdAbbr": "std",
+      "premAbbr": "prem"
+    },
+    "lawyersPage": {
+      "title": "Lawyers",
+      "addLawyer": "+ Add lawyer",
+      "table": {
+        "lawyer": "Lawyer",
+        "specialization": "Specialization",
+        "jurisdictions": "Jurisdictions",
+        "languages": "Languages",
+        "activeCases": "Active cases",
+        "account": "Account",
+        "status": "Status"
+      },
+      "provisioned": "Provisioned",
+      "noLoginYet": "No login yet",
+      "active": "Active",
+      "inactive": "Inactive",
+      "provisionLogin": "Provision login",
+      "addLawyerModalTitle": "Add lawyer",
+      "editLawyerModalTitle": "Edit lawyer",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "emailLockedSuffix": " (locked — account already provisioned)",
+        "emailLockedTitle": "Changing a provisioned lawyer's email isn't supported yet — it would need to update their auth account too.",
+        "specializations": "Specializations (comma-separated)",
+        "jurisdictions": "Jurisdictions (comma-separated)",
+        "languages": "Languages (comma-separated)"
+      },
+      "tempPasswordTitle": "Temporary password for {{name}}",
+      "shareInstructions": "Share this with {{email}} through a secure channel. It will not be shown again — they'll be forced to set a real password on first login.",
+      "copy": "Copy",
+      "doneSaved": "Done — I've saved it",
+      "deactivateConfirmTitle": "Deactivate this lawyer?",
+      "deactivateConfirmBody": "They will no longer be able to sign in to the reviewer portal at all — this bans their account at the auth layer, not just a status flag. Existing assignment history is kept.",
+      "reactivateConfirmTitle": "Reactivate this lawyer?",
+      "reactivateConfirmBody": "They will be able to sign in to the reviewer portal again."
+    },
+    "escalationsPage": {
+      "countSuffix_one": "case awaiting partner review",
+      "countSuffix_other": "cases awaiting partner review",
+      "table": {
+        "assignedTo": "Assigned to",
+        "note": "Note"
+      },
+      "emptyTitle": "No escalated documents",
+      "emptyBody": "All cases are handled within the standard review flow."
+    },
+    "enterpriseInquiries": {
+      "title": "Enterprise Inquiries",
+      "table": {
+        "name": "Name",
+        "email": "Email",
+        "company": "Company",
+        "message": "Message",
+        "date": "Date",
+        "status": "Status"
+      },
+      "statusNew": "New",
+      "statusContacted": "Contacted",
+      "statusClosed": "Closed",
+      "emptyTitle": "No inquiries yet",
+      "emptyBody": "Enterprise 'Contact us' submissions will appear here."
+    },
+    "settingsPage": {
+      "adminProfile": "Admin profile",
+      "password": "Password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "updatePassword": "Update password",
+      "errorEnterCurrent": "Enter your current password.",
+      "errorWeakPassword": "Choose a stronger new password.",
+      "errorMismatch": "New passwords do not match.",
+      "errorIncorrectCurrent": "Current password is incorrect.",
+      "success": "Your password has been updated.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
     }
   },
   "lawyer": {
-    "brand": { "title": "Reviewer Portal", "subtitle": "Legal team — authorized reviewers only" },
+    "brand": {
+      "title": "Reviewer Portal",
+      "subtitle": "Legal team — authorized reviewers only"
+    },
     "login": {
       "emailLabel": "Reviewer email",
       "emailPlaceholder": "your.name@juriswoo.com",
@@ -904,7 +1061,28 @@
       "escalateModalBody": "Add a note explaining why specialist review is needed. Admin will reassign this case — you cannot hand it directly to another lawyer.",
       "escalatePlaceholder": "Escalation note…",
       "escalateConfirm": "Escalate",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "effectiveLabel": "Effective",
+      "durationLabel": "Duration",
+      "amountLabel": "Amount",
+      "paymentLabel": "Payment",
+      "deliver": "Deliver to client",
+      "deliverModalTitle": "Deliver this document to the client?",
+      "deliverModalBody": "The client will see this document as delivered. This cannot be undone.",
+      "deliverConfirm": "Deliver"
+    },
+    "setPassword": {
+      "title": "Set your password",
+      "subtitle": "This is your first sign-in. Choose a real password before continuing — you won't be able to access the reviewer portal until this is done.",
+      "temporaryPasswordLabel": "Temporary password",
+      "newPasswordLabel": "New password",
+      "confirmPasswordLabel": "Confirm new password",
+      "errorEnterTemp": "Enter the temporary password you were given.",
+      "errorWeak": "Choose a stronger new password.",
+      "errorMismatch": "New passwords do not match.",
+      "errorIncorrectTemp": "Your temporary password was incorrect.",
+      "submitting": "Setting password…",
+      "submit": "Set password and continue"
     }
   },
   "dashboard": {
@@ -1069,6 +1247,20 @@
     },
     "new": {
       "title": "New document"
+    }
+  },
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "edit": "Edit",
+    "loading": "Loading…",
+    "pagination": {
+      "previous": "← Previous",
+      "next": "Next →",
+      "pageOf": "Page {{page}} of {{total}}",
+      "summary": "{{from}}–{{to}} of {{total}}"
     }
   }
 }

@@ -812,10 +812,167 @@
       "deliver": "تسليم إلى العميل",
       "start_review": "بدء المراجعة",
       "assign": "تعيين"
+    },
+    "reviewType": {
+      "none": "لم يُطلب أي مراجعة",
+      "extraRequested": "طلب العميل التحقق من تفاصيل إضافية"
+    },
+    "clientInfo": {
+      "noPlan": "لا توجد باقة"
+    },
+    "history": {
+      "title": "سجل الحالة"
+    },
+    "dashboard": {
+      "recentRequests": "الطلبات الأخيرة",
+      "viewAll": "عرض الكل ←",
+      "legalTeam": "الفريق القانوني",
+      "manageLawyers": "إدارة المحامين ←",
+      "activeSuffix": "نشط"
+    },
+    "queue": {
+      "allFilter": "الكل",
+      "open": "فتح ←",
+      "emptyTitle": "لا توجد مستندات في هذه الفئة",
+      "notFound": "المستند غير موجود.",
+      "backToQueue": "← العودة إلى القائمة",
+      "backShort": "← القائمة",
+      "assignmentTitle": "الإسناد",
+      "unassigned": "غير مسند",
+      "selectLawyer": "اختر محاميًا…",
+      "activeSuffix": "نشط",
+      "reassign": "إعادة الإسناد",
+      "assign": "إسناد",
+      "noDraft": "لم يتم إنشاء مسودة.",
+      "draftReadOnlyLabel": "مسودة تم إنشاؤها بالذكاء الاصطناعي (للقراءة فقط — يقوم المحامي بتعديلها)",
+      "reviewerNotesLabel": "ملاحظات المراجع"
+    },
+    "clients": {
+      "searchPlaceholder": "ابحث عن العملاء…",
+      "table": {
+        "name": "الاسم",
+        "company": "الشركة",
+        "country": "الدولة",
+        "docsUsed": "المستندات المستخدمة",
+        "subscription": "الاشتراك",
+        "status": "الحالة"
+      },
+      "docsTotal": "إجمالي",
+      "subscriptionNone": "لا يوجد",
+      "active": "نشط",
+      "deactivated": "معطّل",
+      "deactivate": "تعطيل",
+      "reactivate": "إعادة التفعيل",
+      "emptyTitle": "لم يتم العثور على عملاء",
+      "emptyBody": "حاول تعديل بحثك.",
+      "modalTitle": "تعديل العميل",
+      "fields": {
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "company": "الشركة",
+        "country": "الدولة"
+      },
+      "invoicesLabel": "الفواتير",
+      "viewInvoices": "عرض الفواتير",
+      "noInvoicesYet": "لا توجد فواتير بعد.",
+      "invoiceTable": {
+        "invoice": "الفاتورة",
+        "date": "التاريخ",
+        "plan": "الباقة",
+        "amount": "المبلغ",
+        "status": "الحالة"
+      },
+      "deactivateConfirmTitle": "هل تريد تعطيل هذا العميل؟",
+      "deactivateConfirmBody": "لن يتمكن من تسجيل الدخول على الإطلاق — سيتم حظر حسابه على مستوى المصادقة، وليس مجرد تغيير حالة. تبقى مستنداته وسجلّه كما هي، ولا تزال مرئية للمحامين/الإدارة.",
+      "reactivateConfirmTitle": "هل تريد إعادة تفعيل هذا العميل؟",
+      "reactivateConfirmBody": "سيتمكن من تسجيل الدخول مرة أخرى.",
+      "stdAbbr": "قياسي",
+      "premAbbr": "مميز"
+    },
+    "lawyersPage": {
+      "title": "المحامون",
+      "addLawyer": "+ إضافة محامٍ",
+      "table": {
+        "lawyer": "المحامي",
+        "specialization": "التخصص",
+        "jurisdictions": "الولايات القضائية",
+        "languages": "اللغات",
+        "activeCases": "القضايا النشطة",
+        "account": "الحساب",
+        "status": "الحالة"
+      },
+      "provisioned": "تم إنشاء الحساب",
+      "noLoginYet": "لا يوجد دخول بعد",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "provisionLogin": "إنشاء بيانات دخول",
+      "addLawyerModalTitle": "إضافة محامٍ",
+      "editLawyerModalTitle": "تعديل المحامي",
+      "fields": {
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "emailLockedSuffix": " (مقفل — تم إنشاء الحساب بالفعل)",
+        "emailLockedTitle": "تعديل البريد الإلكتروني لمحامٍ تم تزويده بحساب غير مدعوم بعد — سيتطلب أيضًا تحديث حساب المصادقة الخاص به.",
+        "specializations": "التخصصات (مفصولة بفواصل)",
+        "jurisdictions": "الولايات القضائية (مفصولة بفواصل)",
+        "languages": "اللغات (مفصولة بفواصل)"
+      },
+      "tempPasswordTitle": "كلمة مرور مؤقتة لـ {{name}}",
+      "shareInstructions": "شارك هذا مع {{email}} عبر قناة آمنة. لن تُعرض مرة أخرى — سيُطلب منه/منها تعيين كلمة مرور حقيقية عند أول تسجيل دخول.",
+      "copy": "نسخ",
+      "doneSaved": "تم — لقد حفظتها",
+      "deactivateConfirmTitle": "هل تريد تعطيل هذا المحامي؟",
+      "deactivateConfirmBody": "لن يتمكن من تسجيل الدخول إلى بوابة المراجعين على الإطلاق — سيتم حظر حسابه على مستوى المصادقة، وليس مجرد تغيير حالة. يتم الاحتفاظ بسجل القضايا المسندة إليه.",
+      "reactivateConfirmTitle": "هل تريد إعادة تفعيل هذا المحامي؟",
+      "reactivateConfirmBody": "سيتمكن من تسجيل الدخول إلى بوابة المراجعين مرة أخرى."
+    },
+    "escalationsPage": {
+      "countSuffix_one": "قضية بانتظار مراجعة الشريك",
+      "countSuffix_other": "قضايا بانتظار مراجعة الشريك",
+      "table": {
+        "assignedTo": "مسندة إلى",
+        "note": "ملاحظة"
+      },
+      "emptyTitle": "لا توجد مستندات مصعّدة",
+      "emptyBody": "تتم معالجة جميع القضايا ضمن تدفق المراجعة القياسي."
+    },
+    "enterpriseInquiries": {
+      "title": "استفسارات الشركات",
+      "table": {
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "company": "الشركة",
+        "message": "الرسالة",
+        "date": "التاريخ",
+        "status": "الحالة"
+      },
+      "statusNew": "جديد",
+      "statusContacted": "تم التواصل",
+      "statusClosed": "مغلق",
+      "emptyTitle": "لا توجد استفسارات بعد",
+      "emptyBody": "ستظهر هنا طلبات \"تواصل معنا\" الخاصة بالشركات."
+    },
+    "settingsPage": {
+      "adminProfile": "الملف الشخصي للمشرف",
+      "password": "كلمة المرور",
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة",
+      "updatePassword": "تحديث كلمة المرور",
+      "errorEnterCurrent": "أدخل كلمة المرور الحالية.",
+      "errorWeakPassword": "اختر كلمة مرور جديدة أقوى.",
+      "errorMismatch": "كلمتا المرور الجديدتان غير متطابقتين.",
+      "errorIncorrectCurrent": "كلمة المرور الحالية غير صحيحة.",
+      "success": "تم تحديث كلمة المرور الخاصة بك.",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور"
     }
   },
   "lawyer": {
-    "brand": { "title": "بوابة المراجع", "subtitle": "الفريق القانوني — للمراجعين المعتمدين فقط" },
+    "brand": {
+      "title": "بوابة المراجع",
+      "subtitle": "الفريق القانوني — للمراجعين المعتمدين فقط"
+    },
     "login": {
       "emailLabel": "البريد الإلكتروني للمراجع",
       "emailPlaceholder": "your.name@juriswoo.com",
@@ -904,7 +1061,28 @@
       "escalateModalBody": "أضف ملاحظة تشرح سبب الحاجة إلى مراجعة متخصصة. سيقوم المسؤول بإعادة تعيين هذه القضية — لا يمكنك تحويلها مباشرة إلى مراجع آخر.",
       "escalatePlaceholder": "ملاحظة التصعيد…",
       "escalateConfirm": "تصعيد",
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "effectiveLabel": "تاريخ السريان",
+      "durationLabel": "المدة",
+      "amountLabel": "المبلغ",
+      "paymentLabel": "الدفع",
+      "deliver": "تسليم إلى العميل",
+      "deliverModalTitle": "هل تريد تسليم هذا المستند إلى العميل؟",
+      "deliverModalBody": "سيرى العميل هذا المستند كمُسلَّم. لا يمكن التراجع عن هذا الإجراء.",
+      "deliverConfirm": "تسليم"
+    },
+    "setPassword": {
+      "title": "عيّن كلمة المرور الخاصة بك",
+      "subtitle": "هذا أول تسجيل دخول لك. اختر كلمة مرور حقيقية قبل المتابعة — لن تتمكن من الوصول إلى بوابة المراجعين حتى تفعل ذلك.",
+      "temporaryPasswordLabel": "كلمة المرور المؤقتة",
+      "newPasswordLabel": "كلمة المرور الجديدة",
+      "confirmPasswordLabel": "تأكيد كلمة المرور الجديدة",
+      "errorEnterTemp": "أدخل كلمة المرور المؤقتة التي تم تزويدك بها.",
+      "errorWeak": "اختر كلمة مرور جديدة أقوى.",
+      "errorMismatch": "كلمتا المرور الجديدتان غير متطابقتين.",
+      "errorIncorrectTemp": "كلمة المرور المؤقتة غير صحيحة.",
+      "submitting": "جارٍ تعيين كلمة المرور…",
+      "submit": "تعيين كلمة المرور والمتابعة"
     }
   },
   "dashboard": {
@@ -1069,6 +1247,20 @@
     },
     "new": {
       "title": "وثيقة جديدة"
+    }
+  },
+  "common": {
+    "confirm": "تأكيد",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "edit": "تعديل",
+    "loading": "جارٍ التحميل…",
+    "pagination": {
+      "previous": "← السابق",
+      "next": "التالي ←",
+      "pageOf": "صفحة {{page}} من {{total}}",
+      "summary": "{{from}}–{{to}} من {{total}}"
     }
   }
 }

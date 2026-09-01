@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { DocumentClient } from '../types/document';
 
 interface Props {
@@ -8,12 +9,13 @@ interface Props {
 }
 
 export function ClientInfoPanel({ client, showBilling }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="adm-meta-block">
-      <label>Client</label>
+      <label>{t('lawyer.table.client')}</label>
       <strong>{client.name}</strong>
       <span className="adm-muted">{client.email}</span>
-      {showBilling && <span className="adm-badge-plan">{client.plan ?? 'No plan'}</span>}
+      {showBilling && <span className="adm-badge-plan">{client.plan ?? t('admin.clientInfo.noPlan')}</span>}
     </div>
   );
 }
