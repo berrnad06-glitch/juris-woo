@@ -8,7 +8,6 @@ import { EmptyState } from '../../shared/components/EmptyState';
 import { PaginationControls } from '../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import type { Profile } from '../../shared/types/profile';
-import { JURISDICTIONS } from '../../constants/wizardOptions';
 import {
   callListInvoices,
   formatInvoiceAmount,
@@ -32,13 +31,6 @@ type FormState = {
   company: string;
   country: string;
   plan: Profile['plan'];
-  docs_quota_standard: string;
-  docs_quota_premium: string;
-  // Enterprise "custom scope" — null (disabled) uses the plan's normal
-  // fixed/choosable jurisdictions; enabled sets an exact per-client list
-  // that bypasses those entirely (profiles.jurisdiction_override).
-  jurisdiction_override_enabled: boolean;
-  jurisdiction_override_picks: string[];
 };
 
 function toForm(client: Profile): FormState {
@@ -48,10 +40,6 @@ function toForm(client: Profile): FormState {
     company: client.company ?? '',
     country: client.country ?? '',
     plan: client.plan,
-    docs_quota_standard: String(client.docs_quota_standard),
-    docs_quota_premium: String(client.docs_quota_premium),
-    jurisdiction_override_enabled: client.jurisdiction_override !== null,
-    jurisdiction_override_picks: client.jurisdiction_override ?? [],
   };
 }
 
@@ -145,18 +133,12 @@ function Clients() {
   async function handleSave() {
     if (!editing || !form) return;
     if (!form.name.trim() || !form.email.trim()) return;
-    const standard = Number(form.docs_quota_standard);
-    const premium = Number(form.docs_quota_premium);
-    if (!Number.isInteger(standard) || standard < 0 || !Number.isInteger(premium) || premium < 0) return;
     await updateClient(editing.id, {
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim() || null,
       country: form.country.trim() || null,
       plan: form.plan,
-      docs_quota_standard: standard,
-      docs_quota_premium: premium,
-      jurisdiction_override: form.jurisdiction_override_enabled ? form.jurisdiction_override_picks : null,
     });
     setEditing(null);
     setForm(null);
@@ -291,81 +273,6 @@ function Clients() {
                 value={form.country}
                 onChange={e => setForm(f => (f ? { ...f, country: e.target.value } : f))}
               />
-            </div>
-            <div className="adm-login-field">
-              <label>Standard docs quota / month</label>
-              <input
-                className="adm-login-input"
-                type="number"
-                min={0}
-                value={form.docs_quota_standard}
-                onChange={e => setForm(f => (f ? { ...f, docs_quota_standard: e.target.value } : f))}
-              />
-              <p className="adm-muted" style={{ marginTop: 4 }}>
-                {editing.docs_used_standard} used this cycle already.
-              </p>
-            </div>
-            <div className="adm-login-field">
-              <label>Premium docs quota / month</label>
-              <input
-                className="adm-login-input"
-                type="number"
-                min={0}
-                value={form.docs_quota_premium}
-                onChange={e => setForm(f => (f ? { ...f, docs_quota_premium: e.target.value } : f))}
-              />
-              <p className="adm-muted" style={{ marginTop: 4 }}>
-                {editing.docs_used_premium} used this cycle already.
-              </p>
-            </div>
-            <div className="adm-login-field">
-              <label>Subscription status</label>
-              <p className="adm-muted">{editing.subscription_status ?? 'No Stripe subscription yet'}</p>
-            </div>
-            <div className="adm-login-field">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={form.jurisdiction_override_enabled}
-                  onChange={e =>
-                    setForm(f => (f ? { ...f, jurisdiction_override_enabled: e.target.checked } : f))
-                  }
-                />{' '}
-                Custom jurisdiction scope (overrides plan defaults)
-              </label>
-              {form.jurisdiction_override_enabled && (
-                <div className="acct-jurisdiction-checks" style={{ marginTop: 8 }}>
-                  {JURISDICTIONS.map(j => {
-                    const checked = form.jurisdiction_override_picks.includes(j);
-                    return (
-                      <label key={j} className="acct-jurisdiction-check">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() =>
-                            setForm(f =>
-                              f
-                                ? {
-                                    ...f,
-                                    jurisdiction_override_picks: checked
-                                      ? f.jurisdiction_override_picks.filter(x => x !== j)
-                                      : [...f.jurisdiction_override_picks, j],
-                                  }
-                                : f,
-                            )
-                          }
-                        />
-                        <span>{j}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
-              <p className="adm-muted" style={{ marginTop: 4 }}>
-                When enabled, this client's wizard jurisdiction list is exactly this set — the
-                Enterprise "custom scope" mechanism, ignoring their plan's fixed/choosable
-                jurisdictions entirely.
-              </p>
             </div>
             <div className="adm-login-field">
               <label>Invoices</label>
