@@ -1,4 +1,215 @@
 {
+  "incorporation": {
+    "title": "Create My Company",
+    "subtitle": "Incorporate your business in France or Algeria, step by step.",
+    "country": {
+      "title": "Where would you like to incorporate?",
+      "subtitle": "JurisWoo adapts the steps, documents, and pricing to the country you choose."
+    },
+    "legalForm": {
+      "title": "Choose your legal form",
+      "subtitle": "The steps, information, and documents will be adapted to your choice."
+    },
+    "progress": {
+      "step": "Step {{current}} of {{total}}"
+    },
+    "fields": {
+      "projectName": "Project name",
+      "mainActivity": "Main activity",
+      "activityDescription": "Detailed activity description",
+      "city": "City",
+      "wilaya": "Wilaya",
+      "website": "Website (optional)",
+      "companyName": "Company name",
+      "tradeName": "Trade name (optional)",
+      "purpose": "Corporate purpose",
+      "address": "Address",
+      "postalCode": "Postal code",
+      "localType": "Proof of premises type",
+      "directorName": "Full name",
+      "role": "Role",
+      "birthDate": "Date of birth",
+      "nationality": "Nationality",
+      "directorAddress": "Address",
+      "ownership": "Capital split",
+      "capital": "Share capital (€)",
+      "cashContribution": "Cash contribution (€, optional)",
+      "inKindContribution": "In-kind contribution (€, optional)",
+      "capitalMode": "Payment terms (optional)",
+      "domiciliationMode": "Registered address type",
+      "qualification": "Authorization / qualification (if applicable)"
+    },
+    "notes": {
+      "seatLocal": "The proof of premises (title deed or notarized lease in the company's name) is your responsibility — it will be uploaded at the Documents step.",
+      "statutes": "JurisWoo prepares the incorporation deed for your legal form. Documents prepared by JurisWoo do not need to be uploaded.",
+      "announcement": "JurisWoo prepares and follows up on the required legal publication.",
+      "documentsIntro": "Four document statuses: included in the service, prepared by JurisWoo, obtained by JurisWoo, and documents for you to upload.",
+      "documentsFooter": "Documents marked “To upload” are yours to provide. “Prepared by JurisWoo” documents are drafted for you. “Obtained by JurisWoo” documents are retrieved from the relevant authorities. “Included in the service” documents require no action from you.",
+      "registryOffice": "JurisWoo reviews the file and prepares the filing with the relevant authority.",
+      "mandate": "This mandate is drafted by JurisWoo, then sent to you for validation and signature."
+    },
+    "docStatus": {
+      "client": "To upload",
+      "created": "Prepared by JurisWoo",
+      "obtained": "Obtained by JurisWoo",
+      "included": "Included in the service",
+      "uploaded": "Uploaded ✓"
+    },
+    "upload": "Upload",
+    "replace": "Replace",
+    "formule": {
+      "title": "Choose your plan",
+      "subtitle": "Pricing applies once your file is prepared.",
+      "essential": "Essentiel",
+      "essentialDesc": "Preparation of the file and documents.",
+      "accompanied": "Accompagné",
+      "accompaniedDesc": "Review and support.",
+      "premium": "Premium",
+      "premiumDesc": "Enhanced support and follow-up.",
+      "algeriaPackTitle": "Algeria Pack",
+      "algeriaPackDesc": "JurisWoo support throughout the incorporation process."
+    },
+    "payment": {
+      "title": "Payment",
+      "subtitle": "Payment happens once your file is ready.",
+      "form": "Legal form",
+      "amount": "Amount",
+      "company": "Company",
+      "toBeCompleted": "To be completed",
+      "payNow": "Pay and continue →",
+      "redirecting": "Redirecting to payment…",
+      "country": "Country"
+    },
+    "finalization": {
+      "title": "Finalization",
+      "subtitle": "Your file has reached its final step.",
+      "status": "Status",
+      "statusPaid": "Payment recorded — JurisWoo is processing your file.",
+      "statusPending": "Payment pending."
+    },
+    "status": {
+      "in_progress": "In progress",
+      "submitted": "Submitted",
+      "in_review": "In review",
+      "delivered": "Delivered"
+    },
+    "errors": {
+      "paymentRequired": "Payment is required before continuing."
+    },
+    "actions": {
+      "startNew": "← Start a new incorporation"
+    },
+    "countries": {
+      "France": "France",
+      "Algérie": "Algeria"
+    },
+    "legalFormDescriptions": {
+      "SASU": "A single shareholder, flexible structure.",
+      "SAS": "Multiple shareholders, flexible operation.",
+      "EURL": "Single-member limited liability company.",
+      "SARL": "Structured framework for multiple partners.",
+      "EI": "Sole proprietorship.",
+      "SNC": "General partnership with at least two partners.",
+      "SPA": "Joint-stock company."
+    },
+    "stepNames": {
+      "Projet": "Project",
+      "Forme juridique": "Legal form",
+      "Dénomination & siège": "Company name & registered office",
+      "Président": "Chairman",
+      "Capital & apports": "Capital & contributions",
+      "Statuts": "Articles of association",
+      "Annonce légale": "Legal notice",
+      "Documents": "Documents",
+      "Mandat JurisWoo": "JurisWoo mandate",
+      "Formule": "Plan",
+      "Paiement": "Payment",
+      "Dépôt": "Filing",
+      "Finalisation": "Finalization",
+      "Associés & président": "Shareholders & chairman",
+      "Gérant": "Manager",
+      "Associés & gérant(s)": "Partners & manager(s)",
+      "Identité & activité": "Identity & activity",
+      "Domiciliation": "Registered address",
+      "Activité réglementée": "Regulated activity",
+      "Guichet unique": "One-stop shop",
+      "Dénomination": "Company name",
+      "Siège & local": "Registered office & premises",
+      "Associé unique & gérant": "Sole partner & manager",
+      "Capital": "Capital",
+      "Statuts & notaire": "Articles & notary",
+      "Publication": "Publication",
+      "Dossier CNRC": "CNRC filing",
+      "Pack Algérie": "Algeria Pack",
+      "Associés & gérance": "Partners & management",
+      "Actionnaires": "Shareholders",
+      "Organes de gestion": "Governing bodies"
+    },
+    "docNames": {
+      "Pièce d’identité du président": "Chairman's ID document",
+      "Justificatif du siège social": "Proof of registered office",
+      "Déclaration de non-condamnation + filiation": "Declaration of no convictions + parentage",
+      "Statuts SASU": "SASU articles of association",
+      "Attestation de dépôt des fonds": "Certificate of funds deposit",
+      "Attestation de parution": "Proof of publication",
+      "Mandat de formalités": "Formalities mandate",
+      "Autorisation / qualification": "Authorization / qualification",
+      "Déclaration des bénéficiaires effectifs": "Declaration of beneficial owners",
+      "Pièces d’identité des dirigeants": "ID documents of the officers",
+      "Pièces d’identité des associés concernés": "ID documents of the relevant shareholders",
+      "Déclarations de non-condamnation + filiations": "Declarations of no convictions + parentage",
+      "Statuts SAS": "SAS articles of association",
+      "Rapport du commissaire aux apports": "Contributions auditor's report",
+      "Bénéficiaires effectifs": "Beneficial owners",
+      "Pièce d’identité du gérant": "Manager's ID document",
+      "Statuts EURL": "EURL articles of association",
+      "Pièces d’identité des gérant(s)": "ID documents of the manager(s)",
+      "Statuts SARL": "SARL articles of association",
+      "Pièce d’identité de l’entrepreneur": "Entrepreneur's ID document",
+      "Justificatif de domiciliation": "Proof of registered address",
+      "Justificatif du local / domiciliation": "Proof of premises / registered address",
+      "Autorisation / diplôme / qualification": "Authorization / diploma / qualification",
+      "Extrait d’acte de naissance du gérant": "Manager's birth certificate",
+      "Extrait de casier judiciaire du gérant": "Manager's criminal record extract",
+      "Justificatif du local / contrat de location notarié": "Proof of premises / notarized lease",
+      "Certificat / réservation de dénomination": "Company name certificate / reservation",
+      "Preuve de publication BOAL + quotidien": "Proof of BOAL + newspaper publication",
+      "Quittance droits de timbre": "Stamp duty receipt",
+      "Reçu droits d’immatriculation RC": "Trade register fee receipt",
+      "Agrément / autorisation": "Approval / authorization",
+      "Extraits d’acte de naissance des gérant(s)": "Birth certificates of the manager(s)",
+      "Casier judiciaire des gérant(s)": "Criminal record of the manager(s)",
+      "Pièces d’identité de tous les associés": "ID documents of all partners",
+      "Pièces des gérants": "Managers' documents",
+      "Extraits d’acte de naissance des gérants": "Birth certificates of the managers",
+      "Casier judiciaire des gérants": "Criminal record of the managers",
+      "Statuts SNC": "SNC articles of association",
+      "Pièces d’identité des dirigeants concernés": "ID documents of the relevant officers",
+      "Pièces des actionnaires concernés": "Documents of the relevant shareholders",
+      "Extraits d’acte de naissance des dirigeants": "Birth certificates of the officers",
+      "Casier judiciaire des dirigeants concernés": "Criminal record of the relevant officers",
+      "Statuts SPA": "SPA articles of association",
+      "Documents de capital / souscription": "Capital / subscription documents"
+    },
+    "docStatusText": {
+      "Obligatoire": "Required",
+      "Préparation": "Preparation",
+      "Selon le cas": "Depending on the case",
+      "Obtention": "Obtaining",
+      "Si JurisWoo dépose": "If JurisWoo files on your behalf",
+      "Si activité réglementée": "If regulated activity",
+      "Obligatoire selon dossier": "Required depending on file",
+      "Selon dossier": "Depending on file",
+      "Pour dirigeants concernés": "For the relevant officers",
+      "Si apports concernés": "If contributions are involved",
+      "Si nécessaire": "If necessary",
+      "Pour gérant(s)": "For the manager(s)",
+      "Selon situation": "Depending on situation",
+      "À fournir": "To be provided",
+      "Contrôle": "Verification",
+      "Selon montage": "Depending on structure"
+    }
+  },
   "enterpriseInquiry": {
     "title": "Contact sales — Enterprise",
     "close": "Close",
@@ -251,11 +462,26 @@
     },
     "select": "Select…",
     "categories": {
-      "Creation": { "label": "Company Formation", "heading": "Company Formation & Governance" },
-      "Commercial": { "label": "Commercial", "heading": "Commercial Contracts" },
-      "Employment": { "label": "Employment", "heading": "Employment & HR" },
-      "Compliance": { "label": "GDPR & Compliance", "heading": "GDPR & Compliance" },
-      "International": { "label": "International", "heading": "International" }
+      "Creation": {
+        "label": "Company Formation",
+        "heading": "Company Formation & Governance"
+      },
+      "Commercial": {
+        "label": "Commercial",
+        "heading": "Commercial Contracts"
+      },
+      "Employment": {
+        "label": "Employment",
+        "heading": "Employment & HR"
+      },
+      "Compliance": {
+        "label": "GDPR & Compliance",
+        "heading": "GDPR & Compliance"
+      },
+      "International": {
+        "label": "International",
+        "heading": "International"
+      }
     },
     "countries": {
       "France": "France",
@@ -844,6 +1070,7 @@
     "nav": {
       "dashboard": "Dashboard",
       "queue": "Review Queue",
+      "incorporation": "Company Incorporation",
       "clients": "Clients",
       "lawyers": "Lawyers",
       "escalations": "Escalations",
@@ -996,6 +1223,16 @@
       "emptyTitle": "No escalated documents",
       "emptyBody": "All cases are handled within the standard review flow."
     },
+    "incorporation": {
+      "title": "Company Incorporation",
+      "emptyTitle": "No incorporation requests yet",
+      "country": "Country",
+      "legalForm": "Legal form",
+      "payment": "Payment",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "assignedTo": "Assigned to"
+    },
     "enterpriseInquiries": {
       "title": "Enterprise Inquiries",
       "table": {
@@ -1046,6 +1283,7 @@
       "overview": "Overview",
       "myCases": "My Cases",
       "completed": "Completed",
+      "incorporationCases": "Company Incorporation",
       "queue": "Queue",
       "myProfile": "My profile",
       "back": "Back to site",
@@ -1071,6 +1309,16 @@
     "completed": {
       "title": "Completed",
       "emptyTitle": "No completed cases yet"
+    },
+    "incorporation": {
+      "title": "Company Incorporation Cases",
+      "emptyTitle": "No incorporation cases assigned to you yet",
+      "notFound": "Case not found.",
+      "advanceStatus": "Advance status →",
+      "markDone": "Mark done",
+      "undo": "Undo",
+      "done": "Done",
+      "view": "View"
     },
     "table": {
       "client": "Client",
@@ -1148,7 +1396,7 @@
   "dashboard": {
     "sidebar": {
       "tag": "Client Portal",
-      "dashboard": "Dashboard",
+      "dashboard": "Services",
       "myDocuments": "My documents",
       "newDocument": "Create a document",
       "verification": "Local verification",
@@ -1157,10 +1405,31 @@
       "backToSite": "← Back to site",
       "signOut": "Sign out",
       "collapse": "Collapse sidebar",
-      "expand": "Expand sidebar"
+      "expand": "Expand sidebar",
+      "companyIncorporation": "Create my company",
+      "legalMonitoring": "Legal monitoring",
+      "comingSoon": "Soon"
     },
     "topbar": {
       "greeting": "Hello"
+    },
+    "hub": {
+      "title": "Your JurisWoo services",
+      "subtitle": "Choose a service to enter its own space.",
+      "enter": "Enter →",
+      "comingSoon": "Coming soon",
+      "documents": {
+        "title": "Documents",
+        "desc": "Generate, review, and manage your legal contracts and documents."
+      },
+      "company": {
+        "title": "Create My Company",
+        "desc": "Incorporate your business in France or Algeria, step by step."
+      },
+      "monitoring": {
+        "title": "Legal Monitoring",
+        "desc": "Stay ahead of regulatory changes affecting your business. Coming soon."
+      }
     },
     "overview": {
       "title": "Hello, welcome to JurisWoo.",

@@ -22,12 +22,14 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminClientsRouteImport } from './routes/admin/clients'
 import { Route as AdminEnterpriseInquiriesRouteImport } from './routes/admin/enterprise-inquiries'
 import { Route as AdminEscalationsRouteImport } from './routes/admin/escalations'
+import { Route as AdminIncorporationRouteImport } from './routes/admin/incorporation'
 import { Route as AdminLawyersRouteImport } from './routes/admin/lawyers'
 import { Route as AdminPlansRouteImport } from './routes/admin/plans'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAccountRouteImport } from './routes/dashboard/account'
 import { Route as DashboardBillingRouteImport } from './routes/dashboard/billing'
+import { Route as DashboardCompanyRouteImport } from './routes/dashboard/company'
 import { Route as DashboardDocumentsRouteImport } from './routes/dashboard/documents'
 import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
 import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
@@ -37,6 +39,8 @@ import { Route as AdminQueueIndexRouteImport } from './routes/admin/queue/index'
 import { Route as AdminQueueIdRouteImport } from './routes/admin/queue/$id'
 import { Route as DashboardVerificationIndexRouteImport } from './routes/dashboard/verification/index'
 import { Route as DashboardVerificationIdRouteImport } from './routes/dashboard/verification/$id'
+import { Route as LawyerIncorporationCasesIndexRouteImport } from './routes/lawyer/incorporation-cases/index'
+import { Route as LawyerIncorporationCasesIdRouteImport } from './routes/lawyer/incorporation-cases/$id'
 import { Route as LawyerQueueIdRouteImport } from './routes/lawyer/queue/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -105,6 +109,11 @@ const AdminEscalationsRoute = AdminEscalationsRouteImport.update({
   path: '/escalations',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminIncorporationRoute = AdminIncorporationRouteImport.update({
+  id: '/incorporation',
+  path: '/incorporation',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLawyersRoute = AdminLawyersRouteImport.update({
   id: '/lawyers',
   path: '/lawyers',
@@ -133,6 +142,11 @@ const DashboardAccountRoute = DashboardAccountRouteImport.update({
 const DashboardBillingRoute = DashboardBillingRouteImport.update({
   id: '/billing',
   path: '/billing',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCompanyRoute = DashboardCompanyRouteImport.update({
+  id: '/company',
+  path: '/company',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardDocumentsRoute = DashboardDocumentsRouteImport.update({
@@ -181,6 +195,18 @@ const DashboardVerificationIdRoute = DashboardVerificationIdRouteImport.update({
   path: '/verification/$id',
   getParentRoute: () => DashboardRoute,
 } as any)
+const LawyerIncorporationCasesIndexRoute =
+  LawyerIncorporationCasesIndexRouteImport.update({
+    id: '/incorporation-cases/',
+    path: '/incorporation-cases/',
+    getParentRoute: () => LawyerRoute,
+  } as any)
+const LawyerIncorporationCasesIdRoute =
+  LawyerIncorporationCasesIdRouteImport.update({
+    id: '/incorporation-cases/$id',
+    path: '/incorporation-cases/$id',
+    getParentRoute: () => LawyerRoute,
+  } as any)
 const LawyerQueueIdRoute = LawyerQueueIdRouteImport.update({
   id: '/queue/$id',
   path: '/queue/$id',
@@ -200,11 +226,13 @@ export interface FileRoutesByFullPath {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
+  '/admin/incorporation': typeof AdminIncorporationRoute
   '/admin/lawyers': typeof AdminLawyersRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/company': typeof DashboardCompanyRoute
   '/dashboard/documents': typeof DashboardDocumentsRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
@@ -214,9 +242,11 @@ export interface FileRoutesByFullPath {
   '/lawyer/': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
   '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
+  '/lawyer/incorporation-cases/$id': typeof LawyerIncorporationCasesIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
   '/dashboard/verification/': typeof DashboardVerificationIndexRoute
+  '/lawyer/incorporation-cases/': typeof LawyerIncorporationCasesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -228,11 +258,13 @@ export interface FileRoutesByTo {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
+  '/admin/incorporation': typeof AdminIncorporationRoute
   '/admin/lawyers': typeof AdminLawyersRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/company': typeof DashboardCompanyRoute
   '/dashboard/documents': typeof DashboardDocumentsRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
@@ -242,9 +274,11 @@ export interface FileRoutesByTo {
   '/lawyer': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
   '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
+  '/lawyer/incorporation-cases/$id': typeof LawyerIncorporationCasesIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue': typeof AdminQueueIndexRoute
   '/dashboard/verification': typeof DashboardVerificationIndexRoute
+  '/lawyer/incorporation-cases': typeof LawyerIncorporationCasesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -260,11 +294,13 @@ export interface FileRoutesById {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
+  '/admin/incorporation': typeof AdminIncorporationRoute
   '/admin/lawyers': typeof AdminLawyersRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
+  '/dashboard/company': typeof DashboardCompanyRoute
   '/dashboard/documents': typeof DashboardDocumentsRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
@@ -274,9 +310,11 @@ export interface FileRoutesById {
   '/lawyer/': typeof LawyerIndexRoute
   '/admin/queue/$id': typeof AdminQueueIdRoute
   '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
+  '/lawyer/incorporation-cases/$id': typeof LawyerIncorporationCasesIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
   '/dashboard/verification/': typeof DashboardVerificationIndexRoute
+  '/lawyer/incorporation-cases/': typeof LawyerIncorporationCasesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -293,11 +331,13 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
+    | '/admin/incorporation'
     | '/admin/lawyers'
     | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
+    | '/dashboard/company'
     | '/dashboard/documents'
     | '/dashboard/new'
     | '/lawyer/completed'
@@ -307,9 +347,11 @@ export interface FileRouteTypes {
     | '/lawyer/'
     | '/admin/queue/$id'
     | '/dashboard/verification/$id'
+    | '/lawyer/incorporation-cases/$id'
     | '/lawyer/queue/$id'
     | '/admin/queue/'
     | '/dashboard/verification/'
+    | '/lawyer/incorporation-cases/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -321,11 +363,13 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
+    | '/admin/incorporation'
     | '/admin/lawyers'
     | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
+    | '/dashboard/company'
     | '/dashboard/documents'
     | '/dashboard/new'
     | '/lawyer/completed'
@@ -335,9 +379,11 @@ export interface FileRouteTypes {
     | '/lawyer'
     | '/admin/queue/$id'
     | '/dashboard/verification/$id'
+    | '/lawyer/incorporation-cases/$id'
     | '/lawyer/queue/$id'
     | '/admin/queue'
     | '/dashboard/verification'
+    | '/lawyer/incorporation-cases'
   id:
     | '__root__'
     | '/'
@@ -352,11 +398,13 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
+    | '/admin/incorporation'
     | '/admin/lawyers'
     | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
+    | '/dashboard/company'
     | '/dashboard/documents'
     | '/dashboard/new'
     | '/lawyer/completed'
@@ -366,9 +414,11 @@ export interface FileRouteTypes {
     | '/lawyer/'
     | '/admin/queue/$id'
     | '/dashboard/verification/$id'
+    | '/lawyer/incorporation-cases/$id'
     | '/lawyer/queue/$id'
     | '/admin/queue/'
     | '/dashboard/verification/'
+    | '/lawyer/incorporation-cases/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -476,6 +526,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEscalationsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/incorporation': {
+      id: '/admin/incorporation'
+      path: '/incorporation'
+      fullPath: '/admin/incorporation'
+      preLoaderRoute: typeof AdminIncorporationRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/lawyers': {
       id: '/admin/lawyers'
       path: '/lawyers'
@@ -516,6 +573,13 @@ declare module '@tanstack/react-router' {
       path: '/billing'
       fullPath: '/dashboard/billing'
       preLoaderRoute: typeof DashboardBillingRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/company': {
+      id: '/dashboard/company'
+      path: '/company'
+      fullPath: '/dashboard/company'
+      preLoaderRoute: typeof DashboardCompanyRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/documents': {
@@ -581,6 +645,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardVerificationIdRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/lawyer/incorporation-cases/': {
+      id: '/lawyer/incorporation-cases/'
+      path: '/incorporation-cases'
+      fullPath: '/lawyer/incorporation-cases/'
+      preLoaderRoute: typeof LawyerIncorporationCasesIndexRouteImport
+      parentRoute: typeof LawyerRoute
+    }
+    '/lawyer/incorporation-cases/$id': {
+      id: '/lawyer/incorporation-cases/$id'
+      path: '/incorporation-cases/$id'
+      fullPath: '/lawyer/incorporation-cases/$id'
+      preLoaderRoute: typeof LawyerIncorporationCasesIdRouteImport
+      parentRoute: typeof LawyerRoute
+    }
     '/lawyer/queue/$id': {
       id: '/lawyer/queue/$id'
       path: '/queue/$id'
@@ -595,6 +673,7 @@ interface AdminRouteChildren {
   AdminClientsRoute: typeof AdminClientsRoute
   AdminEnterpriseInquiriesRoute: typeof AdminEnterpriseInquiriesRoute
   AdminEscalationsRoute: typeof AdminEscalationsRoute
+  AdminIncorporationRoute: typeof AdminIncorporationRoute
   AdminLawyersRoute: typeof AdminLawyersRoute
   AdminPlansRoute: typeof AdminPlansRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
@@ -607,6 +686,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminClientsRoute: AdminClientsRoute,
   AdminEnterpriseInquiriesRoute: AdminEnterpriseInquiriesRoute,
   AdminEscalationsRoute: AdminEscalationsRoute,
+  AdminIncorporationRoute: AdminIncorporationRoute,
   AdminLawyersRoute: AdminLawyersRoute,
   AdminPlansRoute: AdminPlansRoute,
   AdminSettingsRoute: AdminSettingsRoute,
@@ -620,6 +700,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 interface DashboardRouteChildren {
   DashboardAccountRoute: typeof DashboardAccountRoute
   DashboardBillingRoute: typeof DashboardBillingRoute
+  DashboardCompanyRoute: typeof DashboardCompanyRoute
   DashboardDocumentsRoute: typeof DashboardDocumentsRoute
   DashboardNewRoute: typeof DashboardNewRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
@@ -630,6 +711,7 @@ interface DashboardRouteChildren {
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAccountRoute: DashboardAccountRoute,
   DashboardBillingRoute: DashboardBillingRoute,
+  DashboardCompanyRoute: DashboardCompanyRoute,
   DashboardDocumentsRoute: DashboardDocumentsRoute,
   DashboardNewRoute: DashboardNewRoute,
   DashboardIndexRoute: DashboardIndexRoute,
@@ -645,14 +727,18 @@ interface LawyerRouteChildren {
   LawyerCompletedRoute: typeof LawyerCompletedRoute
   LawyerMyCasesRoute: typeof LawyerMyCasesRoute
   LawyerIndexRoute: typeof LawyerIndexRoute
+  LawyerIncorporationCasesIdRoute: typeof LawyerIncorporationCasesIdRoute
   LawyerQueueIdRoute: typeof LawyerQueueIdRoute
+  LawyerIncorporationCasesIndexRoute: typeof LawyerIncorporationCasesIndexRoute
 }
 
 const LawyerRouteChildren: LawyerRouteChildren = {
   LawyerCompletedRoute: LawyerCompletedRoute,
   LawyerMyCasesRoute: LawyerMyCasesRoute,
   LawyerIndexRoute: LawyerIndexRoute,
+  LawyerIncorporationCasesIdRoute: LawyerIncorporationCasesIdRoute,
   LawyerQueueIdRoute: LawyerQueueIdRoute,
+  LawyerIncorporationCasesIndexRoute: LawyerIncorporationCasesIndexRoute,
 }
 
 const LawyerRouteWithChildren =

@@ -8,13 +8,20 @@ import {
   Settings,
   ArrowLeft,
   LogOut,
+  Building2,
 } from 'lucide-react';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
 import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
 
+// Phase 3 fix: "Créer mon entreprise" (the incorporation service) stays.
+// The locked "Veille juridique" entry was removed entirely — it was never
+// confirmed as something to actually build, only shown because it
+// appeared structurally in the reference HTML. "Mes démarches" remains
+// deliberately absent too — flagged as a known gap, not guessed.
 const navItems = [
   { to: '/dashboard',              label: 'dashboard.sidebar.dashboard',    icon: LayoutDashboard, exact: true  },
+  { to: '/dashboard/company',      label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
   { to: '/dashboard/new',          label: 'dashboard.sidebar.newDocument',  icon: PlusCircle,      exact: false },
   { to: '/dashboard/documents',    label: 'dashboard.sidebar.myDocuments',  icon: FileText,        exact: false },
   { to: '/dashboard/verification', label: 'dashboard.sidebar.verification', icon: ShieldCheck,     exact: false },

@@ -14,6 +14,7 @@ import {
   ChevronRight,
   FileText,
   Clock,
+  Building2,
 } from 'lucide-react';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -90,7 +91,46 @@ function DashboardOverview() {
         </div>
       </div>
 
-      {/* 2. Interactive KPI Stat Cards */}
+      {/* 2. Services section (Phase 3 fix: a section within the real
+          Dashboard, not a page that replaces it — per Abdullah's Slack
+          clarification). Legal Monitoring tile removed per this phase's
+          instruction — never confirmed to build, so not shown at all
+          rather than kept as a locked placeholder. */}
+      <section className="clt-section">
+        <div className="clt-section-header">
+          <h2 className="clt-section-title">
+            <Sparkles size={16} className="clt-section-title-icon" aria-hidden="true" />
+            <span>{t('dashboard.hub.title')}</span>
+          </h2>
+        </div>
+        <div className="clt-hub-grid clt-hub-grid--services">
+          <Link to="/dashboard/documents" className="clt-hub-tile">
+            <div className="clt-hub-tile__icon">
+              <FileText size={24} aria-hidden="true" />
+            </div>
+            <h3 className="clt-hub-tile__title">{t('dashboard.hub.documents.title')}</h3>
+            <p className="clt-hub-tile__desc">{t('dashboard.hub.documents.desc')}</p>
+            <div className="clt-hub-tile__footer">
+              <span>{t('dashboard.hub.enter')}</span>
+              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
+            </div>
+          </Link>
+
+          <Link to="/dashboard/company" className="clt-hub-tile">
+            <div className="clt-hub-tile__icon">
+              <Building2 size={24} aria-hidden="true" />
+            </div>
+            <h3 className="clt-hub-tile__title">{t('dashboard.hub.company.title')}</h3>
+            <p className="clt-hub-tile__desc">{t('dashboard.hub.company.desc')}</p>
+            <div className="clt-hub-tile__footer">
+              <span>{t('dashboard.hub.enter')}</span>
+              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* 3. Interactive KPI Stat Cards */}
       <div className="clt-overview-stats">
         <Link
           to="/dashboard/documents"
@@ -161,7 +201,7 @@ function DashboardOverview() {
         </Link>
       </div>
 
-      {/* 3. Quick Start Templates Grid */}
+      {/* 4. Quick Start Templates Grid */}
       <section className="clt-section">
         <div className="clt-section-header">
           <h2 className="clt-section-title">
@@ -195,7 +235,7 @@ function DashboardOverview() {
         </div>
       </section>
 
-      {/* 4. Recent Documents Section */}
+      {/* 5. Recent Documents Section */}
       <section className="clt-section">
         <div className="clt-section-header">
           <h2 className="clt-section-title">
@@ -291,4 +331,3 @@ function DashboardOverview() {
     </div>
   );
 }
-

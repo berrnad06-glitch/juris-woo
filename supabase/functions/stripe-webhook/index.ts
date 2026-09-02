@@ -543,6 +543,61 @@ Deno.serve(async (req: Request) => {
         break;
       }
 
+      // Phase 3: company incorporation's one-time checkout (mirrors the
+      // document_generation branch above) — marks payment_status 'paid'
+      // and advances status to 'submitted' so it shows up for staff
+      // assignment (see B6). No generation step here — incorporation has
+      // no AI-drafted output, just a paid case moving into processing.
+      if (session.mode === "payment" && session.metadata?.["kind"] === "company_incorporation") {
+        const requestId = session.metadata?.["request_id"];
+        const clientId = session.metadata?.["client_id"];
+        if (!requestId || !clientId) {
+          console.error(
+            `[stripe-webhook] company_incorporation checkout.session.completed missing request_id/client_id metadata (session ${session.id})`,
+          );
+          break;
+        }
+
+        const { data: incorp, error: incorpError } = await admin
+          .from("company_incorporation_requests")
+          .select("id, client_id, payment_status")
+          .eq("id", requestId)
+          .maybeSingle<{ id: string; client_id: string; payment_status: string }>();
+        if (incorpError || !incorp) {
+          console.error(
+            `[stripe-webhook] company_incorporation checkout.session.completed referenced unknown request ${requestId} (session ${session.id})`,
+          );
+          break;
+        }
+        if (incorp.client_id !== clientId) {
+          console.error(
+            `[stripe-webhook] company_incorporation checkout.session.completed client mismatch for request ${requestId} (session ${session.id})`,
+          );
+          break;
+        }
+        // Idempotency: Stripe can redeliver this event.
+        if (incorp.payment_status === "paid") {
+          console.warn(
+            `[stripe-webhook] company_incorporation checkout.session.completed for request ${requestId} already paid — skipping (session ${session.id})`,
+          );
+          break;
+        }
+
+        const { error: incorpUpdateError } = await admin
+          .from("company_incorporation_requests")
+          .update({
+            payment_status: "paid",
+            price_cents: session.amount_total ?? null,
+            status: "submitted",
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", requestId);
+        if (incorpUpdateError) {
+          console.error(`[stripe-webhook] Failed to record payment for incorporation request ${requestId}: ${incorpUpdateError.message}`);
+        }
+        break;
+      }
+
       const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
       const planId = session.metadata?.["jw_plan"];
       if (!customerId || !planId) {

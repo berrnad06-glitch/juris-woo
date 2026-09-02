@@ -494,6 +494,38 @@ p.jw-sub {
 .jw-progress.lg i {
   height: 10px;
 }
+
+/* ─── Continuous single-fill progress bar (Company Incorporation only) ───
+   Mirrors the reference HTML's own `.track`/`.fill` — a single bar filling
+   to (current step + 1) / total steps, NOT the document wizard's segmented
+   dot indicator (.jw-progress above) — these are deliberately different
+   components, per the phase-3 fix instruction. Built against the real
+   design tokens (--jw-gradient etc.), not the mockup's own navy palette. */
+.jw-progress-continuous {
+  margin-bottom: 20px;
+}
+.jw-progress-continuous__head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--jw-muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+.jw-progress-continuous__head b {
+  color: var(--jw-primary);
+}
+.jw-progress-continuous__track {
+  height: 8px;
+  background: var(--jw-bg-soft);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.jw-progress-continuous__fill {
+  height: 100%;
+  background: var(--jw-gradient);
+  border-radius: 20px;
+  transition: width 0.25s ease;
+}
 .jw-card-title {
   font-size: 20px;
   font-weight: 800;
@@ -4143,6 +4175,19 @@ p.jw-sub {
   pointer-events: none;
 }
 
+.clt-sidebar__link-badge {
+  margin-left: auto;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f0f2f5;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
 .clt-sidebar__link-icon {
   width: 18px;
   height: 18px;
@@ -4987,6 +5032,94 @@ p.jw-sub {
   transform: translateX(4px);
 }
 
+/* ─── Services Hub tiles (Phase 3) — same visual language as
+   .clt-template-card, scaled up: this is now the primary landing surface
+   after login, not a small quick-start card. ─── */
+.clt-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 8px;
+}
+/* Dashboard's own Services section (Phase 3 fix) — only 2 tiles now that
+   Legal Monitoring's locked placeholder is gone, so a 2-column grid reads
+   better than 3 columns with empty space. */
+.clt-hub-grid--services {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 640px;
+}
+.clt-hub-tile {
+  background: var(--jw-white);
+  border: 1px solid var(--jw-border);
+  border-radius: var(--jw-radius);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--jw-shadow-sm);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  min-height: 190px;
+}
+.clt-hub-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--jw-accent);
+  box-shadow: 0 16px 36px rgba(13, 59, 90, 0.1);
+}
+.clt-hub-tile__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--jw-bg-soft);
+  color: var(--jw-primary);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+.clt-hub-tile:hover .clt-hub-tile__icon {
+  background: var(--jw-gradient);
+  color: #fff;
+  transform: scale(1.06);
+}
+.clt-hub-tile__title { font-size: 18px; font-weight: 800; color: var(--jw-primary); margin: 0; }
+.clt-hub-tile__desc { font-size: 13px; color: var(--jw-muted); margin: 0; line-height: 1.5; }
+.clt-hub-tile__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d7b61;
+}
+.clt-hub-tile__arrow { transition: transform 0.2s ease; }
+.clt-hub-tile:hover .clt-hub-tile__arrow { transform: translateX(4px); }
+.clt-hub-tile--locked { cursor: default; opacity: 0.75; }
+.clt-hub-tile--locked:hover {
+  transform: none;
+  border-color: var(--jw-border);
+  box-shadow: var(--jw-shadow-sm);
+}
+.clt-hub-tile--locked .clt-hub-tile__icon { background: var(--jw-bg-soft); color: var(--jw-muted); }
+.clt-hub-tile__badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f0f2f5;
+  color: #6b7280;
+}
+@media (max-width: 900px) {
+  .clt-hub-grid { grid-template-columns: 1fr; }
+}
+
 /* Recent Documents Preview */
 .clt-recent-wrap {
   background: var(--jw-white);
@@ -5418,6 +5551,67 @@ p.jw-sub {
   border: 1px solid #ddd6fe;
 }
 .clt-status--generated::before { background: #8b5cf6; }
+
+/* ─── Company incorporation document checklist status pills ───
+   Extends the .clt-status--* family with the mockup's 5 document-status
+   categories (AUDIT_12.md §2.2's docCategory()) rather than inventing a
+   new pill mechanism — see companyIncorporation.ts docCategory(). */
+.clt-status--incorp-client {
+  background: #eef4ff;
+  color: #285ea8;
+  border: 1px solid #bfdbfe;
+}
+.clt-status--incorp-client::before { background: #3b82f6; }
+
+.clt-status--incorp-created {
+  background: #f3edff;
+  color: #6842a5;
+  border: 1px solid #ddd6fe;
+}
+.clt-status--incorp-created::before { background: #8b5cf6; }
+
+.clt-status--incorp-obtained {
+  background: #fff5df;
+  color: #8a5a00;
+  border: 1px solid #fde68a;
+}
+.clt-status--incorp-obtained::before { background: #d97706; }
+
+.clt-status--incorp-included {
+  background: var(--jw-success-soft);
+  color: #0d7b61;
+  border: 1px solid #a7f3d0;
+}
+.clt-status--incorp-included::before { background: var(--jw-accent); }
+
+.clt-status--incorp-uploaded {
+  background: var(--jw-accent-soft);
+  color: #064e3b;
+  border: 1px solid #a7f3d0;
+}
+.clt-status--incorp-uploaded::before { background: #059669; }
+
+/* ─── Company incorporation document checklist row ─── */
+.clt-doc-checklist {
+  border: 1px solid var(--jw-border);
+  border-radius: var(--jw-radius-sm);
+  overflow: hidden;
+  background: var(--jw-white);
+}
+.clt-doc-checklist__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--jw-border);
+  flex-wrap: wrap;
+}
+.clt-doc-checklist__row:last-child { border-bottom: 0; }
+.clt-doc-checklist__info { display: flex; flex-direction: column; gap: 2px; min-width: 200px; }
+.clt-doc-checklist__name { font-weight: 700; font-size: 13px; color: var(--jw-text); }
+.clt-doc-checklist__desc { font-size: 11.5px; color: var(--jw-muted); }
+.clt-doc-checklist__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* ─── Open & Track modal ─── */
 .clt-modal-overlay {

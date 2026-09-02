@@ -1,0 +1,733 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import { supabase } from '../../lib/supabaseClient';
+import { useClientAuth } from '../../shared/context/AuthContext';
+import {
+  LEGAL_FORMS_BY_COUNTRY,
+  FRANCE_PLANS,
+  ALGERIA_PACK,
+  getSteps,
+  getWorkflow,
+  classifyStep,
+  docCategory,
+  translateCountryName,
+  translateStepName,
+  translateDocName,
+  translateDocStatusText,
+  translateLegalFormDescription,
+  type IncorporationCountry,
+  type StepKind,
+} from '../../shared/lib/companyIncorporation';
+import { uploadIncorporationDoc, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
+import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
+
+type Answers = Record<string, string>;
+type UploadedDocs = Record<string, UploadedDocMeta>;
+
+interface IncorpRow {
+  id: string;
+  client_id: string;
+  country: IncorporationCountry;
+  legal_form: string | null;
+  current_step_index: number;
+  answers: Answers;
+  uploaded_docs: UploadedDocs;
+  plan: string | null;
+  price_cents: number | null;
+  payment_status: 'unpaid' | 'paid';
+  status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
+}
+
+const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
+  { country: 'France', flag: '🇫🇷' },
+  { country: 'Algérie', flag: '🇩🇿' },
+];
+
+// Required/optional split — B3 says "use judgment, flag uncertain calls".
+// Only fields genuinely necessary to identify the company/parties/capital
+// are required; everything else (trade name, website, capital mode,
+// qualification, etc.) is optional, same reasoning as the document
+// wizard's own split (see feedback_wizard_validation_pattern memory).
+function getStepErrors(
+  kind: StepKind,
+  answers: Answers,
+  legalForm: string | null,
+  country: IncorporationCountry,
+  plan: string | null,
+  paymentStatus: 'unpaid' | 'paid',
+  t: TFunction,
+): Record<string, string> {
+  const required = t('wizard.errors.required');
+  const e: Record<string, string> = {};
+  switch (kind) {
+    case 'project':
+      if (!(answers['project'] || '').trim()) e['project'] = required;
+      if (!(answers['activity'] || '').trim()) e['activity'] = required;
+      break;
+    case 'legalForm':
+      if (!legalForm) e['legalForm'] = required;
+      break;
+    case 'companyName':
+      if (!(answers['company'] || '').trim()) e['company'] = required;
+      if (!(answers['address'] || '').trim()) e['address'] = required;
+      break;
+    case 'seatLocal':
+      if (!(answers['address'] || '').trim()) e['address'] = required;
+      break;
+    case 'directors':
+      if (!(answers['director'] || '').trim()) e['director'] = required;
+      break;
+    case 'capital':
+      if (!(answers['capital'] || '').trim()) e['capital'] = required;
+      break;
+    case 'domiciliation':
+      if (!(answers['address'] || '').trim()) e['address'] = required;
+      break;
+    case 'identityActivity':
+      if (!(answers['activity'] || '').trim()) e['activity'] = required;
+      break;
+    case 'formule':
+      if (country === 'France' && !plan) e['plan'] = required;
+      break;
+    case 'payment':
+      if (paymentStatus !== 'paid') e['payment'] = t('incorporation.errors.paymentRequired');
+      break;
+    default:
+      break;
+  }
+  return e;
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = 'text',
+  full = false,
+  error,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  type?: string;
+  full?: boolean;
+  error?: string | undefined;
+}) {
+  return (
+    <div className={`jw-field${full ? ' full' : ''}`}>
+      <label className="jw-label">{label}</label>
+      <input
+        className="jw-input"
+        type={type}
+        value={value}
+        placeholder={placeholder}
+        onChange={(ev) => onChange(ev.target.value)}
+      />
+      {error && <div className="jw-field-error">{error}</div>}
+    </div>
+  );
+}
+
+export function CompanyIncorporationWizard() {
+  const { t } = useTranslation();
+  const { user } = useClientAuth();
+
+  const [loading, setLoading] = useState(true);
+  const [requestId, setRequestId] = useState<string | null>(null);
+  const [country, setCountry] = useState<IncorporationCountry>('France');
+  const [legalForm, setLegalForm] = useState<string | null>(null);
+  const [stepIndex, setStepIndex] = useState(0);
+  const [answers, setAnswers] = useState<Answers>({});
+  const [uploadedDocs, setUploadedDocs] = useState<UploadedDocs>({});
+  const [plan, setPlan] = useState<string | null>(null);
+  const [priceCents, setPriceCents] = useState<number | null>(null);
+  const [paymentStatus, setPaymentStatus] = useState<'unpaid' | 'paid'>('unpaid');
+  const [status, setStatus] = useState<IncorpRow['status']>('in_progress');
+  const [stepErrors, setStepErrors] = useState<Record<string, string>>({});
+  const [checkoutPending, setCheckoutPending] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+  const pendingUploadIndex = useRef<number | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    void supabase
+      .from('company_incorporation_requests')
+      .select('*')
+      .eq('client_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (cancelled) return;
+        if (data) {
+          const row = data as IncorpRow;
+          setRequestId(row.id);
+          setCountry(row.country);
+          setLegalForm(row.legal_form);
+          setStepIndex(row.current_step_index);
+          setAnswers(row.answers || {});
+          setUploadedDocs(row.uploaded_docs || {});
+          setPlan(row.plan);
+          setPriceCents(row.price_cents);
+          setPaymentStatus(row.payment_status);
+          setStatus(row.status);
+        }
+        setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  // Mirrors the mockup's own currentWorkflow() fallback
+  // (`D.form || (country==="France"?"SASU":"EURL")`) — the step LIST needs
+  // a workflow to read from even before the client has picked a legal
+  // form (steps 0-1, Projet/Forme juridique, are identically named and
+  // positioned across every form in a country), while `legalForm` itself
+  // stays genuinely null until chosen, so the picker/required-check below
+  // still correctly treat it as unset.
+  const effectiveLegalForm = legalForm || (country === 'France' ? 'SASU' : 'EURL');
+  const steps = getSteps(country, effectiveLegalForm);
+  const workflow = getWorkflow(country, effectiveLegalForm);
+  const lastStep = Math.max(steps.length - 1, 0);
+  const currentStepName = steps[stepIndex] ?? steps[0] ?? '';
+  const currentKind = classifyStep(currentStepName);
+  const stepTitle = translateStepName(currentStepName, t);
+
+  // Creates the DB row on first save if it doesn't exist yet (mirrors the
+  // document wizard's "explore freely, insert on first real action"
+  // pattern) — needed before file uploads can target a request id.
+  async function ensureRequestId(): Promise<string | null> {
+    if (requestId || !user) return requestId;
+    const { data, error } = await supabase
+      .from('company_incorporation_requests')
+      .insert({ client_id: user.id, country, legal_form: legalForm, current_step_index: stepIndex, answers })
+      .select('id')
+      .single();
+    if (error || !data) return null;
+    setRequestId(data.id);
+    return data.id;
+  }
+
+  async function persist(patch: Partial<IncorpRow>) {
+    const id = await ensureRequestId();
+    if (!id) return;
+    await supabase
+      .from('company_incorporation_requests')
+      .update({ ...patch, updated_at: new Date().toISOString() })
+      .eq('id', id);
+  }
+
+  function setAnswer(key: string, value: string) {
+    setAnswers((a) => ({ ...a, [key]: value }));
+    setStepErrors((errs) => {
+      if (!(key in errs)) return errs;
+      const next = { ...errs };
+      delete next[key];
+      return next;
+    });
+  }
+
+  // B7: switching country resets step index, legal form, plan, and clears
+  // collected answers — answers gathered under one country's step sequence
+  // don't map onto the other country's different sequence anyway (see the
+  // phase report for the full reasoning). In practice this can only ever
+  // run while the request is still unpaid — RLS itself blocks any client
+  // update once payment_status flips to 'paid', so there's no real path
+  // where a "reset payment status" case is reachable here.
+  function handleCountryChange(next: IncorporationCountry) {
+    setCountry(next);
+    setLegalForm(null);
+    setPlan(null);
+    setAnswers({});
+    setUploadedDocs({});
+    setStepIndex(0);
+    setStepErrors({});
+    void persist({ country: next, legal_form: null, plan: null, answers: {}, uploaded_docs: {}, current_step_index: 0 });
+  }
+
+  function handleChooseForm(form: string) {
+    setLegalForm(form);
+    void persist({ legal_form: form, country });
+  }
+
+  const attemptNavigateTo = (target: number) => {
+    if (target <= stepIndex) {
+      setStepErrors({});
+      setStepIndex(target);
+      void persist({ current_step_index: target, answers, country, legal_form: legalForm });
+      return;
+    }
+    for (let s = stepIndex; s < target; s++) {
+      const kindAtS = classifyStep(steps[s] ?? '');
+      const errs = getStepErrors(kindAtS, answers, legalForm, country, plan, paymentStatus, t);
+      if (Object.keys(errs).length > 0) {
+        setStepErrors(errs);
+        setStepIndex(s);
+        void persist({ current_step_index: s, answers, country, legal_form: legalForm });
+        return;
+      }
+    }
+    setStepErrors({});
+    setStepIndex(target);
+    void persist({ current_step_index: target, answers, country, legal_form: legalForm });
+  };
+
+  function triggerUpload(idx: number) {
+    pendingUploadIndex.current = idx;
+    fileInputRef.current?.click();
+  }
+
+  async function handleFileChange(ev: React.ChangeEvent<HTMLInputElement>) {
+    const file = ev.target.files?.[0];
+    const idx = pendingUploadIndex.current;
+    ev.target.value = '';
+    if (!file || idx === null) return;
+    const id = await ensureRequestId();
+    if (!id) return;
+    setUploadingIndex(idx);
+    const result = await uploadIncorporationDoc(id, idx, file);
+    if (result.ok) {
+      const next = { ...uploadedDocs, [String(idx)]: result.meta };
+      setUploadedDocs(next);
+      await supabase
+        .from('company_incorporation_requests')
+        .update({ uploaded_docs: next, updated_at: new Date().toISOString() })
+        .eq('id', id);
+    }
+    setUploadingIndex(null);
+    pendingUploadIndex.current = null;
+  }
+
+  async function handleChoosePlan(key: string) {
+    setPlan(key);
+    void persist({ plan: key, country, legal_form: legalForm });
+  }
+
+  async function handlePay() {
+    const id = await ensureRequestId();
+    if (!id) return;
+    setCheckoutPending(true);
+    setCheckoutError('');
+    const result = await callCreateIncorporationCheckout(id);
+    if (!result.ok) {
+      setCheckoutPending(false);
+      setCheckoutError(result.message);
+      return;
+    }
+    window.location.href = result.url;
+  }
+
+  function startNew() {
+    setRequestId(null);
+    setCountry('France');
+    setLegalForm(null);
+    setStepIndex(0);
+    setAnswers({});
+    setUploadedDocs({});
+    setPlan(null);
+    setPriceCents(null);
+    setPaymentStatus('unpaid');
+    setStatus('in_progress');
+    setStepErrors({});
+    setCheckoutError('');
+  }
+
+  if (loading) return null;
+
+  // Once paid, RLS blocks any further client update to this row — show a
+  // compact read-only confirmation instead of the editable multi-step UI
+  // (which would silently fail to save anyway). File uploads must happen
+  // during the Documents step, always earlier in every workflow than
+  // Formule/Paiement (see AUDIT_12 §2.1), so this isn't a real gap.
+  if (paymentStatus === 'paid') {
+    const priceLabel = priceCents !== null ? `${(priceCents / 100).toFixed(2)} €` : '—';
+    return (
+      <div className="clt-wizard-wrap">
+        <div className="jw-wizard-card">
+          <div className="jw-submitted">
+            <div className="jw-submitted-icon" aria-hidden="true">✓</div>
+            <h4 className="jw-h4">{t('incorporation.finalization.title')}</h4>
+            <p className="jw-subcopy">{t('incorporation.finalization.statusPaid')}</p>
+            <div className="jw-summary" style={{ marginTop: 18 }}>
+              <div className="jw-summary-row">
+                <span>{t('incorporation.payment.form')}</span>
+                <div>{legalForm ?? '—'}</div>
+              </div>
+              <div className="jw-summary-row">
+                <span>{t('incorporation.payment.country')}</span>
+                <div>{translateCountryName(country, t)}</div>
+              </div>
+              <div className="jw-summary-row">
+                <span>{t('incorporation.payment.amount')}</span>
+                <div>{priceLabel}</div>
+              </div>
+              <div className="jw-summary-row">
+                <span>{t('incorporation.finalization.status')}</span>
+                <div>{t(`incorporation.status.${status}`)}</div>
+              </div>
+            </div>
+            <button className="jw-btn-text" style={{ marginTop: 18 }} onClick={startNew}>
+              {t('incorporation.actions.startNew')}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="clt-wizard-wrap">
+      <input ref={fileInputRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
+
+      <div className="jw-section-head" style={{ marginBottom: 0 }}>
+        <h2 className="jw-h2">{t('incorporation.title')}</h2>
+        <p className="jw-h2-sub">{t('incorporation.subtitle')}</p>
+      </div>
+
+      <div className="jw-wizard-card" style={{ margin: '20px 0' }}>
+        <h2 style={{ fontSize: 17, margin: '0 0 4px' }}>{t('incorporation.country.title')}</h2>
+        <p className="jw-subcopy" style={{ margin: '0 0 15px' }}>{t('incorporation.country.subtitle')}</p>
+        <div className="jw-juris-grid">
+          {COUNTRY_CARDS.map((c) => (
+            <button
+              type="button"
+              key={c.country}
+              className={`jw-juris-card${country === c.country ? ' on' : ''}`}
+              onClick={() => c.country !== country && handleCountryChange(c.country)}
+            >
+              <span className="jw-juris-card__flag" aria-hidden="true">{c.flag}</span>
+              <span className="jw-juris-card__name">{translateCountryName(c.country, t)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="jw-wizard-layout">
+        <aside className="jw-aside">
+          <h3>{t('incorporation.title')}</h3>
+          <div className="jw-step-pills">
+            {steps.map((stepName, i) => (
+              <button
+                type="button"
+                key={`${stepName}-${i}`}
+                className={`jw-step-pill${i === stepIndex ? ' on' : ''}`}
+                onClick={() => attemptNavigateTo(i)}
+              >
+                {i + 1}. {translateStepName(stepName, t)}
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <div className="jw-wizard-card" style={{ transitionDelay: '0.1s' }}>
+          <div className="jw-progress-continuous">
+            <div className="jw-progress-continuous__head">
+              <span>{t('incorporation.progress.step', { current: stepIndex + 1, total: steps.length })}</span>
+              <b>{Math.round(((stepIndex + 1) / steps.length) * 100)}%</b>
+            </div>
+            <div className="jw-progress-continuous__track">
+              <div
+                className="jw-progress-continuous__fill"
+                style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
+              />
+            </div>
+          </div>
+
+          {currentKind === 'legalForm' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.legalForm.title')}</h4>
+              <p className="jw-subcopy">{t('incorporation.legalForm.subtitle')}</p>
+              <div className="jw-doctype-grid">
+                {LEGAL_FORMS_BY_COUNTRY[country].map((form) => (
+                  <button
+                    type="button"
+                    key={form}
+                    className={`jw-doctype-card${legalForm === form ? ' on' : ''}`}
+                    onClick={() => handleChooseForm(form)}
+                  >
+                    <span className="jw-doctype-card__name">{form}</span>
+                    <span className="jw-doctype-card__desc">{translateLegalFormDescription(form, t)}</span>
+                  </button>
+                ))}
+              </div>
+              {stepErrors['legalForm'] && <div className="jw-field-error">{stepErrors['legalForm']}</div>}
+            </div>
+          )}
+
+          {currentKind === 'project' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.projectName')} full value={answers['project'] || ''} onChange={(v) => setAnswer('project', v)} error={stepErrors['project']} />
+                <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
+                <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
+                <Field label={country === 'France' ? t('incorporation.fields.city') : t('incorporation.fields.wilaya')} value={answers['city'] || ''} onChange={(v) => setAnswer('city', v)} />
+                <Field label={t('incorporation.fields.website')} value={answers['website'] || ''} onChange={(v) => setAnswer('website', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'companyName' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.companyName')} full value={answers['company'] || ''} onChange={(v) => setAnswer('company', v)} error={stepErrors['company']} />
+                <Field label={t('incorporation.fields.tradeName')} value={answers['trade'] || ''} onChange={(v) => setAnswer('trade', v)} />
+                <Field label={t('incorporation.fields.purpose')} full value={answers['purpose'] || ''} onChange={(v) => setAnswer('purpose', v)} />
+                <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
+                <Field label={country === 'France' ? t('incorporation.fields.postalCode') : t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'seatLocal' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
+                <Field label={t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                <Field label={t('incorporation.fields.localType')} value={answers['localType'] || ''} onChange={(v) => setAnswer('localType', v)} />
+              </div>
+              <div className="jw-notice">{t('incorporation.notes.seatLocal')}</div>
+            </div>
+          )}
+
+          {currentKind === 'directors' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.directorName')} full value={answers['director'] || ''} onChange={(v) => setAnswer('director', v)} error={stepErrors['director']} />
+                <Field label={t('incorporation.fields.role')} value={answers['role'] || ''} onChange={(v) => setAnswer('role', v)} />
+                <Field label={t('incorporation.fields.birthDate')} value={answers['birthDate'] || ''} onChange={(v) => setAnswer('birthDate', v)} />
+                <Field label={t('incorporation.fields.nationality')} value={answers['nationality'] || ''} onChange={(v) => setAnswer('nationality', v)} />
+                <Field label={t('incorporation.fields.directorAddress')} full value={answers['directorAddress'] || ''} onChange={(v) => setAnswer('directorAddress', v)} />
+                <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'capital' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.capital')} full type="number" value={answers['capital'] || ''} onChange={(v) => setAnswer('capital', v)} error={stepErrors['capital']} />
+                <Field label={t('incorporation.fields.cashContribution')} type="number" value={answers['cash'] || ''} onChange={(v) => setAnswer('cash', v)} />
+                <Field label={t('incorporation.fields.inKindContribution')} type="number" value={answers['nature'] || ''} onChange={(v) => setAnswer('nature', v)} />
+                <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
+                <Field label={t('incorporation.fields.capitalMode')} value={answers['capitalMode'] || ''} onChange={(v) => setAnswer('capitalMode', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'statutes' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.statutes')}</div>
+            </div>
+          )}
+
+          {currentKind === 'announcement' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.announcement')}</div>
+            </div>
+          )}
+
+          {currentKind === 'documents' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <p className="jw-subcopy">{t('incorporation.notes.documentsIntro')}</p>
+              <div className="clt-doc-checklist">
+                {(workflow?.docs ?? []).map((doc, idx) => {
+                  const cat = docCategory(doc);
+                  const uploaded = uploadedDocs[String(idx)];
+                  return (
+                    <div className="clt-doc-checklist__row" key={idx}>
+                      <div className="clt-doc-checklist__info">
+                        <span className="clt-doc-checklist__name">{translateDocName(doc[0], t)}</span>
+                        <span className="clt-doc-checklist__desc">{translateDocStatusText(doc[2], t)}</span>
+                      </div>
+                      <div className="clt-doc-checklist__actions">
+                        <span className={`clt-status clt-status--incorp-${uploaded ? 'uploaded' : cat.key}`}>
+                          {uploaded ? t('incorporation.docStatus.uploaded') : t(cat.labelKey)}
+                        </span>
+                        {cat.key === 'client' && (
+                          <button
+                            type="button"
+                            className="upload-btn"
+                            onClick={() => triggerUpload(idx)}
+                            disabled={uploadingIndex === idx}
+                          >
+                            {uploadingIndex === idx ? '…' : uploaded ? t('incorporation.replace') : t('incorporation.upload')}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.notes.documentsFooter')}</div>
+            </div>
+          )}
+
+          {currentKind === 'domiciliation' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
+                <Field label={t('incorporation.fields.postalCode')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                <Field label={t('incorporation.fields.domiciliationMode')} value={answers['domiciliation'] || ''} onChange={(v) => setAnswer('domiciliation', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'identityActivity' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
+                <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
+                <Field label={t('incorporation.fields.qualification')} value={answers['qualification'] || ''} onChange={(v) => setAnswer('qualification', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'registryOffice' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.registryOffice')}</div>
+            </div>
+          )}
+
+          {currentKind === 'mandate' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.mandate')}</div>
+            </div>
+          )}
+
+          {currentKind === 'formule' && country === 'France' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.formule.title')}</h4>
+              <p className="jw-subcopy">{t('incorporation.formule.subtitle')}</p>
+              <div className="jwp-plans-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
+                {(Object.keys(FRANCE_PLANS) as Array<keyof typeof FRANCE_PLANS>).map((key) => {
+                  const opt = FRANCE_PLANS[key];
+                  const labelKey = key === '79' ? 'essential' : key === '149' ? 'accompanied' : 'premium';
+                  return (
+                    <div
+                      key={key}
+                      className={`jwp-plan${plan === key ? ' on' : ''}`}
+                      style={{
+                        border: plan === key ? '2px solid var(--jw-primary)' : '1px solid var(--jw-border)',
+                        borderRadius: 'var(--jw-radius-md)',
+                        padding: 18,
+                        cursor: 'pointer',
+                        background: 'var(--jw-white)',
+                      }}
+                      onClick={() => handleChoosePlan(key)}
+                    >
+                      <h3 style={{ margin: 0, fontSize: 15, color: 'var(--jw-primary)' }}>{t(`incorporation.formule.${labelKey}`)}</h3>
+                      <div style={{ fontSize: 22, fontWeight: 800, margin: '8px 0 4px' }}>
+                        {(opt.priceCents / 100).toFixed(0)} € <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--jw-muted)' }}>HT</span>
+                      </div>
+                      <p style={{ fontSize: 12, color: 'var(--jw-muted)' }}>{t(`incorporation.formule.${labelKey}Desc`)}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              {stepErrors['plan'] && <div className="jw-field-error">{stepErrors['plan']}</div>}
+            </div>
+          )}
+
+          {currentKind === 'formule' && country === 'Algérie' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.formule.algeriaPackTitle')}</h4>
+              <p className="jw-subcopy">{t('incorporation.formule.subtitle')}</p>
+              <div className="jw-doctype-card on" style={{ maxWidth: 320 }}>
+                <span className="jw-doctype-card__name">{t('incorporation.formule.algeriaPackTitle')}</span>
+                <span className="jw-doctype-card__desc">{t('incorporation.formule.algeriaPackDesc')}</span>
+                <span className="jw-doctype-card__price">{(ALGERIA_PACK.priceCents / 100).toFixed(0)} €</span>
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'payment' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.payment.title')}</h4>
+              <p className="jw-subcopy">{t('incorporation.payment.subtitle')}</p>
+              <div className="jw-notice">
+                <b>{t('incorporation.payment.form')}:</b> {legalForm ?? '—'}<br />
+                <b>{t('incorporation.payment.amount')}:</b>{' '}
+                {country === 'Algérie'
+                  ? `${(ALGERIA_PACK.priceCents / 100).toFixed(0)} €`
+                  : plan
+                    ? `${(FRANCE_PLANS[plan as keyof typeof FRANCE_PLANS]?.priceCents ?? 0) / 100} € HT`
+                    : t('incorporation.payment.toBeCompleted')}
+                <br />
+                <b>{t('incorporation.payment.company')}:</b> {answers['company'] || answers['project'] || t('incorporation.payment.toBeCompleted')}
+              </div>
+              {checkoutError && <div className="jw-auth-error" style={{ marginTop: 12 }}>{checkoutError}</div>}
+              <div style={{ textAlign: 'right', marginTop: 15 }}>
+                <button className="jw-btn jw-btn-primary" onClick={handlePay} disabled={checkoutPending}>
+                  {checkoutPending ? t('incorporation.payment.redirecting') : t('incorporation.payment.payNow')}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'finalization' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.finalization.title')}</h4>
+              <p className="jw-subcopy">{t('incorporation.finalization.subtitle')}</p>
+              <div className="jw-notice">
+                <b>{t('incorporation.payment.company')}:</b> {answers['company'] || answers['project'] || '—'}<br />
+                <b>{t('incorporation.payment.form')}:</b> {legalForm ?? '—'}<br />
+                <b>{t('incorporation.payment.country')}:</b> {translateCountryName(country, t)}<br />
+                <b>{t('incorporation.finalization.status')}:</b> {t('incorporation.finalization.statusPending')}
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'generic' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.mainActivity')} full value={answers['stepInfo'] || ''} onChange={(v) => setAnswer('stepInfo', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind !== 'payment' && (
+            <div className="jw-actions">
+              <span className="jw-note" />
+              <div className="jw-actions-group">
+                <button
+                  className={`jw-btn jw-btn-outline${stepIndex === 0 ? ' jw-hidden-keep' : ''}`}
+                  onClick={() => attemptNavigateTo(Math.max(0, stepIndex - 1))}
+                >
+                  {t('wizard.actions.previous')}
+                </button>
+                {stepIndex < lastStep && (
+                  <button className="jw-btn jw-btn-primary" onClick={() => attemptNavigateTo(stepIndex + 1)}>
+                    {t('wizard.actions.next')}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -71,6 +71,14 @@ export function LawyerSidebar({ isOpen, onClose }: LawyerSidebarProps) {
           <span className="adm-sidebar__link-icon">✓</span>
           <span className="adm-sidebar__link-label">{t('lawyer.nav.completed')}</span>
         </Link>
+        <Link
+          to="/lawyer/incorporation-cases"
+          className="adm-sidebar__link"
+          activeProps={{ className: 'adm-sidebar__link adm-sidebar__link--active' }}
+        >
+          <span className="adm-sidebar__link-icon">🏢</span>
+          <span className="adm-sidebar__link-label">{t('lawyer.nav.incorporationCases')}</span>
+        </Link>
       </nav>
 
       <div style={{ marginTop: 'auto' }}>

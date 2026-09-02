@@ -1,4 +1,215 @@
 {
+  "incorporation": {
+    "title": "إنشاء شركتي",
+    "subtitle": "أسس شركتك في فرنسا أو الجزائر، خطوة بخطوة.",
+    "country": {
+      "title": "أين ترغب في تأسيس شركتك؟",
+      "subtitle": "يُكيّف JurisWoo الخطوات والمستندات والأسعار حسب البلد الذي تختاره."
+    },
+    "legalForm": {
+      "title": "اختر الشكل القانوني",
+      "subtitle": "سيتم تكييف الخطوات والمعلومات والمستندات وفق اختيارك."
+    },
+    "progress": {
+      "step": "الخطوة {{current}} من {{total}}"
+    },
+    "fields": {
+      "projectName": "اسم المشروع",
+      "mainActivity": "النشاط الرئيسي",
+      "activityDescription": "وصف دقيق للنشاط",
+      "city": "المدينة",
+      "wilaya": "الولاية",
+      "website": "الموقع الإلكتروني (اختياري)",
+      "companyName": "التسمية الاجتماعية",
+      "tradeName": "الاسم التجاري (اختياري)",
+      "purpose": "الغرض الاجتماعي",
+      "address": "العنوان",
+      "postalCode": "الرمز البريدي",
+      "localType": "نوع إثبات المحل",
+      "directorName": "الاسم الكامل",
+      "role": "الوظيفة",
+      "birthDate": "تاريخ الميلاد",
+      "nationality": "الجنسية",
+      "directorAddress": "العنوان",
+      "ownership": "توزيع رأس المال",
+      "capital": "رأس المال الاجتماعي (€)",
+      "cashContribution": "الحصص النقدية (€، اختياري)",
+      "inKindContribution": "الحصص العينية (€، اختياري)",
+      "capitalMode": "طريقة التحرير (اختياري)",
+      "domiciliationMode": "نوع المقر الاجتماعي",
+      "qualification": "ترخيص / مؤهل (إن وجد)"
+    },
+    "notes": {
+      "seatLocal": "إثبات المحل (سند ملكية أو عقد إيجار موثق باسم الشركة) يبقى على عاتقك — سيتم تحميله في خطوة المستندات.",
+      "statutes": "يُعدّ JurisWoo عقود التأسيس الخاصة بشكلك القانوني. المستندات التي ينشئها JurisWoo لا تحتاج إلى تحميل.",
+      "announcement": "يُعدّ JurisWoo وينشر الإعلان القانوني المطلوب ويتابعه.",
+      "documentsIntro": "أربع حالات للمستندات: مشمول في الخدمة، أنشأه JurisWoo، حصل عليه JurisWoo، ومستندات يحمّلها العميل.",
+      "documentsFooter": "المستندات الموسومة «للتحميل» يوفرها العميل. المستندات «التي أنشأها JurisWoo» مُعدة نيابة عنك. المستندات «التي حصل عليها JurisWoo» يتم الحصول عليها من الجهات المعنية. المستندات «المشمولة في الخدمة» لا تتطلب أي إجراء منك.",
+      "registryOffice": "يراجع JurisWoo الملف ويُعدّ الإيداع لدى الجهة المختصة.",
+      "mandate": "يُعدّ JurisWoo التفويض ثم يرسله إلى العميل للتصديق والتوقيع."
+    },
+    "docStatus": {
+      "client": "للتحميل",
+      "created": "أنشأه JurisWoo",
+      "obtained": "حصل عليه JurisWoo",
+      "included": "مشمول في الخدمة",
+      "uploaded": "تم التحميل ✓"
+    },
+    "upload": "تحميل",
+    "replace": "استبدال",
+    "formule": {
+      "title": "اختر باقتك",
+      "subtitle": "يُطبَّق السعر بعد إعداد الملف.",
+      "essential": "أساسية",
+      "essentialDesc": "إعداد الملف والمستندات.",
+      "accompanied": "مرافقة",
+      "accompaniedDesc": "المراجعة والمرافقة.",
+      "premium": "متميزة",
+      "premiumDesc": "مرافقة معززة ومتابعة.",
+      "algeriaPackTitle": "باقة الجزائر",
+      "algeriaPackDesc": "مرافقة JurisWoo طوال مسار التأسيس."
+    },
+    "payment": {
+      "title": "الدفع",
+      "subtitle": "يتم الدفع بعد خطوات الإعداد.",
+      "form": "الشكل القانوني",
+      "amount": "المبلغ",
+      "company": "الشركة",
+      "toBeCompleted": "يُستكمل لاحقًا",
+      "payNow": "الدفع والمتابعة ←",
+      "redirecting": "جارٍ التوجيه إلى الدفع…",
+      "country": "البلد"
+    },
+    "finalization": {
+      "title": "الإنهاء",
+      "subtitle": "وصل ملفك إلى خطوته الأخيرة.",
+      "status": "الحالة",
+      "statusPaid": "تم تسجيل الدفع — JurisWoo بصدد معالجة ملفك.",
+      "statusPending": "الدفع قيد الانتظار."
+    },
+    "status": {
+      "in_progress": "قيد التنفيذ",
+      "submitted": "تم الإرسال",
+      "in_review": "قيد المراجعة",
+      "delivered": "تم التسليم"
+    },
+    "errors": {
+      "paymentRequired": "الدفع مطلوب للمتابعة."
+    },
+    "actions": {
+      "startNew": "← بدء تأسيس جديد"
+    },
+    "countries": {
+      "France": "فرنسا",
+      "Algérie": "الجزائر"
+    },
+    "legalFormDescriptions": {
+      "SASU": "شريك واحد، هيكل مرن.",
+      "SAS": "عدة شركاء، تسيير مرن.",
+      "EURL": "شركة ذات مسؤولية محدودة بشريك واحد.",
+      "SARL": "هيكل منظم لعدة شركاء.",
+      "EI": "مؤسسة فردية.",
+      "SNC": "شركة تضامن تضم شريكين على الأقل.",
+      "SPA": "شركة مساهمة."
+    },
+    "stepNames": {
+      "Projet": "المشروع",
+      "Forme juridique": "الشكل القانوني",
+      "Dénomination & siège": "التسمية والمقر الاجتماعي",
+      "Président": "الرئيس",
+      "Capital & apports": "رأس المال والحصص",
+      "Statuts": "النظام الأساسي",
+      "Annonce légale": "الإعلان القانوني",
+      "Documents": "المستندات",
+      "Mandat JurisWoo": "تفويض JurisWoo",
+      "Formule": "الباقة",
+      "Paiement": "الدفع",
+      "Dépôt": "الإيداع",
+      "Finalisation": "الإنهاء",
+      "Associés & président": "الشركاء والرئيس",
+      "Gérant": "المسيّر",
+      "Associés & gérant(s)": "الشركاء والمسيّر(ون)",
+      "Identité & activité": "الهوية والنشاط",
+      "Domiciliation": "المقر الاجتماعي",
+      "Activité réglementée": "النشاط المنظم",
+      "Guichet unique": "الشباك الموحد",
+      "Dénomination": "التسمية",
+      "Siège & local": "المقر والمحل",
+      "Associé unique & gérant": "الشريك الوحيد والمسيّر",
+      "Capital": "رأس المال",
+      "Statuts & notaire": "النظام الأساسي والموثق",
+      "Publication": "النشر",
+      "Dossier CNRC": "ملف السجل التجاري",
+      "Pack Algérie": "باقة الجزائر",
+      "Associés & gérance": "الشركاء والتسيير",
+      "Actionnaires": "المساهمون",
+      "Organes de gestion": "أجهزة التسيير"
+    },
+    "docNames": {
+      "Pièce d’identité du président": "بطاقة هوية الرئيس",
+      "Justificatif du siège social": "إثبات المقر الاجتماعي",
+      "Déclaration de non-condamnation + filiation": "تصريح بعدم الإدانة + النسب",
+      "Statuts SASU": "النظام الأساسي لشركة SASU",
+      "Attestation de dépôt des fonds": "شهادة إيداع الأموال",
+      "Attestation de parution": "إثبات النشر",
+      "Mandat de formalités": "تفويض بالإجراءات",
+      "Autorisation / qualification": "ترخيص / مؤهل",
+      "Déclaration des bénéficiaires effectifs": "تصريح بالمستفيدين الحقيقيين",
+      "Pièces d’identité des dirigeants": "بطاقات هوية المسيّرين",
+      "Pièces d’identité des associés concernés": "بطاقات هوية الشركاء المعنيين",
+      "Déclarations de non-condamnation + filiations": "تصاريح بعدم الإدانة + النسب",
+      "Statuts SAS": "النظام الأساسي لشركة SAS",
+      "Rapport du commissaire aux apports": "تقرير مفوض الحصص",
+      "Bénéficiaires effectifs": "المستفيدون الحقيقيون",
+      "Pièce d’identité du gérant": "بطاقة هوية المسيّر",
+      "Statuts EURL": "النظام الأساسي لشركة EURL",
+      "Pièces d’identité des gérant(s)": "بطاقات هوية المسيّر(ين)",
+      "Statuts SARL": "النظام الأساسي لشركة SARL",
+      "Pièce d’identité de l’entrepreneur": "بطاقة هوية صاحب المؤسسة",
+      "Justificatif de domiciliation": "إثبات المقر",
+      "Justificatif du local / domiciliation": "إثبات المحل / المقر",
+      "Autorisation / diplôme / qualification": "ترخيص / شهادة / مؤهل",
+      "Extrait d’acte de naissance du gérant": "مستخرج من عقد ميلاد المسيّر",
+      "Extrait de casier judiciaire du gérant": "مستخرج صحيفة السوابق العدلية للمسيّر",
+      "Justificatif du local / contrat de location notarié": "إثبات المحل / عقد إيجار موثق",
+      "Certificat / réservation de dénomination": "شهادة / حجز التسمية",
+      "Preuve de publication BOAL + quotidien": "إثبات النشر في الجريدة الرسمية للإعلانات القانونية + جريدة يومية",
+      "Quittance droits de timbre": "وصل حقوق الطابع",
+      "Reçu droits d’immatriculation RC": "وصل حقوق التسجيل في السجل التجاري",
+      "Agrément / autorisation": "اعتماد / ترخيص",
+      "Extraits d’acte de naissance des gérant(s)": "مستخرجات عقود ميلاد المسيّر(ين)",
+      "Casier judiciaire des gérant(s)": "صحيفة السوابق العدلية للمسيّر(ين)",
+      "Pièces d’identité de tous les associés": "بطاقات هوية جميع الشركاء",
+      "Pièces des gérants": "وثائق المسيّرين",
+      "Extraits d’acte de naissance des gérants": "مستخرجات عقود ميلاد المسيّرين",
+      "Casier judiciaire des gérants": "صحيفة السوابق العدلية للمسيّرين",
+      "Statuts SNC": "النظام الأساسي لشركة SNC",
+      "Pièces d’identité des dirigeants concernés": "بطاقات هوية المسؤولين المعنيين",
+      "Pièces des actionnaires concernés": "وثائق المساهمين المعنيين",
+      "Extraits d’acte de naissance des dirigeants": "مستخرجات عقود ميلاد المسؤولين",
+      "Casier judiciaire des dirigeants concernés": "صحيفة السوابق العدلية للمسؤولين المعنيين",
+      "Statuts SPA": "النظام الأساسي لشركة SPA",
+      "Documents de capital / souscription": "وثائق رأس المال / الاكتتاب"
+    },
+    "docStatusText": {
+      "Obligatoire": "إلزامي",
+      "Préparation": "إعداد",
+      "Selon le cas": "حسب الحالة",
+      "Obtention": "الحصول عليه",
+      "Si JurisWoo dépose": "إذا تولى JurisWoo الإيداع",
+      "Si activité réglementée": "إذا كان النشاط منظمًا",
+      "Obligatoire selon dossier": "إلزامي حسب الملف",
+      "Selon dossier": "حسب الملف",
+      "Pour dirigeants concernés": "للمسؤولين المعنيين",
+      "Si apports concernés": "إذا كانت هناك حصص معنية",
+      "Si nécessaire": "إذا لزم الأمر",
+      "Pour gérant(s)": "للمسيّر(ين)",
+      "Selon situation": "حسب الوضع",
+      "À fournir": "يجب توفيره",
+      "Contrôle": "مراقبة",
+      "Selon montage": "حسب طريقة التمويل"
+    }
+  },
   "enterpriseInquiry": {
     "title": "تواصل مع المبيعات — للمؤسسات",
     "close": "إغلاق",
@@ -251,11 +462,26 @@
     },
     "select": "اختر…",
     "categories": {
-      "Creation": { "label": "تأسيس الشركة", "heading": "تأسيس الشركة وحوكمتها" },
-      "Commercial": { "label": "تجاري", "heading": "العقود التجارية" },
-      "Employment": { "label": "التوظيف", "heading": "التوظيف والموارد البشرية" },
-      "Compliance": { "label": "اللائحة العامة لحماية البيانات والامتثال", "heading": "اللائحة العامة لحماية البيانات والامتثال" },
-      "International": { "label": "دولي", "heading": "دولي" }
+      "Creation": {
+        "label": "تأسيس الشركة",
+        "heading": "تأسيس الشركة وحوكمتها"
+      },
+      "Commercial": {
+        "label": "تجاري",
+        "heading": "العقود التجارية"
+      },
+      "Employment": {
+        "label": "التوظيف",
+        "heading": "التوظيف والموارد البشرية"
+      },
+      "Compliance": {
+        "label": "اللائحة العامة لحماية البيانات والامتثال",
+        "heading": "اللائحة العامة لحماية البيانات والامتثال"
+      },
+      "International": {
+        "label": "دولي",
+        "heading": "دولي"
+      }
     },
     "countries": {
       "France": "فرنسا",
@@ -844,6 +1070,7 @@
     "nav": {
       "dashboard": "لوحة التحكم",
       "queue": "قائمة المراجعة",
+      "incorporation": "تأسيس الشركات",
       "clients": "العملاء",
       "lawyers": "المحامون",
       "escalations": "التصعيدات",
@@ -996,6 +1223,16 @@
       "emptyTitle": "لا توجد مستندات مصعّدة",
       "emptyBody": "تتم معالجة جميع القضايا ضمن تدفق المراجعة القياسي."
     },
+    "incorporation": {
+      "title": "تأسيس الشركات",
+      "emptyTitle": "لا توجد طلبات تأسيس بعد",
+      "country": "البلد",
+      "legalForm": "الشكل القانوني",
+      "payment": "الدفع",
+      "paid": "مدفوع",
+      "unpaid": "غير مدفوع",
+      "assignedTo": "مُسند إلى"
+    },
     "enterpriseInquiries": {
       "title": "استفسارات الشركات",
       "table": {
@@ -1046,6 +1283,7 @@
       "overview": "نظرة عامة",
       "myCases": "قضاياي",
       "completed": "المكتملة",
+      "incorporationCases": "تأسيس الشركات",
       "queue": "القائمة",
       "myProfile": "ملفي الشخصي",
       "back": "العودة إلى الموقع",
@@ -1071,6 +1309,16 @@
     "completed": {
       "title": "المكتملة",
       "emptyTitle": "لا توجد قضايا مكتملة حتى الآن"
+    },
+    "incorporation": {
+      "title": "قضايا تأسيس الشركات",
+      "emptyTitle": "لا توجد قضايا تأسيس مُسندة إليك بعد",
+      "notFound": "لم يتم العثور على القضية.",
+      "advanceStatus": "تقديم الحالة ←",
+      "markDone": "تعليم كمنجز",
+      "undo": "تراجع",
+      "done": "منجز",
+      "view": "عرض"
     },
     "table": {
       "client": "العميل",
@@ -1148,7 +1396,7 @@
   "dashboard": {
     "sidebar": {
       "tag": "بوابة العميل",
-      "dashboard": "لوحة التحكم",
+      "dashboard": "الخدمات",
       "myDocuments": "وثائقي",
       "newDocument": "إنشاء مستند",
       "verification": "التحقق المحلي",
@@ -1157,7 +1405,28 @@
       "backToSite": "← العودة إلى الموقع",
       "signOut": "تسجيل الخروج",
       "collapse": "طي الشريط الجانبي",
-      "expand": "توسيع الشريط الجانبي"
+      "expand": "توسيع الشريط الجانبي",
+      "companyIncorporation": "إنشاء شركتي",
+      "legalMonitoring": "المتابعة القانونية",
+      "comingSoon": "قريبًا"
+    },
+    "hub": {
+      "title": "خدمات JurisWoo الخاصة بك",
+      "subtitle": "اختر خدمة للدخول إلى مساحتها الخاصة.",
+      "enter": "دخول ←",
+      "comingSoon": "قريبًا",
+      "documents": {
+        "title": "المستندات",
+        "desc": "أنشئ وراجع وأدر عقودك ومستنداتك القانونية."
+      },
+      "company": {
+        "title": "إنشاء شركتي",
+        "desc": "أسس شركتك في فرنسا أو الجزائر، خطوة بخطوة."
+      },
+      "monitoring": {
+        "title": "المتابعة القانونية",
+        "desc": "ابقَ على اطلاع بالتغييرات التنظيمية التي تؤثر على نشاطك. قريبًا."
+      }
     },
     "overview": {
       "title": "مرحبًا بك في JurisWoo.",
