@@ -191,4 +191,3 @@ export function passwordScore(pw: string) {
   const c = passwordCriteria(pw);
   return [c.length8, c.length12, c.mixedCase, c.numberAndSymbol].filter(Boolean).length;
 }
-

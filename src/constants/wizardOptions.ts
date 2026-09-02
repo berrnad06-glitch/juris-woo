@@ -16,27 +16,11 @@ export const DOCUMENT_TYPE_IS_PREMIUM: Record<string, boolean> = {
 
 // Phase 20: the wizard's document-type step is now a categorized browse UI
 // driven directly by `document_catalog` (id/name/description/category),
-// not a hardcoded list — see WizardSection's STEP_NEED. This is the
-// category filter's id -> label mapping (translated structure from
-// juriswoo-documents.html's own <select id="filter"> options, kept in
-// English to match the catalog's name/description fields — see Phase 20b).
-export const DOCUMENT_CATEGORIES: { id: string; label: string }[] = [
-  { id: "Creation", label: "Company Formation" },
-  { id: "Commercial", label: "Commercial" },
-  { id: "Employment", label: "Employment" },
-  { id: "Compliance", label: "GDPR & Compliance" },
-  { id: "International", label: "International" },
-];
-
-// Full category heading text (used above each grouped grid) — a bit longer
-// than the filter dropdown's short labels above, matching the HTML's <h2>s.
-export const DOCUMENT_CATEGORY_HEADINGS: Record<string, string> = {
-  Creation: "Company Formation & Governance",
-  Commercial: "Commercial Contracts",
-  Employment: "Employment & HR",
-  Compliance: "GDPR & Compliance",
-  International: "International",
-};
+// not a hardcoded list — see WizardSection's STEP_NEED. This is just the
+// stable list/order of category ids; label + heading text now live in the
+// locale files under wizard.categories.<id> so they translate (see
+// translation-coverage fix — was hardcoded English before).
+export const DOCUMENT_CATEGORY_IDS = ["Creation", "Commercial", "Employment", "Compliance", "International"];
 
 export const JURISDICTIONS = [
   "France",
@@ -87,8 +71,6 @@ export const DEFAULT_CLAUSES = ["Confidentiality", "Termination", "GDPR"];
 // Flat-pricing phase: jurisdiction split out of "Need" into its own first
 // step (mockup: Pays → Catalogue → Questionnaire → Paiement → Suivi) — 5
 // steps now.
-export const WIZARD_STEPS = ["1. Jurisdiction", "2. Need", "3. Parties", "4. Context", "5. Validation"];
-
 export const COUNTRY_TAGS_SHORT = [
   "France",
   "Spain",

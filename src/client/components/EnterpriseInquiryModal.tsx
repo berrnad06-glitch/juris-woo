@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabaseClient';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 // is the only role that can read them back) so an inquiry is actually
 // visible and trackable, rather than living only in someone's inbox.
 export function EnterpriseInquiryModal({ defaultName = '', defaultEmail = '', defaultCompany = '', onClose }: Props) {
+  const { t } = useTranslation();
   const [name, setName] = useState(defaultName);
   const [email, setEmail] = useState(defaultEmail);
   const [company, setCompany] = useState(defaultCompany);
@@ -25,7 +27,7 @@ export function EnterpriseInquiryModal({ defaultName = '', defaultEmail = '', de
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!name.trim() || !email.trim()) {
-      setError('Name and email are required.');
+      setError(t('enterpriseInquiry.requiredError'));
       return;
     }
     setSubmitting(true);
@@ -38,7 +40,7 @@ export function EnterpriseInquiryModal({ defaultName = '', defaultEmail = '', de
     });
     setSubmitting(false);
     if (insertError) {
-      setError('Could not send your inquiry — please try again, or email global@juriswoo.com directly.');
+      setError(t('enterpriseInquiry.submitError'));
       return;
     }
     setSubmitted(true);
@@ -48,48 +50,48 @@ export function EnterpriseInquiryModal({ defaultName = '', defaultEmail = '', de
     <div className="clt-modal-overlay" onClick={onClose}>
       <div className="clt-modal" onClick={e => e.stopPropagation()}>
         <div className="clt-modal__header">
-          <h3 className="clt-modal__title">Contact sales — Enterprise</h3>
-          <button className="clt-modal__close" onClick={onClose} aria-label="Close">
+          <h3 className="clt-modal__title">{t('enterpriseInquiry.title')}</h3>
+          <button className="clt-modal__close" onClick={onClose} aria-label={t('enterpriseInquiry.close')}>
             ✕
           </button>
         </div>
 
         {submitted ? (
           <div style={{ padding: '8px 0' }}>
-            <p className="jw-success">Thanks — your inquiry has been sent. Our team will reach out shortly.</p>
+            <p className="jw-success">{t('enterpriseInquiry.sentMessage')}</p>
             <button className="jw-btn jw-btn-primary jw-btn-sm" onClick={onClose}>
-              Close
+              {t('enterpriseInquiry.close')}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="clt-account-form">
             <div className="jw-field">
-              <label className="jw-label">Name</label>
+              <label className="jw-label">{t('enterpriseInquiry.nameLabel')}</label>
               <input className="jw-input" value={name} onChange={e => setName(e.target.value)} />
             </div>
             <div className="jw-field">
-              <label className="jw-label">Email</label>
+              <label className="jw-label">{t('enterpriseInquiry.emailLabel')}</label>
               <input className="jw-input" type="email" value={email} onChange={e => setEmail(e.target.value)} />
             </div>
             <div className="jw-field">
-              <label className="jw-label">Company</label>
+              <label className="jw-label">{t('enterpriseInquiry.companyLabel')}</label>
               <input className="jw-input" value={company} onChange={e => setCompany(e.target.value)} />
             </div>
             <div className="jw-field">
-              <label className="jw-label">What do you need?</label>
+              <label className="jw-label">{t('enterpriseInquiry.needLabel')}</label>
               <textarea
                 className="jw-input"
                 rows={4}
                 value={message}
                 onChange={e => setMessage(e.target.value)}
-                placeholder="Volume, jurisdictions, timeline…"
+                placeholder={t('enterpriseInquiry.needPlaceholder')}
               />
             </div>
             {error && <div className="jw-auth-error">{error}</div>}
             <button type="submit" className="jw-btn jw-btn-primary" disabled={submitting}>
-              {submitting ? 'Sending…' : 'Send inquiry'}
+              {submitting ? t('enterpriseInquiry.sending') : t('enterpriseInquiry.send')}
             </button>
-            <p className="acct-subtext">Prefer email? Reach us directly at global@juriswoo.com.</p>
+            <p className="acct-subtext">{t('enterpriseInquiry.preferEmail')}</p>
           </form>
         )}
       </div>

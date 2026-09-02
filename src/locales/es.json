@@ -1,4 +1,19 @@
 {
+  "enterpriseInquiry": {
+    "title": "Contactar con ventas — Enterprise",
+    "close": "Cerrar",
+    "sentMessage": "Gracias — tu solicitud ha sido enviada. Nuestro equipo se pondrá en contacto pronto.",
+    "nameLabel": "Nombre",
+    "emailLabel": "Correo electrónico",
+    "companyLabel": "Empresa",
+    "needLabel": "¿Qué necesitas?",
+    "needPlaceholder": "Volumen, jurisdicciones, plazos…",
+    "sending": "Enviando…",
+    "send": "Enviar solicitud",
+    "preferEmail": "¿Prefieres el correo? Escríbenos directamente a global@juriswoo.com.",
+    "requiredError": "El nombre y el correo electrónico son obligatorios.",
+    "submitError": "No se pudo enviar tu solicitud — inténtalo de nuevo o escribe directamente a global@juriswoo.com."
+  },
   "auth": {
     "brand": "JurisWoo",
     "panel": {
@@ -220,11 +235,47 @@
       "title": "Crear un documento",
       "subtitle": "Un recorrido breve, claro y tranquilizador para pymes."
     },
+    "steps": {
+      "jurisdiction": "1. Jurisdicción",
+      "need": "2. Necesidad",
+      "parties": "3. Partes",
+      "context": "4. Contexto",
+      "validation": "5. Validación"
+    },
     "card": {
       "title": "Generador JurisWoo",
       "subtitle": "Completa la información esencial antes de generar el documento."
     },
     "select": "Seleccionar…",
+    "categories": {
+      "Creation": { "label": "Constitución de empresa", "heading": "Constitución y gobernanza de la empresa" },
+      "Commercial": { "label": "Comercial", "heading": "Contratos comerciales" },
+      "Employment": { "label": "Empleo", "heading": "Empleo y RR. HH." },
+      "Compliance": { "label": "RGPD y cumplimiento", "heading": "RGPD y cumplimiento" },
+      "International": { "label": "Internacional", "heading": "Internacional" }
+    },
+    "countries": {
+      "France": "Francia",
+      "Spain": "España",
+      "Italy": "Italia",
+      "UAE": "EAU",
+      "United Kingdom": "Reino Unido",
+      "United States": "Estados Unidos",
+      "Algeria": "Argelia"
+    },
+    "relationshipTypes": {
+      "B2B": "B2B",
+      "B2C": "B2C",
+      "Mixed partnership": "Asociación mixta"
+    },
+    "clauses": {
+      "Confidentiality": "Confidencialidad",
+      "Termination": "Rescisión",
+      "GDPR": "RGPD",
+      "Intellectual property": "Propiedad intelectual",
+      "Arbitration": "Arbitraje",
+      "Exclusivity": "Exclusividad"
+    },
     "jurisdiction": {
       "title": "¿Para qué país es?",
       "subtitle": "Elige la jurisdicción con la que debe cumplir tu documento.",

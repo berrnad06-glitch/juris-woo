@@ -1,4 +1,19 @@
 {
+  "enterpriseInquiry": {
+    "title": "Contacter les ventes — Entreprise",
+    "close": "Fermer",
+    "sentMessage": "Merci — votre demande a été envoyée. Notre équipe vous contactera sous peu.",
+    "nameLabel": "Nom",
+    "emailLabel": "Email",
+    "companyLabel": "Entreprise",
+    "needLabel": "De quoi avez-vous besoin ?",
+    "needPlaceholder": "Volume, juridictions, délais…",
+    "sending": "Envoi…",
+    "send": "Envoyer la demande",
+    "preferEmail": "Vous préférez l'email ? Contactez-nous directement à global@juriswoo.com.",
+    "requiredError": "Le nom et l'email sont requis.",
+    "submitError": "Impossible d'envoyer votre demande — veuillez réessayer, ou écrivez directement à global@juriswoo.com."
+  },
   "auth": {
     "brand": "JurisWoo",
     "panel": {
@@ -220,11 +235,47 @@
       "title": "Créer un document",
       "subtitle": "Un parcours court, clair et rassurant pour les PME."
     },
+    "steps": {
+      "jurisdiction": "1. Juridiction",
+      "need": "2. Besoin",
+      "parties": "3. Parties",
+      "context": "4. Contexte",
+      "validation": "5. Validation"
+    },
     "card": {
       "title": "Générateur JurisWoo",
       "subtitle": "Complétez les informations essentielles avant de générer le document."
     },
     "select": "Sélectionner…",
+    "categories": {
+      "Creation": { "label": "Création d'entreprise", "heading": "Création & gouvernance d'entreprise" },
+      "Commercial": { "label": "Commercial", "heading": "Contrats commerciaux" },
+      "Employment": { "label": "Emploi", "heading": "Emploi & RH" },
+      "Compliance": { "label": "RGPD & conformité", "heading": "RGPD & conformité" },
+      "International": { "label": "International", "heading": "International" }
+    },
+    "countries": {
+      "France": "France",
+      "Spain": "Espagne",
+      "Italy": "Italie",
+      "UAE": "É.A.U.",
+      "United Kingdom": "Royaume-Uni",
+      "United States": "États-Unis",
+      "Algeria": "Algérie"
+    },
+    "relationshipTypes": {
+      "B2B": "B2B",
+      "B2C": "B2C",
+      "Mixed partnership": "Partenariat mixte"
+    },
+    "clauses": {
+      "Confidentiality": "Confidentialité",
+      "Termination": "Résiliation",
+      "GDPR": "RGPD",
+      "Intellectual property": "Propriété intellectuelle",
+      "Arbitration": "Arbitrage",
+      "Exclusivity": "Exclusivité"
+    },
     "jurisdiction": {
       "title": "Pour quel pays ?",
       "subtitle": "Choisissez la juridiction à laquelle votre document doit se conformer.",

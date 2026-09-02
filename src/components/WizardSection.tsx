@@ -6,19 +6,19 @@ import type { TFunction } from "i18next";
 import {
   CLAUSES,
   DEFAULT_CLAUSES,
-  DOCUMENT_CATEGORIES,
-  DOCUMENT_CATEGORY_HEADINGS,
+  DOCUMENT_CATEGORY_IDS,
   DOCUMENT_TYPE_IS_PREMIUM,
   JURISDICTION_CARDS,
   JURISDICTIONS,
   LANGUAGES,
   RELATIONSHIP_TYPES,
-  WIZARD_STEPS,
 } from "../constants/wizardOptions";
+
+const WIZARD_STEP_KEYS = ["jurisdiction", "need", "parties", "context", "validation"] as const;
 import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
-import { fetchCatalog, formatCatalogPrice, type CatalogRow } from "../shared/lib/catalog";
+import { fetchCatalog, formatCatalogPrice, getCatalogName, getCatalogDescription, type CatalogRow } from "../shared/lib/catalog";
 import { EnterpriseInquiryModal } from "../client/components/EnterpriseInquiryModal";
 
 type GenState =
@@ -139,17 +139,20 @@ function checkAccess(auth: WizardAuth): AccessResult {
   return { status: "ok" };
 }
 
-function buildPreview(form: Form, selectedClauses: string[], t: TFunction) {
+function buildPreview(form: Form, displayDocumentType: string, selectedClauses: string[], t: TFunction) {
   const dash = (v: string) => v || "—";
-  return `${(form.documentType || t("wizard.preview.document")).toUpperCase()}
+  const country = (v: string) => (v ? t(`wizard.countries.${v}`, { defaultValue: v }) : "—");
+  return `${(displayDocumentType || t("wizard.preview.document")).toUpperCase()}
 
 ${t("wizard.preview.between")}
-- ${dash(form.partyA)} (${dash(form.partyACountry)})
-- ${dash(form.partyB)} (${dash(form.partyBCountry)})
+- ${dash(form.partyA)} (${country(form.partyACountry)})
+- ${dash(form.partyB)} (${country(form.partyBCountry)})
 
-${t("wizard.preview.mainJurisdiction")}: ${dash(form.jurisdiction)}
+${t("wizard.preview.mainJurisdiction")}: ${country(form.jurisdiction)}
 ${t("wizard.preview.documentLanguage")}: ${dash(form.language)}
-${t("wizard.preview.relationshipType")}: ${dash(form.relationshipType)}
+${t("wizard.preview.relationshipType")}: ${
+    form.relationshipType ? t(`wizard.relationshipTypes.${form.relationshipType}`, { defaultValue: form.relationshipType }) : "—"
+  }
 
 ${t("wizard.preview.context")}
 ${dash(form.businessContext)}
@@ -161,14 +164,14 @@ ${t("wizard.preview.mainParameters")}
 - ${t("wizard.preview.paymentTerms")}: ${dash(form.paymentTerms)}
 
 ${t("wizard.preview.plannedClauses")}
-${selectedClauses.map((c) => "- " + c).join("\n")}
+${selectedClauses.map((c) => "- " + t(`wizard.clauses.${c}`, { defaultValue: c })).join("\n")}
 
 ${t("wizard.preview.draftHeader")}
 ${t("wizard.preview.draftFooter")}`;
 }
 
 export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [selectedClauses, setSelectedClauses] = useState<string[]>(DEFAULT_CLAUSES);
@@ -209,13 +212,30 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // category left with zero visible cards.
   const filteredCatalogRows = catalogRows.filter((row) => {
     const q = docSearch.trim().toLowerCase();
-    const matchesQuery = !q || `${row.name} ${row.description ?? ""}`.toLowerCase().includes(q);
+    const matchesQuery =
+      !q ||
+      `${getCatalogName(row, i18n.language)} ${getCatalogDescription(row, i18n.language) ?? ""}`
+        .toLowerCase()
+        .includes(q);
     const matchesCategory = docCategoryFilter === "all" || row.category === docCategoryFilter;
     return matchesQuery && matchesCategory;
   });
-  const catalogByCategory = DOCUMENT_CATEGORIES.map((cat) => ({
-    ...cat,
-    rows: filteredCatalogRows.filter((row) => row.category === cat.id),
+  // form.documentType stores the catalog row's canonical English name (sent
+  // to document_requests.document_type, matched against
+  // DOCUMENT_TYPE_IS_PREMIUM, printed into the generated draft header) —
+  // unaffected by platform language, same as before. This derives only the
+  // on-screen label, looked up by catalogId, so the wizard's own display
+  // (selected line, summary, preview heading) still translates.
+  const selectedCatalogRow = catalogRows.find((row) => row.id === form.catalogId);
+  const selectedDisplayName = selectedCatalogRow
+    ? getCatalogName(selectedCatalogRow, i18n.language)
+    : form.documentType;
+
+  const catalogByCategory = DOCUMENT_CATEGORY_IDS.map((id) => ({
+    id,
+    label: t(`wizard.categories.${id}.label`),
+    heading: t(`wizard.categories.${id}.heading`),
+    rows: filteredCatalogRows.filter((row) => row.category === id),
   })).filter((cat) => cat.rows.length > 0);
 
   // Pre-fill both party country fields with the chosen jurisdiction once
@@ -259,7 +279,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       if (result.status === "not_logged_in") return setGenState("gate_login");
       setGenState("generating");
       window.setTimeout(() => {
-        setGeneratedPreview(buildPreview(form, selectedClauses, t));
+        setGeneratedPreview(buildPreview(form, selectedDisplayName, selectedClauses, t));
         setGenState("preview");
       }, 1100);
     }, 500);
@@ -330,19 +350,36 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   };
 
   const summary: Array<[string, ReactNode]> = [
-    [t("wizard.summary.documentType"), form.documentType || "—"],
-    [t("wizard.summary.jurisdiction"), form.jurisdiction || "—"],
+    [t("wizard.summary.documentType"), selectedDisplayName || "—"],
+    [
+      t("wizard.summary.jurisdiction"),
+      form.jurisdiction ? t(`wizard.countries.${form.jurisdiction}`, { defaultValue: form.jurisdiction }) : "—",
+    ],
     [t("wizard.summary.objective"), form.objective || "—"],
     [t("wizard.summary.language"), form.language || "—"],
-    [t("wizard.summary.relationshipType"), form.relationshipType || "—"],
+    [
+      t("wizard.summary.relationshipType"),
+      form.relationshipType
+        ? t(`wizard.relationshipTypes.${form.relationshipType}`, { defaultValue: form.relationshipType })
+        : "—",
+    ],
     [
       t("wizard.summary.parties"),
-      `${form.partyA || "—"} (${form.partyACountry || "—"}) ↔ ${form.partyB || "—"} (${form.partyBCountry || "—"})`,
+      `${form.partyA || "—"} (${
+        form.partyACountry ? t(`wizard.countries.${form.partyACountry}`, { defaultValue: form.partyACountry }) : "—"
+      }) ↔ ${form.partyB || "—"} (${
+        form.partyBCountry ? t(`wizard.countries.${form.partyBCountry}`, { defaultValue: form.partyBCountry }) : "—"
+      })`,
     ],
     [t("wizard.summary.durationAndDate"), `${form.duration || "—"} · ${form.effectiveDate || "—"}`],
     [t("wizard.summary.amount"), form.amount || "—"],
     [t("wizard.summary.paymentTerms"), form.paymentTerms || "—"],
-    [t("wizard.summary.clauses"), selectedClauses.length ? selectedClauses.join(", ") : "—"],
+    [
+      t("wizard.summary.clauses"),
+      selectedClauses.length
+        ? selectedClauses.map((c) => t(`wizard.clauses.${c}`, { defaultValue: c })).join(", ")
+        : "—",
+    ],
     [t("wizard.summary.context"), form.businessContext || "—"],
     [t("wizard.summary.notes"), form.notes || "—"],
   ];
@@ -363,14 +400,14 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
             <h3>{t("wizard.aside.title")}</h3>
             <p>{t("wizard.aside.subtitle")}</p>
             <div className="jw-step-pills">
-              {WIZARD_STEPS.map((label, i) => (
+              {WIZARD_STEP_KEYS.map((key, i) => (
                 <button
                   type="button"
-                  key={label}
+                  key={key}
                   className={`jw-step-pill${i === currentStep ? " on" : ""}`}
                   onClick={() => setCurrentStep(i)}
                 >
-                  {label}
+                  {t(`wizard.steps.${key}`)}
                 </button>
               ))}
             </div>
@@ -401,7 +438,9 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       }}
                     >
                       <span className="jw-juris-card__flag" aria-hidden="true">{card.flag}</span>
-                      <span className="jw-juris-card__name">{card.country}</span>
+                      <span className="jw-juris-card__name">
+                        {t(`wizard.countries.${card.country}`, { defaultValue: card.country })}
+                      </span>
                       <span className="jw-juris-card__cta">{t("wizard.jurisdiction.selectCta")}</span>
                     </button>
                   ))}
@@ -440,15 +479,15 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         onChange={(e) => setDocCategoryFilter(e.target.value)}
                       >
                         <option value="all">{t("wizard.step1.allCategories")}</option>
-                        {DOCUMENT_CATEGORIES.map((cat) => (
-                          <option key={cat.id} value={cat.id}>{cat.label}</option>
+                        {DOCUMENT_CATEGORY_IDS.map((id) => (
+                          <option key={id} value={id}>{t(`wizard.categories.${id}.label`)}</option>
                         ))}
                       </select>
                     </div>
 
                     {form.documentType && (
                       <p className="jw-doc-browse-selected">
-                        {t("wizard.step1.selected")} <strong>{form.documentType}</strong>
+                        {t("wizard.step1.selected")} <strong>{selectedDisplayName}</strong>
                       </p>
                     )}
 
@@ -457,10 +496,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     ) : (
                       catalogByCategory.map((cat) => (
                         <div className="jw-doc-category" key={cat.id}>
-                          <h5 className="jw-doc-category__title">{DOCUMENT_CATEGORY_HEADINGS[cat.id] ?? cat.label}</h5>
+                          <h5 className="jw-doc-category__title">{cat.heading}</h5>
                           <div className="jw-doctype-grid">
                             {cat.rows.map((row) => {
                               const price = formatCatalogPrice(row);
+                              const displayName = getCatalogName(row, i18n.language);
+                              const displayDescription = getCatalogDescription(row, i18n.language);
                               return (
                                 <button
                                   type="button"
@@ -471,9 +512,9 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                                     set("catalogId", row.id);
                                   }}
                                 >
-                                  <span className="jw-doctype-card__name">{row.name}</span>
-                                  {row.description && (
-                                    <span className="jw-doctype-card__desc">{row.description}</span>
+                                  <span className="jw-doctype-card__name">{displayName}</span>
+                                  {displayDescription && (
+                                    <span className="jw-doctype-card__desc">{displayDescription}</span>
                                   )}
                                   {price !== null && <span className="jw-doctype-card__price">€{price}</span>}
                                 </button>
@@ -532,7 +573,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     >
                       <option value="">{t("wizard.select")}</option>
                       {jurisdictionOptions.map((o) => (
-                        <option key={o}>{o}</option>
+                        <option key={o} value={o}>{t(`wizard.countries.${o}`, { defaultValue: o })}</option>
                       ))}
                     </select>
                   </div>
@@ -545,7 +586,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     >
                       <option value="">{t("wizard.select")}</option>
                       {jurisdictionOptions.map((o) => (
-                        <option key={o}>{o}</option>
+                        <option key={o} value={o}>{t(`wizard.countries.${o}`, { defaultValue: o })}</option>
                       ))}
                     </select>
                   </div>
@@ -597,7 +638,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     >
                       <option value="">{t("wizard.select")}</option>
                       {RELATIONSHIP_TYPES.map((o) => (
-                        <option key={o}>{o}</option>
+                        <option key={o} value={o}>{t(`wizard.relationshipTypes.${o}`, { defaultValue: o })}</option>
                       ))}
                     </select>
                   </div>
@@ -638,7 +679,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                             checked={selectedClauses.includes(clause)}
                             onChange={() => toggleClause(clause)}
                           />
-                          {clause}
+                          {t(`wizard.clauses.${clause}`, { defaultValue: clause })}
                         </label>
                       ))}
                     </div>

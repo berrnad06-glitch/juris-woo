@@ -1,4 +1,19 @@
 {
+  "enterpriseInquiry": {
+    "title": "تواصل مع المبيعات — للمؤسسات",
+    "close": "إغلاق",
+    "sentMessage": "شكرًا لك — تم إرسال طلبك. سيتواصل معك فريقنا قريبًا.",
+    "nameLabel": "الاسم",
+    "emailLabel": "البريد الإلكتروني",
+    "companyLabel": "الشركة",
+    "needLabel": "ما الذي تحتاجه؟",
+    "needPlaceholder": "الحجم، الاختصاصات القضائية، الجدول الزمني…",
+    "sending": "جارٍ الإرسال…",
+    "send": "إرسال الطلب",
+    "preferEmail": "تفضل البريد الإلكتروني؟ راسلنا مباشرة على global@juriswoo.com.",
+    "requiredError": "الاسم والبريد الإلكتروني مطلوبان.",
+    "submitError": "تعذر إرسال طلبك — يرجى المحاولة مرة أخرى، أو مراسلتنا مباشرة على global@juriswoo.com."
+  },
   "auth": {
     "brand": "JurisWoo",
     "panel": {
@@ -220,11 +235,47 @@
       "title": "إنشاء مستند",
       "subtitle": "مسار قصير وواضح ومطمئن للشركات الصغيرة والمتوسطة."
     },
+    "steps": {
+      "jurisdiction": "1. الاختصاص القضائي",
+      "need": "2. الحاجة",
+      "parties": "3. الأطراف",
+      "context": "4. السياق",
+      "validation": "5. التحقق"
+    },
     "card": {
       "title": "مولّد JurisWoo",
       "subtitle": "أكمل المعلومات الأساسية قبل إنشاء المستند."
     },
     "select": "اختر…",
+    "categories": {
+      "Creation": { "label": "تأسيس الشركة", "heading": "تأسيس الشركة وحوكمتها" },
+      "Commercial": { "label": "تجاري", "heading": "العقود التجارية" },
+      "Employment": { "label": "التوظيف", "heading": "التوظيف والموارد البشرية" },
+      "Compliance": { "label": "اللائحة العامة لحماية البيانات والامتثال", "heading": "اللائحة العامة لحماية البيانات والامتثال" },
+      "International": { "label": "دولي", "heading": "دولي" }
+    },
+    "countries": {
+      "France": "فرنسا",
+      "Spain": "إسبانيا",
+      "Italy": "إيطاليا",
+      "UAE": "الإمارات العربية المتحدة",
+      "United Kingdom": "المملكة المتحدة",
+      "United States": "الولايات المتحدة",
+      "Algeria": "الجزائر"
+    },
+    "relationshipTypes": {
+      "B2B": "شركات لشركات",
+      "B2C": "شركات لأفراد",
+      "Mixed partnership": "شراكة مختلطة"
+    },
+    "clauses": {
+      "Confidentiality": "السرية",
+      "Termination": "الإنهاء",
+      "GDPR": "اللائحة العامة لحماية البيانات",
+      "Intellectual property": "الملكية الفكرية",
+      "Arbitration": "التحكيم",
+      "Exclusivity": "الحصرية"
+    },
     "jurisdiction": {
       "title": "لأي بلد؟",
       "subtitle": "اختر الولاية القضائية التي يجب أن يتوافق معها مستندك.",

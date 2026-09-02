@@ -1,4 +1,19 @@
 {
+  "enterpriseInquiry": {
+    "title": "Contact sales — Enterprise",
+    "close": "Close",
+    "sentMessage": "Thanks — your inquiry has been sent. Our team will reach out shortly.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "companyLabel": "Company",
+    "needLabel": "What do you need?",
+    "needPlaceholder": "Volume, jurisdictions, timeline…",
+    "sending": "Sending…",
+    "send": "Send inquiry",
+    "preferEmail": "Prefer email? Reach us directly at global@juriswoo.com.",
+    "requiredError": "Name and email are required.",
+    "submitError": "Could not send your inquiry — please try again, or email global@juriswoo.com directly."
+  },
   "auth": {
     "brand": "JurisWoo",
     "panel": {
@@ -220,11 +235,47 @@
       "title": "Create a document",
       "subtitle": "A short, readable, reassuring flow for SMEs."
     },
+    "steps": {
+      "jurisdiction": "1. Jurisdiction",
+      "need": "2. Need",
+      "parties": "3. Parties",
+      "context": "4. Context",
+      "validation": "5. Validation"
+    },
     "card": {
       "title": "JurisWoo Generator",
       "subtitle": "Complete the essential information before generating the document."
     },
     "select": "Select…",
+    "categories": {
+      "Creation": { "label": "Company Formation", "heading": "Company Formation & Governance" },
+      "Commercial": { "label": "Commercial", "heading": "Commercial Contracts" },
+      "Employment": { "label": "Employment", "heading": "Employment & HR" },
+      "Compliance": { "label": "GDPR & Compliance", "heading": "GDPR & Compliance" },
+      "International": { "label": "International", "heading": "International" }
+    },
+    "countries": {
+      "France": "France",
+      "Spain": "Spain",
+      "Italy": "Italy",
+      "UAE": "UAE",
+      "United Kingdom": "United Kingdom",
+      "United States": "United States",
+      "Algeria": "Algeria"
+    },
+    "relationshipTypes": {
+      "B2B": "B2B",
+      "B2C": "B2C",
+      "Mixed partnership": "Mixed partnership"
+    },
+    "clauses": {
+      "Confidentiality": "Confidentiality",
+      "Termination": "Termination",
+      "GDPR": "GDPR",
+      "Intellectual property": "Intellectual property",
+      "Arbitration": "Arbitration",
+      "Exclusivity": "Exclusivity"
+    },
     "jurisdiction": {
       "title": "Where is this for?",
       "subtitle": "Choose the jurisdiction your document needs to comply with.",
