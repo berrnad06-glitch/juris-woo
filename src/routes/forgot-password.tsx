@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { Mail, Send } from "lucide-react";
 import { AuthShell, SuccessPane, isValidEmail } from "../components/auth/AuthShell";
 import { useAuth } from "../shared/context/AuthContext";
 import "../i18n";
@@ -51,8 +52,8 @@ function ForgotPasswordPage() {
           title={t("auth.forgotPassword.successTitle")}
           subtitle={t("auth.forgotPassword.successSubtitle")}
         />
-        <p className="jw-auth-foot">
-          <Link to="/login">{t("auth.forgotPassword.backToLogin")}</Link>
+        <p className="jw-auth-foot" style={{ marginTop: 24 }}>
+          <Link to="/login" className="jw-auth-foot__link">{t("auth.forgotPassword.backToLogin")}</Link>
         </p>
       </AuthShell>
     );
@@ -60,20 +61,27 @@ function ForgotPasswordPage() {
 
   return (
     <AuthShell>
-      <h1 className="jw-auth-title">{t("auth.forgotPassword.title")}</h1>
-      <p className="jw-auth-sub">{t("auth.forgotPassword.subtitle")}</p>
+      <div className="jw-auth-card__header">
+        <h1 className="jw-auth-title">{t("auth.forgotPassword.title")}</h1>
+        <p className="jw-auth-sub">{t("auth.forgotPassword.subtitle")}</p>
+      </div>
 
       <form className="jw-auth-form" onSubmit={submit} noValidate>
         <div className="jw-field">
           <label className="jw-label">{t("auth.fields.email")}</label>
-          <input
-            className="jw-input"
-            type="email"
-            autoComplete="email"
-            placeholder={t("auth.fields.emailPlaceholder")}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <div className="jw-input-icon-wrap">
+            <div className="jw-input-icon">
+              <Mail size={16} aria-hidden="true" />
+            </div>
+            <input
+              className="jw-input jw-input--with-icon"
+              type="email"
+              autoComplete="email"
+              placeholder={t("auth.fields.emailPlaceholder")}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
           {error && <div className="jw-field-error">{error}</div>}
         </div>
 
@@ -83,14 +91,18 @@ function ForgotPasswordPage() {
               <span className="jw-spinner" /> {t("auth.forgotPassword.loading")}
             </>
           ) : (
-            t("auth.forgotPassword.submit")
+            <>
+              <Send size={15} aria-hidden="true" />
+              <span>{t("auth.forgotPassword.submit")}</span>
+            </>
           )}
         </button>
 
         <p className="jw-auth-foot">
-          <Link to="/login">{t("auth.forgotPassword.backToLogin")}</Link>
+          <Link to="/login" className="jw-auth-foot__link">{t("auth.forgotPassword.backToLogin")}</Link>
         </p>
       </form>
     </AuthShell>
   );
 }
+

@@ -1,31 +1,110 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, Eye, EyeOff } from "lucide-react";
+import {
+  Check,
+  Eye,
+  EyeOff,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+  Globe2,
+  Star,
+  ArrowLeft,
+  Lock,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   return (
     <div className="jw-auth-split">
-      {/* Left brand panel */}
+      {/* Left brand showcase panel */}
       <div className="jw-auth-panel">
-        <Link to="/" className="jw-auth-panel__logo-link">
-          <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-panel__logo" />
-        </Link>
+        <div className="jw-auth-panel__header">
+          <Link to="/" className="jw-auth-panel__logo-link">
+            <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-panel__logo" />
+            <div className="jw-auth-panel__brand-text">
+              <span className="jw-auth-panel__brand-name">JurisWoo</span>
+              <span className="jw-auth-panel__brand-tag">Legaltech</span>
+            </div>
+          </Link>
+        </div>
+
         <div className="jw-auth-panel__body">
+          <div className="jw-auth-panel__badge">
+            <Sparkles size={13} aria-hidden="true" />
+            <span>AI-Powered Legal Automation</span>
+          </div>
+
           <h2 className="jw-auth-panel__heading">{t("auth.panel.heading")}</h2>
           <p className="jw-auth-panel__sub">{t("auth.panel.sub")}</p>
+
           <ul className="jw-auth-panel__features">
-            <li>{t("auth.panel.f1")}</li>
-            <li>{t("auth.panel.f2")}</li>
-            <li>{t("auth.panel.f3")}</li>
+            <li>
+              <div className="jw-auth-panel__feat-icon">
+                <Zap size={16} aria-hidden="true" />
+              </div>
+              <div className="jw-auth-panel__feat-text">
+                <strong>{t("auth.panel.f1")}</strong>
+                <span>Instant drafting tailored to your jurisdictions</span>
+              </div>
+            </li>
+            <li>
+              <div className="jw-auth-panel__feat-icon">
+                <ShieldCheck size={16} aria-hidden="true" />
+              </div>
+              <div className="jw-auth-panel__feat-text">
+                <strong>{t("auth.panel.f2")}</strong>
+                <span>Optional human verification by bar-certified lawyers</span>
+              </div>
+            </li>
+            <li>
+              <div className="jw-auth-panel__feat-icon">
+                <Globe2 size={16} aria-hidden="true" />
+              </div>
+              <div className="jw-auth-panel__feat-text">
+                <strong>{t("auth.panel.f3")}</strong>
+                <span>Multilingual contracts for cross-border operations</span>
+              </div>
+            </li>
           </ul>
+
+          {/* Live floating preview badge */}
+          <div className="jw-auth-preview-badge">
+            <div className="jw-auth-preview-badge__status">
+              <span className="jw-auth-preview-badge__pulse" />
+              <span>Certified Protection</span>
+            </div>
+            <p className="jw-auth-preview-badge__text">
+              GDPR Compliant · Bar-Certified Network · Enterprise Grade Security
+            </p>
+          </div>
         </div>
-        <p className="jw-auth-panel__trust">{t("auth.panel.trust")}</p>
+
+        <div className="jw-auth-panel__footer">
+          <div className="jw-auth-panel__stars">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Star key={i} size={14} fill="#f59e0b" color="#f59e0b" />
+            ))}
+            <span>4.9/5 Rating</span>
+          </div>
+          <p className="jw-auth-panel__trust">
+            {t("auth.panel.trust")} across Europe & MENA
+          </p>
+        </div>
       </div>
 
       {/* Right form panel */}
       <div className="jw-auth-form-side">
+        <div className="jw-auth-top-nav">
+          <Link to="/" className="jw-auth-back-btn">
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to site</span>
+          </Link>
+          <LanguageSwitcher />
+        </div>
+
         <div className="jw-auth-card">
           {children}
         </div>
@@ -57,9 +136,12 @@ export function PasswordField({
   return (
     <div className="jw-field">
       <label className="jw-label">{label}</label>
-      <div className="jw-pw-wrap">
+      <div className="jw-input-icon-wrap jw-pw-wrap">
+        <div className="jw-input-icon">
+          <Lock size={16} aria-hidden="true" />
+        </div>
         <input
-          className="jw-input"
+          className="jw-input jw-input--with-icon"
           type={visible ? "text" : "password"}
           placeholder={placeholder}
           value={value}
@@ -84,7 +166,7 @@ export function SuccessPane({ title, subtitle }: { title: string; subtitle: stri
   return (
     <div className="jw-auth-done">
       <div className="jw-auth-done-icon">
-        <Check size={30} strokeWidth={3} />
+        <Check size={32} strokeWidth={3} />
       </div>
       <div className="jw-auth-title">{title}</div>
       <p className="jw-auth-sub" style={{ marginBottom: 0 }}>
@@ -109,3 +191,4 @@ export function passwordScore(pw: string) {
   const c = passwordCriteria(pw);
   return [c.length8, c.length12, c.mixedCase, c.numberAndSymbol].filter(Boolean).length;
 }
+

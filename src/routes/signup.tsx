@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { User, Mail, UserPlus, CheckCircle2, Circle } from "lucide-react";
 import {
   AuthShell,
   PasswordField,
@@ -93,45 +94,62 @@ function SignupPage() {
 
   return (
     <AuthShell>
-      <h1 className="jw-auth-title">{t("auth.signup.title")}</h1>
-      <p className="jw-auth-sub">{t("auth.signup.subtitle")}</p>
+      <div className="jw-auth-card__header">
+        <h1 className="jw-auth-title">{t("auth.signup.title")}</h1>
+        <p className="jw-auth-sub">{t("auth.signup.subtitle")}</p>
+      </div>
 
       <form className="jw-auth-form" onSubmit={submit} noValidate>
         <div className="jw-auth-row">
           <div className="jw-field">
             <label className="jw-label">{t("auth.fields.firstName")}</label>
-            <input
-              className="jw-input"
-              placeholder={t("auth.fields.firstNamePlaceholder")}
-              value={firstName}
-              autoComplete="given-name"
-              onChange={(e) => setFirstName(e.target.value)}
-            />
+            <div className="jw-input-icon-wrap">
+              <div className="jw-input-icon">
+                <User size={15} aria-hidden="true" />
+              </div>
+              <input
+                className="jw-input jw-input--with-icon"
+                placeholder={t("auth.fields.firstNamePlaceholder")}
+                value={firstName}
+                autoComplete="given-name"
+                onChange={(e) => setFirstName(e.target.value)}
+              />
+            </div>
             {errors.firstName && <div className="jw-field-error">{errors.firstName}</div>}
           </div>
           <div className="jw-field">
             <label className="jw-label">{t("auth.fields.lastName")}</label>
-            <input
-              className="jw-input"
-              placeholder={t("auth.fields.lastNamePlaceholder")}
-              value={lastName}
-              autoComplete="family-name"
-              onChange={(e) => setLastName(e.target.value)}
-            />
+            <div className="jw-input-icon-wrap">
+              <div className="jw-input-icon">
+                <User size={15} aria-hidden="true" />
+              </div>
+              <input
+                className="jw-input jw-input--with-icon"
+                placeholder={t("auth.fields.lastNamePlaceholder")}
+                value={lastName}
+                autoComplete="family-name"
+                onChange={(e) => setLastName(e.target.value)}
+              />
+            </div>
             {errors.lastName && <div className="jw-field-error">{errors.lastName}</div>}
           </div>
         </div>
 
         <div className="jw-field">
           <label className="jw-label">{t("auth.fields.email")}</label>
-          <input
-            className="jw-input"
-            type="email"
-            autoComplete="email"
-            placeholder={t("auth.fields.emailPlaceholder")}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <div className="jw-input-icon-wrap">
+            <div className="jw-input-icon">
+              <Mail size={16} aria-hidden="true" />
+            </div>
+            <input
+              className="jw-input jw-input--with-icon"
+              type="email"
+              autoComplete="email"
+              placeholder={t("auth.fields.emailPlaceholder")}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
           {errors.email && <div className="jw-field-error">{errors.email}</div>}
         </div>
 
@@ -166,8 +184,14 @@ function SignupPage() {
               <ul className="jw-pw-criteria">
                 {items.map(({ label, met }) => (
                   <li key={label} className={met ? "jw-pw-criteria--met" : "jw-pw-criteria--unmet"}>
-                    <span className="jw-pw-criteria__icon">{met ? "✓" : "○"}</span>
-                    {label}
+                    <span className="jw-pw-criteria__icon">
+                      {met ? (
+                        <CheckCircle2 size={13} color="#16a34a" aria-hidden="true" />
+                      ) : (
+                        <Circle size={13} color="#94a3b8" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span>{label}</span>
                   </li>
                 ))}
               </ul>
@@ -186,22 +210,29 @@ function SignupPage() {
           autoComplete="new-password"
         />
 
+        {formError && <div className="jw-auth-error">{formError}</div>}
+
         <button className="jw-btn jw-btn-primary jw-btn-full" type="submit" disabled={loading}>
           {loading ? (
             <>
               <span className="jw-spinner" /> {t("auth.signup.loading")}
             </>
           ) : (
-            t("auth.signup.submit")
+            <>
+              <UserPlus size={16} aria-hidden="true" />
+              <span>{t("auth.signup.submit")}</span>
+            </>
           )}
         </button>
 
-        {formError && <div className="jw-auth-error">{formError}</div>}
-
         <p className="jw-auth-foot">
-          {t("auth.signup.haveAccount")} <Link to="/login">{t("auth.signup.signIn")}</Link>
+          {t("auth.signup.haveAccount")}{" "}
+          <Link to="/login" className="jw-auth-foot__link">
+            {t("auth.signup.signIn")}
+          </Link>
         </p>
       </form>
     </AuthShell>
   );
 }
+
