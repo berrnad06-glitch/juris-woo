@@ -139,6 +139,43 @@ function checkAccess(auth: WizardAuth): AccessResult {
   return { status: "ok" };
 }
 
+// Required/optional split (see the wizard-required-field-validation prompt):
+// - Jurisdiction: inherently required via card selection (handled by the
+//   Next button's existing disabled condition), checked here too so a
+//   sidebar-pill jump straight past it still gets caught.
+// - Need: document type (card selection) + objective — a document can't be
+//   meaningfully generated without knowing what it is or what it's for.
+// - Parties: both party names + both party countries — a contract needs to
+//   identify who it's between. effectiveDate/duration are left optional —
+//   many engagements (e.g. an NDA or a one-off sale) don't have a fixed
+//   term at drafting time, and the review/generation pipeline already
+//   treats them as nullable free text.
+// - Context: language is required but is guaranteed non-empty by
+//   construction (the select has no blank option and defaults to
+//   "French" — see EMPTY_FORM), so the check below is a defensive no-op,
+//   not a real gap. relationshipType/amount/paymentTerms/businessContext/
+//   clauses/notes are left optional — none of them apply to every
+//   document type in the catalog (e.g. Articles of Association has no
+//   natural "payment terms"), so forcing them would block legitimate
+//   documents rather than catch missing ones.
+function getStepErrors(step: number, form: Form, t: TFunction): Record<string, string> {
+  const required = t("wizard.errors.required");
+  const e: Record<string, string> = {};
+  if (step === STEP_JURISDICTION && !form.jurisdiction) e["jurisdiction"] = required;
+  if (step === STEP_NEED) {
+    if (!form.documentType) e["documentType"] = required;
+    if (!form.objective.trim()) e["objective"] = required;
+  }
+  if (step === STEP_PARTIES) {
+    if (!form.partyA.trim()) e["partyA"] = required;
+    if (!form.partyB.trim()) e["partyB"] = required;
+    if (!form.partyACountry) e["partyACountry"] = required;
+    if (!form.partyBCountry) e["partyBCountry"] = required;
+  }
+  if (step === STEP_CONTEXT && !form.language) e["language"] = required;
+  return e;
+}
+
 function buildPreview(form: Form, displayDocumentType: string, selectedClauses: string[], t: TFunction) {
   const dash = (v: string) => v || "—";
   const country = (v: string) => (v ? t(`wizard.countries.${v}`, { defaultValue: v }) : "—");
@@ -203,9 +240,57 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   }, []);
   const [docSearch, setDocSearch] = useState("");
   const [docCategoryFilter, setDocCategoryFilter] = useState("all");
+  // Populated only on an attempted Next/sidebar-jump/submit — not on every
+  // keystroke, per the "avoid being overly aggressive" requirement. Keys
+  // are unique per step (documentType/objective only render on the Need
+  // pane, partyA/partyB/etc. only on the Parties pane), so one shared map
+  // never bleeds an error onto the wrong step's fields.
+  const [stepErrors, setStepErrors] = useState<Record<string, string>>({});
 
-  const set = <K extends keyof Form>(key: K, value: Form[K]) =>
+  // Clears that field's stale error (if any) the moment the user touches
+  // it — not a live re-validation (nothing new is ever added here, only
+  // removed), just avoiding a "this field is required" message sitting
+  // there after they've already fixed it, which would otherwise persist
+  // until the next Next/submit attempt recomputes everything.
+  const set = <K extends keyof Form>(key: K, value: Form[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
+    setStepErrors((errs) => {
+      if (!(key in errs)) return errs;
+      const next = { ...errs };
+      delete next[key as string];
+      return next;
+    });
+  };
+
+  // Attempts to move from currentStep forward to target, validating every
+  // step in between (so a sidebar-pill click straight to a later step
+  // can't skip the fields Next() would have blocked on) — lands on and
+  // shows errors for the first incomplete step found, exactly like
+  // clicking Next repeatedly would. Moving backward (or to the same step)
+  // never needs validation.
+  const attemptNavigateTo = (target: number) => {
+    if (target <= currentStep) {
+      setStepErrors({});
+      setCurrentStep(target);
+      return;
+    }
+    for (let s = currentStep; s < target; s++) {
+      const errs = getStepErrors(s, form, t);
+      if (Object.keys(errs).length > 0) {
+        setStepErrors(errs);
+        setCurrentStep(s);
+        return;
+      }
+    }
+    setStepErrors({});
+    setCurrentStep(target);
+  };
+
+  // Drives the final submit button's disabled state — must stay accurate
+  // regardless of which step is currently on screen (see spec point 4).
+  const allStepsComplete = [STEP_JURISDICTION, STEP_NEED, STEP_PARTIES, STEP_CONTEXT].every(
+    (s) => Object.keys(getStepErrors(s, form, t)).length === 0,
+  );
 
   // Same live-filter behavior as the HTML's script: match against name +
   // description (no separate tags column in the catalog), then hide any
@@ -405,7 +490,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                   type="button"
                   key={key}
                   className={`jw-step-pill${i === currentStep ? " on" : ""}`}
-                  onClick={() => setCurrentStep(i)}
+                  onClick={() => attemptNavigateTo(i)}
                 >
                   {t(`wizard.steps.${key}`)}
                 </button>
@@ -454,6 +539,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     <span className="jw-juris-card__cta">{t("wizard.jurisdiction.otherCta")}</span>
                   </button>
                 </div>
+                {stepErrors["jurisdiction"] && <div className="jw-field-error">{stepErrors["jurisdiction"]}</div>}
               </div>
             )}
 
@@ -490,6 +576,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         {t("wizard.step1.selected")} <strong>{selectedDisplayName}</strong>
                       </p>
                     )}
+                    {stepErrors["documentType"] && <div className="jw-field-error">{stepErrors["documentType"]}</div>}
 
                     {catalogByCategory.length === 0 ? (
                       <p className="jw-subcopy">{t("wizard.step1.noResults")}</p>
@@ -538,6 +625,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       value={form.objective}
                       onChange={(e) => set("objective", e.target.value)}
                     />
+                    {stepErrors["objective"] && <div className="jw-field-error">{stepErrors["objective"]}</div>}
                   </div>
                 </div>
               </div>
@@ -555,6 +643,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       value={form.partyA}
                       onChange={(e) => set("partyA", e.target.value)}
                     />
+                    {stepErrors["partyA"] && <div className="jw-field-error">{stepErrors["partyA"]}</div>}
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyBName")}</label>
@@ -563,6 +652,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       value={form.partyB}
                       onChange={(e) => set("partyB", e.target.value)}
                     />
+                    {stepErrors["partyB"] && <div className="jw-field-error">{stepErrors["partyB"]}</div>}
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyACountry")}</label>
@@ -576,6 +666,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         <option key={o} value={o}>{t(`wizard.countries.${o}`, { defaultValue: o })}</option>
                       ))}
                     </select>
+                    {stepErrors["partyACountry"] && <div className="jw-field-error">{stepErrors["partyACountry"]}</div>}
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyBCountry")}</label>
@@ -589,6 +680,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         <option key={o} value={o}>{t(`wizard.countries.${o}`, { defaultValue: o })}</option>
                       ))}
                     </select>
+                    {stepErrors["partyBCountry"] && <div className="jw-field-error">{stepErrors["partyBCountry"]}</div>}
                   </div>
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.effectiveDate")}</label>
@@ -877,7 +969,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                   <button
                     className="jw-btn jw-btn-primary"
                     disabled={currentStep === STEP_JURISDICTION && !form.jurisdiction}
-                    onClick={() => setCurrentStep((s) => Math.min(LAST_STEP, s + 1))}
+                    onClick={() => attemptNavigateTo(currentStep + 1)}
                   >
                     {t("wizard.actions.next")}
                   </button>
@@ -886,7 +978,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                   <button
                     className="jw-btn jw-btn-primary"
                     onClick={handleGenerate}
-                    disabled={busy || !confirmChecked}
+                    disabled={busy || !confirmChecked || !allStepsComplete}
                   >
                     {genState === "checking" && (
                       <>

@@ -242,6 +242,9 @@
       "context": "4. Contexto",
       "validation": "5. Validación"
     },
+    "errors": {
+      "required": "Este campo es obligatorio."
+    },
     "card": {
       "title": "Generador JurisWoo",
       "subtitle": "Completa la información esencial antes de generar el documento."
