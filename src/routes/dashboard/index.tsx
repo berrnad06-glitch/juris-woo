@@ -1,6 +1,23 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import {
+  FileClock,
+  CheckCircle2,
+  ShieldCheck,
+  PlusCircle,
+  ArrowRight,
+  Sparkles,
+  Shield,
+  FileSignature,
+  Users,
+  Briefcase,
+  ChevronRight,
+  FileText,
+  Clock,
+} from 'lucide-react';
 import { useClient } from '../../client/context/ClientContext';
+import { useClientAuth } from '../../shared/context/AuthContext';
+import { StatusBadge } from './documents';
 
 export const Route = createFileRoute('/dashboard/')({
   component: DashboardOverview,
@@ -11,60 +28,267 @@ const IN_PROGRESS: readonly string[] = [
 ];
 const IN_VERIFICATION: readonly string[] = ['submitted', 'pending_review', 'in_review', 'escalated'];
 
+const QUICK_TEMPLATES = [
+  {
+    title: 'NDA / Confidentiality',
+    desc: 'Protect proprietary info before negotiations and partnerships.',
+    icon: Shield,
+  },
+  {
+    title: 'Service Agreement',
+    desc: 'Define deliverables, payment terms, and client responsibilities.',
+    icon: FileSignature,
+  },
+  {
+    title: 'Partnership Agreement',
+    desc: 'Govern co-founder equity, profit sharing, and decision-making.',
+    icon: Users,
+  },
+  {
+    title: 'Freelance & Contractor',
+    desc: 'Formalize independent contractor scopes, IP rights, and deadlines.',
+    icon: Briefcase,
+  },
+];
+
 function DashboardOverview() {
   const { t } = useTranslation();
+  const { user } = useClientAuth();
   const { documents } = useClient();
 
   const inProgress = documents.filter(d => IN_PROGRESS.includes(d.status)).length;
   const finalized = documents.filter(d => d.status === 'approved' || d.status === 'delivered').length;
   const inVerification = documents.filter(d => IN_VERIFICATION.includes(d.status)).length;
 
+  const firstName = user?.name?.split(' ')[0] ?? '';
+  const recentDocs = documents.slice(0, 4);
+
   return (
     <div className="clt-dashboard">
-      <div className="clt-overview-head">
-        <h1 className="jw-h2">{t('dashboard.overview.title')}</h1>
-        <p className="jw-h2-sub">{t('dashboard.overview.subtitle')}</p>
+      {/* 1. Hero Welcome Banner */}
+      <div className="clt-hero-banner">
+        <div className="clt-hero-banner__content">
+          <div className="clt-hero-banner__badge-row">
+            <span className="clt-hero-banner__badge">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>AI-Powered & Certified Lawyers</span>
+            </span>
+          </div>
+          <h1 className="clt-hero-banner__title">
+            {firstName ? `${t('dashboard.topbar.greeting')}, ${firstName}` : t('dashboard.overview.title')}
+          </h1>
+          <p className="clt-hero-banner__sub">
+            {t('dashboard.overview.subtitle')}
+          </p>
+        </div>
+        <div className="clt-hero-banner__actions">
+          <Link to="/dashboard/new" className="clt-hero-btn">
+            <PlusCircle size={16} aria-hidden="true" />
+            <span>{t('dashboard.overview.createCta')}</span>
+            <ArrowRight size={15} className="clt-hero-btn__icon" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
-      {/* Billing cleanup phase: the subscription quota/plan card was removed
-          from here — documents are billed per-document now (R2), not gated
-          by a quota, so "0 of 0 remaining" + a "choose a plan" link would be
-          actively misleading for the common pay-per-document client. The
-          document-status stats below already reflect real activity. */}
-
+      {/* 2. Interactive KPI Stat Cards */}
       <div className="clt-overview-stats">
-        <div className="clt-overview-card">
-          <span className="clt-overview-card__label">{t('dashboard.overview.card1Label')}</span>
-          <span className="clt-overview-card__kpi">{inProgress}</span>
-          <p className="clt-overview-card__body">
-            {inProgress === 1
-              ? t('dashboard.overview.card1BodyOne')
-              : t('dashboard.overview.card1BodyMany', { count: inProgress })}
-          </p>
-        </div>
-        <div className="clt-overview-card">
-          <span className="clt-overview-card__label">{t('dashboard.overview.card2Label')}</span>
-          <span className="clt-overview-card__kpi">{finalized}</span>
-          <p className="clt-overview-card__body">{t('dashboard.overview.card2Body')}</p>
-        </div>
-        <div className="clt-overview-card">
-          <span className="clt-overview-card__label">{t('dashboard.overview.card3Label')}</span>
-          <span className="clt-overview-card__kpi">{inVerification}</span>
-          <p className="clt-overview-card__body">
-            {inVerification === 1
-              ? t('dashboard.overview.card3BodyOne')
-              : t('dashboard.overview.card3BodyMany', { count: inVerification })}
-          </p>
-        </div>
-      </div>
+        <Link
+          to="/dashboard/documents"
+          className="clt-overview-card clt-overview-card--progress"
+          title={t('dashboard.sidebar.myDocuments')}
+        >
+          <div className="clt-overview-card__header">
+            <div className="clt-overview-card__icon-wrap">
+              <FileClock size={22} aria-hidden="true" />
+            </div>
+            <div className="clt-overview-card__action-indicator">
+              <ChevronRight size={15} aria-hidden="true" />
+            </div>
+          </div>
+          <div className="clt-overview-card__main">
+            <span className="clt-overview-card__kpi">{inProgress}</span>
+            <span className="clt-overview-card__label">{t('dashboard.overview.card1Label')}</span>
+            <p className="clt-overview-card__body">
+              {inProgress === 1
+                ? t('dashboard.overview.card1BodyOne')
+                : t('dashboard.overview.card1BodyMany', { count: inProgress })}
+            </p>
+          </div>
+        </Link>
 
-      <div className="clt-create-card">
-        <h2>{t('dashboard.overview.createTitle')}</h2>
-        <p>{t('dashboard.overview.createBody')}</p>
-        <Link to="/dashboard/new" className="jw-btn jw-btn-primary">
-          {t('dashboard.overview.createCta')}
+        <Link
+          to="/dashboard/documents"
+          className="clt-overview-card clt-overview-card--finalized"
+          title={t('dashboard.sidebar.myDocuments')}
+        >
+          <div className="clt-overview-card__header">
+            <div className="clt-overview-card__icon-wrap">
+              <CheckCircle2 size={22} aria-hidden="true" />
+            </div>
+            <div className="clt-overview-card__action-indicator">
+              <ChevronRight size={15} aria-hidden="true" />
+            </div>
+          </div>
+          <div className="clt-overview-card__main">
+            <span className="clt-overview-card__kpi">{finalized}</span>
+            <span className="clt-overview-card__label">{t('dashboard.overview.card2Label')}</span>
+            <p className="clt-overview-card__body">{t('dashboard.overview.card2Body')}</p>
+          </div>
+        </Link>
+
+        <Link
+          to="/dashboard/verification"
+          className="clt-overview-card clt-overview-card--verification"
+          title={t('dashboard.sidebar.verification')}
+        >
+          <div className="clt-overview-card__header">
+            <div className="clt-overview-card__icon-wrap">
+              <ShieldCheck size={22} aria-hidden="true" />
+            </div>
+            <div className="clt-overview-card__action-indicator">
+              <ChevronRight size={15} aria-hidden="true" />
+            </div>
+          </div>
+          <div className="clt-overview-card__main">
+            <span className="clt-overview-card__kpi">{inVerification}</span>
+            <span className="clt-overview-card__label">{t('dashboard.overview.card3Label')}</span>
+            <p className="clt-overview-card__body">
+              {inVerification === 1
+                ? t('dashboard.overview.card3BodyOne')
+                : t('dashboard.overview.card3BodyMany', { count: inVerification })}
+            </p>
+          </div>
         </Link>
       </div>
+
+      {/* 3. Quick Start Templates Grid */}
+      <section className="clt-section">
+        <div className="clt-section-header">
+          <h2 className="clt-section-title">
+            <Sparkles size={16} className="clt-section-title-icon" aria-hidden="true" />
+            <span>Popular Legal Templates</span>
+          </h2>
+          <Link to="/dashboard/new" className="clt-recent-head__link">
+            <span>Explore all documents</span>
+            <ArrowRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="clt-templates-grid">
+          {QUICK_TEMPLATES.map(tmpl => {
+            const Icon = tmpl.icon;
+            return (
+              <Link key={tmpl.title} to="/dashboard/new" className="clt-template-card">
+                <div className="clt-template-card__icon">
+                  <Icon size={19} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="clt-template-card__title">{tmpl.title}</h3>
+                  <p className="clt-template-card__desc">{tmpl.desc}</p>
+                </div>
+                <div className="clt-template-card__footer">
+                  <span>Start drafting</span>
+                  <ArrowRight size={12} className="clt-template-card__arrow" aria-hidden="true" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. Recent Documents Section */}
+      <section className="clt-section">
+        <div className="clt-section-header">
+          <h2 className="clt-section-title">
+            <Clock size={16} className="clt-section-title-icon" aria-hidden="true" />
+            <span>{t('dashboard.documents.title')}</span>
+          </h2>
+          {documents.length > 0 && (
+            <Link to="/dashboard/documents" className="clt-recent-head__link">
+              <span>View all ({documents.length})</span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+
+        {recentDocs.length === 0 ? (
+          <div className="clt-empty">
+            <div className="clt-empty__icon">
+              <FileText size={26} aria-hidden="true" />
+            </div>
+            <p className="clt-empty__title">{t('dashboard.documents.empty')}</p>
+            <p className="clt-empty__sub">{t('dashboard.documents.emptySubtitle')}</p>
+            <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm" style={{ marginTop: 18 }}>
+              <PlusCircle size={15} aria-hidden="true" />
+              <span>{t('dashboard.documents.newRequest')}</span>
+            </Link>
+          </div>
+        ) : (
+          <div className="clt-table-wrap">
+            <table className="clt-table clt-table--cards">
+              <thead>
+                <tr>
+                  <th>{t('dashboard.documents.type')}</th>
+                  <th>{t('dashboard.documents.jurisdiction')}</th>
+                  <th>{t('dashboard.documents.submitted')}</th>
+                  <th>{t('dashboard.documents.status')}</th>
+                  <th>{t('dashboard.documents.actions')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentDocs.map(doc => {
+                  const isDelivered = doc.status === 'delivered' || doc.status === 'approved';
+                  const isVerifying = IN_VERIFICATION.includes(doc.status);
+                  return (
+                    <tr key={doc.id}>
+                      <td data-label={t('dashboard.documents.type')}>
+                        <div className="clt-doc-type-wrap">
+                          <div className="clt-doc-icon">
+                            <FileText size={16} aria-hidden="true" />
+                          </div>
+                          <div className="clt-doc-type">
+                            <strong>{doc.document_type}</strong>
+                            <span className="clt-doc-parties">
+                              {doc.parties.party_a}
+                              {doc.parties.party_b ? ` · ${doc.parties.party_b}` : ''}
+                            </span>
+                          </div>
+                        </div>
+                      </td>
+                      <td data-label={t('dashboard.documents.jurisdiction')}>{doc.jurisdiction}</td>
+                      <td data-label={t('dashboard.documents.submitted')}>
+                        {new Date(doc.created_at).toLocaleDateString()}
+                      </td>
+                      <td data-label={t('dashboard.documents.status')}>
+                        <StatusBadge status={doc.status} />
+                      </td>
+                      <td data-label={t('dashboard.documents.actions')} className="clt-table__actions-cell">
+                        {isVerifying ? (
+                          <Link
+                            to="/dashboard/verification/$id"
+                            params={{ id: doc.id }}
+                            className="clt-track-btn"
+                          >
+                            <ShieldCheck size={14} aria-hidden="true" />
+                            <span>{t('dashboard.documents.track')}</span>
+                          </Link>
+                        ) : (
+                          <Link
+                            to="/dashboard/documents"
+                            className="jw-btn jw-btn-outline jw-btn-sm"
+                          >
+                            <span>{isDelivered ? t('dashboard.documents.open') : t('dashboard.sidebar.dashboard')}</span>
+                          </Link>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { Download } from 'lucide-react';
+import { Download, FileText, PlusCircle, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
@@ -451,9 +451,13 @@ function DocumentsPage() {
 
       <section className="clt-section">
         <div className="clt-section-header">
-          <h2 className="clt-section-title">{t('dashboard.documents.title')}</h2>
+          <h2 className="clt-section-title">
+            <FileText size={18} className="clt-section-title-icon" aria-hidden="true" />
+            <span>{t('dashboard.documents.title')}</span>
+          </h2>
           <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm">
-            + {t('dashboard.documents.newRequest')}
+            <PlusCircle size={15} aria-hidden="true" />
+            <span>{t('dashboard.documents.newRequest')}</span>
           </Link>
         </div>
 
@@ -465,11 +469,14 @@ function DocumentsPage() {
 
         {!rowsLoading && rows.length === 0 ? (
           <div className="clt-empty">
-            <div className="clt-empty__icon">📄</div>
+            <div className="clt-empty__icon">
+              <FileText size={28} aria-hidden="true" />
+            </div>
             <p className="clt-empty__title">{t('dashboard.documents.empty')}</p>
             <p className="clt-empty__sub">{t('dashboard.documents.emptySubtitle')}</p>
-            <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm" style={{ marginTop: 16 }}>
-              {t('dashboard.documents.newRequest')}
+            <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm" style={{ marginTop: 18 }}>
+              <PlusCircle size={15} aria-hidden="true" />
+              <span>{t('dashboard.documents.newRequest')}</span>
             </Link>
           </div>
         ) : (
@@ -493,12 +500,17 @@ function DocumentsPage() {
                   return (
                     <tr key={doc.id}>
                       <td data-label={t('dashboard.documents.type')}>
-                        <div className="clt-doc-type">
-                          <strong>{doc.document_type}</strong>
-                          <span className="clt-doc-parties">
-                            {doc.parties.party_a}
-                            {doc.parties.party_b ? ` · ${doc.parties.party_b}` : ''}
-                          </span>
+                        <div className="clt-doc-type-wrap">
+                          <div className="clt-doc-icon">
+                            <FileText size={16} aria-hidden="true" />
+                          </div>
+                          <div className="clt-doc-type">
+                            <strong>{doc.document_type}</strong>
+                            <span className="clt-doc-parties">
+                              {doc.parties.party_a}
+                              {doc.parties.party_b ? ` · ${doc.parties.party_b}` : ''}
+                            </span>
+                          </div>
                         </div>
                       </td>
                       <td data-label={t('dashboard.documents.jurisdiction')}>{doc.jurisdiction}</td>
@@ -524,7 +536,8 @@ function DocumentsPage() {
                                     params={{ id: doc.id }}
                                     className="clt-track-btn"
                                   >
-                                    {t('dashboard.documents.track')}
+                                    <ShieldCheck size={14} aria-hidden="true" />
+                                    <span>{t('dashboard.documents.track')}</span>
                                   </Link>
                                   {/* Same downloadable gate VerificationDetail itself uses
                                       (isDelivered) — 'delivered' is the only status among the

@@ -1,4 +1,4 @@
-import { useRouterState } from '@tanstack/react-router';
+import { Link, useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { LanguageSwitcher } from '../../shared/components/LanguageSwitcher';
@@ -46,11 +46,14 @@ export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
       </div>
       <div className="clt-topbar__right">
         <LanguageSwitcher />
-        <span className="clt-topbar__greeting">
-          {t('dashboard.topbar.greeting')}, {firstName}
-        </span>
-        <span className="clt-topbar__avatar">{initials}</span>
+        <Link to="/dashboard/account" className="clt-topbar__user-chip" style={{ textDecoration: 'none' }} title={t('dashboard.sidebar.account')}>
+          <span className="clt-topbar__greeting">
+            {t('dashboard.topbar.greeting')}, {firstName}
+          </span>
+          <span className="clt-topbar__avatar">{initials}</span>
+        </Link>
       </div>
     </header>
   );
 }
+
