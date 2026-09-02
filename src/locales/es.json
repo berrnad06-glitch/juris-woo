@@ -1085,6 +1085,7 @@
       "lawyers": "Abogados",
       "escalations": "Escalaciones",
       "enterpriseInquiries": "Consultas empresariales",
+      "legalMonitoring": "Vigilancia legal",
       "settings": "Configuración",
       "back": "Volver al sitio",
       "signOut": "Cerrar sesión",
@@ -1116,6 +1117,21 @@
     },
     "clientInfo": {
       "noPlan": "Sin plan"
+    },
+    "monitoring": {
+      "publishTitle": "Publicar una alerta de vigilancia legal",
+      "recipients": "Destinatarios",
+      "add": "Añadir",
+      "remove": "Quitar",
+      "severity": "Gravedad",
+      "alertTitle": "Título",
+      "description": "Descripción",
+      "impact": "Impacto",
+      "recommendedAction": "Acción recomendada",
+      "publish": "Publicar alerta",
+      "publishSuccess": "Alerta publicada para {{count}} cliente(s).",
+      "historyTitle": "Alertas publicadas recientemente",
+      "historyEmpty": "Todavía no se ha publicado ninguna alerta."
     },
     "history": {
       "title": "Historial de estado"
@@ -1438,8 +1454,38 @@
       },
       "monitoring": {
         "title": "Vigilancia legal",
-        "desc": "Mantente al día de los cambios normativos que afectan a tu actividad. Próximamente."
+        "desc": "Mantente al día de los cambios normativos que afectan a tu actividad."
       }
+    },
+    "monitoring": {
+      "title": "Vigilancia legal",
+      "subscribeTitle": "Adelántate a los cambios legales y normativos.",
+      "subscribeSub": "Comienza tu prueba gratuita de 14 días. 79€/mes después — cancela cuando quieras.",
+      "startTrial": "Comenzar prueba gratuita",
+      "checkoutCancelled": "El pago fue cancelado — no se inició ninguna suscripción.",
+      "plan": "Plan",
+      "planName": "Vigilancia legal — 79€/mes",
+      "statusLabel": "Estado",
+      "status": {
+        "trialing": "Prueba gratuita",
+        "active": "Activo",
+        "cancelled": "Cancelado",
+        "past_due": "Pago pendiente"
+      },
+      "trialEnds": "Fin de la prueba",
+      "manage": "Gestionar suscripción",
+      "severity": {
+        "high": "Impacto alto",
+        "monitor": "A vigilar",
+        "info": "Información"
+      },
+      "whyTitle": "Por qué te concierne",
+      "whyNote": "Las alertas se ajustan a tu plan y suscripción actuales. Una vista más detallada, basada en el perfil de tu empresa, llegará una vez que este esté configurado.",
+      "feedTitle": "Alertas",
+      "feedEmptyTitle": "Todavía no hay alertas",
+      "feedEmptySub": "Las nuevas alertas publicadas por nuestro equipo aparecerán aquí.",
+      "impact": "Impacto:",
+      "recommendedAction": "Acción recomendada:"
     },
     "overview": {
       "title": "Hola, bienvenido a JurisWoo.",

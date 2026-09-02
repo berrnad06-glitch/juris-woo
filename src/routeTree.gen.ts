@@ -23,6 +23,7 @@ import { Route as AdminClientsRouteImport } from './routes/admin/clients'
 import { Route as AdminEnterpriseInquiriesRouteImport } from './routes/admin/enterprise-inquiries'
 import { Route as AdminEscalationsRouteImport } from './routes/admin/escalations'
 import { Route as AdminLawyersRouteImport } from './routes/admin/lawyers'
+import { Route as AdminLegalMonitoringRouteImport } from './routes/admin/legal-monitoring'
 import { Route as AdminPlansRouteImport } from './routes/admin/plans'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
@@ -30,6 +31,7 @@ import { Route as DashboardAccountRouteImport } from './routes/dashboard/account
 import { Route as DashboardBillingRouteImport } from './routes/dashboard/billing'
 import { Route as DashboardCompanyRouteImport } from './routes/dashboard/company'
 import { Route as DashboardDocumentsRouteImport } from './routes/dashboard/documents'
+import { Route as DashboardMonitoringRouteImport } from './routes/dashboard/monitoring'
 import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
 import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
 import { Route as LawyerCompletedRouteImport } from './routes/lawyer/completed'
@@ -115,6 +117,11 @@ const AdminLawyersRoute = AdminLawyersRouteImport.update({
   path: '/lawyers',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminLegalMonitoringRoute = AdminLegalMonitoringRouteImport.update({
+  id: '/legal-monitoring',
+  path: '/legal-monitoring',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPlansRoute = AdminPlansRouteImport.update({
   id: '/plans',
   path: '/plans',
@@ -148,6 +155,11 @@ const DashboardCompanyRoute = DashboardCompanyRouteImport.update({
 const DashboardDocumentsRoute = DashboardDocumentsRouteImport.update({
   id: '/documents',
   path: '/documents',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardMonitoringRoute = DashboardMonitoringRouteImport.update({
+  id: '/monitoring',
+  path: '/monitoring',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardNewRoute = DashboardNewRouteImport.update({
@@ -233,12 +245,14 @@ export interface FileRoutesByFullPath {
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/legal-monitoring': typeof AdminLegalMonitoringRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/company': typeof DashboardCompanyRoute
   '/dashboard/documents': typeof DashboardDocumentsRoute
+  '/dashboard/monitoring': typeof DashboardMonitoringRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
@@ -266,12 +280,14 @@ export interface FileRoutesByTo {
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/legal-monitoring': typeof AdminLegalMonitoringRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/company': typeof DashboardCompanyRoute
   '/dashboard/documents': typeof DashboardDocumentsRoute
+  '/dashboard/monitoring': typeof DashboardMonitoringRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
@@ -303,12 +319,14 @@ export interface FileRoutesById {
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
   '/admin/lawyers': typeof AdminLawyersRoute
+  '/admin/legal-monitoring': typeof AdminLegalMonitoringRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/dashboard/account': typeof DashboardAccountRoute
   '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/company': typeof DashboardCompanyRoute
   '/dashboard/documents': typeof DashboardDocumentsRoute
+  '/dashboard/monitoring': typeof DashboardMonitoringRoute
   '/dashboard/new': typeof DashboardNewRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
@@ -341,12 +359,14 @@ export interface FileRouteTypes {
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/legal-monitoring'
     | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/company'
     | '/dashboard/documents'
+    | '/dashboard/monitoring'
     | '/dashboard/new'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
@@ -374,12 +394,14 @@ export interface FileRouteTypes {
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/legal-monitoring'
     | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/company'
     | '/dashboard/documents'
+    | '/dashboard/monitoring'
     | '/dashboard/new'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
@@ -410,12 +432,14 @@ export interface FileRouteTypes {
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
     | '/admin/lawyers'
+    | '/admin/legal-monitoring'
     | '/admin/plans'
     | '/admin/settings'
     | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/company'
     | '/dashboard/documents'
+    | '/dashboard/monitoring'
     | '/dashboard/new'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
@@ -545,6 +569,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLawyersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/legal-monitoring': {
+      id: '/admin/legal-monitoring'
+      path: '/legal-monitoring'
+      fullPath: '/admin/legal-monitoring'
+      preLoaderRoute: typeof AdminLegalMonitoringRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/plans': {
       id: '/admin/plans'
       path: '/plans'
@@ -592,6 +623,13 @@ declare module '@tanstack/react-router' {
       path: '/documents'
       fullPath: '/dashboard/documents'
       preLoaderRoute: typeof DashboardDocumentsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/monitoring': {
+      id: '/dashboard/monitoring'
+      path: '/monitoring'
+      fullPath: '/dashboard/monitoring'
+      preLoaderRoute: typeof DashboardMonitoringRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/new': {
@@ -693,6 +731,7 @@ interface AdminRouteChildren {
   AdminEnterpriseInquiriesRoute: typeof AdminEnterpriseInquiriesRoute
   AdminEscalationsRoute: typeof AdminEscalationsRoute
   AdminLawyersRoute: typeof AdminLawyersRoute
+  AdminLegalMonitoringRoute: typeof AdminLegalMonitoringRoute
   AdminPlansRoute: typeof AdminPlansRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -707,6 +746,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminEnterpriseInquiriesRoute: AdminEnterpriseInquiriesRoute,
   AdminEscalationsRoute: AdminEscalationsRoute,
   AdminLawyersRoute: AdminLawyersRoute,
+  AdminLegalMonitoringRoute: AdminLegalMonitoringRoute,
   AdminPlansRoute: AdminPlansRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -723,6 +763,7 @@ interface DashboardRouteChildren {
   DashboardBillingRoute: typeof DashboardBillingRoute
   DashboardCompanyRoute: typeof DashboardCompanyRoute
   DashboardDocumentsRoute: typeof DashboardDocumentsRoute
+  DashboardMonitoringRoute: typeof DashboardMonitoringRoute
   DashboardNewRoute: typeof DashboardNewRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardVerificationIdRoute: typeof DashboardVerificationIdRoute
@@ -734,6 +775,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardBillingRoute: DashboardBillingRoute,
   DashboardCompanyRoute: DashboardCompanyRoute,
   DashboardDocumentsRoute: DashboardDocumentsRoute,
+  DashboardMonitoringRoute: DashboardMonitoringRoute,
   DashboardNewRoute: DashboardNewRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardVerificationIdRoute: DashboardVerificationIdRoute,

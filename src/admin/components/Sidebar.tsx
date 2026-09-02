@@ -20,6 +20,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { to: '/admin', label: t('admin.nav.dashboard'), icon: '▤', exact: true },
     { to: '/admin/queue', label: t('admin.nav.queue'), icon: '⏳', exact: false },
     { to: '/admin/incorporation', label: t('admin.nav.incorporation'), icon: '🏢', exact: false },
+    { to: '/admin/legal-monitoring', label: t('admin.nav.legalMonitoring'), icon: '📡', exact: false },
     { to: '/admin/clients', label: t('admin.nav.clients'), icon: '👥', exact: false },
     { to: '/admin/lawyers', label: t('admin.nav.lawyers'), icon: '⚖', exact: false },
     { to: '/admin/escalations', label: t('admin.nav.escalations'), icon: '⚠', exact: false },

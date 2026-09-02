@@ -23,6 +23,22 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17";
 
+// Phase 24: Legal Monitoring's recurring price — used only to recognize
+// (and skip) its own subscription.created events here, since Legal
+// Monitoring subscriptions are set up by checkout.session.completed below,
+// not by the manual-Enterprise-onboarding path further down.
+const MONITORING_PRICE_ID = "price_1UBI7fR9zg2xXfrLOYqZ3Jgs";
+
+function mapMonitoringStatus(stripeStatus: Stripe.Subscription.Status): "trialing" | "active" | "past_due" | "cancelled" {
+  if (stripeStatus === "trialing") return "trialing";
+  if (stripeStatus === "active") return "active";
+  if (stripeStatus === "past_due") return "past_due";
+  if (stripeStatus === "canceled") return "cancelled";
+  // unpaid / incomplete / incomplete_expired / paused — no exact column
+  // value for these; past_due is the closest "needs attention" state.
+  return "past_due";
+}
+
 interface DocumentRow {
   id: string;
   client_id: string;
@@ -598,6 +614,34 @@ Deno.serve(async (req: Request) => {
         break;
       }
 
+      // Phase 24: Legal Monitoring's own recurring checkout — separate
+      // from the plan-subscription fallback below (which assumes
+      // metadata.jw_plan, never set on this checkout).
+      if (session.mode === "subscription" && session.metadata?.["kind"] === "legal_monitoring") {
+        const clientId = session.metadata?.["client_id"];
+        const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+        if (!clientId || !subscriptionId) {
+          console.error(
+            `[stripe-webhook] legal_monitoring checkout.session.completed missing client_id/subscription (session ${session.id})`,
+          );
+          break;
+        }
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+        const status = mapMonitoringStatus(subscription.status);
+        const trialEndsAt = subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null;
+
+        const { error: upsertError } = await admin
+          .from("monitoring_subscriptions")
+          .upsert(
+            { client_id: clientId, stripe_subscription_id: subscriptionId, status, trial_ends_at: trialEndsAt },
+            { onConflict: "client_id" },
+          );
+        if (upsertError) {
+          console.error(`[stripe-webhook] Failed to upsert monitoring_subscriptions for client ${clientId}: ${upsertError.message}`);
+        }
+        break;
+      }
+
       const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
       const planId = session.metadata?.["jw_plan"];
       if (!customerId || !planId) {
@@ -628,6 +672,14 @@ Deno.serve(async (req: Request) => {
       const invoice = event.data.object as Stripe.Invoice;
       const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
       if (!customerId) break;
+
+      // Phase 24: a Legal Monitoring renewal invoice shares the same
+      // Stripe customer as that client's document plan (one customer per
+      // profile) — without this guard, its invoice.paid would wrongly
+      // reset docs_used_standard/premium, which has nothing to do with
+      // Legal Monitoring. Legal Monitoring itself has no quota to reset.
+      if (invoice.lines.data.some(line => line.price?.id === MONITORING_PRICE_ID)) break;
+
       // New billing period = fresh quota. current_period_end comes from
       // the invoice's line item period (the subscription's renewed period).
       const periodEnd = invoice.lines.data[0]?.period?.end;
@@ -642,6 +694,27 @@ Deno.serve(async (req: Request) => {
       const subscription = event.data.object as Stripe.Subscription;
       const customerId = typeof subscription.customer === "string" ? subscription.customer : subscription.customer?.id;
       if (!customerId) break;
+
+      // Phase 24: this subscription id belongs to a Legal Monitoring
+      // subscription, not a document-plan one — update that table instead
+      // and skip the profiles/plan handling below entirely.
+      const { data: monRow } = await admin
+        .from("monitoring_subscriptions")
+        .select("id")
+        .eq("stripe_subscription_id", subscription.id)
+        .maybeSingle<{ id: string }>();
+      if (monRow) {
+        const { error: monError } = await admin
+          .from("monitoring_subscriptions")
+          .update({
+            status: mapMonitoringStatus(subscription.status),
+            trial_ends_at: subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null,
+          })
+          .eq("id", monRow.id);
+        if (monError) console.error(`[stripe-webhook] Failed to apply monitoring customer.subscription.updated: ${monError.message}`);
+        break;
+      }
+
       const priceId = subscription.items.data[0]?.price?.id;
       const plan = await planRowByPriceId(admin, priceId);
       // Deliberate choice (documented, revisit if wrong): docs_used_*
@@ -668,6 +741,23 @@ Deno.serve(async (req: Request) => {
       const subscription = event.data.object as Stripe.Subscription;
       const customerId = typeof subscription.customer === "string" ? subscription.customer : subscription.customer?.id;
       if (!customerId) break;
+
+      // Phase 24: same Legal-Monitoring-vs-plan branch as
+      // customer.subscription.updated above.
+      const { data: monRow } = await admin
+        .from("monitoring_subscriptions")
+        .select("id")
+        .eq("stripe_subscription_id", subscription.id)
+        .maybeSingle<{ id: string }>();
+      if (monRow) {
+        const { error: monError } = await admin
+          .from("monitoring_subscriptions")
+          .update({ status: "cancelled" })
+          .eq("id", monRow.id);
+        if (monError) console.error(`[stripe-webhook] Failed to apply monitoring customer.subscription.deleted: ${monError.message}`);
+        break;
+      }
+
       // Cancellation affects billing status only — same soft-delete
       // philosophy as Phase 7. Documents/history are never touched here.
       const { error } = await admin
@@ -696,6 +786,14 @@ Deno.serve(async (req: Request) => {
         console.error(`[stripe-webhook] customer.subscription.created with no customer id (subscription ${subscription.id})`);
         break;
       }
+
+      // Phase 24: Legal Monitoring subscriptions are fully handled by
+      // checkout.session.completed above — this event fires for them too
+      // (every new subscription does), but they carry no jw_plan metadata
+      // and must never fall into the manual-Enterprise-onboarding guess
+      // below. Recognized by price id since the subscription itself
+      // (unlike the Checkout Session) doesn't carry the "kind" metadata.
+      if (subscription.items.data[0]?.price?.id === MONITORING_PRICE_ID) break;
 
       // customer.subscription.created fires for EVERY new subscription,
       // including the ones self-serve Checkout just created — those are

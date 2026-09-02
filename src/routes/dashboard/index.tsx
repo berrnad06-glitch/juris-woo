@@ -15,6 +15,7 @@ import {
   FileText,
   Clock,
   Building2,
+  Radar,
 } from 'lucide-react';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -93,9 +94,10 @@ function DashboardOverview() {
 
       {/* 2. Services section (Phase 3 fix: a section within the real
           Dashboard, not a page that replaces it — per Abdullah's Slack
-          clarification). Legal Monitoring tile removed per this phase's
-          instruction — never confirmed to build, so not shown at all
-          rather than kept as a locked placeholder. */}
+          clarification). Legal Monitoring tile was removed back then —
+          never confirmed to build, so not shown at all rather than kept
+          as a locked placeholder. Phase 24 confirmed and built it for
+          real; the tile is back below, fully functional. */}
       <section className="clt-section">
         <div className="clt-section-header">
           <h2 className="clt-section-title">
@@ -122,6 +124,18 @@ function DashboardOverview() {
             </div>
             <h3 className="clt-hub-tile__title">{t('dashboard.hub.company.title')}</h3>
             <p className="clt-hub-tile__desc">{t('dashboard.hub.company.desc')}</p>
+            <div className="clt-hub-tile__footer">
+              <span>{t('dashboard.hub.enter')}</span>
+              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
+            </div>
+          </Link>
+
+          <Link to="/dashboard/monitoring" className="clt-hub-tile">
+            <div className="clt-hub-tile__icon">
+              <Radar size={24} aria-hidden="true" />
+            </div>
+            <h3 className="clt-hub-tile__title">{t('dashboard.hub.monitoring.title')}</h3>
+            <p className="clt-hub-tile__desc">{t('dashboard.hub.monitoring.desc')}</p>
             <div className="clt-hub-tile__footer">
               <span>{t('dashboard.hub.enter')}</span>
               <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />

@@ -3252,6 +3252,54 @@ p.jw-sub {
 }
 .adm-badge--generated::before { background: #8b5cf6; }
 
+/* ─── Legal Monitoring severity badges (Phase 24) ─── */
+.adm-badge--monitoring-high {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.adm-badge--monitoring-high::before { background: #ef4444; }
+
+.adm-badge--monitoring-monitor {
+  background: #fff7ed;
+  color: #c2410c;
+}
+.adm-badge--monitoring-monitor::before { background: #f97316; }
+
+.adm-badge--monitoring-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.adm-badge--monitoring-info::before { background: #3b82f6; }
+
+/* ─── Admin recipient chips (Legal Monitoring publish form) ─── */
+.adm-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 12px;
+  border-radius: 999px;
+  background: var(--jw-bg-soft);
+  color: var(--jw-navy, #0A1C30);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.adm-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--jw-muted);
+  padding: 2px;
+}
+.adm-chip button:hover { color: #e11d48; }
+
 /* Review-type badges — client-selected verification level, distinct from
    document status (see ReviewTypeBadge.tsx). Only 'none'/'extra_requested'
    render anything; 'included' is the silent default. */
@@ -5829,6 +5877,71 @@ p.jw-sub {
   border: 1px solid #a7f3d0;
 }
 .clt-status--incorp-uploaded::before { background: #059669; }
+
+/* ─── Legal Monitoring severity badges + alert feed (Phase 24) ─── */
+.clt-status--monitoring-high {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.clt-status--monitoring-high::before { background: #ef4444; }
+
+.clt-status--monitoring-monitor {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+.clt-status--monitoring-monitor::before { background: #f97316; }
+
+.clt-status--monitoring-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+.clt-status--monitoring-info::before { background: #3b82f6; }
+
+.clt-alert-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.clt-alert-card {
+  border: 1px solid var(--jw-border);
+  border-radius: var(--jw-radius-sm);
+  background: var(--jw-white);
+  padding: 16px 20px;
+}
+.clt-alert-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.clt-alert-card__date {
+  font-size: 12px;
+  color: var(--jw-muted);
+}
+.clt-alert-card__title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.clt-alert-card__desc {
+  font-size: 14px;
+  color: var(--jw-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+.clt-alert-card__extra {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--jw-border);
+  font-size: 13.5px;
+  color: var(--jw-muted);
+}
+.clt-alert-card__extra p { margin: 0 0 6px; }
+.clt-alert-card__extra p:last-child { margin-bottom: 0; }
 
 /* ─── Company incorporation document checklist row ─── */
 .clt-doc-checklist {

@@ -207,3 +207,47 @@ export function buildDeliveryEmail(opts: {
   `;
   return { subject, html: emailShell(body, `Le document a été vérifié par ${opts.lawyerName} dans le cadre de sa propre mission et sous sa propre responsabilité professionnelle. La vérification porte sur le périmètre confié et ne constitue pas une garantie générale applicable à toutes les situations.`) };
 }
+
+// ─── E4 — Legal Monitoring: new alert published ────────────────────────────
+
+const DASHBOARD_MONITORING_URL = `${APP_ORIGIN}/dashboard/monitoring`;
+
+const SEVERITY_LABEL_FR: Record<string, string> = {
+  high: "Impact élevé",
+  monitor: "À surveiller",
+  info: "Information",
+};
+
+export function buildAlertPublishedEmail(opts: {
+  clientFirstName: string;
+  severity: "high" | "monitor" | "info";
+  title: string;
+  description: string;
+  impact: string | null;
+  recommendedAction: string | null;
+}): { subject: string; html: string } {
+  const subject = `Nouvelle alerte de veille juridique — ${opts.title}`;
+  const extra = opts.impact || opts.recommendedAction
+    ? `${box(
+        "Détails",
+        `${opts.impact ? `<b style="color:#0A1C30;">Impact :</b> ${opts.impact}<br/>` : ""}${
+          opts.recommendedAction ? `<b style="color:#0A1C30;">Action recommandée :</b> ${opts.recommendedAction}` : ""
+        }`,
+      )}`
+    : "";
+  const body = `
+    <h2 style="font-family:Georgia,serif;color:#0A1C30;font-size:24px;font-weight:500;margin:0 0 14px;">Une nouvelle alerte concerne votre dossier.</h2>
+    <p style="margin:0 0 14px;">Bonjour ${opts.clientFirstName},</p>
+    <p style="margin:0 0 14px;">Notre équipe vient de publier une nouvelle alerte de veille juridique pour votre compte.</p>
+    ${box(SEVERITY_LABEL_FR[opts.severity] ?? opts.severity, `<b style="color:#0A1C30;">${opts.title}</b><br/>${opts.description}`, opts.severity === "high")}
+    ${extra}
+    ${ctaButton(DASHBOARD_MONITORING_URL, "Voir ma veille juridique →")}
+  `;
+  return {
+    subject,
+    html: emailShell(
+      body,
+      "Vous recevez cet email dans le cadre de votre abonnement Veille juridique JurisWoo. Cette alerte est fournie à titre d'information et ne constitue pas une consultation juridique individualisée.",
+    ),
+  };
+}

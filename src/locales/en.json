@@ -1085,6 +1085,7 @@
       "lawyers": "Lawyers",
       "escalations": "Escalations",
       "enterpriseInquiries": "Enterprise Inquiries",
+      "legalMonitoring": "Legal Monitoring",
       "settings": "Settings",
       "back": "Back to site",
       "signOut": "Sign out",
@@ -1116,6 +1117,21 @@
     },
     "clientInfo": {
       "noPlan": "No plan"
+    },
+    "monitoring": {
+      "publishTitle": "Publish a Legal Monitoring alert",
+      "recipients": "Recipients",
+      "add": "Add",
+      "remove": "Remove",
+      "severity": "Severity",
+      "alertTitle": "Title",
+      "description": "Description",
+      "impact": "Impact",
+      "recommendedAction": "Recommended action",
+      "publish": "Publish alert",
+      "publishSuccess": "Alert published to {{count}} client(s).",
+      "historyTitle": "Recently published alerts",
+      "historyEmpty": "No alerts published yet."
     },
     "history": {
       "title": "Status history"
@@ -1441,8 +1457,38 @@
       },
       "monitoring": {
         "title": "Legal Monitoring",
-        "desc": "Stay ahead of regulatory changes affecting your business. Coming soon."
+        "desc": "Stay ahead of regulatory changes affecting your business."
       }
+    },
+    "monitoring": {
+      "title": "Legal Monitoring",
+      "subscribeTitle": "Stay ahead of legal and regulatory changes.",
+      "subscribeSub": "Start your 14-day free trial. €79/month after — cancel anytime.",
+      "startTrial": "Start free trial",
+      "checkoutCancelled": "Checkout was cancelled — no subscription was started.",
+      "plan": "Plan",
+      "planName": "Legal Monitoring — €79/month",
+      "statusLabel": "Status",
+      "status": {
+        "trialing": "Free trial",
+        "active": "Active",
+        "cancelled": "Cancelled",
+        "past_due": "Payment past due"
+      },
+      "trialEnds": "Trial ends",
+      "manage": "Manage subscription",
+      "severity": {
+        "high": "High Impact",
+        "monitor": "To Monitor",
+        "info": "Info"
+      },
+      "whyTitle": "Why this concerns you",
+      "whyNote": "Alerts are matched to your current plan and subscription. A more detailed profile-based view is coming once your company profile is set up.",
+      "feedTitle": "Alerts",
+      "feedEmptyTitle": "No alerts yet",
+      "feedEmptySub": "New alerts published by our team will appear here.",
+      "impact": "Impact:",
+      "recommendedAction": "Recommended action:"
     },
     "overview": {
       "title": "Hello, welcome to JurisWoo.",

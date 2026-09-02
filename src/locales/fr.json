@@ -1085,6 +1085,7 @@
       "lawyers": "Avocats",
       "escalations": "Escalades",
       "enterpriseInquiries": "Demandes entreprise",
+      "legalMonitoring": "Veille juridique",
       "settings": "Paramètres",
       "back": "Retour au site",
       "signOut": "Déconnexion",
@@ -1116,6 +1117,21 @@
     },
     "clientInfo": {
       "noPlan": "Aucun forfait"
+    },
+    "monitoring": {
+      "publishTitle": "Publier une alerte de veille juridique",
+      "recipients": "Destinataires",
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "severity": "Gravité",
+      "alertTitle": "Titre",
+      "description": "Description",
+      "impact": "Impact",
+      "recommendedAction": "Action recommandée",
+      "publish": "Publier l'alerte",
+      "publishSuccess": "Alerte publiée pour {{count}} client(s).",
+      "historyTitle": "Alertes publiées récemment",
+      "historyEmpty": "Aucune alerte publiée pour le moment."
     },
     "history": {
       "title": "Historique du statut"
@@ -1441,8 +1457,38 @@
       },
       "monitoring": {
         "title": "Veille juridique",
-        "desc": "Restez informé des évolutions réglementaires qui concernent votre activité. Bientôt disponible."
+        "desc": "Restez informé des évolutions réglementaires qui concernent votre activité."
       }
+    },
+    "monitoring": {
+      "title": "Veille juridique",
+      "subscribeTitle": "Restez informé des évolutions légales et réglementaires.",
+      "subscribeSub": "Démarrez votre essai gratuit de 14 jours. 79€/mois ensuite — annulable à tout moment.",
+      "startTrial": "Démarrer l'essai gratuit",
+      "checkoutCancelled": "Le paiement a été annulé — aucun abonnement n'a été créé.",
+      "plan": "Formule",
+      "planName": "Veille juridique — 79€/mois",
+      "statusLabel": "Statut",
+      "status": {
+        "trialing": "Essai gratuit",
+        "active": "Actif",
+        "cancelled": "Résilié",
+        "past_due": "Paiement en retard"
+      },
+      "trialEnds": "Fin de l'essai",
+      "manage": "Gérer l'abonnement",
+      "severity": {
+        "high": "Impact élevé",
+        "monitor": "À surveiller",
+        "info": "Information"
+      },
+      "whyTitle": "Pourquoi cela vous concerne",
+      "whyNote": "Les alertes sont adaptées à votre formule et à votre abonnement actuels. Une vue plus détaillée, basée sur le profil de votre entreprise, arrivera une fois celui-ci configuré.",
+      "feedTitle": "Alertes",
+      "feedEmptyTitle": "Aucune alerte pour le moment",
+      "feedEmptySub": "Les nouvelles alertes publiées par notre équipe apparaîtront ici.",
+      "impact": "Impact :",
+      "recommendedAction": "Action recommandée :"
     },
     "overview": {
       "title": "Bonjour, bienvenue sur JurisWoo.",
