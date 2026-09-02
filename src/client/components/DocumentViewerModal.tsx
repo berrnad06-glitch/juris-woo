@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { JurisDocument } from '../../shared/types/document';
+import { DownloadButtons } from '../../routes/dashboard/documents';
 
 interface Props {
   doc: JurisDocument;
@@ -21,14 +22,17 @@ export function DocumentViewerModal({ doc, onClose }: Props) {
               {doc.jurisdiction} · {new Date(doc.created_at).toLocaleDateString()}
             </span>
           </div>
-          <button
-            type="button"
-            className="clt-modal__close"
-            onClick={onClose}
-            aria-label={t('dashboard.documents.close')}
-          >
-            ✕
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            {doc.generated_draft && <DownloadButtons doc={doc} />}
+            <button
+              type="button"
+              className="clt-modal__close"
+              onClick={onClose}
+              aria-label={t('dashboard.documents.close')}
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         <pre className="clt-doc-preview">
@@ -38,3 +42,4 @@ export function DocumentViewerModal({ doc, onClose }: Props) {
     </div>
   );
 }
+

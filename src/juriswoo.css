@@ -88,14 +88,8 @@ html {
   color: var(--jw-primary);
 }
 .jw-btn-sm {
-  padding: 10px 14px;
-  font-size: 14px;
-}
-.jw-btn-download {
-  font-size: 13px;
-  padding: 9px 12px;
-  letter-spacing: 0;
-  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 13.5px;
 }
 .jw-btn-text {
   background: none;
@@ -107,6 +101,251 @@ html {
   font: inherit;
   align-self: flex-start;
   text-align: left;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INTERACTIVE BUTTONS — Download, View, Upload & Actions
+══════════════════════════════════════════════════════════ */
+
+/* Download buttons (.jw-btn-download) */
+.jw-btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 8px 14px;
+  border-radius: 9px;
+  min-height: 36px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.jw-btn-download:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(13, 59, 90, 0.12);
+}
+
+.jw-btn-download:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.jw-btn-download .jw-btn-download__icon {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.jw-btn-download:hover:not(:disabled) .jw-btn-download__icon {
+  transform: translateY(2.5px);
+}
+
+/* PDF variant */
+.jw-btn-download--pdf {
+  background: linear-gradient(135deg, #0d3b5a 0%, #092c44 100%);
+  color: #ffffff;
+  border: 1px solid #0d3b5a;
+}
+.jw-btn-download--pdf:hover:not(:disabled) {
+  background: linear-gradient(135deg, #10486e 0%, #0d3b5a 100%);
+  border-color: #10486e;
+  box-shadow: 0 6px 18px rgba(13, 59, 90, 0.2);
+}
+
+/* DOCX variant */
+.jw-btn-download--docx {
+  background: #ffffff;
+  color: #0d3b5a;
+  border: 1.5px solid #d0deda;
+}
+.jw-btn-download--docx:hover:not(:disabled) {
+  background: #f4faf8;
+  border-color: var(--jw-accent, #22b388);
+  color: #0c6b54;
+  box-shadow: 0 6px 16px rgba(34, 179, 136, 0.15);
+}
+
+/* View / Open buttons (.jw-btn-view) */
+.jw-btn-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 8px 14px;
+  border-radius: 9px;
+  min-height: 36px;
+  cursor: pointer;
+  background: #ffffff;
+  color: var(--jw-primary, #0d3b5a);
+  border: 1.5px solid #dce5e2;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.jw-btn-view:hover:not(:disabled) {
+  background: rgba(34, 179, 136, 0.07);
+  border-color: var(--jw-accent, #22b388);
+  color: #0b6951;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(34, 179, 136, 0.14);
+}
+
+.jw-btn-view:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.jw-btn-view .jw-btn-view__icon {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+.jw-btn-view:hover:not(:disabled) .jw-btn-view__icon {
+  transform: scale(1.22);
+  color: var(--jw-accent, #22b388);
+}
+
+/* Upload buttons (.upload-btn, .jw-btn-upload) */
+.upload-btn,
+.jw-btn-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 8px;
+  min-height: 32px;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1.5px solid #d0deda;
+  background: #ffffff;
+  color: var(--jw-primary, #0d3b5a);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.upload-btn:hover:not(:disabled),
+.jw-btn-upload:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  border-color: var(--jw-accent, #22b388);
+  color: #0b6951;
+  background: rgba(34, 179, 136, 0.08);
+  box-shadow: 0 4px 14px rgba(34, 179, 136, 0.15);
+}
+
+.upload-btn:active:not(:disabled),
+.jw-btn-upload:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.upload-btn .upload-btn__icon,
+.jw-btn-upload .upload-btn__icon {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Upload variant — upward nudge on hover */
+.upload-btn--upload:hover:not(:disabled) .upload-btn__icon {
+  transform: translateY(-2.5px);
+}
+.upload-btn--upload {
+  background: #f0faf6;
+  border-color: #bbf0de;
+  color: #0d7b61;
+}
+.upload-btn--upload:hover:not(:disabled) {
+  background: var(--jw-accent, #22b388);
+  border-color: var(--jw-accent, #22b388);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(34, 179, 136, 0.28);
+}
+
+/* Download variant — downward nudge on hover */
+.upload-btn--download:hover:not(:disabled) .upload-btn__icon {
+  transform: translateY(2.5px);
+}
+.upload-btn--download {
+  background: #ffffff;
+  border-color: #d0deda;
+  color: #0d3b5a;
+}
+.upload-btn--download:hover:not(:disabled) {
+  background: #f0faf6;
+  border-color: var(--jw-accent, #22b388);
+  color: #0d7b61;
+}
+
+/* View variant — scale eye on hover */
+.upload-btn--view:hover:not(:disabled) .upload-btn__icon {
+  transform: scale(1.22);
+}
+.upload-btn--view {
+  background: #ffffff;
+  border-color: #dbe4ee;
+  color: #0d3b5a;
+}
+.upload-btn--view:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.15);
+}
+
+/* Done variant */
+.upload-btn--done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #16a34a;
+}
+.upload-btn--done:hover:not(:disabled) {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+}
+
+/* Undo variant */
+.upload-btn--undo {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+.upload-btn--undo:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.2);
+}
+.upload-btn--undo:hover:not(:disabled) .upload-btn__icon {
+  transform: rotate(-45deg);
+}
+
+/* Spinner inside button */
+.jw-btn-spinner {
+  animation: jw-spin 0.8s linear infinite;
+}
+@keyframes jw-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Document actions cluster */
+.clt-doc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clt-doc-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 /* nav */

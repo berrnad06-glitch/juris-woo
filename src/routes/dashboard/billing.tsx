@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { Download, ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -400,20 +401,24 @@ function BillingPage() {
                       <div style={{ display: 'flex', gap: 6 }}>
                         {inv.invoicePdf && (
                           <button
-                            className="jw-btn jw-btn-outline jw-btn-sm"
+                            type="button"
+                            className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download"
                             style={{ fontSize: 12 }}
                             onClick={() => window.open(inv.invoicePdf!, '_blank', 'noopener,noreferrer')}
                           >
-                            Download
+                            <Download size={13} className="jw-btn-download__icon" aria-hidden="true" />
+                            <span>Download</span>
                           </button>
                         )}
                         {inv.hostedInvoiceUrl && (
                           <button
-                            className="jw-btn jw-btn-outline jw-btn-sm"
+                            type="button"
+                            className="jw-btn jw-btn-outline jw-btn-sm jw-btn-view"
                             style={{ fontSize: 12 }}
                             onClick={() => window.open(inv.hostedInvoiceUrl!, '_blank', 'noopener,noreferrer')}
                           >
-                            View
+                            <ExternalLink size={13} className="jw-btn-view__icon" aria-hidden="true" />
+                            <span>View</span>
                           </button>
                         )}
                       </div>

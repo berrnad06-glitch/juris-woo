@@ -94,10 +94,18 @@
       "delivered": "Entregado"
     },
     "errors": {
-      "paymentRequired": "Se requiere el pago para continuar."
+      "paymentRequired": "Se requiere el pago para continuar.",
+      "mandateRequired": "Se requiere firmar el mandato para continuar."
     },
     "actions": {
-      "startNew": "← Iniciar una nueva constitución"
+      "startNew": "← Iniciar una nueva constitución",
+      "download": "Descargar"
+    },
+    "mandate": {
+      "startSigning": "Firmar el mandato",
+      "confirming": "Firma recibida — confirmando…",
+      "confirmTimeout": "La confirmación está tardando más de lo esperado. Inténtelo de nuevo en unos instantes.",
+      "signedConfirmation": "El mandato se ha firmado correctamente."
     },
     "countries": {
       "France": "Francia",
@@ -228,11 +236,12 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Documentos legales\nprofesionales.",
-      "sub": "Genera, revisa y gestiona contratos legales profesionales para tu empresa en minutos.",
+      "heading": "Documentos legales y\nconstitución de empresas\nprofesionales.",
+      "sub": "Genera, revisa y gestiona contratos legales, o constituye tu empresa — todo en una sola plataforma.",
       "f1": "Borrador en segundos",
       "f2": "Revisado por abogados certificados",
       "f3": "Multilingüe · MENA y Europa",
+      "f4": "Constitución de empresa",
       "trust": "Con la confianza de más de 500 empresas"
     },
     "login": {
@@ -531,6 +540,7 @@
     "step2": {
       "title": "Partes involucradas",
       "subtitle": "Introduce la información clave sobre las entidades firmantes.",
+      "hasSecondParty": "¿Este documento involucra a una segunda parte?",
       "partyAName": "Nombre de la parte A",
       "partyBName": "Nombre de la parte B",
       "partyACountry": "País de la parte A",
@@ -1231,7 +1241,9 @@
       "payment": "Pago",
       "paid": "Pagado",
       "unpaid": "Sin pagar",
-      "assignedTo": "Asignado a"
+      "assignedTo": "Asignado a",
+      "manage": "Gestionar →",
+      "back": "← Volver"
     },
     "enterpriseInquiries": {
       "title": "Consultas empresariales",
@@ -1397,6 +1409,7 @@
     "sidebar": {
       "tag": "Portal del cliente",
       "dashboard": "Servicios",
+      "overview": "Panel de control",
       "myDocuments": "Mis documentos",
       "newDocument": "Crear un documento",
       "verification": "Verificación local",

@@ -1,12 +1,12 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAdmin } from '../../admin/context/AdminContext';
-import { supabase } from '../../lib/supabaseClient';
-import { EmptyState } from '../../shared/components/EmptyState';
-import { TableSkeleton } from '../../shared/components/TableSkeleton';
+import { useAdmin } from '../../../admin/context/AdminContext';
+import { supabase } from '../../../lib/supabaseClient';
+import { EmptyState } from '../../../shared/components/EmptyState';
+import { TableSkeleton } from '../../../shared/components/TableSkeleton';
 
-export const Route = createFileRoute('/admin/incorporation')({
+export const Route = createFileRoute('/admin/incorporation/')({
   component: AdminIncorporation,
 });
 
@@ -23,13 +23,11 @@ interface Row {
   profiles: { name: string; email: string } | null;
 }
 
-// Phase 3, B6: admin list + assign only — reuses the `lawyers` table as
-// general "staff" for this service (per the brief). No dedicated
-// assignment endpoint/RPC like document_requests' privileged flow — the
-// admin RLS policy (incorp_admin_update_all) grants a direct client-side
-// update, which is simpler and adequate for this phase's scope (see the
-// phase report for why this deliberately skips document_requests'
-// heavier assignment-endpoint pattern).
+// Phase 3, B6: admin list + assign. Assignment is now informational only
+// (see fix round 5) — any admin can open and upload documents for any
+// case regardless of this field, since `incorp_docs_admin_all` doesn't
+// gate on assigned_staff_id. Kept because the lawyer portal still uses it
+// to scope its own "my cases" view.
 function AdminIncorporation() {
   const { t } = useTranslation();
   const { lawyers } = useAdmin();
@@ -84,6 +82,7 @@ function AdminIncorporation() {
                 <th>{t('admin.incorporation.payment')}</th>
                 <th>{t('lawyer.table.status')}</th>
                 <th>{t('admin.incorporation.assignedTo')}</th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
@@ -117,6 +116,11 @@ function AdminIncorporation() {
                         <option key={l.id} value={l.id}>{l.name}</option>
                       ))}
                     </select>
+                  </td>
+                  <td>
+                    <Link to="/admin/incorporation/$id" params={{ id: row.id }} className="adm-btn adm-btn--sm adm-btn--ghost">
+                      {t('admin.incorporation.manage')}
+                    </Link>
                   </td>
                 </tr>
               ))}

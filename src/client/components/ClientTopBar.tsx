@@ -4,7 +4,7 @@ import { useClientAuth } from '../../shared/context/AuthContext';
 import { LanguageSwitcher } from '../../shared/components/LanguageSwitcher';
 
 const pageTitles: Record<string, string> = {
-  '/dashboard':              'dashboard.sidebar.dashboard',
+  '/dashboard':              'dashboard.sidebar.overview',
   '/dashboard/documents':    'dashboard.documents.title',
   '/dashboard/verification': 'dashboard.verification.pageTitle',
   '/dashboard/billing':      'dashboard.billing.title',
@@ -24,7 +24,7 @@ export function ClientTopBar({ onMenuClick }: ClientTopBarProps) {
   const firstName = user?.name.split(' ')[0] ?? '';
   const titleKey = pathname.startsWith('/dashboard/verification')
     ? 'dashboard.verification.pageTitle'
-    : pageTitles[pathname] ?? 'dashboard.sidebar.dashboard';
+    : pageTitles[pathname] ?? 'dashboard.sidebar.overview';
   const initials = user?.name
     .split(' ')
     .map(n => n[0])

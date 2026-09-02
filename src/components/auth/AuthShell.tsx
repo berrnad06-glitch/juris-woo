@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Zap,
   Globe2,
+  Building2,
   Star,
   ArrowLeft,
   Lock,
@@ -66,6 +67,15 @@ export function AuthShell({ children }: { children: ReactNode }) {
               <div className="jw-auth-panel__feat-text">
                 <strong>{t("auth.panel.f3")}</strong>
                 <span>Multilingual contracts for cross-border operations</span>
+              </div>
+            </li>
+            <li>
+              <div className="jw-auth-panel__feat-icon">
+                <Building2 size={16} aria-hidden="true" />
+              </div>
+              <div className="jw-auth-panel__feat-text">
+                <strong>{t("auth.panel.f4")}</strong>
+                <span>France & Algeria, guided step by step</span>
               </div>
             </li>
           </ul>

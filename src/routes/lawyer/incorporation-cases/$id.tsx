@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useParams } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Eye, Check, RotateCcw } from 'lucide-react';
 import { supabase } from '../../../lib/supabaseClient';
 import {
   getWorkflow,
@@ -161,13 +162,32 @@ function IncorporationCaseDetail() {
                         : t(cat.labelKey)}
                   </span>
                   {isClientDoc && meta?.path && (
-                    <button type="button" className="upload-btn" onClick={() => viewDoc(meta.path!, idx)}>
-                      {t('lawyer.incorporation.view')}
+                    <button
+                      type="button"
+                      className="upload-btn upload-btn--view"
+                      onClick={() => viewDoc(meta.path!, idx)}
+                    >
+                      <Eye size={13} className="upload-btn__icon" aria-hidden="true" />
+                      <span>{t('lawyer.incorporation.view')}</span>
                     </button>
                   )}
                   {!isClientDoc && (
-                    <button type="button" className="upload-btn" onClick={() => toggleStaffDone(idx)}>
-                      {meta?.staffDone ? t('lawyer.incorporation.undo') : t('lawyer.incorporation.markDone')}
+                    <button
+                      type="button"
+                      className={`upload-btn ${meta?.staffDone ? 'upload-btn--undo' : 'upload-btn--done'}`}
+                      onClick={() => toggleStaffDone(idx)}
+                    >
+                      {meta?.staffDone ? (
+                        <>
+                          <RotateCcw size={13} className="upload-btn__icon" aria-hidden="true" />
+                          <span>{t('lawyer.incorporation.undo')}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Check size={13} className="upload-btn__icon" aria-hidden="true" />
+                          <span>{t('lawyer.incorporation.markDone')}</span>
+                        </>
+                      )}
                     </button>
                   )}
                 </div>

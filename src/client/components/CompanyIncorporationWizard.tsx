@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Upload, Download, RefreshCw, Loader2 } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { supabase } from '../../lib/supabaseClient';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -19,8 +20,36 @@ import {
   type IncorporationCountry,
   type StepKind,
 } from '../../shared/lib/companyIncorporation';
-import { uploadIncorporationDoc, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
+import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
+import { callCreateYousignRequest } from '../../shared/lib/yousignMandate';
+
+const YOUSIGN_SDK_URL = 'https://cdn.yousign.tech/iframe-sdk-1.6.0.min.js';
+const YOUSIGN_IFRAME_CONTAINER_ID = 'yousign-mandate-iframe';
+
+declare global {
+  interface Window {
+    Yousign?: new (config: { signatureLink: string; iframeContainerId: string; isSandbox: boolean }) => {
+      onSuccess: (cb: () => void) => void;
+      onError: (cb: () => void) => void;
+    };
+  }
+}
+
+function loadYousignSdk(): Promise<void> {
+  if (window.Yousign) return Promise.resolve();
+  const existing = document.querySelector(`script[src="${YOUSIGN_SDK_URL}"]`);
+  if (existing) {
+    return new Promise((resolve) => existing.addEventListener('load', () => resolve()));
+  }
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = YOUSIGN_SDK_URL;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Failed to load the Yousign signing widget.'));
+    document.body.appendChild(script);
+  });
+}
 
 type Answers = Record<string, string>;
 type UploadedDocs = Record<string, UploadedDocMeta>;
@@ -37,6 +66,8 @@ interface IncorpRow {
   price_cents: number | null;
   payment_status: 'unpaid' | 'paid';
   status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
+  mandate_signature_status: 'unsigned' | 'pending' | 'signed';
+  mandate_signed_doc_path: string | null;
 }
 
 const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
@@ -56,6 +87,7 @@ function getStepErrors(
   country: IncorporationCountry,
   plan: string | null,
   paymentStatus: 'unpaid' | 'paid',
+  mandateStatus: 'unsigned' | 'pending' | 'signed',
   t: TFunction,
 ): Record<string, string> {
   const required = t('wizard.errors.required');
@@ -92,6 +124,9 @@ function getStepErrors(
       break;
     case 'payment':
       if (paymentStatus !== 'paid') e['payment'] = t('incorporation.errors.paymentRequired');
+      break;
+    case 'mandate':
+      if (mandateStatus !== 'signed') e['mandate'] = t('incorporation.errors.mandateRequired');
       break;
     default:
       break;
@@ -132,7 +167,7 @@ function Field({
 }
 
 export function CompanyIncorporationWizard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useClientAuth();
 
   const [loading, setLoading] = useState(true);
@@ -152,6 +187,12 @@ export function CompanyIncorporationWizard() {
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const pendingUploadIndex = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [mandateStatus, setMandateStatus] = useState<IncorpRow['mandate_signature_status']>('unsigned');
+  const [mandateSignedPath, setMandateSignedPath] = useState<string | null>(null);
+  const [signatureLink, setSignatureLink] = useState<string | null>(null);
+  const [signaturePending, setSignaturePending] = useState(false);
+  const [signatureError, setSignatureError] = useState('');
+  const [signatureConfirming, setSignatureConfirming] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -177,6 +218,8 @@ export function CompanyIncorporationWizard() {
           setPriceCents(row.price_cents);
           setPaymentStatus(row.payment_status);
           setStatus(row.status);
+          setMandateStatus(row.mandate_signature_status);
+          setMandateSignedPath(row.mandate_signed_doc_path);
         }
         setLoading(false);
       });
@@ -266,7 +309,7 @@ export function CompanyIncorporationWizard() {
     }
     for (let s = stepIndex; s < target; s++) {
       const kindAtS = classifyStep(steps[s] ?? '');
-      const errs = getStepErrors(kindAtS, answers, legalForm, country, plan, paymentStatus, t);
+      const errs = getStepErrors(kindAtS, answers, legalForm, country, plan, paymentStatus, mandateStatus, t);
       if (Object.keys(errs).length > 0) {
         setStepErrors(errs);
         setStepIndex(s);
@@ -324,6 +367,92 @@ export function CompanyIncorporationWizard() {
     window.location.href = result.url;
   }
 
+  async function downloadDoc(path: string) {
+    const url = await getIncorporationDocSignedUrl(path);
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  async function handleStartSigning() {
+    const id = await ensureRequestId();
+    if (!id) return;
+    setSignaturePending(true);
+    setSignatureError('');
+    const result = await callCreateYousignRequest(id, i18n.language);
+    setSignaturePending(false);
+    if (!result.ok) {
+      setSignatureError(result.message);
+      return;
+    }
+    setMandateStatus('pending');
+    setSignatureLink(result.signatureLink);
+  }
+
+  // Once the client finishes signing in the embedded iframe, the actual
+  // "signed" flip happens asynchronously via the yousign-webhook edge
+  // function (it downloads + stores the signed PDF, then updates the row)
+  // — so onSuccess here just starts polling this row until that lands,
+  // rather than assuming completion is immediate.
+  useEffect(() => {
+    if (!signatureLink) return;
+    let cancelled = false;
+    void loadYousignSdk().then(() => {
+      if (cancelled || !window.Yousign) return;
+      const widget = new window.Yousign({
+        signatureLink,
+        iframeContainerId: YOUSIGN_IFRAME_CONTAINER_ID,
+        isSandbox: true,
+      });
+      // The SDK's <iframe> ships with no width/height, so it falls back to
+      // the HTML default replaced-element size (300x150) — style it to
+      // fill the reserved container instead.
+      const iframe = document.querySelector<HTMLIFrameElement>(`#${YOUSIGN_IFRAME_CONTAINER_ID} iframe`);
+      if (iframe) {
+        iframe.style.width = '100%';
+        iframe.style.height = '650px';
+        iframe.style.border = 'none';
+      }
+      widget.onSuccess(() => {
+        if (cancelled) return;
+        setSignatureConfirming(true);
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [signatureLink]);
+
+  useEffect(() => {
+    if (!signatureConfirming || !requestId) return;
+    let cancelled = false;
+    let attempts = 0;
+    const interval = setInterval(async () => {
+      attempts += 1;
+      const { data } = await supabase
+        .from('company_incorporation_requests')
+        .select('mandate_signature_status, mandate_signed_doc_path')
+        .eq('id', requestId)
+        .maybeSingle();
+      if (cancelled) return;
+      if (data?.mandate_signature_status === 'signed') {
+        setMandateStatus('signed');
+        setMandateSignedPath(data.mandate_signed_doc_path);
+        setSignatureConfirming(false);
+        setSignatureLink(null);
+        clearInterval(interval);
+      } else if (attempts >= 30) {
+        // ~90s without the webhook landing — stop polling, let the client
+        // retry manually rather than spin forever.
+        setSignatureConfirming(false);
+        setSignatureError(t('incorporation.mandate.confirmTimeout'));
+        clearInterval(interval);
+      }
+    }, 3000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [signatureConfirming, requestId, t]);
+
   function startNew() {
     setRequestId(null);
     setCountry('France');
@@ -373,6 +502,46 @@ export function CompanyIncorporationWizard() {
                 <div>{t(`incorporation.status.${status}`)}</div>
               </div>
             </div>
+
+            {/* Deliverables stay reachable here permanently — this screen
+                is what "Créer mon entreprise" always shows once paid, so
+                it doubles as the case's long-term document home instead of
+                the completed case becoming a dead end. */}
+            {workflow && (
+              <div style={{ marginTop: 24, textAlign: 'left' }}>
+                <h4 className="jw-h4" style={{ fontSize: 15 }}>{t('incorporation.notes.documentsIntro')}</h4>
+                <div className="clt-doc-checklist">
+                  {workflow.docs.map((doc, idx) => {
+                    const cat = docCategory(doc);
+                    const meta = uploadedDocs[String(idx)];
+                    return (
+                      <div className="clt-doc-checklist__row" key={idx}>
+                        <div className="clt-doc-checklist__info">
+                          <span className="clt-doc-checklist__name">{translateDocName(doc[0], t)}</span>
+                          <span className="clt-doc-checklist__desc">{translateDocStatusText(doc[2], t)}</span>
+                        </div>
+                        <div className="clt-doc-checklist__actions">
+                          <span className={`clt-status clt-status--incorp-${meta?.path ? 'uploaded' : cat.key}`}>
+                            {meta?.path ? t('incorporation.docStatus.uploaded') : t(cat.labelKey)}
+                          </span>
+                          {meta?.path && (
+                            <button
+                              type="button"
+                              className="upload-btn upload-btn--download"
+                              onClick={() => downloadDoc(meta.path)}
+                            >
+                              <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                              <span>{t('incorporation.actions.download')}</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <button className="jw-btn-text" style={{ marginTop: 18 }} onClick={startNew}>
               {t('incorporation.actions.startNew')}
             </button>
@@ -563,11 +732,36 @@ export function CompanyIncorporationWizard() {
                         {cat.key === 'client' && (
                           <button
                             type="button"
-                            className="upload-btn"
+                            className="upload-btn upload-btn--upload"
                             onClick={() => triggerUpload(idx)}
                             disabled={uploadingIndex === idx}
                           >
-                            {uploadingIndex === idx ? '…' : uploaded ? t('incorporation.replace') : t('incorporation.upload')}
+                            {uploadingIndex === idx ? (
+                              <>
+                                <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                                <span>Uploading…</span>
+                              </>
+                            ) : uploaded ? (
+                              <>
+                                <RefreshCw size={13} className="upload-btn__icon" aria-hidden="true" />
+                                <span>{t('incorporation.replace')}</span>
+                              </>
+                            ) : (
+                              <>
+                                <Upload size={13} className="upload-btn__icon" aria-hidden="true" />
+                                <span>{t('incorporation.upload')}</span>
+                              </>
+                            )}
+                          </button>
+                        )}
+                        {cat.key !== 'client' && uploaded?.path && (
+                          <button
+                            type="button"
+                            className="upload-btn upload-btn--download"
+                            onClick={() => downloadDoc(uploaded.path)}
+                          >
+                            <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                            <span>{t('incorporation.actions.download')}</span>
                           </button>
                         )}
                       </div>
@@ -613,6 +807,43 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-notice">{t('incorporation.notes.mandate')}</div>
+
+              {mandateStatus === 'signed' ? (
+                <div className="jw-notice" style={{ marginTop: 15 }}>
+                  <p>{t('incorporation.mandate.signedConfirmation')}</p>
+                  {mandateSignedPath && (
+                    <button
+                      type="button"
+                      className="upload-btn upload-btn--download"
+                      style={{ marginTop: 8 }}
+                      onClick={() => downloadDoc(mandateSignedPath)}
+                    >
+                      <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                      <span>{t('incorporation.actions.download')}</span>
+                    </button>
+                  )}
+                </div>
+              ) : signatureConfirming ? (
+                <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.mandate.confirming')}</div>
+              ) : signatureLink ? (
+                <div style={{ marginTop: 15 }}>
+                  <div id={YOUSIGN_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+                </div>
+              ) : (
+                <div style={{ marginTop: 15, maxWidth: 360 }}>
+                  {signatureError && <div className="jw-field-error" style={{ marginBottom: 10 }}>{signatureError}</div>}
+                  <button
+                    type="button"
+                    className="jw-btn jw-btn-primary jw-btn-sm"
+                    onClick={handleStartSigning}
+                    disabled={signaturePending}
+                  >
+                    {signaturePending ? '…' : t('incorporation.mandate.startSigning')}
+                  </button>
+                </div>
+              )}
+
+              {stepErrors['mandate'] && <div className="jw-field-error" style={{ marginTop: 10 }}>{stepErrors['mandate']}</div>}
             </div>
           )}
 

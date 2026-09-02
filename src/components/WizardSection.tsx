@@ -41,6 +41,7 @@ type Form = {
   businessContext: string;
   partyA: string;
   partyACountry: string;
+  hasSecondParty: boolean;
   partyB: string;
   partyBCountry: string;
   effectiveDate: string;
@@ -60,6 +61,7 @@ const EMPTY_FORM: Form = {
   businessContext: "",
   partyA: "",
   partyACountry: "",
+  hasSecondParty: false,
   partyB: "",
   partyBCountry: "",
   effectiveDate: "",
@@ -145,11 +147,14 @@ function checkAccess(auth: WizardAuth): AccessResult {
 //   sidebar-pill jump straight past it still gets caught.
 // - Need: document type (card selection) + objective — a document can't be
 //   meaningfully generated without knowing what it is or what it's for.
-// - Parties: both party names + both party countries — a contract needs to
-//   identify who it's between. effectiveDate/duration are left optional —
-//   many engagements (e.g. an NDA or a one-off sale) don't have a fixed
-//   term at drafting time, and the review/generation pipeline already
-//   treats them as nullable free text.
+// - Parties: Party A's name + country are always required — a contract
+//   needs at least one identified party. Party B's name + country are
+//   only required when hasSecondParty is checked (many catalog document
+//   types, e.g. Articles of Association, genuinely have no second party).
+//   effectiveDate/duration are left optional — many engagements (e.g. an
+//   NDA or a one-off sale) don't have a fixed term at drafting time, and
+//   the review/generation pipeline already treats them as nullable free
+//   text.
 // - Context: language is required but is guaranteed non-empty by
 //   construction (the select has no blank option and defaults to
 //   "French" — see EMPTY_FORM), so the check below is a defensive no-op,
@@ -168,9 +173,11 @@ function getStepErrors(step: number, form: Form, t: TFunction): Record<string, s
   }
   if (step === STEP_PARTIES) {
     if (!form.partyA.trim()) e["partyA"] = required;
-    if (!form.partyB.trim()) e["partyB"] = required;
     if (!form.partyACountry) e["partyACountry"] = required;
-    if (!form.partyBCountry) e["partyBCountry"] = required;
+    if (form.hasSecondParty) {
+      if (!form.partyB.trim()) e["partyB"] = required;
+      if (!form.partyBCountry) e["partyBCountry"] = required;
+    }
   }
   if (step === STEP_CONTEXT && !form.language) e["language"] = required;
   return e;
@@ -182,8 +189,7 @@ function buildPreview(form: Form, displayDocumentType: string, selectedClauses: 
   return `${(displayDocumentType || t("wizard.preview.document")).toUpperCase()}
 
 ${t("wizard.preview.between")}
-- ${dash(form.partyA)} (${country(form.partyACountry)})
-- ${dash(form.partyB)} (${country(form.partyBCountry)})
+- ${dash(form.partyA)} (${country(form.partyACountry)})${form.hasSecondParty ? `\n- ${dash(form.partyB)} (${country(form.partyBCountry)})` : ""}
 
 ${t("wizard.preview.mainJurisdiction")}: ${country(form.jurisdiction)}
 ${t("wizard.preview.documentLanguage")}: ${dash(form.language)}
@@ -399,8 +405,8 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
           objective: form.objective || null,
           party_a_name: form.partyA || null,
           party_a_country: form.partyACountry || null,
-          party_b_name: form.partyB || null,
-          party_b_country: form.partyBCountry || null,
+          party_b_name: form.hasSecondParty ? form.partyB || null : null,
+          party_b_country: form.hasSecondParty ? form.partyBCountry || null : null,
           relationship_type: form.relationshipType || null,
           contract_date: form.effectiveDate || null,
           duration: form.duration || null,
@@ -452,9 +458,13 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       t("wizard.summary.parties"),
       `${form.partyA || "—"} (${
         form.partyACountry ? t(`wizard.countries.${form.partyACountry}`, { defaultValue: form.partyACountry }) : "—"
-      }) ↔ ${form.partyB || "—"} (${
-        form.partyBCountry ? t(`wizard.countries.${form.partyBCountry}`, { defaultValue: form.partyBCountry }) : "—"
-      })`,
+      })${
+        form.hasSecondParty
+          ? ` ↔ ${form.partyB || "—"} (${
+              form.partyBCountry ? t(`wizard.countries.${form.partyBCountry}`, { defaultValue: form.partyBCountry }) : "—"
+            })`
+          : ""
+      }`,
     ],
     [t("wizard.summary.durationAndDate"), `${form.duration || "—"} · ${form.effectiveDate || "—"}`],
     [t("wizard.summary.amount"), form.amount || "—"],
@@ -635,6 +645,31 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               <div className="jw-pane" key="s2">
                 <h4 className="jw-h4">{t("wizard.step2.title")}</h4>
                 <p className="jw-subcopy">{t("wizard.step2.subtitle")}</p>
+                <label className="jw-check" style={{ marginBottom: 14 }}>
+                  <input
+                    type="checkbox"
+                    checked={form.hasSecondParty}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setForm((f) => ({
+                        ...f,
+                        hasSecondParty: checked,
+                        // Clear stale values when unchecking so a re-check
+                        // later (or a submit right after unchecking) never
+                        // carries forward fields the client just hid.
+                        ...(checked ? {} : { partyB: "", partyBCountry: "" }),
+                      }));
+                      setStepErrors((errs) => {
+                        if (!("partyB" in errs) && !("partyBCountry" in errs)) return errs;
+                        const next = { ...errs };
+                        delete next["partyB"];
+                        delete next["partyBCountry"];
+                        return next;
+                      });
+                    }}
+                  />
+                  {t("wizard.step2.hasSecondParty")}
+                </label>
                 <div className="jw-form-grid">
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyAName")}</label>
@@ -645,15 +680,17 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     />
                     {stepErrors["partyA"] && <div className="jw-field-error">{stepErrors["partyA"]}</div>}
                   </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step2.partyBName")}</label>
-                    <input
-                      className="jw-input"
-                      value={form.partyB}
-                      onChange={(e) => set("partyB", e.target.value)}
-                    />
-                    {stepErrors["partyB"] && <div className="jw-field-error">{stepErrors["partyB"]}</div>}
-                  </div>
+                  {form.hasSecondParty && (
+                    <div className="jw-field">
+                      <label className="jw-label">{t("wizard.step2.partyBName")}</label>
+                      <input
+                        className="jw-input"
+                        value={form.partyB}
+                        onChange={(e) => set("partyB", e.target.value)}
+                      />
+                      {stepErrors["partyB"] && <div className="jw-field-error">{stepErrors["partyB"]}</div>}
+                    </div>
+                  )}
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.partyACountry")}</label>
                     <select
@@ -668,20 +705,22 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     </select>
                     {stepErrors["partyACountry"] && <div className="jw-field-error">{stepErrors["partyACountry"]}</div>}
                   </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step2.partyBCountry")}</label>
-                    <select
-                      className="jw-select"
-                      value={form.partyBCountry}
-                      onChange={(e) => set("partyBCountry", e.target.value)}
-                    >
-                      <option value="">{t("wizard.select")}</option>
-                      {jurisdictionOptions.map((o) => (
-                        <option key={o} value={o}>{t(`wizard.countries.${o}`, { defaultValue: o })}</option>
-                      ))}
-                    </select>
-                    {stepErrors["partyBCountry"] && <div className="jw-field-error">{stepErrors["partyBCountry"]}</div>}
-                  </div>
+                  {form.hasSecondParty && (
+                    <div className="jw-field">
+                      <label className="jw-label">{t("wizard.step2.partyBCountry")}</label>
+                      <select
+                        className="jw-select"
+                        value={form.partyBCountry}
+                        onChange={(e) => set("partyBCountry", e.target.value)}
+                      >
+                        <option value="">{t("wizard.select")}</option>
+                        {jurisdictionOptions.map((o) => (
+                          <option key={o} value={o}>{t(`wizard.countries.${o}`, { defaultValue: o })}</option>
+                        ))}
+                      </select>
+                      {stepErrors["partyBCountry"] && <div className="jw-field-error">{stepErrors["partyBCountry"]}</div>}
+                    </div>
+                  )}
                   <div className="jw-field">
                     <label className="jw-label">{t("wizard.step2.effectiveDate")}</label>
                     <input

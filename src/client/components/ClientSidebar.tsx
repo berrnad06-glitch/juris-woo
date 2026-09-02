@@ -20,7 +20,7 @@ import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
 // appeared structurally in the reference HTML. "Mes démarches" remains
 // deliberately absent too — flagged as a known gap, not guessed.
 const navItems = [
-  { to: '/dashboard',              label: 'dashboard.sidebar.dashboard',    icon: LayoutDashboard, exact: true  },
+  { to: '/dashboard',              label: 'dashboard.sidebar.overview',     icon: LayoutDashboard, exact: true  },
   { to: '/dashboard/company',      label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
   { to: '/dashboard/new',          label: 'dashboard.sidebar.newDocument',  icon: PlusCircle,      exact: false },
   { to: '/dashboard/documents',    label: 'dashboard.sidebar.myDocuments',  icon: FileText,        exact: false },

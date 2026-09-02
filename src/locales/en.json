@@ -94,10 +94,18 @@
       "delivered": "Delivered"
     },
     "errors": {
-      "paymentRequired": "Payment is required before continuing."
+      "paymentRequired": "Payment is required before continuing.",
+      "mandateRequired": "Signing the mandate is required before continuing."
     },
     "actions": {
-      "startNew": "← Start a new incorporation"
+      "startNew": "← Start a new incorporation",
+      "download": "Download"
+    },
+    "mandate": {
+      "startSigning": "Sign the mandate",
+      "confirming": "Signature received — confirming…",
+      "confirmTimeout": "Confirmation is taking longer than expected. Please try again shortly.",
+      "signedConfirmation": "The mandate has been signed successfully."
     },
     "countries": {
       "France": "France",
@@ -228,11 +236,12 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Legal documents,\ndone right.",
-      "sub": "Generate, review and manage professional legal contracts for your business in minutes.",
+      "heading": "Legal documents &\ncompany formation,\ndone right.",
+      "sub": "Generate, review and manage legal documents, or incorporate your company — all in one platform.",
       "f1": "Drafted in seconds",
       "f2": "Reviewed by certified lawyers",
       "f3": "Multilingual · MENA & Europe",
+      "f4": "Company formation",
       "trust": "Trusted by 500+ businesses"
     },
     "login": {
@@ -531,6 +540,7 @@
     "step2": {
       "title": "Parties involved",
       "subtitle": "Enter the key information about the signing entities.",
+      "hasSecondParty": "Does this document involve a second party?",
       "partyAName": "Party A name",
       "partyBName": "Party B name",
       "partyACountry": "Party A country",
@@ -1231,7 +1241,9 @@
       "payment": "Payment",
       "paid": "Paid",
       "unpaid": "Unpaid",
-      "assignedTo": "Assigned to"
+      "assignedTo": "Assigned to",
+      "manage": "Manage →",
+      "back": "← Back"
     },
     "enterpriseInquiries": {
       "title": "Enterprise Inquiries",
@@ -1397,6 +1409,7 @@
     "sidebar": {
       "tag": "Client Portal",
       "dashboard": "Services",
+      "overview": "Dashboard",
       "myDocuments": "My documents",
       "newDocument": "Create a document",
       "verification": "Local verification",

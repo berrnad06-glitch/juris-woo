@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { Download, FileText, PlusCircle, ShieldCheck } from 'lucide-react';
+import { Download, FileText, PlusCircle, ShieldCheck, Eye, Loader2, ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
@@ -61,21 +61,21 @@ export const Route = createFileRoute('/dashboard/documents')({
 // Client-facing friendly labels for the unified DocStatus vocabulary — a
 // display-layer mapping only, not a second status enum (see AUDIT.md Fix 5).
 const STATUS_CONFIG: Record<DocStatus, { label: string; css: string; desc: string }> = {
-  received:       { label: 'dashboard.status.received',       css: 'submitted',     desc: 'Received, queued for generation.' },
-  generating:     { label: 'dashboard.status.generating',      css: 'generating',    desc: 'AI is drafting your document.' },
-  generated:      { label: 'dashboard.status.generated',       css: 'generated',     desc: 'Ready to view and download.' },
+  received: { label: 'dashboard.status.received', css: 'submitted', desc: 'Received, queued for generation.' },
+  generating: { label: 'dashboard.status.generating', css: 'generating', desc: 'AI is drafting your document.' },
+  generated: { label: 'dashboard.status.generated', css: 'generated', desc: 'Ready to view and download.' },
   // Phase 3: real document_requests rows start here regardless of
   // review_type — treated identically to pending_review below.
-  submitted:      { label: 'dashboard.status.submitted',       css: 'submitted',     desc: 'Received, queued for legal review.' },
-  pending_review: { label: 'dashboard.status.pending_review',  css: 'under-review',  desc: 'Received, queued for legal review.' },
-  in_review:      { label: 'dashboard.status.in_review',       css: 'under-review',  desc: 'Our legal team is reviewing your document.' },
-  escalated:      { label: 'dashboard.status.escalated',       css: 'specialist',    desc: 'Escalated to a specialist lawyer.' },
-  approved:       { label: 'dashboard.status.approved',        css: 'approved',      desc: 'Approved — ready to download.' },
-  rejected:       { label: 'dashboard.status.rejected',        css: 'rejected',      desc: 'Could not be processed. See note.' },
-  delivered:      { label: 'dashboard.status.delivered',       css: 'delivered',     desc: 'Final document delivered.' },
+  submitted: { label: 'dashboard.status.submitted', css: 'submitted', desc: 'Received, queued for legal review.' },
+  pending_review: { label: 'dashboard.status.pending_review', css: 'under-review', desc: 'Received, queued for legal review.' },
+  in_review: { label: 'dashboard.status.in_review', css: 'under-review', desc: 'Our legal team is reviewing your document.' },
+  escalated: { label: 'dashboard.status.escalated', css: 'specialist', desc: 'Escalated to a specialist lawyer.' },
+  approved: { label: 'dashboard.status.approved', css: 'approved', desc: 'Approved — ready to download.' },
+  rejected: { label: 'dashboard.status.rejected', css: 'rejected', desc: 'Could not be processed. See note.' },
+  delivered: { label: 'dashboard.status.delivered', css: 'delivered', desc: 'Final document delivered.' },
   // R2: new payment-gated catalog flow.
-  pending_payment: { label: 'dashboard.status.pending_payment', css: 'submitted',  desc: 'Payment required to start generation.' },
-  paid:             { label: 'dashboard.status.paid',           css: 'generating', desc: 'Payment confirmed — generating your document.' },
+  pending_payment: { label: 'dashboard.status.pending_payment', css: 'submitted', desc: 'Payment required to start generation.' },
+  paid: { label: 'dashboard.status.paid', css: 'generating', desc: 'Payment confirmed — generating your document.' },
   // R3: professional-review entry path. Review is included free in the
   // document's price — requesting it just queues it for a lawyer.
   review_requested: { label: 'dashboard.status.review_requested', css: 'under-review', desc: 'Waiting for a lawyer to start the review.' },
@@ -193,8 +193,13 @@ function OpenAction({ doc }: { doc: JurisDocument }) {
 
   return (
     <div className="clt-doc-actions-group">
-      <button type="button" className="jw-btn jw-btn-outline jw-btn-sm" onClick={() => setViewing(true)}>
-        {t('dashboard.documents.open')}
+      <button
+        type="button"
+        className="jw-btn jw-btn-outline jw-btn-sm jw-btn-view clt-doc-action"
+        onClick={() => setViewing(true)}
+      >
+        <Eye size={14} className="jw-btn-view__icon" aria-hidden="true" />
+        <span>{t('dashboard.documents.open')}</span>
       </button>
       <DownloadButtons doc={doc} />
       {canRequestReview && (
@@ -270,23 +275,31 @@ export function DownloadButtons({ doc }: { doc: JurisDocument }) {
     <div className="clt-doc-actions" aria-label="Download document">
       <button
         type="button"
-        className="jw-btn jw-btn-primary jw-btn-sm jw-btn-download clt-doc-action"
+        className="jw-btn jw-btn-primary jw-btn-sm jw-btn-download jw-btn-download--pdf clt-doc-action"
         aria-label={t('dashboard.documents.download')}
         onClick={handlePDF}
         disabled={loading !== null}
       >
-        <Download size={14} aria-hidden="true" />
-        <span>{loading === 'pdf' ? '…' : 'PDF'}</span>
+        {loading === 'pdf' ? (
+          <Loader2 size={14} className="jw-btn-spinner" aria-hidden="true" />
+        ) : (
+          <Download size={14} className="jw-btn-download__icon" aria-hidden="true" />
+        )}
+        <span>PDF</span>
       </button>
       <button
         type="button"
-        className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download clt-doc-action"
+        className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download jw-btn-download--docx clt-doc-action"
         aria-label="Download DOCX"
         onClick={handleDOCX}
         disabled={loading !== null}
       >
-        <Download size={14} aria-hidden="true" />
-        <span>{loading === 'docx' ? '…' : 'DOCX'}</span>
+        {loading === 'docx' ? (
+          <Loader2 size={14} className="jw-btn-spinner" aria-hidden="true" />
+        ) : (
+          <Download size={14} className="jw-btn-download__icon" aria-hidden="true" />
+        )}
+        <span>DOCX</span>
       </button>
     </div>
   );
@@ -294,88 +307,100 @@ export function DownloadButtons({ doc }: { doc: JurisDocument }) {
 
 // Relocated from the now-hidden Billing page — same real Stripe-backed
 // `list-invoices` call, formatting, and Download/View buttons, just
-// living on the page clients actually use now. Kept as its own
-// self-contained, self-fetching section (not interleaved with the
-// documents table) so it reads as a visually distinct card.
+// surfaced at the bottom of My Documents instead so the user doesn't lose
+// access to their payment history.
 function InvoiceHistory() {
   const { t } = useTranslation();
-  const [invoices, setInvoices] = useState<Invoice[] | null>(null);
-  const [invoicesError, setInvoicesError] = useState('');
+  const { user } = useClientAuth();
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    void callListInvoices().then(result => {
-      if (!result.ok) {
-        setInvoicesError(result.message);
-        setInvoices([]);
+    let cancelled = false;
+    async function load() {
+      if (!user?.id) {
+        setLoading(false);
         return;
       }
-      setInvoices(result.invoices);
-    });
-  }, []);
+      const res = await callListInvoices();
+      if (!cancelled) {
+        if (res.ok) setInvoices(res.invoices);
+        setLoading(false);
+      }
+    }
+    void load();
+    return () => { cancelled = true; };
+  }, [user?.id]);
+
+  if (loading) {
+    return (
+      <section className="clt-section" style={{ marginTop: 40 }}>
+        <h2 className="clt-section-title" style={{ marginBottom: 16 }}>{t('dashboard.billing.invoicesTitle')}</h2>
+        <TableSkeleton columns={['text', 'text', 'text', 'badge', 'buttons']} />
+      </section>
+    );
+  }
+
+  if (invoices.length === 0) return null;
 
   return (
-    <section className="clt-section" style={{ marginTop: 24 }}>
-      <div className="clt-section-header">
-        <h2 className="clt-section-title">{t('dashboard.billing.invoices')}</h2>
-      </div>
-      {invoicesError && <p className="jw-auth-error">{invoicesError}</p>}
-      {invoices === null ? (
-        <p className="clt-billing-section__sub">Loading invoices…</p>
-      ) : invoices.length === 0 ? (
-        <p className="clt-billing-section__sub">No invoices yet.</p>
-      ) : (
-        <div className="clt-table-wrap">
-          <table className="clt-table clt-table--cards">
-            <thead>
-              <tr>
-                <th>Invoice</th>
-                <th>Date</th>
-                <th>Plan</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Actions</th>
+    <section className="clt-section" style={{ marginTop: 40 }}>
+      <h2 className="clt-section-title" style={{ marginBottom: 16 }}>{t('dashboard.billing.invoicesTitle')}</h2>
+      <div className="clt-table-wrap">
+        <table className="clt-table clt-table--cards">
+          <thead>
+            <tr>
+              <th>Invoice</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {invoices.map(inv => (
+              <tr key={inv.id}>
+                <td data-label="Invoice">
+                  <strong>{inv.number ?? inv.id.slice(0, 12)}</strong>
+                </td>
+                <td data-label="Date">{formatInvoiceDate(inv.created)}</td>
+                <td data-label="Amount"><strong>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</strong></td>
+                <td data-label="Status">
+                  <span className={`clt-status ${invoiceStatusClass(inv.status)}`}>
+                    {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
+                  </span>
+                </td>
+                <td data-label="Actions" className="clt-table__actions-cell">
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {inv.invoicePdf && (
+                      <button
+                        type="button"
+                        className="jw-btn jw-btn-outline jw-btn-sm jw-btn-download"
+                        style={{ fontSize: 12 }}
+                        onClick={() => window.open(inv.invoicePdf!, '_blank', 'noopener,noreferrer')}
+                      >
+                        <Download size={13} className="jw-btn-download__icon" aria-hidden="true" />
+                        <span>Download</span>
+                      </button>
+                    )}
+                    {inv.hostedInvoiceUrl && (
+                      <button
+                        type="button"
+                        className="jw-btn jw-btn-outline jw-btn-sm jw-btn-view"
+                        style={{ fontSize: 12 }}
+                        onClick={() => window.open(inv.hostedInvoiceUrl!, '_blank', 'noopener,noreferrer')}
+                      >
+                        <ExternalLink size={13} className="jw-btn-view__icon" aria-hidden="true" />
+                        <span>View</span>
+                      </button>
+                    )}
+                  </div>
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {invoices.map(inv => (
-                <tr key={inv.id}>
-                  <td data-label="Invoice"><code style={{ fontSize: 12 }}>{inv.number ?? inv.id}</code></td>
-                  <td data-label="Date">{formatInvoiceDate(inv.created)}</td>
-                  <td data-label="Plan">{inv.planLabel ?? '—'}</td>
-                  <td data-label="Amount"><strong>{formatInvoiceAmount(inv.amountPaid, inv.currency)}</strong></td>
-                  <td data-label="Status">
-                    <span className={`clt-status ${invoiceStatusClass(inv.status)}`}>
-                      {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
-                    </span>
-                  </td>
-                  <td data-label="Actions" className="clt-table__actions-cell">
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      {inv.invoicePdf && (
-                        <button
-                          className="jw-btn jw-btn-outline jw-btn-sm"
-                          style={{ fontSize: 12 }}
-                          onClick={() => window.open(inv.invoicePdf!, '_blank', 'noopener,noreferrer')}
-                        >
-                          Download
-                        </button>
-                      )}
-                      {inv.hostedInvoiceUrl && (
-                        <button
-                          className="jw-btn jw-btn-outline jw-btn-sm"
-                          style={{ fontSize: 12 }}
-                          onClick={() => window.open(inv.hostedInvoiceUrl!, '_blank', 'noopener,noreferrer')}
-                        >
-                          View
-                        </button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }
