@@ -103,6 +103,7 @@
     },
     "mandate": {
       "startSigning": "Firmar el mandato",
+      "devBypass": "Omitir firma (solo desarrollo)",
       "confirming": "Firma recibida — confirmando…",
       "confirmTimeout": "La confirmación está tardando más de lo esperado. Inténtelo de nuevo en unos instantes.",
       "signedConfirmation": "El mandato se ha firmado correctamente."
@@ -1131,8 +1132,18 @@
     "monitoring": {
       "publishTitle": "Publicar una alerta de vigilancia legal",
       "recipients": "Destinatarios",
+      "recipientsHint": "Solo se muestran los clientes con una suscripción de Vigilancia Legal activa o en prueba.",
+      "searchSubscribers": "Buscar suscriptor…",
+      "noSubscribers": "No se encontraron suscriptores activos o en prueba.",
+      "trialDaysLeft": "Prueba — {{count}} días restantes",
+      "activeSince": "Activo desde el {{date}}",
       "add": "Añadir",
       "remove": "Quitar",
+      "recipientDetails": "Detalles del destinatario",
+      "companyProfile": "Perfil de la empresa",
+      "companyProfileComingSoon": "Aún no disponible — los perfiles de empresa llegarán en una fase posterior.",
+      "noCompanyProfile": "Sin perfil de empresa",
+      "noCompanyProfileHint": "Considere una alerta genérica, o invite a este cliente a completar su perfil cuando esté disponible.",
       "severity": "Gravedad",
       "alertTitle": "Título",
       "description": "Descripción",
@@ -1178,7 +1189,8 @@
         "country": "País",
         "docsUsed": "Documentos usados",
         "subscription": "Suscripción",
-        "status": "Estado"
+        "status": "Estado",
+        "companyProfile": "Perfil de empresa"
       },
       "docsTotal": "en total",
       "subscriptionNone": "ninguna",
@@ -1446,6 +1458,7 @@
       "collapse": "Contraer barra lateral",
       "expand": "Expandir barra lateral",
       "companyIncorporation": "Crear mi empresa",
+      "myCompany": "Mi empresa",
       "legalMonitoring": "Vigilancia legal",
       "comingSoon": "Próximamente"
     },
@@ -1483,6 +1496,8 @@
         "past_due": "Pago pendiente"
       },
       "trialEnds": "Fin de la prueba",
+      "trialDaysLeft": "Prueba — {{count}} días restantes",
+      "activeNote": "Tu suscripción está activa.",
       "manage": "Gestionar suscripción",
       "severity": {
         "high": "Impacto alto",
@@ -1491,6 +1506,18 @@
       },
       "whyTitle": "Por qué te concierne",
       "whyNote": "Las alertas se ajustan a tu plan y suscripción actuales. Una vista más detallada, basada en el perfil de tu empresa, llegará una vez que este esté configurado.",
+      "completeProfileTitle": "Completa el perfil de tu empresa para una vigilancia personalizada",
+      "completeProfileSub": "Añade el perfil de tu empresa para que podamos adaptar las alertas a tu actividad y jurisdicción.",
+      "completeProfileCta": "Añadir tu empresa →",
+      "why": {
+        "profileNode": "Perfil de la empresa",
+        "jurisdictionNode": "Jurisdicción vigilada",
+        "jurisdictionUnset": "No definida",
+        "connectionNode": "Cómo te concierne",
+        "connectionBody": "Vigilamos los cambios legales y regulatorios que afectan a las empresas de {{activity}} en {{country}}, para que estas alertas coincidan con tu negocio real.",
+        "yourActivity": "tu sector",
+        "yourJurisdiction": "tu jurisdicción"
+      },
       "feedTitle": "Alertas",
       "feedEmptyTitle": "Todavía no hay alertas",
       "feedEmptySub": "Las nuevas alertas publicadas por nuestro equipo aparecerán aquí.",
@@ -1676,6 +1703,28 @@
     },
     "new": {
       "title": "Nuevo documento"
+    },
+    "myCompany": {
+      "title": "Mi empresa",
+      "subtitle": "Un perfil guardado de tu empresa — utilizado en JurisWoo una vez configurado.",
+      "saveButton": "Guardar",
+      "saved": "Perfil de empresa guardado.",
+      "editLink": "Editar detalles →",
+      "addLink": "Añadir tu empresa →",
+      "noneYet": "Todavía no hay un perfil de empresa.",
+      "noCompanyNote": "¿Todavía no tienes una empresa registrada?",
+      "noCompanyLink": "Crea una a través de Creación de empresa →",
+      "fields": {
+        "companyName": "Denominación",
+        "legalForm": "Forma jurídica",
+        "registrationNumber": "SIREN / Identificador",
+        "country": "País",
+        "directorName": "Gerente / representante",
+        "activity": "Actividad",
+        "address": "Dirección / sede social",
+        "description": "Descripción de la actividad",
+        "selectPlaceholder": "Seleccionar…"
+      }
     }
   },
   "common": {

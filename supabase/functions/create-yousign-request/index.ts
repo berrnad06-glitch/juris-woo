@@ -181,6 +181,20 @@ async function yousignFetch(path: string, apiKey: string, init: RequestInit = {}
   });
 }
 
+// Fix round 4: never forward Yousign's raw API response (JSON error
+// objects like {"type":"about:blank","detail":"..."}) to the client — it
+// was rendering as literal red-text JSON on the page. The technical detail
+// goes to console.error (visible in Supabase function logs) so the real
+// cause is still debuggable; the client only ever gets this one clean,
+// generic message.
+const SIGNING_UNAVAILABLE_MESSAGE = "We couldn't start the signing process. Please try again or contact support.";
+
+async function failStep(step: string, res: Response): Promise<Response> {
+  const detail = await res.text().catch(() => "<no body>");
+  console.error(`[create-yousign-request] Yousign error at step "${step}" (status ${res.status}): ${detail}`);
+  return json({ error: SIGNING_UNAVAILABLE_MESSAGE }, 502);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -247,7 +261,7 @@ Deno.serve(async (req: Request) => {
         delivery_mode: "none",
       }),
     });
-    if (!srRes.ok) return json({ error: `Yousign error creating signature request: ${await srRes.text()}` }, 502);
+    if (!srRes.ok) return failStep("create signature request", srRes);
     const sr = await srRes.json();
     const signatureRequestId: string = sr.id;
 
@@ -260,7 +274,7 @@ Deno.serve(async (req: Request) => {
       method: "POST",
       body: form,
     });
-    if (!docRes.ok) return json({ error: `Yousign error uploading document: ${await docRes.text()}` }, 502);
+    if (!docRes.ok) return failStep("upload document", docRes);
     const docData = await docRes.json();
     const documentId: string = docData.id;
 
@@ -275,7 +289,7 @@ Deno.serve(async (req: Request) => {
         delivery_mode: "none",
       }),
     });
-    if (!signerRes.ok) return json({ error: `Yousign error adding signer: ${await signerRes.text()}` }, 502);
+    if (!signerRes.ok) return failStep("add signer", signerRes);
     const signer = await signerRes.json();
     const signerId: string = signer.id;
 
@@ -295,16 +309,19 @@ Deno.serve(async (req: Request) => {
         height: 74,
       }),
     });
-    if (!fieldRes.ok) return json({ error: `Yousign error placing signature field: ${await fieldRes.text()}` }, 502);
+    if (!fieldRes.ok) return failStep("place signature field", fieldRes);
 
     // 5. Activate — response carries the embeddable signature_link.
     const activateRes = await yousignFetch(`/signature_requests/${signatureRequestId}/activate`, apiKey, {
       method: "POST",
     });
-    if (!activateRes.ok) return json({ error: `Yousign error activating signature request: ${await activateRes.text()}` }, 502);
+    if (!activateRes.ok) return failStep("activate signature request", activateRes);
     const activated = await activateRes.json();
     const signatureLink: string | undefined = activated?.signers?.[0]?.signature_link;
-    if (!signatureLink) return json({ error: "Yousign did not return a signature link" }, 502);
+    if (!signatureLink) {
+      console.error(`[create-yousign-request] Yousign activation succeeded but returned no signature_link: ${JSON.stringify(activated)}`);
+      return json({ error: SIGNING_UNAVAILABLE_MESSAGE }, 502);
+    }
 
     const { error: updateError } = await admin
       .from("company_incorporation_requests")
@@ -319,6 +336,7 @@ Deno.serve(async (req: Request) => {
 
     return json({ signatureLink, isSandbox: true });
   } catch (err) {
-    return json({ error: `Unexpected error calling Yousign: ${err instanceof Error ? err.message : String(err)}` }, 500);
+    console.error(`[create-yousign-request] Unexpected error calling Yousign: ${err instanceof Error ? err.stack ?? err.message : String(err)}`);
+    return json({ error: SIGNING_UNAVAILABLE_MESSAGE }, 500);
   }
 });

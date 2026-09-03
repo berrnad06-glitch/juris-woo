@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { Upload, Download, RefreshCw, Loader2 } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { supabase } from '../../lib/supabaseClient';
@@ -191,7 +192,6 @@ export function CompanyIncorporationWizard() {
   const [mandateSignedPath, setMandateSignedPath] = useState<string | null>(null);
   const [signatureLink, setSignatureLink] = useState<string | null>(null);
   const [signaturePending, setSignaturePending] = useState(false);
-  const [signatureError, setSignatureError] = useState('');
   const [signatureConfirming, setSignatureConfirming] = useState(false);
 
   useEffect(() => {
@@ -376,15 +376,47 @@ export function CompanyIncorporationWizard() {
     const id = await ensureRequestId();
     if (!id) return;
     setSignaturePending(true);
-    setSignatureError('');
     const result = await callCreateYousignRequest(id, i18n.language);
     setSignaturePending(false);
     if (!result.ok) {
-      setSignatureError(result.message);
+      // Fix round 4: the edge function itself now only ever returns a
+      // clean, human-readable message (never raw Yousign JSON) — shown as
+      // a toast rather than a persistent inline error, per the same
+      // pattern used everywhere else a transient action fails.
+      toast.error(result.message);
       return;
     }
     setMandateStatus('pending');
     setSignatureLink(result.signatureLink);
+  }
+
+  // Fix round 4: dev-only escape hatch so steps 10-13 can be tested
+  // without a real Yousign signing session. import.meta.env.DEV is Vite's
+  // own build-time flag — statically false (and dead-code-eliminated) in
+  // any production build, unlike a runtime env var that could be
+  // misconfigured — so this can never render for a real client.
+  async function handleDevBypassSignature() {
+    const id = await ensureRequestId();
+    if (!id) return;
+    setSignaturePending(true);
+    const { error } = await supabase
+      .from('company_incorporation_requests')
+      .update({
+        mandate_signature_status: 'signed',
+        mandate_signed_via: 'dev_bypass',
+        mandate_signed_doc_path: null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', id);
+    setSignaturePending(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    setMandateStatus('signed');
+    setMandateSignedPath(null);
+    setSignatureLink(null);
+    setSignatureConfirming(false);
   }
 
   // Once the client finishes signing in the embedded iframe, the actual
@@ -443,7 +475,7 @@ export function CompanyIncorporationWizard() {
         // ~90s without the webhook landing — stop polling, let the client
         // retry manually rather than spin forever.
         setSignatureConfirming(false);
-        setSignatureError(t('incorporation.mandate.confirmTimeout'));
+        toast.error(t('incorporation.mandate.confirmTimeout'));
         clearInterval(interval);
       }
     }, 3000);
@@ -831,7 +863,6 @@ export function CompanyIncorporationWizard() {
                 </div>
               ) : (
                 <div style={{ marginTop: 15, maxWidth: 360 }}>
-                  {signatureError && <div className="jw-field-error" style={{ marginBottom: 10 }}>{signatureError}</div>}
                   <button
                     type="button"
                     className="jw-btn jw-btn-primary jw-btn-sm"
@@ -840,6 +871,28 @@ export function CompanyIncorporationWizard() {
                   >
                     {signaturePending ? '…' : t('incorporation.mandate.startSigning')}
                   </button>
+
+                  {/* Dev-only escape hatch — never renders in a production
+                      build (import.meta.env.DEV is statically false and
+                      dead-code-eliminated there). Visually distinct on
+                      purpose so it's never mistaken for a real action. */}
+                  {import.meta.env.DEV && (
+                    <button
+                      type="button"
+                      className="jw-btn jw-btn-sm"
+                      style={{
+                        marginTop: 10,
+                        display: 'block',
+                        background: '#7c2d12',
+                        color: '#fed7aa',
+                        border: '2px dashed #fb923c',
+                      }}
+                      onClick={handleDevBypassSignature}
+                      disabled={signaturePending}
+                    >
+                      ⚠ {t('incorporation.mandate.devBypass')}
+                    </button>
+                  )}
                 </div>
               )}
 

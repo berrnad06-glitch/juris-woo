@@ -49,6 +49,20 @@ export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
   { country: "UAE", flag: "🇦🇪" },
 ];
 
+// Flag glyphs for the full JURISDICTIONS list (JURISDICTION_CARDS above only
+// covers the 5 wizard-jurisdiction-step countries) — used anywhere a country
+// dropdown wants a flag prefix next to each option, e.g. My Company's
+// Country field.
+export const COUNTRY_FLAGS: Record<string, string> = {
+  France: "🇫🇷",
+  Spain: "🇪🇸",
+  Italy: "🇮🇹",
+  UAE: "🇦🇪",
+  "United Kingdom": "🇬🇧",
+  "United States": "🇺🇸",
+  Algeria: "🇩🇿",
+};
+
 // Client confirmed: French by default. Single-choice only — no combined
 // "X + Y" values (retired in favor of 5 standalone languages).
 export const LANGUAGES = ["French", "English", "Arabic", "Spanish", "Italian"];

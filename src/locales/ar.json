@@ -103,6 +103,7 @@
     },
     "mandate": {
       "startSigning": "توقيع التفويض",
+      "devBypass": "تخطي التوقيع (للتطوير فقط)",
       "confirming": "تم استلام التوقيع — جارٍ التأكيد…",
       "confirmTimeout": "التأكيد يستغرق وقتًا أطول من المتوقع. حاول مرة أخرى بعد قليل.",
       "signedConfirmation": "تم توقيع التفويض بنجاح."
@@ -1131,8 +1132,18 @@
     "monitoring": {
       "publishTitle": "نشر تنبيه متابعة قانونية",
       "recipients": "المستلمون",
+      "recipientsHint": "يتم عرض العملاء الذين لديهم اشتراك متابعة قانونية نشط أو تجريبي فقط.",
+      "searchSubscribers": "البحث عن مشترك…",
+      "noSubscribers": "لم يتم العثور على مشتركين نشطين أو في فترة تجريبية.",
+      "trialDaysLeft": "تجربة — {{count}} يوم متبقٍ",
+      "activeSince": "نشط منذ {{date}}",
       "add": "إضافة",
       "remove": "إزالة",
+      "recipientDetails": "تفاصيل المستلم",
+      "companyProfile": "ملف الشركة",
+      "companyProfileComingSoon": "غير متاح بعد — ستتوفر ملفات الشركات في مرحلة لاحقة.",
+      "noCompanyProfile": "لا يوجد ملف شركة",
+      "noCompanyProfileHint": "يمكنك إرسال تنبيه عام، أو دعوة هذا العميل لإكمال ملفه عند توفره.",
       "severity": "الخطورة",
       "alertTitle": "العنوان",
       "description": "الوصف",
@@ -1178,7 +1189,8 @@
         "country": "الدولة",
         "docsUsed": "المستندات المستخدمة",
         "subscription": "الاشتراك",
-        "status": "الحالة"
+        "status": "الحالة",
+        "companyProfile": "ملف الشركة"
       },
       "docsTotal": "إجمالي",
       "subscriptionNone": "لا يوجد",
@@ -1446,6 +1458,7 @@
       "collapse": "طي الشريط الجانبي",
       "expand": "توسيع الشريط الجانبي",
       "companyIncorporation": "إنشاء شركتي",
+      "myCompany": "شركتي",
       "legalMonitoring": "المتابعة القانونية",
       "comingSoon": "قريبًا"
     },
@@ -1483,6 +1496,8 @@
         "past_due": "دفعة متأخرة"
       },
       "trialEnds": "نهاية الفترة التجريبية",
+      "trialDaysLeft": "تجربة — {{count}} يوم متبقٍ",
+      "activeNote": "اشتراكك نشط.",
       "manage": "إدارة الاشتراك",
       "severity": {
         "high": "أثر مرتفع",
@@ -1491,6 +1506,18 @@
       },
       "whyTitle": "لماذا يعنيك هذا",
       "whyNote": "يتم تخصيص التنبيهات وفق باقتك واشتراكك الحاليين. ستتوفر رؤية أكثر تفصيلاً بناءً على ملف شركتك بمجرد إعداده.",
+      "completeProfileTitle": "أكمل ملف شركتك للحصول على متابعة مخصصة",
+      "completeProfileSub": "أضف ملف شركتك لنتمكن من تخصيص التنبيهات وفق نشاطك واختصاصك القضائي.",
+      "completeProfileCta": "أضف شركتك ←",
+      "why": {
+        "profileNode": "ملف الشركة",
+        "jurisdictionNode": "الاختصاص القضائي المتابَع",
+        "jurisdictionUnset": "غير محدد",
+        "connectionNode": "كيف يتعلق هذا بك",
+        "connectionBody": "نتابع التغييرات القانونية والتنظيمية التي تؤثر على شركات {{activity}} في {{country}}، بحيث تتطابق هذه التنبيهات مع نشاطك الفعلي.",
+        "yourActivity": "نشاطك",
+        "yourJurisdiction": "اختصاصك القضائي"
+      },
       "feedTitle": "التنبيهات",
       "feedEmptyTitle": "لا توجد تنبيهات بعد",
       "feedEmptySub": "ستظهر هنا التنبيهات الجديدة التي ينشرها فريقنا.",
@@ -1676,6 +1703,28 @@
     },
     "new": {
       "title": "وثيقة جديدة"
+    },
+    "myCompany": {
+      "title": "شركتي",
+      "subtitle": "ملف محفوظ لشركتك — يُستخدم داخل JurisWoo بمجرد إعداده.",
+      "saveButton": "حفظ",
+      "saved": "تم حفظ ملف الشركة.",
+      "editLink": "تعديل التفاصيل ←",
+      "addLink": "أضف شركتك ←",
+      "noneYet": "لا يوجد ملف شركة بعد.",
+      "noCompanyNote": "ليس لديك شركة مسجَّلة بعد؟",
+      "noCompanyLink": "أنشئ واحدة عبر إنشاء الشركة ←",
+      "fields": {
+        "companyName": "التسمية",
+        "legalForm": "الشكل القانوني",
+        "registrationNumber": "SIREN / المعرّف",
+        "country": "البلد",
+        "directorName": "المدير / الممثل",
+        "activity": "النشاط",
+        "address": "العنوان / المقر الرئيسي",
+        "description": "وصف النشاط",
+        "selectPlaceholder": "اختر…"
+      }
     }
   },
   "common": {

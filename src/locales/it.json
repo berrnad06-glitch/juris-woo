@@ -1,0 +1,1809 @@
+{
+  "incorporation": {
+    "title": "Costituisci la tua azienda",
+    "subtitle": "Crea la tua azienda in Francia o in Algeria, passo dopo passo.",
+    "country": {
+      "title": "Dove desideri costituire la tua azienda?",
+      "subtitle": "JurisWoo adatta i passaggi, i documenti e le tariffe al Paese selezionato."
+    },
+    "legalForm": {
+      "title": "Scegli la tua forma giuridica",
+      "subtitle": "I passaggi, le informazioni e i documenti saranno adattati alla tua scelta."
+    },
+    "progress": {
+      "step": "Passaggio {{current}} di {{total}}"
+    },
+    "fields": {
+      "projectName": "Nome del progetto",
+      "mainActivity": "Attività principale",
+      "activityDescription": "Descrizione dettagliata dell'attività",
+      "city": "Città",
+      "wilaya": "Wilaya",
+      "website": "Sito web (facoltativo)",
+      "companyName": "Denominazione sociale",
+      "tradeName": "Nome commerciale (facoltativo)",
+      "purpose": "Oggetto sociale",
+      "address": "Indirizzo",
+      "postalCode": "Codice postale",
+      "localType": "Tipo di prova della sede",
+      "directorName": "Nome e cognome",
+      "role": "Ruolo / Carica",
+      "birthDate": "Data di nascita",
+      "nationality": "Nazionalità",
+      "directorAddress": "Indirizzo",
+      "ownership": "Ripartizione del capitale",
+      "capital": "Capitale sociale (€)",
+      "cashContribution": "Conferimenti in denaro (€, facoltativo)",
+      "inKindContribution": "Conferimenti in natura (€, facoltativo)",
+      "capitalMode": "Modalità di versamento (facoltativo)",
+      "domiciliationMode": "Modalità di domiciliazione",
+      "qualification": "Autorizzazione / Qualifica (se applicabile)"
+    },
+    "notes": {
+      "seatLocal": "La prova della sede (atto di proprietà o contratto di locazione notarile a nome della società) è a tuo carico — andrà caricata nel passaggio Documenti.",
+      "statutes": "JurisWoo redige gli atti costitutivi adatti alla tua forma giuridica. I documenti creati da JurisWoo non devono essere caricati.",
+      "announcement": "JurisWoo predispone e segue la pubblicità legale obbligatoria.",
+      "documentsIntro": "Si distinguono quattro stati: inclusi nel servizio, creati da JurisWoo, ottenuti da JurisWoo e documenti da caricare a cura del cliente.",
+      "documentsFooter": "I documenti contrassegnati come «Da caricare» devono essere forniti da te. I documenti «Creati da JurisWoo» sono redatti per te. I documenti «Ottenuti da JurisWoo» vengono reperiti presso gli enti competenti. I documenti «Inclusi nel servizio» sono gestiti senza incombenze da parte tua.",
+      "registryOffice": "JurisWoo verifica la pratica e predispone il deposito presso l'ente competente.",
+      "mandate": "Il mandato viene predisposto da JurisWoo e poi trasmesso al cliente per approvazione e firma."
+    },
+    "docStatus": {
+      "client": "Da caricare",
+      "created": "Creato da JurisWoo",
+      "obtained": "Ottenuto da JurisWoo",
+      "included": "Incluso nel servizio",
+      "uploaded": "Caricato ✓"
+    },
+    "upload": "Carica",
+    "replace": "Sostituisci",
+    "formule": {
+      "title": "Scegli il tuo piano",
+      "subtitle": "La scelta dell'offerta avviene dopo la predisposizione della pratica.",
+      "essential": "Essenziale",
+      "essentialDesc": "Predisposizione della pratica e dei documenti.",
+      "accompanied": "Assistito",
+      "accompaniedDesc": "Controllo e assistenza personalizzata.",
+      "premium": "Premium",
+      "premiumDesc": "Supporto completo e monitoraggio prioritario.",
+      "algeriaPackTitle": "Pacchetto Algeria",
+      "algeriaPackDesc": "Accompagnamento JurisWoo lungo l'intero percorso di costituzione."
+    },
+    "payment": {
+      "title": "Pagamento",
+      "subtitle": "Il pagamento interviene dopo le fasi di preparazione.",
+      "form": "Forma",
+      "amount": "Importo",
+      "company": "Società",
+      "toBeCompleted": "Da compilare",
+      "payNow": "Paga e continua →",
+      "redirecting": "Reindirizzamento al pagamento in corso…",
+      "country": "Paese"
+    },
+    "finalization": {
+      "title": "Finalizzazione",
+      "subtitle": "La tua pratica è giunta all'ultima fase.",
+      "status": "Stato",
+      "statusPaid": "Pagamento registrato — elaborazione JurisWoo in corso.",
+      "statusPending": "Pagamento in sospeso."
+    },
+    "status": {
+      "in_progress": "In corso",
+      "submitted": "Inviato",
+      "in_review": "In revisione",
+      "delivered": "Consegnato"
+    },
+    "errors": {
+      "paymentRequired": "Il pagamento è necessario per procedere.",
+      "mandateRequired": "La firma del mandato è necessaria per procedere."
+    },
+    "actions": {
+      "startNew": "← Avvia una nuova costituzione",
+      "download": "Scarica"
+    },
+    "mandate": {
+      "startSigning": "Firma il mandato",
+      "devBypass": "Salta firma (solo sviluppo)",
+      "confirming": "Firma ricevuta — conferma in corso…",
+      "confirmTimeout": "La conferma sta richiedendo più tempo del previsto. Riprova tra qualche istante.",
+      "signedConfirmation": "Il mandato è stato firmato con successo."
+    },
+    "countries": {
+      "France": "Francia",
+      "Algérie": "Algeria"
+    },
+    "legalFormDescriptions": {
+      "SASU": "Socio unico, struttura societaria flessibile.",
+      "SAS": "Più soci, funzionamento snello e personalizzabile.",
+      "EURL": "Società a responsabilità limitata unipersonale.",
+      "SARL": "Struttura tradizionale per più soci.",
+      "EI": "Impresa individuale.",
+      "SNC": "Società in nome collettivo con almeno due soci.",
+      "SPA": "Società per azioni."
+    },
+    "stepNames": {
+      "Projet": "Progetto",
+      "Forme juridique": "Forma giuridica",
+      "Dénomination & siège": "Denominazione e sede",
+      "Président": "Presidente",
+      "Capital & apports": "Capitale e conferimenti",
+      "Statuts": "Statuto",
+      "Annonce légale": "Annuncio legale",
+      "Documents": "Documenti",
+      "Mandat JurisWoo": "Mandato JurisWoo",
+      "Formule": "Piano",
+      "Paiement": "Pagamento",
+      "Dépôt": "Deposito",
+      "Finalisation": "Finalizzazione",
+      "Associés & président": "Soci e presidente",
+      "Gérant": "Amministratore",
+      "Associés & gérant(s)": "Soci e amministratori",
+      "Identité & activité": "Identità e attività",
+      "Domiciliation": "Domiciliazione",
+      "Activité réglementée": "Attività regolamentata",
+      "Guichet unique": "Sportello unico",
+      "Dénomination": "Denominazione",
+      "Siège & local": "Sede e locali",
+      "Associé unique & gérant": "Socio unico e amministratore",
+      "Capital": "Capitale",
+      "Statuts & notaire": "Statuto e notaio",
+      "Publication": "Pubblicazione",
+      "Dossier CNRC": "Pratica CNRC",
+      "Pack Algérie": "Pacchetto Algeria",
+      "Associés & gérance": "Soci e amministrazione",
+      "Actionnaires": "Azionisti",
+      "Organes de gestion": "Organi di gestione",
+      "Mandat": "Mandato",
+      "Pack France": "Pacchetto Francia"
+    },
+    "docNames": {
+      "Pièce d’identité du président": "Documento d'identità del presidente",
+      "Justificatif du siège social": "Prova della sede legale",
+      "Déclaration de non-condamnation + filiation": "Dichiarazione di assenza di condanne penali + filiazione",
+      "Statuts SASU": "Statuto della SASU",
+      "Attestation de dépôt des fonds": "Certificato di deposito dei fondi",
+      "Attestation de parution": "Attestazione di pubblicazione legale",
+      "Mandat de formalités": "Mandato per formalità amministrative",
+      "Autorisation / qualification": "Autorizzazione / qualifica professionale",
+      "Déclaration des bénéficiaires effectifs": "Dichiarazione dei titolari effettivi",
+      "Pièces d’identité des dirigeants": "Documenti d'identità degli amministratori",
+      "Pièces d’identité des associés concernés": "Documenti d'identità dei soci interessati",
+      "Déclarations de non-condamnation + filiations": "Dichiarazioni di assenza di condanne + filiazione",
+      "Statuts SAS": "Statuto della SAS",
+      "Rapport du commissaire aux apports": "Relazione dell'esperto stimatore dei conferimenti",
+      "Bénéficiaires effectifs": "Titolari effettivi",
+      "Pièce d’identité du gérant": "Documento d'identità dell'amministratore",
+      "Statuts EURL": "Statuto della EURL",
+      "Pièces d’identité des gérant(s)": "Documenti d'identità degli amministratori",
+      "Statuts SARL": "Statuto della SARL",
+      "Pièce d’identité de l’entrepreneur": "Documento d'identità dell'imprenditore",
+      "Justificatif de domiciliation": "Prova della domiciliazione",
+      "Justificatif du local / domiciliation": "Prova dei locali / domiciliazione",
+      "Autorisation / diplôme / qualification": "Autorizzazione / diploma / qualifica",
+      "Extrait d’acte de naissance du gérant": "Estratto dell'atto di nascita dell'amministratore",
+      "Extrait de casier judiciaire du gérant": "Estratto del casellario giudiziale dell'amministratore",
+      "Justificatif du local / contrat de location notarié": "Prova del locale / contratto di locazione notarile",
+      "Certificat / réservation de dénomination": "Certificato / prenotazione della denominazione",
+      "Preuve de publication BOAL + quotidien": "Prova di pubblicazione su BOAL + quotidiano",
+      "Quittance droits de timbre": "Quietanza diritti di bollo",
+      "Reçu droits d’immatriculation RC": "Ricevuta diritti di iscrizione al Registro delle Imprese",
+      "Agrément / autorisation": "Nulla osta / autorizzazione",
+      "Extraits d’acte de naissance des gérant(s)": "Estratti dell'atto di nascita degli amministratori",
+      "Casier judiciaire des gérant(s)": "Casellario giudiziale degli amministratori",
+      "Pièces d’identité de tous les associés": "Documenti d'identità di tutti i soci",
+      "Pièces des gérants": "Documenti degli amministratori",
+      "Extraits d’acte de naissance des gérants": "Estratti dell'atto di nascita degli amministratori",
+      "Casier judiciaire des gérants": "Casellario giudiziale degli amministratori",
+      "Statuts SNC": "Statuto della SNC",
+      "Pièces d’identité des dirigeants concernés": "Documenti d'identità dei dirigenti interessati",
+      "Pièces des actionnaires concernés": "Documenti degli azionisti interessati",
+      "Extraits d’acte de naissance des dirigeants": "Estratti dell'atto di nascita dei dirigenti",
+      "Casier judiciaire des dirigeants concernés": "Casellario giudiziale dei dirigenti interessati",
+      "Statuts SPA": "Statuto della SPA",
+      "Documents de capital / souscription": "Documenti relativi al capitale e alla sottoscrizione"
+    },
+    "docStatusText": {
+      "Obligatoire": "Obbligatorio",
+      "Préparation": "Preparazione",
+      "Selon le cas": "A seconda del caso",
+      "Obtention": "Ottenimento",
+      "Si JurisWoo dépose": "Se JurisWoo effettua il deposito",
+      "Si activité réglementée": "Se attività regolamentata",
+      "Obligatoire selon dossier": "Obbligatorio secondo il fascicolo",
+      "Selon dossier": "Secondo il fascicolo",
+      "Pour dirigeants concernés": "Per i dirigenti interessati",
+      "Si apports concernés": "Se sono previsti conferimenti",
+      "Si nécessaire": "Se necessario",
+      "Pour gérant(s)": "Per il/i gerente/i",
+      "Selon situation": "A seconda della situazione",
+      "À fournir": "Da fornire",
+      "Contrôle": "Verifica",
+      "Selon montage": "A seconda della struttura"
+    },
+    "stepDescriptions": {
+      "Projet": "Definisci il nome del progetto, l'attività principale e la localizzazione geografica.",
+      "Forme juridique": "Seleziona la tipologia societaria più consona alla tua attività.",
+      "Dénomination & siège": "Indica la denominazione sociale, l'eventuale insegna e la sede legale.",
+      "Président": "Dati anagrafici e recapiti del presidente.",
+      "Capital & apports": "Dettagli sul capitale sociale e sui conferimenti in denaro o in natura.",
+      "Statuts": "Redazione degli atti e dello statuto societario da parte dei giuristi di JurisWoo.",
+      "Annonce légale": "Pubblicazione dell'avviso obbligatorio nei giornali autorizzati ad annunci legali.",
+      "Documents": "Caricamento dei documenti richiesti e controllo di conformità.",
+      "Mandat JurisWoo": "Approvazione e firma digitale del mandato per delegare le pratiche a JurisWoo.",
+      "Formule": "Selezione del livello di assistenza (Essenziale, Assistito o Premium).",
+      "Paiement": "Pagamento sicuro del servizio e delle spese amministrative di registrazione.",
+      "Dépôt": "Invio della pratica completa al Registro delle Imprese e agli enti competenti.",
+      "Finalisation": "Ottenimento del certificato di iscrizione camerale e avvio dell'attività."
+    }
+  },
+  "enterpriseInquiry": {
+    "title": "Richiesta Enterprise",
+    "close": "Chiudi",
+    "sentMessage": "Grazie — la tua richiesta è stata inviata. Il nostro team ti contatterà a breve.",
+    "nameLabel": "Nome",
+    "emailLabel": "Email",
+    "companyLabel": "Azienda",
+    "needLabel": "Di cosa hai bisogno?",
+    "needPlaceholder": "Volume, giurisdizioni, tempistiche…",
+    "sending": "Invio in corso…",
+    "send": "Invia richiesta",
+    "preferEmail": "Preferisci l'email? Scrivici direttamente a global@juriswoo.com.",
+    "requiredError": "Nome ed email sono obbligatori.",
+    "submitError": "Impossibile inviare la richiesta — riprova, oppure scrivi direttamente a global@juriswoo.com."
+  },
+  "auth": {
+    "brand": "JurisWoo",
+    "panel": {
+      "heading": "La tua piattaforma legale intelligente per le imprese.",
+      "sub": "Genera, fai revisionare e gestisci i tuoi documenti legali, segui gli aggiornamenti normativi e costituisci la tua azienda — tutto in un'unica piattaforma.",
+      "f1_title": "Documenti legali",
+      "f1_desc": "Crea, personalizza e gestisci contratti e atti conformi alla legislazione vigente.",
+      "f2_title": "Monitoraggio legale",
+      "f2_desc": "Segui in tempo reale le novità legislative e normative che impattano la tua attività.",
+      "f3_title": "Costituzione d'impresa",
+      "f3_desc": "Crea la tua azienda in Francia o in Algeria, passo dopo passo, con i nostri esperti.",
+      "f4_title": "Revisione legale",
+      "f4_desc": "Fai verificare i tuoi documenti da giuristi e avvocati abilitati per la massima sicurezza.",
+      "f5_title": "Internazionale",
+      "f5_desc": "Francia, Algeria, Europa e MENA — supporto legale transfrontaliero senza confini.",
+      "badge": "Automazione legale basata sull'IA",
+      "protectionTitle": "PROTEZIONE CERTIFICATA",
+      "protectionDesc": "Conforme GDPR • Rete di avvocati certificati • Sicurezza di livello enterprise",
+      "rating": "4.9/5 Valutazioni",
+      "trust": "Più di 500 aziende si affidano a noi in Europa e MENA"
+    },
+    "login": {
+      "title": "Bentornato",
+      "subtitle": "Accedi al tuo account",
+      "submit": "Accedi",
+      "loading": "Accesso in corso…",
+      "forgot": "Password dimenticata?",
+      "or": "oppure",
+      "createAccount": "Crea un account",
+      "successTitle": "Accesso effettuato!",
+      "successSubtitle": "Reindirizzamento…"
+    },
+    "signup": {
+      "title": "Crea il tuo account",
+      "subtitle": "Inizia subito a generare i tuoi documenti legali",
+      "submit": "Crea il mio account",
+      "loading": "Creazione dell'account in corso…",
+      "haveAccount": "Hai già un account?",
+      "signIn": "Accedi",
+      "successTitle": "Account creato!",
+      "successSubtitle": "Controlla la tua email per confermare l'iscrizione."
+    },
+    "fields": {
+      "email": "Indirizzo email",
+      "password": "Password",
+      "confirmPassword": "Conferma password",
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "showPassword": "Mostra password",
+      "hidePassword": "Nascondi password",
+      "emailPlaceholder": "tu@esempio.com",
+      "passwordPlaceholder": "Inserisci la password",
+      "confirmPasswordPlaceholder": "Conferma la password",
+      "firstNamePlaceholder": "Giulia",
+      "lastNamePlaceholder": "Rossi"
+    },
+    "errors": {
+      "invalidCredentials": "Email o password non corretta.",
+      "email": "Inserisci un indirizzo email valido.",
+      "password": "La password deve contenere almeno 8 caratteri.",
+      "confirmPassword": "Le password non coincidono.",
+      "required": "Questo campo è obbligatorio.",
+      "emailTaken": "Esiste già un account con questo indirizzo email.",
+      "signupFailed": "Si è verificato un errore durante la registrazione. Riprova."
+    },
+    "password": {
+      "min8": "Almeno 8 caratteri",
+      "min12": "Almeno 12 caratteri (più sicura)",
+      "mixedCase": "Lettere maiuscole e minuscole",
+      "numberSymbol": "Numero e carattere speciale"
+    },
+    "forgotPassword": {
+      "title": "Reimposta la password",
+      "subtitle": "Inserisci la tua email e ti invieremo un link per reimpostare la password.",
+      "submit": "Invia il link",
+      "loading": "Invio in corso…",
+      "successTitle": "Controlla la tua email",
+      "successSubtitle": "Se esiste un account associato a questa email, abbiamo inviato il link di reimpostazione.",
+      "failed": "Si è verificato un errore. Riprova.",
+      "backToLogin": "Torna all'accesso"
+    },
+    "resetPassword": {
+      "title": "Imposta una nuova password",
+      "subtitle": "Scegli una nuova password sicura per il tuo account.",
+      "submit": "Reimposta password",
+      "loading": "Reimpostazione in corso…",
+      "successTitle": "Password reimpostata con successo",
+      "successSubtitle": "La tua password è stata aggiornata. Accedi con le nuove credenziali.",
+      "goToLogin": "Vai alla pagina di accesso",
+      "failed": "Si è verificato un errore. Riprova.",
+      "invalidTitle": "Link scaduto o non valido",
+      "invalidSubtitle": "Questo link di reimpostazione è scaduto o non è più valido. Richiedine uno nuovo.",
+      "requestNew": "Richiedi un nuovo link"
+    }
+  },
+  "nav": {
+    "documents": "Documenti",
+    "why": "Perché JurisWoo",
+    "how": "Come funziona",
+    "aiForm": "Modulo IA",
+    "pricing": "Tariffe",
+    "international": "Internazionale",
+    "signIn": "Accedi",
+    "createDocument": "Crea un documento"
+  },
+  "home": {
+    "meta": {
+      "title": "JurisWoo — Documenti legali con IA per le PMI",
+      "description": "Genera contratti e documenti legali quotidiani in pochi passaggi guidati, adattati alle tue giurisdizioni e lingue, con revisione opzionale di un esperto locale."
+    },
+    "hero": {
+      "badge": "Automazione legale & Avvocati abilitati",
+      "title": "I tuoi contratti internazionali e la tua impresa, semplificati.",
+      "subtitle": "Genera contratti conformi per Francia, Algeria, Europa e MENA. Fai revisionare i tuoi atti da avvocati esperti o costituisci la tua azienda con un unico interlocutore.",
+      "createDocument": "Crea un documento",
+      "exploreTemplates": "Esplora i modelli",
+      "card": {
+        "assistant": "Assistente documenti IA",
+        "step": "Passo 2 di 4",
+        "title": "Accordo di partnership",
+        "subtitle": "Compila le informazioni essenziali prima della generazione.",
+        "jurisdiction": "Giurisdizione principale",
+        "language": "Lingua del documento",
+        "partyA": "Parte A",
+        "partyB": "Parte B",
+        "clauses": "Clausole da includere",
+        "context": "Contesto aziendale",
+        "outputs": "Output: DOCX • PDF • sintesi dei rischi",
+        "generate": "Genera"
+      }
+    },
+    "documents": {
+      "title": "I documenti più utili per le PMI",
+      "subtitle": "Parti da un modello già adatto al modo in cui le piccole e medie imprese commerciano, assumono e collaborano oltre confine.",
+      "useTemplate": "Usa questo modello",
+      "cards": [
+        {
+          "title": "Sales agreement",
+          "desc": "Goods sale terms, delivery, payment and liability essentials."
+        },
+        {
+          "title": "Service agreement",
+          "desc": "Scope, deliverables, fees and duration for service work."
+        },
+        {
+          "title": "Partnership agreement",
+          "desc": "Revenue sharing, governance and exit between partners."
+        },
+        {
+          "title": "NDA – Confidentiality",
+          "desc": "Protect sensitive information before and during talks."
+        },
+        {
+          "title": "Terms & Conditions",
+          "desc": "Website or platform terms adapted to your market."
+        },
+        {
+          "title": "Freelance agreement",
+          "desc": "Independent contractor terms, IP and payment schedule."
+        },
+        {
+          "title": "Distribution agreement",
+          "desc": "Territory, exclusivity and targets for resellers."
+        },
+        {
+          "title": "Formal notice",
+          "desc": "Structured demand letter with legal framing and deadlines."
+        }
+      ]
+    },
+    "why": {
+      "title": "Perché scegliere JurisWoo?",
+      "subtitle": "La combinazione ideale tra l'intelligenza artificiale per la rapidità e l'esperienza legale per la sicurezza.",
+      "panels": [
+        {
+          "title": "Velocità e precisione",
+          "body": "Niente più modelli generici e obsoleti: ottieni contratti rigorosi, formulati specificamente per il tuo caso in pochi istanti."
+        },
+        {
+          "title": "Supporto transfrontaliero reale",
+          "body": "Specialisti delle relazioni commerciali tra Europa e area MENA, con padronanza delle specificità bilaterali."
+        },
+        {
+          "title": "Sicurezza giuridica totale",
+          "body": "Clausole convalidate da professionisti del diritto e dati protetti secondo i più elevati standard GDPR."
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Un flusso semplice in 4 passaggi",
+      "subtitle": "Quattro passaggi, senza deviazioni: scegli, compila, verifica, genera.",
+      "steps": [
+        {
+          "title": "Choose",
+          "body": "Select the document type that matches your business need."
+        },
+        {
+          "title": "Fill in",
+          "body": "Complete the key information based on your activity and jurisdiction."
+        },
+        {
+          "title": "Review",
+          "body": "Check the sensitive points, proposed clauses, and any alerts."
+        },
+        {
+          "title": "Generate",
+          "body": "Download your document and request expert review if needed."
+        }
+      ]
+    },
+    "international": {
+      "title": "Pensato per le operazioni transfrontaliere",
+      "body": "JurisWoo può diventare un vero livello operativo tra la generazione automatica di documenti e una rete di esperti locali — un vantaggio duraturo per la tua azienda."
+    },
+    "cta": {
+      "title": "Pronto a digitalizzare e proteggere il tuo business?",
+      "body": "Per questioni più delicate, il cliente può passare a una revisione umana da parte di un partner legale adatto alla giurisdizione interessata.",
+      "talkToExpert": "Parla con un esperto"
+    },
+    "footer": {
+      "tagline": "Legaltech • Documenti • Internazionale • Esperti",
+      "contact": "Contatto: global@juriswoo.com",
+      "rights": "© JurisWoo. Tutti i diritti riservati."
+    }
+  },
+  "wizard": {
+    "sectionTitle": "Completa il modulo per generare il tuo documento",
+    "sectionSubtitle": "Questa procedura guidata raccoglie tutte le informazioni necessarie. Nessuna verifica dell'account fino al passaggio finale di generazione — esplora liberamente.",
+    "aside": {
+      "title": "Crea un documento",
+      "subtitle": "Un percorso breve, chiaro e rassicurante per le PMI."
+    },
+    "steps": {
+      "category": "Categoria",
+      "document": "Tipo di documento",
+      "jurisdiction": "Giurisdizione",
+      "parties": "Parti",
+      "terms": "Condizioni",
+      "clauses": "Clausole",
+      "review": "Riepilogo",
+      "need": "2. Esigenza",
+      "context": "4. Contesto",
+      "validation": "5. Convalida"
+    },
+    "errors": {
+      "required": "Questo campo è obbligatorio."
+    },
+    "card": {
+      "title": "Generatore JurisWoo",
+      "subtitle": "Completa le informazioni essenziali prima di generare il documento."
+    },
+    "select": "Seleziona…",
+    "categories": {
+      "Creation": {
+        "label": "Costituzione società",
+        "heading": "Costituzione e governance societaria"
+      },
+      "Commercial": {
+        "label": "Commerciale",
+        "heading": "Contratti commerciali"
+      },
+      "Employment": {
+        "label": "Lavoro",
+        "heading": "Lavoro e risorse umane"
+      },
+      "Compliance": {
+        "label": "GDPR e conformità",
+        "heading": "GDPR e conformità"
+      },
+      "International": {
+        "label": "Internazionale",
+        "heading": "Internazionale"
+      }
+    },
+    "countries": {
+      "France": "Francia",
+      "Spain": "Spagna",
+      "Italy": "Italia",
+      "UAE": "EAU",
+      "United Kingdom": "Regno Unito",
+      "United States": "Stati Uniti",
+      "Algeria": "Algeria"
+    },
+    "relationshipTypes": {
+      "B2B": "B2B",
+      "B2C": "B2C",
+      "Mixed partnership": "Partnership mista"
+    },
+    "clauses": {
+      "Confidentiality": "Riservatezza",
+      "Termination": "Risoluzione",
+      "GDPR": "GDPR",
+      "Intellectual property": "Proprietà intellettuale",
+      "Arbitration": "Arbitrato",
+      "Exclusivity": "Esclusiva"
+    },
+    "jurisdiction": {
+      "title": "Per quale paese è destinato?",
+      "subtitle": "Scegli la giurisdizione a cui il tuo documento deve conformarsi.",
+      "selectCta": "Seleziona →",
+      "otherLabel": "Altra giurisdizione",
+      "otherCta": "Contattaci →"
+    },
+    "step1": {
+      "title": "La tua esigenza",
+      "subtitle": "Identifica ora il documento di cui hai bisogno.",
+      "documentType": "Tipo di documento",
+      "jurisdiction": "Giurisdizione principale",
+      "objective": "Obiettivo del documento",
+      "objectivePlaceholder": "Spiega semplicemente cosa vuoi tutelare o formalizzare.",
+      "quotaWarningTitle": "Nessun documento {{tier}} rimanente",
+      "quotaWarningBody": "Hai utilizzato tutti i {{quota}} documenti {{tier}} inclusi nel tuo piano questo mese. Puoi continuare a compilare il modulo, ma non potrai inviarlo finché non aggiorni il piano o aggiungi un documento extra.",
+      "searchPlaceholder": "Cerca un documento…",
+      "allCategories": "Tutte le categorie",
+      "selected": "Selezionato:",
+      "noResults": "Nessun documento corrisponde alla tua ricerca.",
+      "notSureTitle": "Non sei sicuro di quale documento ti serve?",
+      "notSureBody": "Descrivi semplicemente la tua situazione nel campo obiettivo qui sotto — il nostro team può indirizzarti verso il documento giusto senza che tu debba conoscerne il nome esatto."
+    },
+    "step2": {
+      "title": "Parti coinvolte",
+      "subtitle": "Inserisci le informazioni chiave sui soggetti firmatari.",
+      "hasSecondParty": "Questo documento coinvolge una seconda parte?",
+      "partyAName": "Nome della parte A",
+      "partyBName": "Nome della parte B",
+      "partyACountry": "Paese della parte A",
+      "partyBCountry": "Paese della parte B",
+      "effectiveDate": "Data di decorrenza",
+      "duration": "Durata",
+      "durationPlaceholder": "es. 12 mesi"
+    },
+    "step3": {
+      "title": "Contesto del documento",
+      "subtitle": "Rispondi alle domande che aiutano a definire la procedura applicabile.",
+      "language": "Lingua del documento",
+      "relationshipType": "Tipo di rapporto",
+      "businessContext": "Contesto aziendale",
+      "businessContextPlaceholder": "Esempio: incarico di consulenza, vendita di beni, partnership commerciale, distribuzione, ecc.",
+      "amount": "Importo / valore",
+      "amountPlaceholder": "es. 12.000 EUR",
+      "paymentTerms": "Termini di pagamento",
+      "paymentTermsPlaceholder": "es. 30 giorni fine mese",
+      "clauses": "Clausole da includere",
+      "notes": "Note particolari",
+      "notesPlaceholder": "Aggiungi qui eventuali vincoli specifici, dettagli sull'ambito, territorio o altro contesto utile.",
+      "whyNoticeTitle": "Perché queste domande?",
+      "whyNoticeBody": "JurisWoo utilizza le informazioni fornite per strutturare il documento e determinare la procedura applicabile. Le domande possono variare in base al documento e al paese."
+    },
+    "verification": {
+      "title": "Verifica locale",
+      "subtitle": "Indica il livello di intervento desiderato per questa procedura.",
+      "included": {
+        "title": "Verifica locale inclusa nel tuo piano",
+        "body": "Il tuo documento segue la procedura che include la revisione da parte di un professionista locale, quando prevista dal tuo piano."
+      },
+      "extraRequested": {
+        "title": "Vorrei sapere se è necessaria un'ulteriore revisione locale",
+        "body": "JurisWoo può indicarti la procedura applicabile ed eventuali costi separati."
+      },
+      "none": {
+        "title": "Nessuna verifica locale richiesta",
+        "body": "Solo generazione/preparazione tecnica, secondo il piano selezionato."
+      },
+      "transparencyTitle": "Trasparenza — due rapporti, due fatture.",
+      "transparencyBody": "Gli onorari di JurisWoo coprono il suo supporto e coordinamento. Gli onorari del professionista locale sono separati quando non inclusi nel tuo piano."
+    },
+    "step5": {
+      "submittedTitle": "Richiesta inviata con successo",
+      "submittedBody": "Il tuo documento è in fase di elaborazione. Il nostro team legale lo verificherà prima della consegna, a meno che tu non abbia scelto di non richiedere la verifica locale.",
+      "startNew": "← Crea un nuovo documento",
+      "reviewTitle": "Riepilogo e convalida",
+      "reviewSubtitle": "Controlla le informazioni riassunte qui sotto, poi genera un'anteprima della bozza.",
+      "previewTitle": "Anteprima della bozza",
+      "previewSubtitle": "Questa è una bozza generata dall'IA. Verificala, quindi invia — il nostro team legale la controllerà prima di consegnarti il documento finale.",
+      "draftGenerated": "Bozza generata — invia qui sotto per avviare la tua procedura.",
+      "editRegenerate": "← Modifica e rigenera",
+      "priceLabel": "Primo documento idoneo",
+      "priceSub": "Offerta di scoperta",
+      "priceValue": "GRATUITO",
+      "confirmLabel": "Ho verificato queste informazioni e desidero avviare questa procedura."
+    },
+    "summary": {
+      "documentType": "Tipo di documento",
+      "jurisdiction": "Giurisdizione",
+      "objective": "Obiettivo",
+      "language": "Lingua",
+      "relationshipType": "Tipo di rapporto",
+      "parties": "Parti",
+      "durationAndDate": "Durata e data di decorrenza",
+      "amount": "Importo",
+      "paymentTerms": "Termini di pagamento",
+      "clauses": "Clausole selezionate",
+      "context": "Contesto",
+      "notes": "Note particolari",
+      "reviewType": "Verifica locale"
+    },
+    "gate": {
+      "loginTitle": "Devi effettuare l'accesso.",
+      "loginBody": "Accedi al tuo account JurisWoo per generare questo documento.",
+      "loginCta": "Accedi a JurisWoo",
+      "noPlanTitle": "Nessun piano attivo.",
+      "noPlanBody": "La generazione di documenti è inclusa nei piani a pagamento di JurisWoo. Scegli un piano per continuare.",
+      "noPlanCta": "Vedi i piani",
+      "quotaTitle": "Quota mensile raggiunta.",
+      "quotaBody": "Hai utilizzato {{used}} documenti su {{quota}} questo mese. Aggiungi un documento extra per continuare.",
+      "quotaCta": "Acquista un documento aggiuntivo"
+    },
+    "actions": {
+      "generating": "Generazione del documento in corso…",
+      "generated": "Documento generato!",
+      "submitError": "Si è verificato un errore durante la generazione. Riprova.",
+      "downloadPdf": "Scarica PDF",
+      "downloadDocx": "Scarica DOCX (Word)",
+      "requestReview": "Richiedi revisione di un avvocato",
+      "backToDashboard": "Torna alla dashboard",
+      "startNew": "Crea un altro documento",
+      "stepsNote": "Passaggi: giurisdizione • esigenza • parti • contesto • convalida",
+      "previous": "Precedente",
+      "next": "Successivo",
+      "checking": "Verifica in corso…",
+      "building": "Creazione della bozza in corso…",
+      "previewDraft": "Anteprima bozza",
+      "submitForReview": "Avvia il mio documento",
+      "proceedToPayment": "Procedi al pagamento",
+      "generatingDraft": "Generazione della bozza in corso…",
+      "redirectingToPayment": "Reindirizzamento al pagamento sicuro…",
+      "retryPayment": "Riprova il pagamento"
+    },
+    "preview": {
+      "document": "Documento",
+      "between": "Tra:",
+      "mainJurisdiction": "Giurisdizione principale",
+      "documentLanguage": "Lingua del documento",
+      "relationshipType": "Tipo di rapporto",
+      "context": "Contesto:",
+      "mainParameters": "Parametri principali:",
+      "effectiveDate": "Data di decorrenza",
+      "duration": "Durata",
+      "amount": "Importo / valore",
+      "paymentTerms": "Termini di pagamento",
+      "plannedClauses": "Clausole previste:",
+      "draftHeader": "Bozza JurisWoo (generata dall'IA):",
+      "draftFooter": "Questa bozza è stata preparata sulla base delle informazioni fornite sopra. Sarà verificata dal team legale di JurisWoo prima della consegna — nessuna bozza IA ti arriva senza controllo."
+    }
+  },
+  "clientTimeline": {
+    "questionnaire": {
+      "title": "Questionario ricevuto",
+      "subtitle": "Le informazioni fornite sono state salvate."
+    },
+    "generation": {
+      "title": "Generazione tecnica",
+      "subtitle": "Il file è in fase di preparazione secondo la procedura selezionata."
+    },
+    "verification": {
+      "title": "Verifica locale",
+      "subtitle": "Revisione da parte di un professionista locale, quando prevista dal tuo piano.",
+      "titleExtra": "Valutazione della verifica",
+      "subtitleExtra": "L'amministrazione sta valutando se è necessaria un'ulteriore revisione locale."
+    },
+    "validation": {
+      "title": "Convalida finale",
+      "subtitle": "Il documento finale sarà disponibile nel tuo account."
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Un solo abbonamento, non due",
+      "title": "Ogni piano JurisWoo include già i tuoi documenti IA",
+      "subtitle": "Il cliente non sottoscrive un piano principale e poi un secondo abbonamento per i documenti. Sceglie un unico piano, che include già un volume mensile di generazione documenti IA. Oltre la quota inclusa, è possibile attivare componenti aggiuntivi su richiesta.",
+      "note": "14 giorni di prova gratuita, nessun impegno richiesto.",
+      "clarityLabel": "Formulazione consigliata da mostrare sul sito",
+      "clarityText": "I documenti generati dall'IA sono inclusi in ogni abbonamento, con una quota mensile adeguata al piano scelto. Non è necessario sottoscrivere un secondo piano per accedere al generatore."
+    },
+    "recommended": "★ CONSIGLIATO",
+    "viewFullPricing": "Vedi il confronto completo, i componenti aggiuntivi e le FAQ →",
+    "teaser": {
+      "title": "I nostri piani"
+    },
+    "subnav": {
+      "label": "Navigazione della pagina prezzi",
+      "plans": "Piani",
+      "comparison": "Confronto",
+      "addons": "Componenti aggiuntivi",
+      "faq": "FAQ"
+    },
+    "groups": {
+      "monitoring": "MONITORAGGIO E CONSULENZA",
+      "ai": "GENERAZIONE DOCUMENTI IA"
+    },
+    "plans": {
+      "essential": {
+        "badge": "Base",
+        "name": "Essenziale",
+        "price": "49",
+        "period": "/mese",
+        "desc": "Ideale per liberi professionisti e startup che necessitano di contratti standard essenziali.",
+        "g1": [
+          "Delivery: within 72 business hours",
+          "2 personalized alerts / month",
+          "Audits: 0 included",
+          "1 × 20-min exchange / quarter",
+          "Language: French",
+          "Country: France"
+        ],
+        "g1x": [
+          "Not included: procedure, representation, complex drafting, regulated formalities"
+        ],
+        "g2ai": [
+          "AI Documents: 2 standard documents / month"
+        ],
+        "g2": [
+          "0 premium documents",
+          "Preview, edit and download"
+        ],
+        "cta": "Scegli"
+      },
+      "business": {
+        "badge": "Il più equilibrato",
+        "name": "Business",
+        "price": "149",
+        "period": "/mese",
+        "desc": "Per PMI in crescita con esigenze contrattuali regolari e operazioni bilingue.",
+        "g1": [
+          "Delivery: within 48 business hours",
+          "6 personalized alerts / month",
+          "1 audit document / month",
+          "1 × 30-min appointment / month",
+          "Languages: French, English",
+          "France + 2 jurisdictions of your choice"
+        ],
+        "g1x": [
+          "Not included: litigation, pleadings, reserved formalities"
+        ],
+        "g2ai": [
+          "AI Documents: 6 standard documents / month",
+          "Premium AI Documents: 2 / month"
+        ],
+        "g2": [
+          "Risk summary + version history",
+          "DOCX and PDF export"
+        ],
+        "cta": "Scegli Business"
+      },
+      "premium": {
+        "badge": "Transfrontaliero",
+        "name": "Premium",
+        "price": "349",
+        "period": "/mese",
+        "desc": "Soluzione completa per imprese con contratti frequenti e assistenza legale dedicata.",
+        "g1": [
+          "Delivery: within 24 business hours",
+          "12 personalized alerts / month",
+          "3 document audits / month",
+          "2 appointments of 45 min / month",
+          "Languages: French, English, Arabic",
+          "France, Spain, Italy, Algeria, UAE, UK, USA"
+        ],
+        "g1x": [
+          "Not included: representation, litigation, local proceedings without an authorized partner"
+        ],
+        "g2ai": [
+          "AI Documents: 12 standard documents / month",
+          "Premium AI Documents: 6 / month"
+        ],
+        "g2": [
+          "Up to 3 languages + bilingual export",
+          "1 expert review included / month"
+        ],
+        "cta": "Scegli Premium"
+      },
+      "enterprise": {
+        "badge": "Personalizzato",
+        "name": "Enterprise",
+        "price": "Prezzo personalizzato",
+        "period": "",
+        "desc": "Grandi gruppi e aziende con flussi contrattuali personalizzati e API dedicate.",
+        "g1": [
+          "Deadline: Priority / contractual SLA",
+          "Alerts: volume defined in the contract",
+          "Audits: volume defined in the contract",
+          "Monthly review + dedicated coordination",
+          "Languages: French, English, Arabic",
+          "Country: custom scope"
+        ],
+        "g1x": [
+          "Not included: regulated intervention without a mandated partner"
+        ],
+        "g2ai": [
+          "Custom document quota"
+        ],
+        "g2": [
+          "Multiple users",
+          "Internal workflow and approval",
+          "Reporting + SLA",
+          "White-label available"
+        ],
+        "cta": "Richiedi un preventivo"
+      }
+    },
+    "comparison": {
+      "title": "Confronta i piani",
+      "subtitle": "Volume, complessità, giurisdizioni e accesso a competenze umane.",
+      "feature": "Funzionalità",
+      "rows": [
+        {
+          "group": "MONITORING & ADVISORY"
+        },
+        {
+          "label": "Delivery",
+          "values": [
+            "72h",
+            "48h",
+            "24h",
+            "SLA"
+          ]
+        },
+        {
+          "label": "Alerts/month",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Audits/month",
+          "values": [
+            "0",
+            "1",
+            "3",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Appointments",
+          "values": [
+            "1×20min/qtr",
+            "1×30min/mo",
+            "2×45min/mo",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Languages",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Jurisdictions",
+          "values": [
+            "1",
+            "3",
+            "7",
+            "Custom"
+          ]
+        },
+        {
+          "group": "AI DOCUMENT GENERATION"
+        },
+        {
+          "label": "Standard docs/month",
+          "values": [
+            "2",
+            "6",
+            "12",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Premium docs/month",
+          "values": [
+            "0",
+            "2",
+            "6",
+            "Custom"
+          ]
+        },
+        {
+          "label": "Bilingual export",
+          "values": [
+            "✕",
+            "1/month",
+            "✓",
+            "✓"
+          ]
+        },
+        {
+          "label": "Risk summary",
+          "values": [
+            "Basic",
+            "✓",
+            "Advanced",
+            "Advanced"
+          ]
+        },
+        {
+          "label": "Expert review",
+          "values": [
+            "No",
+            "No",
+            "1/month",
+            "Per contract"
+          ]
+        },
+        {
+          "label": "Monthly price",
+          "values": [
+            "€49",
+            "€149",
+            "€349",
+            "Custom"
+          ]
+        }
+      ]
+    },
+    "definitions": {
+      "title": "Definizioni chiare da mostrare sotto la tabella",
+      "subtitle": "Questi tre blocchi aiutano il cliente a capire la differenza tra ambito incluso, complessità e casi esclusi.",
+      "cards": [
+        {
+          "title": "Standard documents",
+          "text": "Simple, frequent, low-sensitivity documents for everyday operational needs: NDA, simple freelance agreement, simple service agreement, internal document, or standard formal notice."
+        },
+        {
+          "title": "Premium documents",
+          "text": "More complex, more sensitive, longer documents, or those requiring multi-jurisdiction logic or advanced clauses: partnership, distribution, cross-border sale, more structured Terms & Conditions."
+        },
+        {
+          "title": "Out of scope",
+          "text": "Litigation, representation, pleadings, regulated filings, locally-reserved acts, or cases requiring mandatory human validation."
+        }
+      ]
+    },
+    "addons": {
+      "title": "Componenti aggiuntivi",
+      "subtitle": "Superamenti di quota, complessità e competenze umane — disponibili à la carte.",
+      "cards": [
+        {
+          "title": "Additional documents",
+          "items": [
+            [
+              "Additional standard document",
+              "€19"
+            ],
+            [
+              "Additional premium document",
+              "€49"
+            ],
+            [
+              "5 standard documents pack",
+              "€79"
+            ],
+            [
+              "3 premium documents pack",
+              "€129"
+            ]
+          ]
+        },
+        {
+          "title": "Document options",
+          "items": [
+            [
+              "Additional bilingual version",
+              "€15"
+            ],
+            [
+              "Additional jurisdiction",
+              "€25"
+            ],
+            [
+              "Advanced clause customization",
+              "€29"
+            ],
+            [
+              "Express processing",
+              "€39"
+            ]
+          ]
+        },
+        {
+          "title": "Human expertise",
+          "items": [
+            [
+              "Standard expert review",
+              "€90"
+            ],
+            [
+              "Cross-border expert review",
+              "€190"
+            ],
+            [
+              "Full local adaptation",
+              "From €250"
+            ],
+            [
+              "30-minute expert call",
+              "€120"
+            ]
+          ]
+        }
+      ],
+      "note": {
+        "title": "Nota sui prezzi",
+        "text": "Il messaggio giusto non è 'illimitato', ma 'incluso nel tuo abbonamento, con un volume adeguato al tuo utilizzo'. Questo previene abusi, migliora la chiarezza commerciale e protegge la redditività."
+      },
+      "never": {
+        "title": "Cosa non è mai incluso",
+        "items": [
+          "Litigation and court proceedings",
+          "Representation before courts",
+          "Legally regulated filings",
+          "Pleadings and lawyer-reserved acts"
+        ],
+        "caption": "Queste questioni vengono indirizzate a un partner legale qualificato."
+      }
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": [
+        [
+          "Are AI-generated documents included in the subscription?",
+          "Yes. Every plan includes a monthly quota of AI-generated documents, alongside monitoring and advisory services."
+        ],
+        [
+          "What happens when I exceed my quota?",
+          "You can purchase additional documents individually or as a pack, without changing your plan."
+        ],
+        [
+          "What is the difference between a standard and premium document?",
+          "Standard documents cover simple recurring cases. Premium documents address complex, sensitive, or multi-jurisdiction matters."
+        ],
+        [
+          "Is expert review included?",
+          "It is included in the Premium plan (1 per month) and available as a paid add-on in other plans."
+        ],
+        [
+          "Do I need to subscribe to a second plan to access documents?",
+          "No. The generator is already included in JurisWoo subscriptions. No second subscription is required."
+        ],
+        [
+          "When does something move to custom quoted pricing?",
+          "When it involves litigation, regulated filings, representation, or a very specific need requiring in-depth human intervention."
+        ]
+      ]
+    },
+    "bottom": {
+      "title": "Inizia con 14 giorni gratuiti",
+      "text": "Nessuna carta di credito richiesta. Scegli il tuo piano, genera i tuoi primi documenti e cresci quando ne hai bisogno.",
+      "primary": "Scegli un piano",
+      "ghost": "Parla con il team"
+    },
+    "meta": {
+      "title": "Prezzi — Piani JurisWoo per le PMI",
+      "description": "Confronta gli abbonamenti JurisWoo: monitoraggio legale, alert, audit e quote mensili di generazione documenti IA, a partire da €49/mese."
+    },
+    "features": {
+      "standardDocs": "Documenti standard inclusi",
+      "premiumDocs": "Documenti premium inclusi",
+      "lawyerReviews": "Revisioni da avvocati abilitati",
+      "exportFormats": "Esportazione PDF e Word DOCX",
+      "multilingual": "Contratti bilingui e multilingue",
+      "monitoring": "Monitoraggio e vigilanza legale",
+      "support": "Supporto dedicato",
+      "apiAccess": "Accesso API per team"
+    }
+  },
+  "admin": {
+    "brand": {
+      "title": "Admin"
+    },
+    "nav": {
+      "dashboard": "Panoramica",
+      "queue": "Coda di revisione",
+      "incorporation": "Costituzione società",
+      "clients": "Clienti registrati",
+      "lawyers": "Avvocati e Giuristi",
+      "escalations": "Escalation",
+      "enterpriseInquiries": "Richieste enterprise",
+      "legalMonitoring": "Veille juridique",
+      "settings": "Impostazioni",
+      "back": "Torna al sito",
+      "signOut": "Esci",
+      "tag": "Portale Admin",
+      "sectionLabel": "Navigazione",
+      "documentReview": "Revisione documenti",
+      "collapse": "Comprimi barra laterale",
+      "expand": "Espandi barra laterale"
+    },
+    "status": {
+      "pending_review": "In attesa di revisione",
+      "in_review": "In revisione",
+      "approved": "Approvato",
+      "rejected": "Rifiutato",
+      "escalated": "Escalato",
+      "delivered": "Consegnato"
+    },
+    "actions": {
+      "approve": "Approva documento",
+      "reject": "Rifiuta",
+      "escalate": "Escalation al partner",
+      "deliver": "Consegna al cliente",
+      "start_review": "Avvia revisione",
+      "assign": "Assegna"
+    },
+    "reviewType": {
+      "none": "Nessuna verifica richiesta",
+      "extraRequested": "Il cliente ha chiesto una verifica aggiuntiva"
+    },
+    "clientInfo": {
+      "noPlan": "Nessun piano"
+    },
+    "monitoring": {
+      "publishTitle": "Pubblica un alert di veille juridique",
+      "recipients": "Destinatari",
+      "recipientsHint": "Vengono mostrati solo i clienti con un abbonamento Veille juridique attivo o in prova.",
+      "searchSubscribers": "Cerca un abbonato…",
+      "noSubscribers": "Nessun abbonato attivo o in prova trovato.",
+      "trialDaysLeft": "Prova — {{count}} giorni rimanenti",
+      "activeSince": "Attivo dal {{date}}",
+      "add": "Aggiungi",
+      "remove": "Rimuovi",
+      "recipientDetails": "Dettagli del destinatario",
+      "companyProfile": "Profilo aziendale",
+      "companyProfileComingSoon": "Non ancora disponibile — i profili aziendali arriveranno in una fase successiva.",
+      "noCompanyProfile": "Nessun profilo aziendale",
+      "noCompanyProfileHint": "Valuta un alert generico, oppure invita questo cliente a completare il proprio profilo quando sarà disponibile.",
+      "severity": "Gravità",
+      "alertTitle": "Titolo",
+      "description": "Descrizione",
+      "impact": "Impatto",
+      "recommendedAction": "Azione consigliata",
+      "publish": "Pubblica alert",
+      "publishSuccess": "Alert pubblicato per {{count}} client(i).",
+      "historyTitle": "Alert pubblicati di recente",
+      "historyEmpty": "Nessun alert pubblicato per il momento."
+    },
+    "history": {
+      "title": "Cronologia stato"
+    },
+    "dashboard": {
+      "title": "Pannello di Amministrazione",
+      "subtitle": "Gestione centralizzata di pratiche, avvocati e fatturazione.",
+      "recentCases": "Pratiche recenti",
+      "viewAll": "Vedi tutte",
+      "filterByStatus": "Filtra per stato",
+      "filterByJurisdiction": "Filtra per giurisdizione",
+      "recentRequests": "Richieste recenti",
+      "legalTeam": "Team legale",
+      "manageLawyers": "Gestisci avvocati →",
+      "activeSuffix": "attivi"
+    },
+    "queue": {
+      "allFilter": "Tutti",
+      "open": "Apri →",
+      "emptyTitle": "Nessun documento in questa categoria",
+      "notFound": "Documento non trovato.",
+      "backToQueue": "← Torna alla coda",
+      "backShort": "← Coda",
+      "assignmentTitle": "Assegnazione",
+      "unassigned": "Non assegnato",
+      "selectLawyer": "Seleziona un avvocato…",
+      "activeSuffix": "attivi",
+      "reassign": "Riassegna",
+      "assign": "Assegna",
+      "noDraft": "Nessuna bozza generata.",
+      "draftReadOnlyLabel": "Bozza generata dall'IA (sola lettura — modificata dall'avvocato)",
+      "reviewerNotesLabel": "Note del revisore"
+    },
+    "clients": {
+      "searchPlaceholder": "Cerca clienti…",
+      "table": {
+        "name": "Nome",
+        "company": "Azienda",
+        "country": "Paese",
+        "docsUsed": "Documenti usati",
+        "subscription": "Abbonamento",
+        "status": "Stato",
+        "companyProfile": "Profilo azienda"
+      },
+      "docsTotal": "totale",
+      "subscriptionNone": "nessuno",
+      "active": "Attivo",
+      "deactivated": "Disattivato",
+      "deactivate": "Disattiva",
+      "reactivate": "Riattiva",
+      "emptyTitle": "Nessun cliente trovato",
+      "emptyBody": "Prova a modificare la tua ricerca.",
+      "modalTitle": "Modifica cliente",
+      "fields": {
+        "name": "Nome",
+        "email": "Email",
+        "company": "Azienda",
+        "country": "Paese"
+      },
+      "invoicesLabel": "Fatture",
+      "viewInvoices": "Vedi fatture",
+      "noInvoicesYet": "Nessuna fattura per il momento.",
+      "invoiceTable": {
+        "invoice": "Fattura",
+        "date": "Data",
+        "plan": "Piano",
+        "amount": "Importo",
+        "status": "Stato"
+      },
+      "deactivateConfirmTitle": "Disattivare questo cliente?",
+      "deactivateConfirmBody": "Non potrà più accedere in alcun modo — questo blocca il suo account a livello di autenticazione, non solo un flag di stato. I suoi documenti e la cronologia restano invariati, ancora visibili ad avvocati/admin.",
+      "reactivateConfirmTitle": "Riattivare questo cliente?",
+      "reactivateConfirmBody": "Potrà accedere di nuovo.",
+      "stdAbbr": "std",
+      "premAbbr": "prem"
+    },
+    "lawyersPage": {
+      "title": "Avvocati",
+      "addLawyer": "+ Aggiungi avvocato",
+      "table": {
+        "lawyer": "Avvocato",
+        "specialization": "Specializzazione",
+        "jurisdictions": "Giurisdizioni",
+        "languages": "Lingue",
+        "activeCases": "Casi attivi",
+        "account": "Account",
+        "status": "Stato"
+      },
+      "provisioned": "Predisposto",
+      "noLoginYet": "Nessun accesso ancora",
+      "active": "Attivo",
+      "inactive": "Inattivo",
+      "provisionLogin": "Predisponi accesso",
+      "addLawyerModalTitle": "Aggiungi avvocato",
+      "editLawyerModalTitle": "Modifica avvocato",
+      "fields": {
+        "name": "Nome",
+        "email": "Email",
+        "emailLockedSuffix": " (bloccato — account già predisposto)",
+        "emailLockedTitle": "Modificare l'email di un avvocato già predisposto non è ancora supportato — richiederebbe l'aggiornamento anche del suo account di autenticazione.",
+        "specializations": "Specializzazioni (separate da virgola)",
+        "jurisdictions": "Giurisdizioni (separate da virgola)",
+        "languages": "Lingue (separate da virgola)"
+      },
+      "tempPasswordTitle": "Password temporanea per {{name}}",
+      "shareInstructions": "Condividi questa password con {{email}} tramite un canale sicuro. Non verrà mostrata di nuovo — l'utente sarà obbligato a impostare una password reale al primo accesso.",
+      "copy": "Copia",
+      "doneSaved": "Fatto — l'ho salvata",
+      "deactivateConfirmTitle": "Disattivare questo avvocato?",
+      "deactivateConfirmBody": "Non potrà più accedere al portale revisori — questo blocca il suo account a livello di autenticazione, non solo un flag di stato. La cronologia delle assegnazioni esistenti resta invariata.",
+      "reactivateConfirmTitle": "Riattivare questo avvocato?",
+      "reactivateConfirmBody": "Potrà accedere di nuovo al portale revisori."
+    },
+    "escalationsPage": {
+      "countSuffix_one": "caso in attesa di revisione del partner",
+      "countSuffix_other": "casi in attesa di revisione del partner",
+      "table": {
+        "assignedTo": "Assegnato a",
+        "note": "Nota"
+      },
+      "emptyTitle": "Nessun documento in escalation",
+      "emptyBody": "Tutti i casi sono gestiti nel flusso di revisione standard."
+    },
+    "incorporation": {
+      "title": "Costituzione società",
+      "emptyTitle": "Nessuna richiesta di costituzione per il momento",
+      "country": "Paese",
+      "legalForm": "Forma giuridica",
+      "payment": "Pagamento",
+      "paid": "Pagato",
+      "unpaid": "Non pagato",
+      "assignedTo": "Assegnato a",
+      "manage": "Gestisci →",
+      "back": "← Indietro"
+    },
+    "enterpriseInquiries": {
+      "title": "Richieste enterprise",
+      "table": {
+        "name": "Nome",
+        "email": "Email",
+        "company": "Azienda",
+        "message": "Messaggio",
+        "date": "Data",
+        "status": "Stato"
+      },
+      "statusNew": "Nuovo",
+      "statusContacted": "Contattato",
+      "statusClosed": "Chiuso",
+      "emptyTitle": "Nessuna richiesta per il momento",
+      "emptyBody": "Le richieste enterprise 'Contattaci' appariranno qui."
+    },
+    "settingsPage": {
+      "adminProfile": "Profilo amministratore",
+      "password": "Password",
+      "currentPassword": "Password attuale",
+      "newPassword": "Nuova password",
+      "confirmPassword": "Conferma nuova password",
+      "updatePassword": "Aggiorna password",
+      "errorEnterCurrent": "Inserisci la tua password attuale.",
+      "errorWeakPassword": "Scegli una nuova password più sicura.",
+      "errorMismatch": "Le nuove password non corrispondono.",
+      "errorIncorrectCurrent": "La password attuale non è corretta.",
+      "success": "La tua password è stata aggiornata.",
+      "showPassword": "Mostra password",
+      "hidePassword": "Nascondi password"
+    },
+    "cases": {
+      "title": "Tutte le pratiche",
+      "client": "Cliente",
+      "document": "Documento",
+      "jurisdiction": "Giurisdizione",
+      "assignedLawyer": "Avvocato assegnato",
+      "status": "Stato",
+      "unassigned": "Non assegnato",
+      "assign": "Assegna",
+      "reassign": "Riassegna"
+    }
+  },
+  "lawyer": {
+    "brand": {
+      "title": "Portale Revisori",
+      "subtitle": "Team legale — solo revisori autorizzati"
+    },
+    "login": {
+      "emailLabel": "Email revisore",
+      "emailPlaceholder": "tuo.nome@juriswoo.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Inserisci la password del revisore",
+      "submit": "Accedi al Portale Revisori",
+      "error": "Email o password non validi.",
+      "back": "← Torna a JurisWoo"
+    },
+    "nav": {
+      "overview": "Panoramica",
+      "myCases": "Le mie pratiche",
+      "completed": "Pratiche concluse",
+      "incorporationCases": "Costituzione società",
+      "queue": "Pratiche disponibili",
+      "myProfile": "Il mio profilo",
+      "back": "Torna al sito",
+      "signOut": "Esci",
+      "collapse": "Comprimi barra laterale",
+      "expand": "Espandi barra laterale"
+    },
+    "overview": {
+      "activeCases": "Casi assegnati attivi",
+      "completedThisWeek": "Completati questa settimana",
+      "totalCompleted": "Totale completati",
+      "specialization": "Specializzazione",
+      "myAssignedCases": "I miei casi assegnati",
+      "emptyTitle": "Nessun caso attivo",
+      "emptyBody": "I documenti appariranno qui non appena l'amministrazione te li assegnerà."
+    },
+    "myCases": {
+      "title": "Le mie pratiche",
+      "subtitle": "Pratiche attualmente affidate alla tua revisione.",
+      "empty": "Non hai pratiche aperte al momento.",
+      "deadline": "Scadenza consegna",
+      "reviewAction": "Revisiona",
+      "emptyTitle": "Nessun caso attivo",
+      "emptyBody": "I documenti appariranno qui non appena l'amministrazione te li assegnerà.",
+      "awaitingDelivery": "In attesa di consegna"
+    },
+    "completed": {
+      "title": "Completati",
+      "emptyTitle": "Nessun caso completato per il momento"
+    },
+    "incorporation": {
+      "title": "Casi di costituzione società",
+      "emptyTitle": "Nessun caso di costituzione ancora assegnato",
+      "notFound": "Caso non trovato.",
+      "advanceStatus": "Avanza stato →",
+      "markDone": "Segna come fatto",
+      "undo": "Annulla",
+      "done": "Fatto",
+      "view": "Vedi"
+    },
+    "table": {
+      "client": "Cliente",
+      "documentType": "Tipo di documento",
+      "jurisdiction": "Giurisdizione",
+      "status": "Stato",
+      "submitted": "Inviato",
+      "reviewed": "Revisionato",
+      "review": "Revisiona →",
+      "view": "Vedi →"
+    },
+    "review": {
+      "pageTitle": "Revisione documento",
+      "back": "← Indietro",
+      "notAssignedTitle": "Non assegnato a te.",
+      "revisionBadge": "Modifica minore richiesta",
+      "revisionNoteLabel": "Modifica richiesta dal cliente",
+      "clientLabel": "Cliente",
+      "partiesLabel": "Parti",
+      "termsLabel": "Termini",
+      "clausesLabel": "Clausole richieste",
+      "contextLabel": "Contesto aziendale",
+      "notesLabel": "Note del cliente",
+      "draftLabel": "Bozza generata dall'IA",
+      "draftEditable": "(modificabile)",
+      "draftClosed": "(chiuso — sola lettura)",
+      "draftPlaceholder": "Nessuna bozza disponibile.",
+      "reviewNotesLabel": "Note di revisione",
+      "reviewNotesPlaceholder": "Le tue note interne…",
+      "vigilanceNoteLabel": "Nota di attenzione",
+      "vigilanceNoteHint": "Mostrata al cliente una volta consegnato — un avviso di rischio, non parte del testo contrattuale.",
+      "vigilanceNotePlaceholder": "es. Far firmare questo da entrambe le parti prima di fare affidamento sulla Sezione 6…",
+      "actionsLabel": "Azioni",
+      "approve": "✓ Approva documento",
+      "escalate": "⚠ Escalation (invia all'amministrazione)",
+      "reject": "✕ Rifiuta",
+      "submittedLabel": "Inviato",
+      "reviewedLabel": "Revisionato",
+      "deliveredLabel": "Consegnato",
+      "approveModalTitle": "Approvare questo documento?",
+      "approveModalBody": "Una volta approvato, potrà essere consegnato al cliente.",
+      "approveConfirm": "Approva",
+      "rejectModalTitle": "Rifiuta documento",
+      "rejectModalBody": "Fornisci una motivazione per il cliente.",
+      "rejectPlaceholder": "Motivo del rifiuto…",
+      "rejectConfirm": "Rifiuta",
+      "escalateModalTitle": "Escalation all'amministrazione",
+      "escalateModalBody": "Aggiungi una nota per spiegare perché è necessaria una revisione specialistica. L'amministrazione riassegnerà questo caso — non puoi passarlo direttamente a un altro avvocato.",
+      "escalatePlaceholder": "Nota di escalation…",
+      "escalateConfirm": "Escalation",
+      "cancel": "Annulla",
+      "effectiveLabel": "Decorrenza",
+      "durationLabel": "Durata",
+      "amountLabel": "Importo",
+      "paymentLabel": "Pagamento",
+      "deliver": "Consegna al cliente",
+      "deliverModalTitle": "Consegnare questo documento al cliente?",
+      "deliverModalBody": "Il cliente vedrà questo documento come consegnato. L'operazione non può essere annullata.",
+      "deliverConfirm": "Consegna"
+    },
+    "setPassword": {
+      "title": "Imposta la tua password",
+      "subtitle": "Questo è il tuo primo accesso. Scegli una password reale prima di continuare — non potrai accedere al portale revisori finché non lo fai.",
+      "temporaryPasswordLabel": "Password temporanea",
+      "newPasswordLabel": "Nuova password",
+      "confirmPasswordLabel": "Conferma nuova password",
+      "errorEnterTemp": "Inserisci la password temporanea che ti è stata fornita.",
+      "errorWeak": "Scegli una nuova password più sicura.",
+      "errorMismatch": "Le nuove password non corrispondono.",
+      "errorIncorrectTemp": "La password temporanea non era corretta.",
+      "submitting": "Impostazione password in corso…",
+      "submit": "Imposta password e continua"
+    },
+    "queue": {
+      "title": "Pratiche disponibili",
+      "subtitle": "Prendi in carico nuove pratiche di revisione legale nel tuo ambito di competenza.",
+      "empty": "Nessuna pratica in attesa di assegnazione al momento.",
+      "claim": "Prendi in carico"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "Portale Cliente",
+      "dashboard": "Servizi",
+      "overview": "Panoramica",
+      "myDocuments": "I miei documenti",
+      "newDocument": "Nuovo documento",
+      "verification": "Verifica locale",
+      "billing": "Abbonamento e fatture",
+      "account": "Impostazioni account",
+      "backToSite": "← Torna al sito",
+      "signOut": "Esci",
+      "collapse": "Comprimi barra laterale",
+      "expand": "Espandi barra laterale",
+      "companyIncorporation": "Crea la mia azienda",
+      "myCompany": "La mia azienda",
+      "legalMonitoring": "Veille juridique",
+      "comingSoon": "Presto"
+    },
+    "topbar": {
+      "greeting": "Buongiorno"
+    },
+    "hub": {
+      "title": "I tuoi servizi JurisWoo",
+      "subtitle": "Scegli un servizio per accedere al suo spazio dedicato.",
+      "enter": "Accedi →",
+      "comingSoon": "Prossimamente",
+      "documents": {
+        "title": "Documenti",
+        "desc": "Genera, verifica e gestisci i tuoi contratti e documenti legali."
+      },
+      "company": {
+        "title": "Crea la mia azienda",
+        "desc": "Costituisci la tua azienda in Francia o Algeria, passo dopo passo."
+      },
+      "monitoring": {
+        "title": "Veille juridique",
+        "desc": "Resta al passo con i cambiamenti normativi che riguardano la tua attività."
+      }
+    },
+    "monitoring": {
+      "title": "Monitoraggio legale & normativo",
+      "subscribeTitle": "Resta al passo con i cambiamenti legali e normativi.",
+      "subscribeSub": "Inizia la tua prova gratuita di 14 giorni. Poi €79/mese — annullabile in qualsiasi momento.",
+      "startTrial": "Inizia la prova gratuita",
+      "checkoutCancelled": "Il pagamento è stato annullato — nessun abbonamento è stato avviato.",
+      "plan": "Piano",
+      "planName": "Veille juridique — €79/mese",
+      "statusLabel": "Stato",
+      "status": {
+        "trialing": "Prova gratuita",
+        "active": "Attivo",
+        "cancelled": "Annullato",
+        "past_due": "Pagamento scaduto"
+      },
+      "trialEnds": "La prova termina il",
+      "trialDaysLeft": "Prova — {{count}} giorni rimanenti",
+      "activeNote": "Il tuo abbonamento è attivo.",
+      "manage": "Gestisci abbonamento",
+      "severity": {
+        "high": "Impatto elevato",
+        "monitor": "Da monitorare",
+        "info": "Info"
+      },
+      "whyTitle": "Perché ti riguarda",
+      "whyNote": "Gli alert sono abbinati al tuo piano e abbonamento attuali. Una vista più dettagliata basata sul profilo aziendale arriverà una volta configurato quest'ultimo.",
+      "completeProfileTitle": "Completa il profilo della tua azienda per un monitoraggio personalizzato",
+      "completeProfileSub": "Aggiungi il profilo della tua azienda così possiamo personalizzare gli alert in base alla tua attività e giurisdizione.",
+      "completeProfileCta": "Aggiungi la tua azienda →",
+      "why": {
+        "profileNode": "Profilo aziendale",
+        "jurisdictionNode": "Giurisdizione monitorata",
+        "jurisdictionUnset": "Non impostata",
+        "connectionNode": "Perché ti riguarda",
+        "connectionBody": "Monitoriamo i cambiamenti legali e normativi che riguardano le aziende {{activity}} in {{country}}, così questi alert corrispondono alla tua attività reale.",
+        "yourActivity": "del tuo settore",
+        "yourJurisdiction": "la tua giurisdizione"
+      },
+      "feedTitle": "Alert",
+      "feedEmptyTitle": "Nessuna allerta al momento",
+      "feedEmptySub": "Le nuove notifiche normative pubblicate dal team appariranno qui.",
+      "impact": "Impatto:",
+      "recommendedAction": "Azione consigliata:"
+    },
+    "overview": {
+      "title": "Benvenuto su JurisWoo.",
+      "subtitle": "Il tuo spazio per preparare, generare e monitorare i tuoi documenti legali internazionali.",
+      "card1Label": "Documenti in corso",
+      "card1BodyOne": "Un documento è in attesa della tua verifica.",
+      "card1BodyMany": "{{count}} documenti sono in attesa della tua verifica.",
+      "card2Label": "Documenti finalizzati",
+      "card2Body": "Disponibili per il download nel tuo spazio.",
+      "card3Label": "Verifiche legali",
+      "card3BodyOne": "Un intervento legale è in corso.",
+      "card3BodyMany": "{{count}} interventi legali sono in corso.",
+      "createTitle": "Crea un documento",
+      "createBody": "Rispondi al questionario. La piattaforma predispone il documento conforme. Puoi richiedere la revisione legale di un avvocato.",
+      "createCta": "Crea il mio documento →",
+      "heroBadge": "IA & Avvocati abilitati",
+      "popularTemplates": "Modelli giuridici popolari",
+      "exploreAll": "Esplora tutti i modelli",
+      "startDrafting": "Inizia la redazione",
+      "viewAll": "Vedi tutti ({{count}})",
+      "templates": {
+        "nda": {
+          "title": "Accordo di riservatezza (NDA)",
+          "desc": "Proteggi le informazioni aziendali riservate prima di trattative e partnership."
+        },
+        "service": {
+          "title": "Contratto di prestazione di servizi",
+          "desc": "Definisci risultati, termini di pagamento e responsabilità contrattuali."
+        },
+        "partnership": {
+          "title": "Accordo tra soci / Partnership",
+          "desc": "Regola la ripartizione delle quote societarie, gli utili e il processo decisionale."
+        },
+        "freelance": {
+          "title": "Contratto Freelance & Collaboratore",
+          "desc": "Formalizza le prestazioni indipendenti, i diritti di proprietà intellettuale e le scadenze."
+        }
+      }
+    },
+    "verification": {
+      "pageTitle": "Verifica legale",
+      "pageSubtitle": "Segui l'intervento dell'avvocato assegnato alla tua pratica.",
+      "emptyTitle": "Nessuna verifica in corso.",
+      "emptySubtitle": "I documenti affidati alla revisione di un avvocato appariranno qui.",
+      "backToList": "← Torna all'elenco",
+      "notFound": "Documento non trovato.",
+      "timeline": {
+        "stage1Title": "Ordine ricevuto e pagamento confermato",
+        "stage1Amount": "{{amount}} pagati",
+        "stage1Reference": "Riferimento pagamento: {{reference}}",
+        "stage1EmailSent": "Email di conferma inviata",
+        "stage2Title": "Bozza del documento generata",
+        "stage3Title": "Assegnato all'avvocato revisore",
+        "stage3Jurisdictions": "Ordine / Giurisdizioni: {{list}}",
+        "stage3Pending": "In attesa di assegnazione",
+        "stage3VerifyingCaption": "Verifica legale in corso",
+        "stage4Title": "Approvato — preparazione della consegna finale",
+        "stage4Estimate": "Consegna stimata: {{date}}",
+        "stage4EstimateCaption": "Stima indicativa — non costituisce una data di consegna vincolante.",
+        "stage4Rejected": "Questo documento non ha potuto essere convalidato",
+        "stage5Title": "Consegna del documento finale",
+        "stage5Pending": "In attesa della consegna finale.",
+        "stage5Formats": "Formati disponibili",
+        "vigilanceNoteTitle": "Note di vigilanza dell'avvocato revisore",
+        "minorRevisionCta": "Richiedi una modifica minore",
+        "minorRevisionModalTitle": "Richiedi una modifica minore",
+        "minorRevisionModalBody": "Descrivi le modifiche richieste. Il documento tornerà all'avvocato che lo ha esaminato.",
+        "minorRevisionNoteLabel": "Cosa desideri modificare?",
+        "minorRevisionPlaceholder": "es. Correggere i termini di pagamento all'articolo 4…",
+        "minorRevisionConfirm": "Invia richiesta",
+        "minorRevisionCancel": "Annulla",
+        "minorRevisionSuccess": "Modifica richiesta — l'avvocato la prenderà in carico a breve.",
+        "minorRevisionClosedUsed": "Hai già usufruito della modifica minore inclusa per questo documento.",
+        "minorRevisionClosedExpired": "Il termine di 7 giorni per richiedere una modifica minore è scaduto."
+      }
+    },
+    "quota": {
+      "title": "Quota mensile",
+      "standard": "Documenti standard",
+      "premium": "Documenti premium",
+      "of": "su"
+    },
+    "stats": {
+      "total": "Richieste totali",
+      "underReview": "In revisione",
+      "approved": "Approvati",
+      "rejected": "Rifiutati"
+    },
+    "documents": {
+      "title": "I miei documenti",
+      "newRequest": "Nuovo documento",
+      "type": "Tipo di documento",
+      "jurisdiction": "Giurisdizione",
+      "language": "Lingua",
+      "submitted": "Data invio",
+      "status": "Stato",
+      "actions": "Azioni",
+      "download": "Scarica PDF",
+      "openTrack": "Apri e segui",
+      "open": "Apri",
+      "track": "Segui",
+      "close": "Chiudi",
+      "noDraft": "Nessuna bozza disponibile al momento.",
+      "empty": "Nessun documento",
+      "emptySubtitle": "Crea il tuo primo documento legale per iniziare.",
+      "resumePayment": "Riprendi il pagamento",
+      "deletePending": "Elimina",
+      "deleteConfirmTitle": "Eliminare questo documento in sospeso?",
+      "deleteConfirmDesc": "Questa richiesta di documento non è stata ancora pagata. Verrà rimossa definitivamente dal tuo elenco.",
+      "deleteConfirmBtn": "Elimina definitivamente",
+      "cancel": "Annulla",
+      "deleting": "Eliminazione in corso…",
+      "deleteSuccess": "Documento eliminato con successo.",
+      "deleteError": "Impossibile eliminare questo documento. Riprova.",
+      "checkoutCancelled": "Il pagamento è stato annullato — non ti è stato addebitato alcun importo. Usa il pulsante «Riprendi il pagamento» per riprovare.",
+      "requestReview": "Richiedi revisione professionale",
+      "generatingTitle": "Generazione del tuo documento…",
+      "generatingBody": "Pagamento confermato — stiamo redigendo il tuo documento. Di solito richiede meno di un minuto.",
+      "generatingErrorTitle": "Elaborazione in corso",
+      "generatingErrorBody": "L'operazione sta richiedendo più tempo del previsto, ma il pagamento è confermato. Puoi attendere o controllare tra poco.",
+      "generatingRetry": "Controlla di nuovo",
+      "generatingContinue": "Vai a I miei documenti"
+    },
+    "status": {
+      "submitted": "Inviato",
+      "received": "Ricevuto",
+      "generating": "In generazione",
+      "generated": "Generato",
+      "pending_review": "In attesa di revisione",
+      "in_review": "In revisione",
+      "escalated": "Inoltrato",
+      "approved": "Approvato",
+      "rejected": "Rifiutato",
+      "delivered": "Consegnato",
+      "pending_payment": "Pagamento richiesto",
+      "paid": "Pagamento confermato",
+      "review_requested": "Revisione richiesta"
+    },
+    "track": {
+      "close": "Chiudi",
+      "rejectedTitle": "Motivo del rifiuto:",
+      "escalatedNote": "Questo documento è stato affidato a uno specialista per un'ulteriore revisione."
+    },
+    "billing": {
+      "title": "Fatturazione e abbonamento",
+      "currentPlan": "Piano attuale",
+      "usageThisCycle": "Utilizzo in questo ciclo",
+      "changePlan": "Cambia piano",
+      "addons": "Componenti aggiuntivi",
+      "invoices": "Cronologia fatture"
+    },
+    "account": {
+      "title": "Profilo e password",
+      "profileTitle": "Profilo",
+      "companyLabel": "Azienda",
+      "emailLabel": "Email",
+      "countryLabel": "Paese principale",
+      "saveButton": "Salva",
+      "profileSaved": "Profilo salvato.",
+      "currentPlanLabel": "Piano attuale",
+      "detailsTitle": "Dettagli account",
+      "manageBilling": "Gestisci fatturazione",
+      "upgradePlan": "Aggiorna piano",
+      "passwordTitle": "Password",
+      "passwordSub": "Scegli una password robusta che non usi altrove.",
+      "currentPassword": "Password attuale",
+      "newPassword": "Nuova password",
+      "confirmPassword": "Conferma nuova password",
+      "updateButton": "Aggiorna password",
+      "successMessage": "La tua password è stata aggiornata.",
+      "errorRequired": "Inserisci la tua password attuale.",
+      "errorWeak": "Scegli una nuova password più sicura.",
+      "errorMismatch": "Le nuove password non corrispondono.",
+      "errorWrongCurrent": "La password attuale non è corretta."
+    },
+    "new": {
+      "title": "Nuovo documento"
+    },
+    "myCompany": {
+      "title": "La mia azienda",
+      "subtitle": "Un profilo salvato della tua azienda — utilizzato in JurisWoo una volta configurato.",
+      "saveButton": "Salva",
+      "saved": "Profilo aziendale salvato.",
+      "editLink": "Modifica dettagli →",
+      "addLink": "Aggiungi la tua azienda →",
+      "noneYet": "Nessun profilo aziendale ancora.",
+      "noCompanyNote": "Non hai ancora un'azienda registrata?",
+      "noCompanyLink": "Creane una tramite Creazione azienda →",
+      "fields": {
+        "companyName": "Denominazione",
+        "legalForm": "Forma giuridica",
+        "registrationNumber": "SIREN / Identificativo",
+        "country": "Paese",
+        "directorName": "Gestore / rappresentante",
+        "activity": "Attività",
+        "address": "Indirizzo / sede legale",
+        "description": "Descrizione dell’attività",
+        "selectPlaceholder": "Seleziona…"
+      }
+    }
+  },
+  "common": {
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "edit": "Modifica",
+    "loading": "Caricamento…",
+    "pagination": {
+      "previous": "← Precedente",
+      "next": "Successivo →",
+      "pageOf": "Pagina {{page}} di {{total}}",
+      "summary": "{{from}}–{{to}} di {{total}}"
+    }
+  }
+}

@@ -795,6 +795,13 @@ p.jw-sub {
   color: var(--jw-muted);
   margin-bottom: 6px;
 }
+/* Phase 29: uppercase, letter-spaced label style for My Company's form,
+   matching the client's reference — a modifier rather than changing
+   .jw-label globally, since other forms reusing it aren't switching style. */
+.jw-label--upper {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
 .jw-input,
 .jw-select,
 .jw-textarea {
@@ -5240,6 +5247,39 @@ p.jw-sub {
   color: var(--jw-muted);
   margin: 0;
   line-height: 1.4;
+}
+
+/* Phase 28: Legal Monitoring's subscription status card — same
+   clt-overview-card family as the stat cards below it on that page, just
+   its own top-border/icon accent and a taller body to fit a status line +
+   the "Manage subscription" button. */
+.clt-overview-card--subscription {
+  cursor: default;
+  max-width: 340px;
+}
+
+.clt-overview-card--subscription .jw-btn {
+  align-self: flex-start;
+}
+
+.clt-overview-card--subscription::before {
+  background: linear-gradient(90deg, var(--jw-primary), var(--jw-accent));
+}
+
+.clt-overview-card--subscription .clt-overview-card__icon-wrap {
+  background: var(--jw-accent-soft);
+  color: var(--jw-primary);
+  border: 1px solid #bbf7d0;
+}
+
+.clt-overview-card--subscription:hover {
+  transform: none;
+  box-shadow: var(--jw-shadow-sm);
+  border-color: var(--jw-border);
+}
+
+.clt-overview-card--subscription:hover .clt-overview-card__icon-wrap {
+  transform: none;
 }
 
 /* Quick Templates Section */

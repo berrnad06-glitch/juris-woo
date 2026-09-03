@@ -1,9 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { useState, type FormEvent } from 'react';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PasswordField, passwordScore } from '../../components/auth/AuthShell';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
+import { fetchCompanyProfile, type CompanyProfile } from '../../shared/lib/companyProfile';
 
 export const Route = createFileRoute('/dashboard/account')({
   component: AccountPage,
@@ -22,15 +23,37 @@ function AccountPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
-  const [company, setCompany] = useState(user?.company ?? '');
   const [country, setCountry] = useState(user?.country ?? '');
   const [profileSaved, setProfileSaved] = useState(false);
+
+  // Phase 25: standalone "My Company" profile lives in its own table
+  // (client_company_profiles) — separate from the free-text `company`
+  // field above (profiles.company), which stays untouched. This just
+  // surfaces a quick-glance summary + a link to the full page.
+  const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
+  const [companyProfileLoading, setCompanyProfileLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user) {
+      setCompanyProfileLoading(false);
+      return;
+    }
+    let cancelled = false;
+    void fetchCompanyProfile(user.id).then(profile => {
+      if (cancelled) return;
+      setCompanyProfile(profile);
+      setCompanyProfileLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   if (!user) return null;
 
   async function handleProfileSave(e: FormEvent) {
     e.preventDefault();
-    await updateProfile({ company, country });
+    await updateProfile({ country });
     setProfileSaved(true);
   }
 
@@ -89,16 +112,30 @@ function AccountPage() {
       </div>
 
       <div className="acct-card">
+        <h3 className="acct-card__heading">{t('dashboard.myCompany.title')}</h3>
+        {companyProfileLoading ? null : companyProfile?.company_name ? (
+          <div className="jw-summary-row">
+            <span>{t('dashboard.myCompany.fields.companyName')}</span>
+            <div>
+              {companyProfile.company_name}
+              <Link to="/dashboard/my-company" className="jw-btn-text" style={{ marginLeft: 12 }}>
+                {t('dashboard.myCompany.editLink')}
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <p className="acct-subtext" style={{ marginTop: 0 }}>{t('dashboard.myCompany.noneYet')}</p>
+            <Link to="/dashboard/my-company" className="jw-btn jw-btn-outline jw-btn-sm">
+              {t('dashboard.myCompany.addLink')}
+            </Link>
+          </div>
+        )}
+      </div>
+
+      <div className="acct-card">
         <h3 className="acct-card__heading">{t('dashboard.account.detailsTitle')}</h3>
         <form className="clt-account-form" onSubmit={handleProfileSave}>
-          <div className="jw-field">
-            <label className="jw-label">{t('dashboard.account.companyLabel')}</label>
-            <input
-              className="jw-input"
-              value={company}
-              onChange={e => { setCompany(e.target.value); setProfileSaved(false); }}
-            />
-          </div>
           <div className="jw-field">
             <label className="jw-label">{t('dashboard.account.emailLabel')}</label>
             <input className="jw-input" value={user.email} readOnly />

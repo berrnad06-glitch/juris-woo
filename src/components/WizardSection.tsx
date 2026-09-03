@@ -19,6 +19,7 @@ import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
 import { fetchCatalog, formatCatalogPrice, getCatalogName, getCatalogDescription, type CatalogRow } from "../shared/lib/catalog";
+import { fetchCompanyProfile } from "../shared/lib/companyProfile";
 import { EnterpriseInquiryModal } from "../client/components/EnterpriseInquiryModal";
 
 type GenState =
@@ -244,6 +245,17 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   useEffect(() => {
     void fetchCatalog().then(setCatalogRows);
   }, []);
+  // Phase 26: pre-fill Party A from the client's saved "My Company"
+  // profile, if one exists — still fully editable, and only applied where
+  // the field is still empty (same "don't clobber an edit" rule as the
+  // jurisdiction pre-fill below). No profile → no change from today's
+  // behavior (fields just stay empty for manual entry).
+  const [companyProfile, setCompanyProfile] = useState<{ company_name: string | null; country: string | null } | null>(null);
+  useEffect(() => {
+    if (auth.mode !== "dashboard") return;
+    void fetchCompanyProfile(auth.clientId).then(setCompanyProfile);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auth.mode === "dashboard" ? auth.clientId : null]);
   const [docSearch, setDocSearch] = useState("");
   const [docCategoryFilter, setDocCategoryFilter] = useState("all");
   // Populated only on an attempted Next/sidebar-jump/submit — not on every
@@ -331,16 +343,21 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   // Pre-fill both party country fields with the chosen jurisdiction once
   // the Parties step is reached — only when still empty, so an edit made
-  // after navigating back and forth is never silently overwritten.
+  // after navigating back and forth is never silently overwritten. Party
+  // A additionally gets the client's own company name/country from their
+  // saved profile when one exists (Phase 26), taking priority over the
+  // jurisdiction default for the country field specifically since it's a
+  // more specific signal about where the client's own company actually is.
   useEffect(() => {
     if (currentStep !== STEP_PARTIES || !form.jurisdiction) return;
     setForm((f) => ({
       ...f,
-      partyACountry: f.partyACountry || f.jurisdiction,
+      partyA: f.partyA || companyProfile?.company_name || "",
+      partyACountry: f.partyACountry || companyProfile?.country || f.jurisdiction,
       partyBCountry: f.partyBCountry || f.jurisdiction,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStep]);
+  }, [currentStep, companyProfile]);
 
   const toggleClause = (clause: string) =>
     setSelectedClauses((cs) =>

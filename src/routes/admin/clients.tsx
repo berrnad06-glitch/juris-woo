@@ -23,8 +23,20 @@ export const Route = createFileRoute('/admin/clients')({
 
 const PAGE_SIZE = 20;
 
+// Phase 25: `client_company_profiles(company_name)` is a separate,
+// structured "My Company" record (its own standalone page) — distinct
+// from the legacy free-text `company` field below, which stays as-is.
+// Embedded via the reverse 1:1 FK (client_company_profiles.client_id ->
+// profiles.id), same embed pattern used elsewhere in this file
+// (documents!client_id, etc.).
 const PROFILE_COLUMNS =
-  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override';
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override, client_company_profiles(company_name)';
+
+// Local extension for the embedded client_company_profiles relation —
+// kept out of the shared Profile/ProfileRow types since this is a
+// standalone addition (Phase 25), not a core profile field.
+type ProfileRowWithCompanyProfile = ProfileRow & { client_company_profiles: { company_name: string | null } | null };
+type ClientRow = Profile & { companyProfileName: string | null };
 
 type FormState = {
   name: string;
@@ -55,7 +67,7 @@ function Clients() {
   // after the user stops typing, instead of on every keystroke.
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
-  const [rows, setRows] = useState<Profile[]>([]);
+  const [rows, setRows] = useState<ClientRow[]>([]);
   const [total, setTotal] = useState(0);
   const [rowsLoading, setRowsLoading] = useState(true);
   const [reloadToken, setReloadToken] = useState(0);
@@ -96,7 +108,14 @@ function Clients() {
       .range(from, to)
       .then(({ data, error, count }) => {
         if (cancelled) return;
-        setRows(!error && data ? (data as ProfileRow[]).map(profileFromRow) : []);
+        setRows(
+          !error && data
+            ? (data as unknown as ProfileRowWithCompanyProfile[]).map(row => ({
+                ...profileFromRow(row),
+                companyProfileName: row.client_company_profiles?.company_name ?? null,
+              }))
+            : [],
+        );
         setTotal(count ?? 0);
         setRowsLoading(false);
       });
@@ -180,6 +199,7 @@ function Clients() {
               <tr>
                 <th>{t('admin.clients.table.name')}</th>
                 <th>{t('admin.clients.table.company')}</th>
+                <th>{t('admin.clients.table.companyProfile')}</th>
                 <th>{t('admin.clients.table.country')}</th>
                 <th>{t('admin.clients.table.docsUsed')}</th>
                 <th>{t('admin.clients.table.subscription')}</th>
@@ -189,7 +209,7 @@ function Clients() {
             </thead>
             <tbody>
               {rowsLoading && rows.length === 0 && (
-                <TableSkeleton columns={['stacked', 'text', 'text', 'stacked', 'text', 'badge', 'buttons']} />
+                <TableSkeleton columns={['stacked', 'text', 'text', 'text', 'stacked', 'text', 'badge', 'buttons']} />
               )}
               {rows.map(client => (
                 <tr key={client.id}>
@@ -200,6 +220,7 @@ function Clients() {
                     </div>
                   </td>
                   <td data-label={t('admin.clients.table.company')}>{client.company ?? '—'}</td>
+                  <td data-label={t('admin.clients.table.companyProfile')}>{client.companyProfileName ?? '—'}</td>
                   <td data-label={t('admin.clients.table.country')}>{client.country ?? '—'}</td>
                   <td data-label={t('admin.clients.table.docsUsed')}>
                     <div className="adm-quota-cell">

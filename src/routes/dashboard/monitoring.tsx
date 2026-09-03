@@ -1,10 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Radar, AlertTriangle, Eye, Info, Loader2 } from 'lucide-react';
+import { Radar, AlertTriangle, Eye, Info, Loader2, Building2, ShieldCheck } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { callCreateBillingPortalSession } from '../../shared/lib/billing';
+import { fetchCompanyProfile, type CompanyProfile } from '../../shared/lib/companyProfile';
 import {
   callCreateMonitoringCheckoutSession,
   type MonitoringAlert,
@@ -48,12 +49,22 @@ function formatDate(iso: string | null): string {
   return new Date(iso).toLocaleDateString();
 }
 
+// Whole days remaining until `iso`, floored at 0 — used only for the
+// trialing status line, never for gating access (the server/webhook is the
+// source of truth for when a trial actually ends).
+function daysUntil(iso: string | null): number {
+  if (!iso) return 0;
+  const ms = new Date(iso).getTime() - Date.now();
+  return Math.max(0, Math.ceil(ms / (1000 * 60 * 60 * 24)));
+}
+
 function MonitoringPage() {
   const { t } = useTranslation();
   const { user } = useClientAuth();
   const [checkoutResult] = useState(checkoutResultFromUrl);
   const [subscription, setSubscription] = useState<MonitoringSubscription | null>(null);
   const [alerts, setAlerts] = useState<MonitoringAlert[]>([]);
+  const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);
   const [managing, setManaging] = useState(false);
@@ -71,7 +82,7 @@ function MonitoringPage() {
     }
     setLoading(true);
     void (async () => {
-      const [{ data: subRow }, { data: alertRows }] = await Promise.all([
+      const [{ data: subRow }, { data: alertRows }, profile] = await Promise.all([
         supabase
           .from('monitoring_subscriptions')
           .select('id, client_id, stripe_subscription_id, status, trial_ends_at, created_at')
@@ -82,10 +93,12 @@ function MonitoringPage() {
           .select('id, client_id, severity, title, description, impact, recommended_action, created_at')
           .eq('client_id', user.id)
           .order('created_at', { ascending: false }),
+        fetchCompanyProfile(user.id),
       ]);
       if (cancelled) return;
       setSubscription((subRow as MonitoringSubscription | null) ?? null);
       setAlerts((alertRows as MonitoringAlert[] | null) ?? []);
+      setCompanyProfile(profile);
       setLoading(false);
     })();
     return () => {
@@ -163,27 +176,34 @@ function MonitoringPage() {
         </div>
       ) : (
         <>
-          <section className="clt-section">
-            <div className="jw-summary">
-              <div className="jw-summary-row">
-                <span>{t('dashboard.monitoring.plan')}</span>
-                <div>{t('dashboard.monitoring.planName')}</div>
+          {/* Phase 28: same clt-overview-card family as the stat cards
+              below, instead of the old plain jw-summary bar — its own
+              accent (--subscription) rather than one of the severity
+              colors, since it's the subscription itself, not an alert
+              count. */}
+          <div className="clt-overview-card clt-overview-card--subscription" style={{ marginBottom: 20 }}>
+            <div className="clt-overview-card__header">
+              <div className="clt-overview-card__icon-wrap">
+                <ShieldCheck size={22} aria-hidden="true" />
               </div>
-              <div className="jw-summary-row">
-                <span>{t('dashboard.monitoring.statusLabel')}</span>
-                <div>{t(`dashboard.monitoring.status.${subscription.status}`)}</div>
-              </div>
-              {subscription.status === 'trialing' && (
-                <div className="jw-summary-row">
-                  <span>{t('dashboard.monitoring.trialEnds')}</span>
-                  <div>{formatDate(subscription.trial_ends_at)}</div>
-                </div>
-              )}
             </div>
+            <div className="clt-overview-card__main">
+              <span className="clt-overview-card__label">{t('dashboard.monitoring.planName')}</span>
+              <span className="clt-overview-card__kpi" style={{ fontSize: 22 }}>
+                {t(`dashboard.monitoring.status.${subscription.status}`)}
+              </span>
+            </div>
+            {subscription.status === 'trialing' && (
+              <p className="clt-overview-card__body">
+                {t('dashboard.monitoring.trialDaysLeft', { count: daysUntil(subscription.trial_ends_at) })}
+              </p>
+            )}
+            {subscription.status === 'active' && (
+              <p className="clt-overview-card__body">{t('dashboard.monitoring.activeNote')}</p>
+            )}
             <button
               type="button"
               className="jw-btn jw-btn-outline jw-btn-sm"
-              style={{ marginTop: 14 }}
               disabled={managing}
               onClick={() => void handleManage()}
             >
@@ -193,7 +213,7 @@ function MonitoringPage() {
                 <span>{t('dashboard.monitoring.manage')}</span>
               )}
             </button>
-          </section>
+          </div>
 
           <div className="clt-overview-stats">
             <div className="clt-overview-card clt-overview-card--verification">
@@ -235,17 +255,55 @@ function MonitoringPage() {
             <div className="clt-section-header">
               <h2 className="clt-section-title">{t('dashboard.monitoring.whyTitle')}</h2>
             </div>
-            <div className="jw-summary">
-              <div className="jw-summary-row">
-                <span>{t('dashboard.monitoring.plan')}</span>
-                <div>{t('dashboard.monitoring.planName')}</div>
+
+            {/* Phase 26: real content once a company profile exists —
+                company profile → tracked jurisdiction → how it connects,
+                as a timeline (same jw-timeline pattern used for document
+                tracking) instead of Phase 2's static plan/status summary. */}
+            {companyProfile?.company_name ? (
+              <div className="jw-timeline">
+                <div className="jw-timeline-node done">
+                  <span className="jw-timeline-dot" aria-hidden="true" />
+                  <div>
+                    <b>{t('dashboard.monitoring.why.profileNode')}</b>
+                    <span>
+                      {companyProfile.company_name}
+                      {companyProfile.activity ? ` — ${companyProfile.activity}` : ''}
+                    </span>
+                  </div>
+                </div>
+                <div className={`jw-timeline-node ${companyProfile.country ? 'done' : 'upcoming'}`}>
+                  <span className="jw-timeline-dot" aria-hidden="true" />
+                  <div>
+                    <b>{t('dashboard.monitoring.why.jurisdictionNode')}</b>
+                    <span>{companyProfile.country || t('dashboard.monitoring.why.jurisdictionUnset')}</span>
+                  </div>
+                </div>
+                <div className="jw-timeline-node current">
+                  <span className="jw-timeline-dot" aria-hidden="true" />
+                  <div>
+                    <b>{t('dashboard.monitoring.why.connectionNode')}</b>
+                    <span>
+                      {t('dashboard.monitoring.why.connectionBody', {
+                        activity: companyProfile.activity || t('dashboard.monitoring.why.yourActivity'),
+                        country: companyProfile.country || t('dashboard.monitoring.why.yourJurisdiction'),
+                      })}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div className="jw-summary-row">
-                <span>{t('dashboard.monitoring.statusLabel')}</span>
-                <div>{t(`dashboard.monitoring.status.${subscription.status}`)}</div>
+            ) : (
+              <div className="jw-notice" style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                <Building2 size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+                <div>
+                  <p style={{ margin: 0, fontWeight: 600 }}>{t('dashboard.monitoring.completeProfileTitle')}</p>
+                  <p style={{ margin: '4px 0 0' }}>{t('dashboard.monitoring.completeProfileSub')}</p>
+                  <Link to="/dashboard/my-company" className="jw-btn jw-btn-outline jw-btn-sm" style={{ marginTop: 10, display: 'inline-flex' }}>
+                    {t('dashboard.myCompany.addLink')}
+                  </Link>
+                </div>
               </div>
-            </div>
-            <p className="clt-empty__sub" style={{ marginTop: 10 }}>{t('dashboard.monitoring.whyNote')}</p>
+            )}
           </section>
 
           <section className="clt-section">

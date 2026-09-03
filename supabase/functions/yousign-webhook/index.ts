@@ -119,6 +119,7 @@ Deno.serve(async (req: Request) => {
     .update({
       mandate_signature_status: "signed",
       mandate_signed_doc_path: path,
+      mandate_signed_via: "yousign",
       updated_at: new Date().toISOString(),
     })
     .eq("id", incorp.id);

@@ -103,6 +103,7 @@
     },
     "mandate": {
       "startSigning": "Sign the mandate",
+      "devBypass": "Skip signature (dev only)",
       "confirming": "Signature received — confirming…",
       "confirmTimeout": "Confirmation is taking longer than expected. Please try again shortly.",
       "signedConfirmation": "The mandate has been signed successfully."
@@ -1131,8 +1132,18 @@
     "monitoring": {
       "publishTitle": "Publish a Legal Monitoring alert",
       "recipients": "Recipients",
+      "recipientsHint": "Only clients with an active or trialing Legal Monitoring subscription are shown.",
+      "searchSubscribers": "Search subscribers…",
+      "noSubscribers": "No active or trialing Legal Monitoring subscribers found.",
+      "trialDaysLeft": "Trial — {{count}} days left",
+      "activeSince": "Active since {{date}}",
       "add": "Add",
       "remove": "Remove",
+      "recipientDetails": "Recipient details",
+      "companyProfile": "Company profile",
+      "companyProfileComingSoon": "Not available yet — company profiles are coming in a later phase.",
+      "noCompanyProfile": "No company profile",
+      "noCompanyProfileHint": "Consider a generic alert, or prompt this client to complete their profile once available.",
       "severity": "Severity",
       "alertTitle": "Title",
       "description": "Description",
@@ -1178,7 +1189,8 @@
         "country": "Country",
         "docsUsed": "Docs used",
         "subscription": "Subscription",
-        "status": "Status"
+        "status": "Status",
+        "companyProfile": "Company Profile"
       },
       "docsTotal": "total",
       "subscriptionNone": "none",
@@ -1446,6 +1458,7 @@
       "collapse": "Collapse sidebar",
       "expand": "Expand sidebar",
       "companyIncorporation": "Create my company",
+      "myCompany": "My Company",
       "legalMonitoring": "Legal monitoring",
       "comingSoon": "Soon"
     },
@@ -1486,6 +1499,8 @@
         "past_due": "Payment past due"
       },
       "trialEnds": "Trial ends",
+      "trialDaysLeft": "Trial — {{count}} days left",
+      "activeNote": "Your subscription is active.",
       "manage": "Manage subscription",
       "severity": {
         "high": "High Impact",
@@ -1494,6 +1509,18 @@
       },
       "whyTitle": "Why this concerns you",
       "whyNote": "Alerts are matched to your current plan and subscription. A more detailed profile-based view is coming once your company profile is set up.",
+      "completeProfileTitle": "Complete your company profile for personalized monitoring",
+      "completeProfileSub": "Add your company profile so we can tailor alerts to your business and jurisdiction.",
+      "completeProfileCta": "Add your company →",
+      "why": {
+        "profileNode": "Company profile",
+        "jurisdictionNode": "Tracked jurisdiction",
+        "jurisdictionUnset": "Not set",
+        "connectionNode": "How it connects",
+        "connectionBody": "We monitor legal and regulatory changes affecting {{activity}} companies in {{country}}, so alerts here are matched to your actual business.",
+        "yourActivity": "your",
+        "yourJurisdiction": "your jurisdiction"
+      },
       "feedTitle": "Alerts",
       "feedEmptyTitle": "No alerts yet",
       "feedEmptySub": "New alerts published by our team will appear here.",
@@ -1676,6 +1703,28 @@
     },
     "new": {
       "title": "New document"
+    },
+    "myCompany": {
+      "title": "My Company",
+      "subtitle": "A saved profile of your company — used across JurisWoo once you set it up.",
+      "saveButton": "Save",
+      "saved": "Company profile saved.",
+      "editLink": "Edit details →",
+      "addLink": "Add your company →",
+      "noneYet": "No company profile yet.",
+      "noCompanyNote": "Don't have a registered company yet?",
+      "noCompanyLink": "Create one through Company Creation →",
+      "fields": {
+        "companyName": "Denomination",
+        "legalForm": "Legal status",
+        "registrationNumber": "SIREN / Identifier",
+        "country": "Country",
+        "directorName": "Manager / representative",
+        "activity": "Activity",
+        "address": "Address / head office",
+        "description": "Activity description",
+        "selectPlaceholder": "Select…"
+      }
     }
   },
   "common": {

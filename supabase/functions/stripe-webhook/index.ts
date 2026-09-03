@@ -576,9 +576,16 @@ Deno.serve(async (req: Request) => {
 
         const { data: incorp, error: incorpError } = await admin
           .from("company_incorporation_requests")
-          .select("id, client_id, payment_status")
+          .select("id, client_id, payment_status, legal_form, country, answers")
           .eq("id", requestId)
-          .maybeSingle<{ id: string; client_id: string; payment_status: string }>();
+          .maybeSingle<{
+            id: string;
+            client_id: string;
+            payment_status: string;
+            legal_form: string | null;
+            country: string | null;
+            answers: Record<string, string> | null;
+          }>();
         if (incorpError || !incorp) {
           console.error(
             `[stripe-webhook] company_incorporation checkout.session.completed referenced unknown request ${requestId} (session ${session.id})`,
@@ -610,6 +617,56 @@ Deno.serve(async (req: Request) => {
           .eq("id", requestId);
         if (incorpUpdateError) {
           console.error(`[stripe-webhook] Failed to record payment for incorporation request ${requestId}: ${incorpUpdateError.message}`);
+        }
+
+        // Phase 26: auto-fill "My Company" once incorporation is paid —
+        // this is the point the client's wizard answers are finalized
+        // (RLS blocks further client edits once paid). Merge, not
+        // overwrite: any field the client already filled in manually on
+        // their company profile wins; incorporation data only fills gaps.
+        // One-time population, not a locked sync — still fully editable
+        // afterward.
+        const answers = incorp.answers ?? {};
+        const derived = {
+          company_name: answers["company"] || answers["project"] || null,
+          legal_form: incorp.legal_form,
+          country: incorp.country,
+          director_name: answers["director"] || null,
+          address: answers["address"] || null,
+          activity: answers["activity"] || null,
+        };
+        const { data: existingCompanyProfile } = await admin
+          .from("client_company_profiles")
+          .select("company_name, legal_form, registration_number, country, director_name, activity, address, description")
+          .eq("client_id", incorp.client_id)
+          .maybeSingle<{
+            company_name: string | null;
+            legal_form: string | null;
+            registration_number: string | null;
+            country: string | null;
+            director_name: string | null;
+            activity: string | null;
+            address: string | null;
+            description: string | null;
+          }>();
+        const merged = {
+          company_name: existingCompanyProfile?.company_name || derived.company_name,
+          legal_form: existingCompanyProfile?.legal_form || derived.legal_form,
+          country: existingCompanyProfile?.country || derived.country,
+          director_name: existingCompanyProfile?.director_name || derived.director_name,
+          address: existingCompanyProfile?.address || derived.address,
+          activity: existingCompanyProfile?.activity || derived.activity,
+          registration_number: existingCompanyProfile?.registration_number ?? null,
+          description: existingCompanyProfile?.description ?? null,
+        };
+        const { error: companyProfileError } = await admin
+          .from("client_company_profiles")
+          .upsert(
+            { client_id: incorp.client_id, ...merged, updated_at: new Date().toISOString() },
+            { onConflict: "client_id" },
+          );
+        if (companyProfileError) {
+          console.error(`[stripe-webhook] Failed to auto-fill company profile for client ${incorp.client_id}: ${companyProfileError.message}`);
         }
         break;
       }

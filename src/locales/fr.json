@@ -103,6 +103,7 @@
     },
     "mandate": {
       "startSigning": "Signer le mandat",
+      "devBypass": "Ignorer la signature (dev uniquement)",
       "confirming": "Signature reçue — confirmation en cours…",
       "confirmTimeout": "La confirmation prend plus de temps que prévu. Réessayez dans quelques instants.",
       "signedConfirmation": "Le mandat a été signé avec succès."
@@ -1131,8 +1132,18 @@
     "monitoring": {
       "publishTitle": "Publier une alerte de veille juridique",
       "recipients": "Destinataires",
+      "recipientsHint": "Seuls les clients avec un abonnement Veille juridique actif ou en essai sont affichés.",
+      "searchSubscribers": "Rechercher un abonné…",
+      "noSubscribers": "Aucun abonné actif ou en essai trouvé.",
+      "trialDaysLeft": "Essai — {{count}} jours restants",
+      "activeSince": "Actif depuis le {{date}}",
       "add": "Ajouter",
       "remove": "Retirer",
+      "recipientDetails": "Détails du destinataire",
+      "companyProfile": "Profil de l'entreprise",
+      "companyProfileComingSoon": "Pas encore disponible — les profils d'entreprise arriveront dans une phase ultérieure.",
+      "noCompanyProfile": "Aucun profil d'entreprise",
+      "noCompanyProfileHint": "Envisagez une alerte générique, ou invitez ce client à compléter son profil une fois disponible.",
       "severity": "Gravité",
       "alertTitle": "Titre",
       "description": "Description",
@@ -1178,7 +1189,8 @@
         "country": "Pays",
         "docsUsed": "Documents utilisés",
         "subscription": "Abonnement",
-        "status": "Statut"
+        "status": "Statut",
+        "companyProfile": "Profil entreprise"
       },
       "docsTotal": "au total",
       "subscriptionNone": "aucun",
@@ -1446,6 +1458,7 @@
       "collapse": "Réduire la barre latérale",
       "expand": "Développer la barre latérale",
       "companyIncorporation": "Créer mon entreprise",
+      "myCompany": "Mon entreprise",
       "legalMonitoring": "Veille juridique",
       "comingSoon": "Bientôt"
     },
@@ -1486,6 +1499,8 @@
         "past_due": "Paiement en retard"
       },
       "trialEnds": "Fin de l'essai",
+      "trialDaysLeft": "Essai — {{count}} jours restants",
+      "activeNote": "Votre abonnement est actif.",
       "manage": "Gérer l'abonnement",
       "severity": {
         "high": "Impact élevé",
@@ -1494,6 +1509,18 @@
       },
       "whyTitle": "Pourquoi cela vous concerne",
       "whyNote": "Les alertes sont adaptées à votre formule et à votre abonnement actuels. Une vue plus détaillée, basée sur le profil de votre entreprise, arrivera une fois celui-ci configuré.",
+      "completeProfileTitle": "Complétez le profil de votre entreprise pour une veille personnalisée",
+      "completeProfileSub": "Ajoutez le profil de votre entreprise pour que nous puissions adapter les alertes à votre activité et votre juridiction.",
+      "completeProfileCta": "Ajouter votre entreprise →",
+      "why": {
+        "profileNode": "Profil de l'entreprise",
+        "jurisdictionNode": "Juridiction suivie",
+        "jurisdictionUnset": "Non renseignée",
+        "connectionNode": "Comment cela vous concerne",
+        "connectionBody": "Nous surveillons les évolutions légales et réglementaires touchant les entreprises {{activity}} en {{country}}, afin que ces alertes correspondent à votre activité réelle.",
+        "yourActivity": "de votre secteur",
+        "yourJurisdiction": "votre juridiction"
+      },
       "feedTitle": "Alertes",
       "feedEmptyTitle": "Aucune alerte pour le moment",
       "feedEmptySub": "Les nouvelles alertes publiées par notre équipe apparaîtront ici.",
@@ -1676,6 +1703,28 @@
     },
     "new": {
       "title": "Nouveau document"
+    },
+    "myCompany": {
+      "title": "Mon entreprise",
+      "subtitle": "Un profil enregistré de votre entreprise — utilisé dans JurisWoo une fois configuré.",
+      "saveButton": "Enregistrer",
+      "saved": "Profil d’entreprise enregistré.",
+      "editLink": "Modifier les détails →",
+      "addLink": "Ajouter votre entreprise →",
+      "noneYet": "Aucun profil d’entreprise pour le moment.",
+      "noCompanyNote": "Vous n'avez pas encore d'entreprise enregistrée ?",
+      "noCompanyLink": "Créez-en une via Création d'entreprise →",
+      "fields": {
+        "companyName": "Dénomination",
+        "legalForm": "Statut juridique",
+        "registrationNumber": "SIREN / Identifiant",
+        "country": "Pays",
+        "directorName": "Gérant / représentant",
+        "activity": "Activité",
+        "address": "Adresse / siège social",
+        "description": "Description de l’activité",
+        "selectPlaceholder": "Sélectionner…"
+      }
     }
   },
   "common": {

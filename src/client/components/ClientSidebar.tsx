@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   LogOut,
   Building2,
+  Briefcase,
   Radar,
 } from 'lucide-react';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -24,6 +25,7 @@ import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
 const navItems = [
   { to: '/dashboard',              label: 'dashboard.sidebar.overview',     icon: LayoutDashboard, exact: true  },
   { to: '/dashboard/company',      label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
+  { to: '/dashboard/my-company',   label: 'dashboard.sidebar.myCompany',    icon: Briefcase,       exact: false },
   { to: '/dashboard/monitoring',   label: 'dashboard.sidebar.legalMonitoring', icon: Radar,        exact: false },
   { to: '/dashboard/new',          label: 'dashboard.sidebar.newDocument',  icon: PlusCircle,      exact: false },
   { to: '/dashboard/documents',    label: 'dashboard.sidebar.myDocuments',  icon: FileText,        exact: false },
