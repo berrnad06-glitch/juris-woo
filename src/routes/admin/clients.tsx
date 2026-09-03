@@ -16,6 +16,7 @@ import {
   invoiceStatusClass,
   type Invoice,
 } from '../../shared/lib/invoices';
+import { fetchCompanyProfile, type CompanyProfile } from '../../shared/lib/companyProfile';
 
 export const Route = createFileRoute('/admin/clients')({
   component: Clients,
@@ -25,18 +26,27 @@ const PAGE_SIZE = 20;
 
 // Phase 25: `client_company_profiles(company_name)` is a separate,
 // structured "My Company" record (its own standalone page) — distinct
-// from the legacy free-text `company` field below, which stays as-is.
+// from the legacy free-text `company` field below, which stays as-is in
+// the database (never dropped) but is no longer displayed here (fix
+// round: the two columns showed the same concept from two sources — this
+// one, the real one, wins; see companyProfileName below).
 // Embedded via the reverse 1:1 FK (client_company_profiles.client_id ->
 // profiles.id), same embed pattern used elsewhere in this file
-// (documents!client_id, etc.).
+// (documents!client_id, etc.). monitoring_subscriptions(status) embedded
+// the same way — this column used to show the legacy `subscription_status`
+// field (the pre-pivot plan/subscription system), which is stale now that
+// Legal Monitoring is the real active subscription product.
 const PROFILE_COLUMNS =
-  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override, client_company_profiles(company_name)';
+  'id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override, client_company_profiles(company_name), monitoring_subscriptions(status)';
 
-// Local extension for the embedded client_company_profiles relation —
-// kept out of the shared Profile/ProfileRow types since this is a
-// standalone addition (Phase 25), not a core profile field.
-type ProfileRowWithCompanyProfile = ProfileRow & { client_company_profiles: { company_name: string | null } | null };
-type ClientRow = Profile & { companyProfileName: string | null };
+// Local extension for the embedded relations above — kept out of the
+// shared Profile/ProfileRow types since these are standalone additions,
+// not core profile fields.
+type ProfileRowWithExtras = ProfileRow & {
+  client_company_profiles: { company_name: string | null } | null;
+  monitoring_subscriptions: { status: string } | null;
+};
+type ClientRow = Profile & { companyProfileName: string | null; monitoringStatus: string | null };
 
 type FormState = {
   name: string;
@@ -71,7 +81,7 @@ function Clients() {
   const [total, setTotal] = useState(0);
   const [rowsLoading, setRowsLoading] = useState(true);
   const [reloadToken, setReloadToken] = useState(0);
-  const [editing, setEditing] = useState<Profile | null>(null);
+  const [editing, setEditing] = useState<ClientRow | null>(null);
   const [form, setForm] = useState<FormState | null>(null);
   const [deactivateTarget, setDeactivateTarget] = useState<Profile | null>(null);
   const [statusError, setStatusError] = useState('');
@@ -81,6 +91,19 @@ function Clients() {
   const [invoices, setInvoices] = useState<Invoice[] | null>(null);
   const [invoicesLoading, setInvoicesLoading] = useState(false);
   const [invoicesError, setInvoicesError] = useState('');
+  // Fix round: the edit modal never actually fetched client_company_profiles
+  // (only the table's already-loaded companyProfileName existed) — this is
+  // the full row, fetched fresh per opened modal so every field is
+  // available for the "view full profile" detail view below, not just the
+  // name shown in the list.
+  const [editingCompanyProfile, setEditingCompanyProfile] = useState<CompanyProfile | null>(null);
+  const [editingCompanyProfileLoading, setEditingCompanyProfileLoading] = useState(false);
+  // Full-profile detail viewer — opened either from the table's Company
+  // cell or from the edit modal, both routing through the same
+  // openProfileView() so there's one fetch/render path.
+  const [viewingProfileOpen, setViewingProfileOpen] = useState(false);
+  const [viewingProfile, setViewingProfile] = useState<CompanyProfile | null>(null);
+  const [viewingProfileName, setViewingProfileName] = useState('');
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedSearch(search), 300);
@@ -110,9 +133,10 @@ function Clients() {
         if (cancelled) return;
         setRows(
           !error && data
-            ? (data as unknown as ProfileRowWithCompanyProfile[]).map(row => ({
+            ? (data as unknown as ProfileRowWithExtras[]).map(row => ({
                 ...profileFromRow(row),
                 companyProfileName: row.client_company_profiles?.company_name ?? null,
+                monitoringStatus: row.monitoring_subscriptions?.status ?? null,
               }))
             : [],
         );
@@ -132,11 +156,24 @@ function Clients() {
     return documents.filter(d => d.client.id === clientId).length;
   }
 
-  function openEdit(client: Profile) {
+  function openEdit(client: ClientRow) {
     setEditing(client);
     setForm(toForm(client));
     setInvoices(null);
     setInvoicesError('');
+    setEditingCompanyProfile(null);
+    setEditingCompanyProfileLoading(true);
+    void fetchCompanyProfile(client.id).then(profile => {
+      setEditingCompanyProfile(profile);
+      setEditingCompanyProfileLoading(false);
+    });
+  }
+
+  function openProfileView(clientId: string, name: string) {
+    setViewingProfileOpen(true);
+    setViewingProfileName(name);
+    setViewingProfile(null);
+    void fetchCompanyProfile(clientId).then(setViewingProfile);
   }
 
   async function handleViewInvoices(clientId: string) {
@@ -199,7 +236,6 @@ function Clients() {
               <tr>
                 <th>{t('admin.clients.table.name')}</th>
                 <th>{t('admin.clients.table.company')}</th>
-                <th>{t('admin.clients.table.companyProfile')}</th>
                 <th>{t('admin.clients.table.country')}</th>
                 <th>{t('admin.clients.table.docsUsed')}</th>
                 <th>{t('admin.clients.table.subscription')}</th>
@@ -209,7 +245,7 @@ function Clients() {
             </thead>
             <tbody>
               {rowsLoading && rows.length === 0 && (
-                <TableSkeleton columns={['stacked', 'text', 'text', 'text', 'stacked', 'text', 'badge', 'buttons']} />
+                <TableSkeleton columns={['stacked', 'text', 'text', 'stacked', 'text', 'badge', 'buttons']} />
               )}
               {rows.map(client => (
                 <tr key={client.id}>
@@ -219,8 +255,20 @@ function Clients() {
                       <span className="adm-client-email">{client.email}</span>
                     </div>
                   </td>
-                  <td data-label={t('admin.clients.table.company')}>{client.company ?? '—'}</td>
-                  <td data-label={t('admin.clients.table.companyProfile')}>{client.companyProfileName ?? '—'}</td>
+                  <td data-label={t('admin.clients.table.company')}>
+                    {client.companyProfileName ? (
+                      <button
+                        type="button"
+                        className="jw-btn-text"
+                        style={{ fontSize: 'inherit' }}
+                        onClick={() => openProfileView(client.id, client.companyProfileName!)}
+                      >
+                        {client.companyProfileName}
+                      </button>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
                   <td data-label={t('admin.clients.table.country')}>{client.country ?? '—'}</td>
                   <td data-label={t('admin.clients.table.docsUsed')}>
                     <div className="adm-quota-cell">
@@ -232,7 +280,13 @@ function Clients() {
                     </div>
                   </td>
                   <td data-label={t('admin.clients.table.subscription')}>
-                    <span className="adm-muted">{client.subscription_status ?? t('admin.clients.subscriptionNone')}</span>
+                    {client.monitoringStatus ? (
+                      <span className={`adm-badge adm-badge--${client.monitoringStatus === 'active' ? 'approved' : client.monitoringStatus === 'trialing' ? 'pending-review' : 'rejected'}`}>
+                        {t(`dashboard.monitoring.status.${client.monitoringStatus}`)}
+                      </span>
+                    ) : (
+                      <span className="adm-muted">—</span>
+                    )}
                   </td>
                   <td data-label={t('admin.clients.table.status')}>
                     <span className={`adm-badge adm-badge--${client.status === 'active' ? 'approved' : 'rejected'}`}>
@@ -288,6 +342,32 @@ function Clients() {
                 value={form.company}
                 onChange={e => setForm(f => (f ? { ...f, company: e.target.value } : f))}
               />
+            </div>
+            {/* Fix round: this used to show nothing at all — the modal never
+                fetched client_company_profiles, so a client's real saved
+                company (e.g. John Martin's "NovaTech Solutions") never
+                appeared anywhere here. */}
+            <div className="adm-login-field">
+              <label>{t('admin.clients.fields.companyProfile')}</label>
+              {editingCompanyProfileLoading ? (
+                <p className="adm-muted" style={{ margin: 0 }}>{t('common.loading')}</p>
+              ) : editingCompanyProfile?.company_name ? (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <span>
+                    {editingCompanyProfile.company_name}
+                    {editingCompanyProfile.activity ? ` — ${editingCompanyProfile.activity}` : ''}
+                  </span>
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn--sm adm-btn--ghost"
+                    onClick={() => openProfileView(editing.id, editingCompanyProfile.company_name!)}
+                  >
+                    {t('admin.clients.viewProfile')}
+                  </button>
+                </div>
+              ) : (
+                <p className="adm-muted" style={{ margin: 0 }}>{t('admin.clients.noCompanyProfile')}</p>
+              )}
             </div>
             <div className="adm-login-field">
               <label>{t('admin.clients.fields.country')}</label>
@@ -350,6 +430,53 @@ function Clients() {
                 onClick={handleSave}
               >
                 {t('common.save')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {viewingProfileOpen && (
+        <div className="adm-modal-overlay" onClick={() => setViewingProfileOpen(false)}>
+          <div className="adm-modal" onClick={e => e.stopPropagation()}>
+            <h3 className="adm-modal__title">{viewingProfileName}</h3>
+            {viewingProfile ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.legalForm')}</label>
+                  <span>{viewingProfile.legal_form ?? '—'}</span>
+                </div>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.registrationNumber')}</label>
+                  <span>{viewingProfile.registration_number ?? '—'}</span>
+                </div>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.country')}</label>
+                  <span>{viewingProfile.country ?? '—'}</span>
+                </div>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.directorName')}</label>
+                  <span>{viewingProfile.director_name ?? '—'}</span>
+                </div>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.activity')}</label>
+                  <span>{viewingProfile.activity ?? '—'}</span>
+                </div>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.address')}</label>
+                  <span>{viewingProfile.address ?? '—'}</span>
+                </div>
+                <div className="adm-meta-block">
+                  <label>{t('dashboard.myCompany.fields.description')}</label>
+                  <span>{viewingProfile.description ?? '—'}</span>
+                </div>
+              </div>
+            ) : (
+              <p className="adm-muted">{t('common.loading')}</p>
+            )}
+            <div className="adm-modal__actions">
+              <button className="adm-btn adm-btn--ghost" onClick={() => setViewingProfileOpen(false)}>
+                {t('common.cancel')}
               </button>
             </div>
           </div>

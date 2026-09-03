@@ -1189,8 +1189,7 @@
         "country": "Country",
         "docsUsed": "Docs used",
         "subscription": "Subscription",
-        "status": "Status",
-        "companyProfile": "Company Profile"
+        "status": "Status"
       },
       "docsTotal": "total",
       "subscriptionNone": "none",
@@ -1205,8 +1204,11 @@
         "name": "Name",
         "email": "Email",
         "company": "Company",
+        "companyProfile": "Company profile",
         "country": "Country"
       },
+      "viewProfile": "View full profile →",
+      "noCompanyProfile": "No company profile saved.",
       "invoicesLabel": "Invoices",
       "viewInvoices": "View invoices",
       "noInvoicesYet": "No invoices yet.",

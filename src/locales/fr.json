@@ -1189,8 +1189,7 @@
         "country": "Pays",
         "docsUsed": "Documents utilisés",
         "subscription": "Abonnement",
-        "status": "Statut",
-        "companyProfile": "Profil entreprise"
+        "status": "Statut"
       },
       "docsTotal": "au total",
       "subscriptionNone": "aucun",
@@ -1205,8 +1204,11 @@
         "name": "Nom",
         "email": "E-mail",
         "company": "Société",
+        "companyProfile": "Profil entreprise",
         "country": "Pays"
       },
+      "viewProfile": "Voir le profil complet →",
+      "noCompanyProfile": "Aucun profil d’entreprise enregistré.",
       "invoicesLabel": "Factures",
       "viewInvoices": "Voir les factures",
       "noInvoicesYet": "Aucune facture pour le moment.",

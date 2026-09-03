@@ -1189,8 +1189,7 @@
         "country": "الدولة",
         "docsUsed": "المستندات المستخدمة",
         "subscription": "الاشتراك",
-        "status": "الحالة",
-        "companyProfile": "ملف الشركة"
+        "status": "الحالة"
       },
       "docsTotal": "إجمالي",
       "subscriptionNone": "لا يوجد",
@@ -1205,8 +1204,11 @@
         "name": "الاسم",
         "email": "البريد الإلكتروني",
         "company": "الشركة",
+        "companyProfile": "ملف الشركة",
         "country": "الدولة"
       },
+      "viewProfile": "عرض الملف الكامل ←",
+      "noCompanyProfile": "لا يوجد ملف شركة محفوظ.",
       "invoicesLabel": "الفواتير",
       "viewInvoices": "عرض الفواتير",
       "noInvoicesYet": "لا توجد فواتير بعد.",
