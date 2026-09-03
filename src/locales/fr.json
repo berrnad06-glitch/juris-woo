@@ -236,13 +236,23 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Documents juridiques &\ncréation d'entreprise\nprofessionnels.",
-      "sub": "Générez, faites réviser et gérez vos contrats juridiques, ou créez votre entreprise — sur une seule plateforme.",
-      "f1": "Rédigé en quelques secondes",
-      "f2": "Relu par des juristes certifiés",
-      "f3": "Multilingue · MENA & Europe",
-      "f4": "Création d'entreprise",
-      "trust": "Plus de 500 entreprises nous font confiance"
+      "heading": "Votre plateforme juridique intelligente pour les entreprises.",
+      "sub": "Générez, faites réviser et gérez vos documents juridiques, suivez l'actualité juridique et créez votre entreprise — sur une seule plateforme.",
+      "f1_title": "Documents juridiques",
+      "f1_desc": "Créez, personnalisez et gérez vos contrats et actes conformes au droit français.",
+      "f2_title": "Veille juridique",
+      "f2_desc": "Suivez en temps réel les évolutions légales et réglementaires qui impactent votre activité.",
+      "f3_title": "Création d'entreprise",
+      "f3_desc": "Créez votre entreprise en France ou en Algérie, étape par étape, avec nos experts.",
+      "f4_title": "Révision juridique",
+      "f4_desc": "Faites réviser vos documents par des juristes certifiés pour plus de sécurité.",
+      "f5_title": "International",
+      "f5_desc": "France, Algérie, Europe & MENA — accompagnement juridique sans frontières.",
+      "badge": "AI-Powered Legal Automation",
+      "protectionTitle": "PROTECTION CERTIFIÉE",
+      "protectionDesc": "Conforme RGPD • Réseau d’avocats certifiés • Sécurité de niveau entreprise",
+      "rating": "4.9/5 Avis",
+      "trust": "Plus de 500 entreprises nous font confiance en Europe & MENA"
     },
     "login": {
       "title": "Bon retour",
@@ -1503,7 +1513,30 @@
       "card3BodyMany": "{{count}} interventions sont en cours.",
       "createTitle": "Créer un document",
       "createBody": "Répondez au questionnaire. La plateforme prépare le fichier selon le parcours choisi. Une revue locale peut être intégrée lorsque la formule le prévoit.",
-      "createCta": "Créer mon document →"
+      "createCta": "Créer mon document →",
+      "heroBadge": "IA & Juristes certifiés",
+      "popularTemplates": "Modèles juridiques populaires",
+      "exploreAll": "Explorer tous les modèles",
+      "startDrafting": "Commencer la rédaction",
+      "viewAll": "Voir tout ({{count}})",
+      "templates": {
+        "nda": {
+          "title": "Accord de confidentialité (NDA)",
+          "desc": "Protégez vos informations confidentielles avant négociations et partenariats."
+        },
+        "service": {
+          "title": "Contrat de prestation de services",
+          "desc": "Définissez les livrables, les modalités de paiement et les responsabilités."
+        },
+        "partnership": {
+          "title": "Pacte d'associés / Partenariat",
+          "desc": "Encadrez la répartition du capital, les bénéfices et la prise de décision."
+        },
+        "freelance": {
+          "title": "Contrat Freelance & Prestataire",
+          "desc": "Formalisez les missions indépendantes, la propriété intellectuelle et les délais."
+        }
+      }
     },
     "verification": {
       "pageTitle": "Vérification locale",
@@ -1572,6 +1605,14 @@
       "empty": "Aucun document",
       "emptySubtitle": "Créez votre premier document juridique pour commencer.",
       "resumePayment": "Reprendre le paiement",
+      "deletePending": "Supprimer",
+      "deleteConfirmTitle": "Supprimer ce document en attente ?",
+      "deleteConfirmDesc": "Cette demande de document n'a pas encore été payée. Elle sera définitivement supprimée de votre liste.",
+      "deleteConfirmBtn": "Supprimer définitivement",
+      "cancel": "Annuler",
+      "deleting": "Suppression…",
+      "deleteSuccess": "Document supprimé avec succès.",
+      "deleteError": "Impossible de supprimer ce document. Veuillez réessayer.",
       "checkoutCancelled": "Le paiement a été annulé — vous n'avez pas été débité. Utilisez le bouton « Reprendre le paiement » sur ce document pour réessayer.",
       "requestReview": "Demander une révision professionnelle",
       "generatingTitle": "Génération de votre document…",

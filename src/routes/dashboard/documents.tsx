@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { Download, FileText, PlusCircle, ShieldCheck, Eye, Loader2, ExternalLink } from 'lucide-react';
+import { Download, FileText, PlusCircle, ShieldCheck, Eye, Loader2, ExternalLink, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useClient } from '../../client/context/ClientContext';
@@ -222,10 +222,19 @@ function OpenAction({ doc }: { doc: JurisDocument }) {
 // at 'pending_payment' — e.g. they abandoned the first Stripe Checkout
 // session (closed the tab, hit cancel). Calls the same edge function the
 // wizard calls right after submit.
-function ResumePaymentAction({ doc }: { doc: JurisDocument }) {
+export function ResumePaymentAction({
+  doc,
+  onDeleted,
+}: {
+  doc: JurisDocument;
+  onDeleted?: (id: string) => void;
+}) {
   const { t } = useTranslation();
+  const { refetchDocuments } = useClient();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   async function handleResume() {
     setPending(true);
@@ -239,12 +248,131 @@ function ResumePaymentAction({ doc }: { doc: JurisDocument }) {
     window.location.href = result.url;
   }
 
+  async function handleDelete() {
+    setDeleting(true);
+    setError('');
+    const { error: dbError } = await supabase
+      .from('document_requests')
+      .delete()
+      .eq('id', doc.id);
+
+    if (dbError) {
+      setError(dbError.message || t('dashboard.documents.deleteError'));
+      setDeleting(false);
+      return;
+    }
+
+    setConfirmOpen(false);
+    setDeleting(false);
+    onDeleted?.(doc.id);
+    void refetchDocuments();
+  }
+
   return (
     <div className="clt-doc-actions-group">
-      <button type="button" className="jw-btn jw-btn-primary jw-btn-sm" onClick={handleResume} disabled={pending}>
+      <button
+        type="button"
+        className="jw-btn jw-btn-primary jw-btn-sm"
+        onClick={handleResume}
+        disabled={pending || deleting}
+      >
         {pending ? '…' : t('dashboard.documents.resumePayment')}
       </button>
-      {error && <div className="clt-status-desc">{error}</div>}
+
+      <button
+        type="button"
+        className="jw-btn jw-btn-outline jw-btn-sm clt-doc-action"
+        onClick={() => setConfirmOpen(true)}
+        disabled={pending || deleting}
+        title={t('dashboard.documents.deletePending')}
+        aria-label={t('dashboard.documents.deletePending')}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          color: '#ef4444',
+          borderColor: 'rgba(239, 68, 68, 0.35)',
+        }}
+      >
+        <Trash2 size={13} aria-hidden="true" />
+        <span>{t('dashboard.documents.deletePending')}</span>
+      </button>
+
+      {error && <div className="clt-status-desc" style={{ color: '#ef4444' }}>{error}</div>}
+
+      {confirmOpen && (
+        <div className="clt-modal-overlay" onClick={() => !deleting && setConfirmOpen(false)}>
+          <div className="clt-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 440 }}>
+            <div className="clt-modal__header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: '50%',
+                    background: 'rgba(239, 68, 68, 0.12)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#ef4444',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Trash2 size={17} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="clt-modal__title" style={{ fontSize: 16 }}>
+                    {t('dashboard.documents.deleteConfirmTitle')}
+                  </h3>
+                  <span className="clt-modal__sub">{doc.document_type}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="clt-modal__close"
+                onClick={() => !deleting && setConfirmOpen(false)}
+                aria-label={t('dashboard.documents.close')}
+              >
+                ✕
+              </button>
+            </div>
+
+            <p style={{ fontSize: 13.5, color: 'var(--jw-sub, #475569)', lineHeight: 1.55, margin: '14px 0 20px' }}>
+              {t('dashboard.documents.deleteConfirmDesc')}
+            </p>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+              <button
+                type="button"
+                className="jw-btn jw-btn-outline jw-btn-sm"
+                onClick={() => setConfirmOpen(false)}
+                disabled={deleting}
+              >
+                {t('dashboard.documents.cancel')}
+              </button>
+              <button
+                type="button"
+                className="jw-btn jw-btn-primary jw-btn-sm"
+                onClick={handleDelete}
+                disabled={deleting}
+                style={{ background: '#ef4444', borderColor: '#ef4444', color: '#ffffff' }}
+              >
+                {deleting ? (
+                  <>
+                    <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                    <span>{t('dashboard.documents.deleting')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={13} aria-hidden="true" />
+                    <span>{t('dashboard.documents.deleteConfirmBtn')}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -552,7 +680,15 @@ function DocumentsPage() {
                             case 'open':
                               return <OpenAction doc={doc} />;
                             case 'resume_payment':
-                              return <ResumePaymentAction doc={doc} />;
+                              return (
+                                <ResumePaymentAction
+                                  doc={doc}
+                                  onDeleted={(deletedId) => {
+                                    setRows((prev) => prev.filter((r) => r.id !== deletedId));
+                                    setTotal((prev) => Math.max(0, prev - 1));
+                                  }}
+                                />
+                              );
                             case 'track':
                               return (
                                 <div className="clt-doc-actions-group">

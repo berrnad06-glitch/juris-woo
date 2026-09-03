@@ -9,6 +9,7 @@ import {
   Zap,
   Globe2,
   Building2,
+  Search,
   Star,
   ArrowLeft,
   Lock,
@@ -35,7 +36,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <div className="jw-auth-panel__body">
           <div className="jw-auth-panel__badge">
             <Sparkles size={13} aria-hidden="true" />
-            <span>AI-Powered Legal Automation</span>
+            <span>{t("auth.panel.badge", "AI-Powered Legal Automation")}</span>
           </div>
 
           <h2 className="jw-auth-panel__heading">{t("auth.panel.heading")}</h2>
@@ -47,26 +48,17 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 <Zap size={16} aria-hidden="true" />
               </div>
               <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f1")}</strong>
-                <span>Instant drafting tailored to your jurisdictions</span>
+                <strong>{t("auth.panel.f1_title")}</strong>
+                <span>{t("auth.panel.f1_desc")}</span>
               </div>
             </li>
             <li>
               <div className="jw-auth-panel__feat-icon">
-                <ShieldCheck size={16} aria-hidden="true" />
+                <Search size={16} aria-hidden="true" />
               </div>
               <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f2")}</strong>
-                <span>Optional human verification by bar-certified lawyers</span>
-              </div>
-            </li>
-            <li>
-              <div className="jw-auth-panel__feat-icon">
-                <Globe2 size={16} aria-hidden="true" />
-              </div>
-              <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f3")}</strong>
-                <span>Multilingual contracts for cross-border operations</span>
+                <strong>{t("auth.panel.f2_title")}</strong>
+                <span>{t("auth.panel.f2_desc")}</span>
               </div>
             </li>
             <li>
@@ -74,8 +66,26 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 <Building2 size={16} aria-hidden="true" />
               </div>
               <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f4")}</strong>
-                <span>France & Algeria, guided step by step</span>
+                <strong>{t("auth.panel.f3_title")}</strong>
+                <span>{t("auth.panel.f3_desc")}</span>
+              </div>
+            </li>
+            <li>
+              <div className="jw-auth-panel__feat-icon">
+                <ShieldCheck size={16} aria-hidden="true" />
+              </div>
+              <div className="jw-auth-panel__feat-text">
+                <strong>{t("auth.panel.f4_title")}</strong>
+                <span>{t("auth.panel.f4_desc")}</span>
+              </div>
+            </li>
+            <li>
+              <div className="jw-auth-panel__feat-icon">
+                <Globe2 size={16} aria-hidden="true" />
+              </div>
+              <div className="jw-auth-panel__feat-text">
+                <strong>{t("auth.panel.f5_title")}</strong>
+                <span>{t("auth.panel.f5_desc")}</span>
               </div>
             </li>
           </ul>
@@ -84,10 +94,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <div className="jw-auth-preview-badge">
             <div className="jw-auth-preview-badge__status">
               <span className="jw-auth-preview-badge__pulse" />
-              <span>Certified Protection</span>
+              <span>{t("auth.panel.protectionTitle")}</span>
             </div>
             <p className="jw-auth-preview-badge__text">
-              GDPR Compliant · Bar-Certified Network · Enterprise Grade Security
+              {t("auth.panel.protectionDesc")}
             </p>
           </div>
         </div>
@@ -97,10 +107,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
             {[0, 1, 2, 3, 4].map((i) => (
               <Star key={i} size={14} fill="#f59e0b" color="#f59e0b" />
             ))}
-            <span>4.9/5 Rating</span>
+            <span>{t("auth.panel.rating")}</span>
           </div>
           <p className="jw-auth-panel__trust">
-            {t("auth.panel.trust")} across Europe & MENA
+            {t("auth.panel.trust")}
           </p>
         </div>
       </div>

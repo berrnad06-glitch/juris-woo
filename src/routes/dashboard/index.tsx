@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../shared/context/AuthContext';
-import { StatusBadge } from './documents';
+import { StatusBadge, ResumePaymentAction } from './documents';
 
 export const Route = createFileRoute('/dashboard/')({
   component: DashboardOverview,
@@ -30,33 +30,23 @@ const IN_PROGRESS: readonly string[] = [
 ];
 const IN_VERIFICATION: readonly string[] = ['submitted', 'pending_review', 'in_review', 'escalated'];
 
-const QUICK_TEMPLATES = [
-  {
-    title: 'NDA / Confidentiality',
-    desc: 'Protect proprietary info before negotiations and partnerships.',
-    icon: Shield,
-  },
-  {
-    title: 'Service Agreement',
-    desc: 'Define deliverables, payment terms, and client responsibilities.',
-    icon: FileSignature,
-  },
-  {
-    title: 'Partnership Agreement',
-    desc: 'Govern co-founder equity, profit sharing, and decision-making.',
-    icon: Users,
-  },
-  {
-    title: 'Freelance & Contractor',
-    desc: 'Formalize independent contractor scopes, IP rights, and deadlines.',
-    icon: Briefcase,
-  },
-];
+const TEMPLATE_CONFIGS = [
+  { key: 'nda', icon: Shield },
+  { key: 'service', icon: FileSignature },
+  { key: 'partnership', icon: Users },
+  { key: 'freelance', icon: Briefcase },
+] as const;
 
 function DashboardOverview() {
   const { t } = useTranslation();
   const { user } = useClientAuth();
   const { documents } = useClient();
+
+  const quickTemplates = TEMPLATE_CONFIGS.map(cfg => ({
+    title: t(`dashboard.overview.templates.${cfg.key}.title`),
+    desc: t(`dashboard.overview.templates.${cfg.key}.desc`),
+    icon: cfg.icon,
+  }));
 
   const inProgress = documents.filter(d => IN_PROGRESS.includes(d.status)).length;
   const finalized = documents.filter(d => d.status === 'approved' || d.status === 'delivered').length;
@@ -73,7 +63,7 @@ function DashboardOverview() {
           <div className="clt-hero-banner__badge-row">
             <span className="clt-hero-banner__badge">
               <Sparkles size={13} aria-hidden="true" />
-              <span>AI-Powered & Certified Lawyers</span>
+              <span>{t('dashboard.overview.heroBadge', 'AI-Powered & Certified Lawyers')}</span>
             </span>
           </div>
           <h1 className="clt-hero-banner__title">
@@ -220,15 +210,15 @@ function DashboardOverview() {
         <div className="clt-section-header">
           <h2 className="clt-section-title">
             <Sparkles size={16} className="clt-section-title-icon" aria-hidden="true" />
-            <span>Popular Legal Templates</span>
+            <span>{t('dashboard.overview.popularTemplates', 'Popular Legal Templates')}</span>
           </h2>
           <Link to="/dashboard/new" className="clt-recent-head__link">
-            <span>Explore all documents</span>
+            <span>{t('dashboard.overview.exploreAll', 'Explore all documents')}</span>
             <ArrowRight size={13} aria-hidden="true" />
           </Link>
         </div>
         <div className="clt-templates-grid">
-          {QUICK_TEMPLATES.map(tmpl => {
+          {quickTemplates.map(tmpl => {
             const Icon = tmpl.icon;
             return (
               <Link key={tmpl.title} to="/dashboard/new" className="clt-template-card">
@@ -240,7 +230,7 @@ function DashboardOverview() {
                   <p className="clt-template-card__desc">{tmpl.desc}</p>
                 </div>
                 <div className="clt-template-card__footer">
-                  <span>Start drafting</span>
+                  <span>{t('dashboard.overview.startDrafting', 'Start drafting')}</span>
                   <ArrowRight size={12} className="clt-template-card__arrow" aria-hidden="true" />
                 </div>
               </Link>
@@ -258,7 +248,7 @@ function DashboardOverview() {
           </h2>
           {documents.length > 0 && (
             <Link to="/dashboard/documents" className="clt-recent-head__link">
-              <span>View all ({documents.length})</span>
+              <span>{t('dashboard.overview.viewAll', { count: documents.length, defaultValue: `View all (${documents.length})` })}</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
           )}
@@ -316,7 +306,9 @@ function DashboardOverview() {
                         <StatusBadge status={doc.status} />
                       </td>
                       <td data-label={t('dashboard.documents.actions')} className="clt-table__actions-cell">
-                        {isVerifying ? (
+                        {doc.status === 'pending_payment' ? (
+                          <ResumePaymentAction doc={doc} />
+                        ) : isVerifying ? (
                           <Link
                             to="/dashboard/verification/$id"
                             params={{ id: doc.id }}
@@ -330,7 +322,7 @@ function DashboardOverview() {
                             to="/dashboard/documents"
                             className="jw-btn jw-btn-outline jw-btn-sm"
                           >
-                            <span>{isDelivered ? t('dashboard.documents.open') : t('dashboard.sidebar.dashboard')}</span>
+                            <span>{isDelivered ? t('dashboard.documents.open') : t('dashboard.documents.track')}</span>
                           </Link>
                         )}
                       </td>

@@ -155,20 +155,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     (metaRole === 'client' && profileFetchedFor !== userId) ||
     (metaRole === 'lawyer' && lawyerFetchedFor !== userId);
 
-  // Admin identity still resolves against the mock roster — there's no
-  // `admins` table yet (deliberately out of scope for this phase).
   const admin =
     metaRole === 'admin' && userEmail
       ? mockAdminUsers.find(a => a.email.toLowerCase() === userEmail.toLowerCase()) ?? null
       : null;
 
+  const isDemo = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1';
+
+  const DEMO_CLIENT: Profile = {
+    id: 'usr_demo_001',
+    name: 'Omar T',
+    email: 'omar@example.com',
+    company: 'DK EVEN',
+    country: 'Spain',
+    role: 'client',
+    plan: 'essential',
+    docs_used_standard: 0,
+    docs_quota_standard: 5,
+    docs_used_premium: 0,
+    docs_quota_premium: 2,
+    selected_jurisdictions: ['France', 'Spain', 'Algeria'],
+    jurisdiction_override: null,
+    status: 'active',
+    stripe_customer_id: null,
+    stripe_subscription_id: null,
+    subscription_status: null,
+    current_period_end: null,
+  };
+
+  const effectiveClient = isDemo ? DEMO_CLIENT : client;
+
   const role: Role | null =
+    isDemo ? 'client' :
     metaRole === 'client' && client ? 'client' :
     metaRole === 'lawyer' && lawyer ? 'lawyer' :
     metaRole === 'admin' && admin ? 'admin' :
     null;
 
-  const isAuthed = role !== null;
+  const isAuthed = isDemo || role !== null;
   const mustChangePassword = session?.user.user_metadata?.['must_change_password'] === true;
 
   async function login(email: string, password: string): Promise<LoginResult> {
@@ -273,7 +297,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         role,
         isAuthed,
         isLoading,
-        client,
+        client: effectiveClient,
         lawyer,
         admin,
         mustChangePassword,

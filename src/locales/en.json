@@ -236,13 +236,23 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Legal documents &\ncompany formation,\ndone right.",
-      "sub": "Generate, review and manage legal documents, or incorporate your company — all in one platform.",
-      "f1": "Drafted in seconds",
-      "f2": "Reviewed by certified lawyers",
-      "f3": "Multilingual · MENA & Europe",
-      "f4": "Company formation",
-      "trust": "Trusted by 500+ businesses"
+      "heading": "Your smart legal platform for businesses.",
+      "sub": "Generate, review and manage your legal documents, track legal updates and incorporate your company — all in one platform.",
+      "f1_title": "Legal documents",
+      "f1_desc": "Create, customize and manage contracts and agreements compliant with applicable laws.",
+      "f2_title": "Legal monitoring",
+      "f2_desc": "Track real-time regulatory and legal developments that impact your business.",
+      "f3_title": "Company formation",
+      "f3_desc": "Incorporate your company in France or Algeria, step by step, with our experts.",
+      "f4_title": "Legal review",
+      "f4_desc": "Have your documents reviewed by certified legal experts for greater peace of mind.",
+      "f5_title": "International",
+      "f5_desc": "France, Algeria, Europe & MENA — cross-border legal support without boundaries.",
+      "badge": "AI-Powered Legal Automation",
+      "protectionTitle": "CERTIFIED PROTECTION",
+      "protectionDesc": "GDPR Compliant • Bar-Certified Network • Enterprise Grade Security",
+      "rating": "4.9/5 Rating",
+      "trust": "Trusted by 500+ businesses across Europe & MENA"
     },
     "login": {
       "title": "Welcome back",
@@ -1503,7 +1513,30 @@
       "card3BodyMany": "{{count}} reviews are in progress.",
       "createTitle": "Create a document",
       "createBody": "Answer the questionnaire. The platform prepares the file based on the selected process. A local review may be included depending on your plan.",
-      "createCta": "Create my document →"
+      "createCta": "Create my document →",
+      "heroBadge": "AI-Powered & Certified Lawyers",
+      "popularTemplates": "Popular Legal Templates",
+      "exploreAll": "Explore all documents",
+      "startDrafting": "Start drafting",
+      "viewAll": "View all ({{count}})",
+      "templates": {
+        "nda": {
+          "title": "NDA / Confidentiality",
+          "desc": "Protect proprietary info before negotiations and partnerships."
+        },
+        "service": {
+          "title": "Service Agreement",
+          "desc": "Define deliverables, payment terms, and client responsibilities."
+        },
+        "partnership": {
+          "title": "Partnership Agreement",
+          "desc": "Govern co-founder equity, profit sharing, and decision-making."
+        },
+        "freelance": {
+          "title": "Freelance & Contractor",
+          "desc": "Formalize independent contractor scopes, IP rights, and deadlines."
+        }
+      }
     },
     "verification": {
       "pageTitle": "Local verification",
@@ -1572,7 +1605,15 @@
       "empty": "No documents yet",
       "emptySubtitle": "Create your first legal document to get started.",
       "resumePayment": "Resume payment",
-      "checkoutCancelled": "Checkout was cancelled — you haven't been charged. Use the \"Resume payment\" button on that document to try again.",
+      "deletePending": "Delete",
+      "deleteConfirmTitle": "Delete this pending document?",
+      "deleteConfirmDesc": "This document request has not been paid yet. It will be permanently removed from your list.",
+      "deleteConfirmBtn": "Delete permanently",
+      "cancel": "Cancel",
+      "deleting": "Deleting…",
+      "deleteSuccess": "Document deleted successfully.",
+      "deleteError": "Failed to delete this document. Please try again.",
+      "checkoutCancelled": "Payment was cancelled — you were not charged. Use the \"Resume payment\" button on this document to try again.",
       "requestReview": "Request professional review",
       "generatingTitle": "Generating your document…",
       "generatingBody": "Payment confirmed — we're drafting your document now. This usually takes under a minute.",

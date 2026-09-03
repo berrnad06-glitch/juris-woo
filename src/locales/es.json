@@ -236,13 +236,23 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Documentos legales y\nconstitución de empresas\nprofesionales.",
-      "sub": "Genera, revisa y gestiona contratos legales, o constituye tu empresa — todo en una sola plataforma.",
-      "f1": "Borrador en segundos",
-      "f2": "Revisado por abogados certificados",
-      "f3": "Multilingüe · MENA y Europa",
-      "f4": "Constitución de empresa",
-      "trust": "Con la confianza de más de 500 empresas"
+      "heading": "Su plataforma jurídica inteligente para empresas.",
+      "sub": "Genere, revise y gestione sus documentos legales, siga las novedades legales y cree su empresa — en una sola plataforma.",
+      "f1_title": "Documentos legales",
+      "f1_desc": "Cree, personalice y gestione contratos conformes a la legislación aplicable.",
+      "f2_title": "Vigilancia jurídica",
+      "f2_desc": "Siga en tiempo real las novedades legislativas y normativas que afectan a su negocio.",
+      "f3_title": "Creación de empresas",
+      "f3_desc": "Cree su empresa en Francia o Argelia, paso a paso, con nuestros expertos.",
+      "f4_title": "Revisión jurídica",
+      "f4_desc": "Haga revisar sus documentos por juristas certificados para mayor tranquilidad.",
+      "f5_title": "Internacional",
+      "f5_desc": "Francia, Argelia, Europa y MENA — asesoramiento legal sin fronteras.",
+      "badge": "AI-Powered Legal Automation",
+      "protectionTitle": "PROTECCIÓN CERTIFICADA",
+      "protectionDesc": "Conforme RGPD • Red de abogados certificados • Seguridad de nivel empresarial",
+      "rating": "4.9/5 Reseñas",
+      "trust": "Más de 500 empresas confían en nosotros en Europa y MENA"
     },
     "login": {
       "title": "Bienvenido de nuevo",
@@ -1500,7 +1510,30 @@
       "card3BodyMany": "{{count}} intervenciones están en curso.",
       "createTitle": "Crear un documento",
       "createBody": "Responde el cuestionario. La plataforma prepara el archivo según el recorrido seleccionado. Se puede incluir una revisión local cuando el plan lo prevé.",
-      "createCta": "Crear mi documento →"
+      "createCta": "Crear mi documento →",
+      "heroBadge": "IA y Abogados certificados",
+      "popularTemplates": "Plantillas jurídicas populares",
+      "exploreAll": "Explorar todas las plantillas",
+      "startDrafting": "Empezar a redactar",
+      "viewAll": "Ver todo ({{count}})",
+      "templates": {
+        "nda": {
+          "title": "Acuerdo de confidencialidad (NDA)",
+          "desc": "Proteja la información confidencial antes de negociaciones y acuerdos."
+        },
+        "service": {
+          "title": "Contrato de prestación de servicios",
+          "desc": "Defina entregables, condiciones de pago y responsabilidades."
+        },
+        "partnership": {
+          "title": "Pacto de socios / Asociación",
+          "desc": "Regule la participación, el reparto de beneficios y la toma de decisiones."
+        },
+        "freelance": {
+          "title": "Contrato Freelance y Contratistas",
+          "desc": "Formalice proyectos independientes, derechos de PI y plazos."
+        }
+      }
     },
     "verification": {
       "pageTitle": "Verificación local",
@@ -1572,7 +1605,15 @@
       "empty": "Sin documentos",
       "emptySubtitle": "Crea tu primer documento legal para empezar.",
       "resumePayment": "Reanudar el pago",
-      "checkoutCancelled": "El pago fue cancelado — no se te ha cobrado. Usa el botón «Reanudar el pago» en ese documento para intentarlo de nuevo.",
+      "deletePending": "Eliminar",
+      "deleteConfirmTitle": "¿Eliminar este documento pendiente?",
+      "deleteConfirmDesc": "Esta solicitud de documento aún no ha sido pagada. Se eliminará definitivamente de su lista.",
+      "deleteConfirmBtn": "Eliminar definitivamente",
+      "cancel": "Cancelar",
+      "deleting": "Eliminando…",
+      "deleteSuccess": "Documento eliminado con éxito.",
+      "deleteError": "No se pudo eliminar este documento. Inténtelo de nuevo.",
+      "checkoutCancelled": "El pago ha sido cancelado — no se le ha cobrado. Utilice el botón « Reanudar el pago » en este documento para volver a intentarlo.",
       "requestReview": "Solicitar revisión profesional",
       "generatingTitle": "Generando tu documento…",
       "generatingBody": "Pago confirmado — estamos redactando tu documento. Esto suele tardar menos de un minuto.",

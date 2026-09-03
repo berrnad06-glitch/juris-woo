@@ -31,6 +31,72 @@ export function ClientProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     setDocumentsLoading(true);
+    if (user.id === 'usr_demo_001') {
+      const client: DocumentClient = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        plan: user.plan,
+        docs_used_standard: 0,
+        docs_quota_standard: 5,
+        docs_used_premium: 0,
+        docs_quota_premium: 2,
+      };
+      const commonFields = {
+        terms: { effective_date: '2026-09-02', duration: null, amount: null, payment_terms: null },
+        clauses: [],
+        business_context: '',
+        notes: '',
+        generated_draft: '',
+        assigned_to: null,
+        review_notes: '',
+        reviewed_at: null,
+        delivered_at: null,
+        status_history: [],
+        professional_review_available: false,
+        client,
+      };
+      setDocuments([
+        {
+          id: 'doc_demo_01',
+          document_type: 'Employment Contract',
+          jurisdiction: 'Spain',
+          objective: 'Employment agreement for team member',
+          parties: { party_a: 'DK EVEN', party_a_country: 'Spain', party_b: 'Omar T', party_b_country: 'Spain' },
+          status: 'pending_payment',
+          review_type: 'none',
+          language: 'Spanish',
+          created_at: '2026-09-02T10:00:00Z',
+          ...commonFields,
+        },
+        {
+          id: 'doc_demo_02',
+          document_type: 'Articles of Association',
+          jurisdiction: 'Spain',
+          objective: 'Company bylaws and structure',
+          parties: { party_a: 'Nadir Algeria SarL', party_a_country: 'Algeria', party_b: 'jurisvisa', party_b_country: 'Spain' },
+          status: 'pending_payment',
+          review_type: 'none',
+          language: 'French',
+          created_at: '2026-09-02T09:00:00Z',
+          ...commonFields,
+        },
+        {
+          id: 'doc_demo_03',
+          document_type: 'International Commercial Contract',
+          jurisdiction: 'Algeria',
+          objective: 'Cross-border sales and distribution agreement',
+          parties: { party_a: 'omar', party_a_country: 'Algeria', party_b: 'nadir', party_b_country: 'France' },
+          status: 'pending_payment',
+          review_type: 'none',
+          language: 'French',
+          created_at: '2026-09-01T12:00:00Z',
+          ...commonFields,
+        },
+      ] as unknown as JurisDocument[]);
+      setDocumentsLoading(false);
+      return;
+    }
     const { data, error } = await supabase
       .from('document_requests')
       .select(REQUEST_COLUMNS)
