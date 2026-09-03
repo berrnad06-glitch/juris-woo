@@ -251,9 +251,23 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // jurisdiction pre-fill below). No profile → no change from today's
   // behavior (fields just stay empty for manual entry).
   const [companyProfile, setCompanyProfile] = useState<{ company_name: string | null; country: string | null } | null>(null);
+  // Fix round: tracks whether the fetch below has resolved at least once —
+  // distinct from `companyProfile` itself being null, which is ambiguous
+  // between "still loading" and "loaded, genuinely no profile". The Parties
+  // prefill effect needs that distinction: without it, a client reaching
+  // the Parties step before this fetch resolves got partyACountry filled
+  // from the jurisdiction fallback immediately, which then permanently
+  // blocked the real company-profile country from ever applying once the
+  // fetch did resolve (the field was no longer empty) — exactly why name
+  // prefill worked (no non-empty fallback to race against) but country
+  // prefill silently didn't.
+  const [companyProfileLoaded, setCompanyProfileLoaded] = useState(auth.mode !== "dashboard");
   useEffect(() => {
     if (auth.mode !== "dashboard") return;
-    void fetchCompanyProfile(auth.clientId).then(setCompanyProfile);
+    void fetchCompanyProfile(auth.clientId).then((profile) => {
+      setCompanyProfile(profile);
+      setCompanyProfileLoaded(true);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auth.mode === "dashboard" ? auth.clientId : null]);
   const [docSearch, setDocSearch] = useState("");
@@ -350,6 +364,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // more specific signal about where the client's own company actually is.
   useEffect(() => {
     if (currentStep !== STEP_PARTIES || !form.jurisdiction) return;
+    // Wait for the company-profile fetch to settle (see companyProfileLoaded
+    // above) before writing the jurisdiction fallback into partyACountry —
+    // otherwise a client reaching this step before the fetch resolves gets
+    // the fallback locked in first, and the real profile country arrives
+    // too late to ever apply.
+    if (!companyProfileLoaded) return;
     setForm((f) => ({
       ...f,
       partyA: f.partyA || companyProfile?.company_name || "",
@@ -357,7 +377,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       partyBCountry: f.partyBCountry || f.jurisdiction,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStep, companyProfile]);
+  }, [currentStep, companyProfile, companyProfileLoaded]);
 
   const toggleClause = (clause: string) =>
     setSelectedClauses((cs) =>
@@ -367,12 +387,19 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   const isPremiumDoc = DOCUMENT_TYPE_IS_PREMIUM[form.documentType] ?? false;
 
   // Language is unrestricted for every client — all 5 options always shown.
-  // Phase 11: on the public marketing wizard there's no real client plan yet
-  // (it always gates to login before anything is submitted), so the full,
-  // unfiltered jurisdiction list is shown there — filtering only applies
-  // once a real plan's entitlements are known.
   const languageOptions = LANGUAGES;
-  const jurisdictionOptions = auth.mode === "dashboard" ? auth.allowedJurisdictions : JURISDICTIONS;
+  // Fix round: this only ever feeds the Party A/B country dropdowns (the
+  // main document-jurisdiction step uses its own JURISDICTION_CARDS grid,
+  // untouched by this) — it used to filter to auth.allowedJurisdictions
+  // (the client's *plan* entitlements), which is the wrong concept here.
+  // Party A/B country describes where each signing party is physically
+  // located, unrelated to which jurisdictions the client's plan covers —
+  // and for any real client whose plan has no fixed_jurisdictions and who
+  // never separately picked selected_jurisdictions (the common case since
+  // R2 made generation pay-per-document instead of plan-gated), that
+  // entitlement list is genuinely empty, which is exactly what produced
+  // the reported empty dropdown. Always the full list now, for every mode.
+  const jurisdictionOptions = JURISDICTIONS;
 
   // First-document-free offer built per client's own prototype file — flagging
   // for explicit business sign-off before this goes live, since it wasn't

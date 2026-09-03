@@ -51,7 +51,6 @@ type ClientRow = Profile & { companyProfileName: string | null; monitoringStatus
 type FormState = {
   name: string;
   email: string;
-  company: string;
   country: string;
   plan: Profile['plan'];
 };
@@ -60,7 +59,6 @@ function toForm(client: Profile): FormState {
   return {
     name: client.name,
     email: client.email,
-    company: client.company ?? '',
     country: client.country ?? '',
     plan: client.plan,
   };
@@ -194,7 +192,6 @@ function Clients() {
     await updateClient(editing.id, {
       name: form.name.trim(),
       email: form.email.trim(),
-      company: form.company.trim() || null,
       country: form.country.trim() || null,
       plan: form.plan,
     });
@@ -335,15 +332,12 @@ function Clients() {
                 onChange={e => setForm(f => (f ? { ...f, email: e.target.value } : f))}
               />
             </div>
-            <div className="adm-login-field">
-              <label>{t('admin.clients.fields.company')}</label>
-              <input
-                className="adm-login-input"
-                value={form.company}
-                onChange={e => setForm(f => (f ? { ...f, company: e.target.value } : f))}
-              />
-            </div>
-            {/* Fix round: this used to show nothing at all — the modal never
+            {/* Fix round: the legacy `profiles.company` free-text input that
+                used to live here is gone — "Company profile" below (the
+                real client_company_profiles data) is now the single source
+                of truth in this modal too, matching the Account page and
+                the Clients list table. The column itself is untouched in
+                the database. This used to show nothing at all — the modal never
                 fetched client_company_profiles, so a client's real saved
                 company (e.g. John Martin's "NovaTech Solutions") never
                 appeared anywhere here. */}
