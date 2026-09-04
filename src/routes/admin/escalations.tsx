@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
+import { useAdminAuth } from '../../shared/context/AuthContext';
+import { markSectionViewed } from '../../shared/lib/adminNotifications';
 import { EmptyState } from '../../shared/components/EmptyState';
 
 export const Route = createFileRoute('/admin/escalations')({
@@ -10,6 +13,11 @@ export const Route = createFileRoute('/admin/escalations')({
 function Escalations() {
   const { t } = useTranslation();
   const { documents, lawyers } = useAdmin();
+  const { adminId } = useAdminAuth();
+  // Notification bell: entering this section resets its unread count.
+  useEffect(() => {
+    if (adminId) void markSectionViewed(adminId, 'escalations');
+  }, [adminId]);
 
   const escalated = documents
     .filter(d => d.status === 'escalated')

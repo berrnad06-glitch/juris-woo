@@ -3,6 +3,8 @@ import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../../admin/context/AdminContext';
+import { useAdminAuth } from '../../../shared/context/AuthContext';
+import { markSectionViewed } from '../../../shared/lib/adminNotifications';
 import { supabase } from '../../../lib/supabaseClient';
 import {
   jurisDocumentFromRequestRowWithClient,
@@ -54,6 +56,11 @@ function ReviewQueue() {
   // escalations, doc detail) — the table itself is now its own paginated,
   // filter-scoped query so no more than one page loads per request.
   const { documents, documentsLoading } = useAdmin();
+  const { adminId } = useAdminAuth();
+  // Notification bell: entering this section resets its unread count.
+  useEffect(() => {
+    if (adminId) void markSectionViewed(adminId, 'review_queue');
+  }, [adminId]);
   const [filter, setFilter] = useState<DocStatus | 'all'>('all');
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');

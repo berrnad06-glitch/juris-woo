@@ -2,6 +2,7 @@ import { useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useAdminAuth } from '../../shared/context/AuthContext';
 import { LanguageSwitcher } from '../../shared/components/LanguageSwitcher';
+import { NotificationBell } from './NotificationBell';
 import '../../i18n';
 
 interface TopBarProps {
@@ -10,7 +11,7 @@ interface TopBarProps {
 
 export function TopBar({ onMenuClick }: TopBarProps) {
   const { t } = useTranslation();
-  const { admin } = useAdminAuth();
+  const { admin, adminId } = useAdminAuth();
   const pathname = useRouterState({ select: s => s.location.pathname });
 
   const pageTitles: Record<string, string> = {
@@ -51,6 +52,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
         <h1 className="adm-topbar__title">{title}</h1>
       </div>
       <div className="adm-topbar__right">
+        {adminId && <NotificationBell adminId={adminId} />}
         <LanguageSwitcher />
         {admin && (
           <div className="lwr-topbar-user">

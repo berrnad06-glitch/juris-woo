@@ -3,6 +3,8 @@ import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../../admin/context/AdminContext';
+import { useAdminAuth } from '../../../shared/context/AuthContext';
+import { markSectionViewed } from '../../../shared/lib/adminNotifications';
 import { supabase } from '../../../lib/supabaseClient';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PaginationControls } from '../../../shared/components/PaginationControls';
@@ -48,6 +50,11 @@ function AdminIncorporation() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { lawyers } = useAdmin();
+  const { adminId } = useAdminAuth();
+  // Notification bell: entering this section resets its unread count.
+  useEffect(() => {
+    if (adminId) void markSectionViewed(adminId, 'company_incorporation');
+  }, [adminId]);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [assignError, setAssignError] = useState('');

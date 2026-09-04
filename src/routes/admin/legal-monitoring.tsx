@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Loader2, AlertTriangle } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
+import { useAdminAuth } from '../../shared/context/AuthContext';
+import { markSectionViewed } from '../../shared/lib/adminNotifications';
 import { callPublishMonitoringAlert, type MonitoringSeverity } from '../../shared/lib/monitoring';
 import type { CompanyProfile } from '../../shared/lib/companyProfile';
 
@@ -32,6 +34,11 @@ interface AlertHistoryRow {
 
 function AdminLegalMonitoring() {
   const { t } = useTranslation();
+  const { adminId } = useAdminAuth();
+  // Notification bell: entering this section resets its unread count.
+  useEffect(() => {
+    if (adminId) void markSectionViewed(adminId, 'legal_monitoring');
+  }, [adminId]);
   const [search, setSearch] = useState('');
   const [subscribers, setSubscribers] = useState<SubscriberOption[]>([]);
   const [subscribersLoading, setSubscribersLoading] = useState(true);

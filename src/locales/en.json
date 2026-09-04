@@ -1106,6 +1106,10 @@
       "collapse": "Collapse sidebar",
       "expand": "Expand sidebar"
     },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "You're all caught up."
+    },
     "status": {
       "pending_review": "Pending review",
       "in_review": "In review",

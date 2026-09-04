@@ -1145,6 +1145,10 @@
       "collapse": "Comprimi barra laterale",
       "expand": "Espandi barra laterale"
     },
+    "notifications": {
+      "title": "Notifiche",
+      "empty": "Tutto aggiornato."
+    },
     "status": {
       "pending_review": "In attesa di revisione",
       "in_review": "In revisione",

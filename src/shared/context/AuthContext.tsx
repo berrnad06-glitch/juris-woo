@@ -39,6 +39,11 @@ interface AuthContextValue {
   role: Role | null;
   isAuthed: boolean;
   isLoading: boolean;
+  // Real Supabase auth user id — distinct from `admin.id`, which is a fake
+  // id from the mock admin roster (mockAdminUsers), not a real DB id.
+  // Needed anywhere that must reference the actual auth.users row, e.g.
+  // admin_section_views.admin_id.
+  userId: string | null;
   client: Profile | null;
   lawyer: Lawyer | null;
   admin: AdminUser | null;
@@ -297,6 +302,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         role,
         isAuthed,
         isLoading,
+        userId,
         client: effectiveClient,
         lawyer,
         admin,
@@ -337,7 +343,7 @@ export function useLawyerAuth() {
 }
 
 export function useAdminAuth() {
-  const { role, isLoading, admin, logout, changePassword } = useAuth();
+  const { role, isLoading, admin, userId, logout, changePassword } = useAuth();
   const isAuthed = role === 'admin' && admin !== null;
-  return { isAuthed, isLoading, admin: isAuthed ? admin : null, logout, changePassword };
+  return { isAuthed, isLoading, admin: isAuthed ? admin : null, adminId: isAuthed ? userId : null, logout, changePassword };
 }
