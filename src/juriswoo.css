@@ -3007,6 +3007,11 @@ p.jw-sub {
 
 .adm-section-header h2 { margin: 0; }
 
+/* List pages use the shell top bar as their single page heading. This
+   modifier keeps page-level actions aligned without rendering a second,
+   duplicate title inside the content area. */
+.adm-section-header--actions-only { justify-content: flex-end; }
+
 .adm-account-profile {
   display: flex;
   align-items: center;

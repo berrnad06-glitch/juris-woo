@@ -171,8 +171,7 @@ function LawyersAdmin() {
 
   return (
     <div className="adm-clients">
-      <div className="adm-section-header">
-        <h2>{t('admin.lawyersPage.title')}</h2>
+      <div className="adm-section-header adm-section-header--actions-only">
         <button className="adm-btn adm-btn--primary adm-btn--sm" onClick={openCreate}>
           {t('admin.lawyersPage.addLawyer')}
         </button>

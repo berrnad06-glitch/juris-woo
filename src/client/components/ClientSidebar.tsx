@@ -75,7 +75,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
           >
             <svg className="clt-sidebar__collapse-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            </svg> 
           </button>
         </div>
 

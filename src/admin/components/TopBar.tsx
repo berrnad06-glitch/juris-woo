@@ -16,6 +16,8 @@ export function TopBar({ onMenuClick }: TopBarProps) {
   const pageTitles: Record<string, string> = {
     '/admin':             t('admin.nav.dashboard'),
     '/admin/queue':       t('admin.nav.queue'),
+    '/admin/incorporation': t('admin.nav.incorporation'),
+    '/admin/legal-monitoring': t('admin.nav.legalMonitoring'),
     '/admin/clients':     t('admin.nav.clients'),
     '/admin/lawyers':     t('admin.nav.lawyers'),
     '/admin/escalations': t('admin.nav.escalations'),
@@ -24,7 +26,12 @@ export function TopBar({ onMenuClick }: TopBarProps) {
   };
 
   const isDocReview = /^\/admin\/queue\/.+/.test(pathname);
-  const title = isDocReview ? t('admin.nav.documentReview') : (pageTitles[pathname] ?? t('admin.brand.title'));
+  const isIncorporationCase = /^\/admin\/incorporation\/.+/.test(pathname);
+  const title = isDocReview
+    ? t('admin.nav.documentReview')
+    : isIncorporationCase
+      ? t('admin.nav.incorporation')
+      : (pageTitles[pathname] ?? t('admin.brand.title'));
 
   const initials = admin?.name
     .split(' ')

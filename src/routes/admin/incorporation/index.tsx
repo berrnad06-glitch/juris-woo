@@ -64,9 +64,6 @@ function AdminIncorporation() {
 
   return (
     <div className="adm-queue">
-      <div className="adm-section-header">
-        <h2>{t('admin.incorporation.title')}</h2>
-      </div>
       {assignError && <div className="jw-auth-error" style={{ marginBottom: 12 }}>{assignError}</div>}
 
       {!loading && rows.length === 0 ? (
