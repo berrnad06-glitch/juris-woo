@@ -1367,7 +1367,8 @@
       "table": {
         "applicant": "Solicitante",
         "barNumber": "Número de colegiado",
-        "specializations": "Especializaciones"
+        "specializations": "Especializaciones",
+        "jurisdictions": "Jurisdicción(es)"
       },
       "review": "Revisar →",
       "back": "← Volver",
@@ -1558,6 +1559,7 @@
         "barRegistrationNumber": "Número de colegiado",
         "specializations": "Especializaciones",
         "specializationsPlaceholder": "ej. Derecho comercial, PI, Derecho laboral",
+        "jurisdictions": "Jurisdicción(es) en las que está habilitado(a) para ejercer",
         "documents": "Documentos"
       },
       "docTypes": {

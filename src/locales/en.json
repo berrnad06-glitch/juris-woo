@@ -1367,7 +1367,8 @@
       "table": {
         "applicant": "Applicant",
         "barNumber": "Bar number",
-        "specializations": "Specializations"
+        "specializations": "Specializations",
+        "jurisdictions": "Jurisdiction(s)"
       },
       "review": "Review →",
       "back": "← Back",
@@ -1558,6 +1559,7 @@
         "barRegistrationNumber": "Bar registration number",
         "specializations": "Specializations",
         "specializationsPlaceholder": "e.g. Commercial law, IP, Employment law",
+        "jurisdictions": "Jurisdiction(s) you're qualified to practice in",
         "documents": "Documents"
       },
       "docTypes": {

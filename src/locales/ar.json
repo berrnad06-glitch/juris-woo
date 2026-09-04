@@ -1367,7 +1367,8 @@
       "table": {
         "applicant": "مقدّم الطلب",
         "barNumber": "رقم النقابة",
-        "specializations": "التخصصات"
+        "specializations": "التخصصات",
+        "jurisdictions": "الولاية (الولايات) القضائية"
       },
       "review": "مراجعة ←",
       "back": "← رجوع",
@@ -1558,6 +1559,7 @@
         "barRegistrationNumber": "رقم التسجيل في نقابة المحامين",
         "specializations": "التخصصات",
         "specializationsPlaceholder": "مثال: القانون التجاري، الملكية الفكرية، قانون العمل",
+        "jurisdictions": "الولاية (الولايات) القضائية المخوّل لك الممارسة فيها",
         "documents": "المستندات"
       },
       "docTypes": {

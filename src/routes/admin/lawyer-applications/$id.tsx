@@ -147,6 +147,10 @@ function AdminLawyerApplicationDetail() {
             <div>{application.specializations ?? '—'}</div>
           </div>
           <div className="jw-summary-row">
+            <span>{t('admin.lawyerApplications.table.jurisdictions')}</span>
+            <div>{application.jurisdictions.length > 0 ? application.jurisdictions.join(', ') : '—'}</div>
+          </div>
+          <div className="jw-summary-row">
             <span>{t('admin.incorporation.submitted')}</span>
             <div>{new Date(application.created_at).toLocaleDateString()}</div>
           </div>

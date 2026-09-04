@@ -1367,7 +1367,8 @@
       "table": {
         "applicant": "Candidat",
         "barNumber": "Numéro de barreau",
-        "specializations": "Spécialisations"
+        "specializations": "Spécialisations",
+        "jurisdictions": "Juridiction(s)"
       },
       "review": "Examiner →",
       "back": "← Retour",
@@ -1558,6 +1559,7 @@
         "barRegistrationNumber": "Numéro d'inscription au barreau",
         "specializations": "Spécialisations",
         "specializationsPlaceholder": "ex. Droit commercial, PI, Droit du travail",
+        "jurisdictions": "Juridiction(s) où vous êtes habilité(e) à exercer",
         "documents": "Documents"
       },
       "docTypes": {

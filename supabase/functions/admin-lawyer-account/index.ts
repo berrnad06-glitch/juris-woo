@@ -292,7 +292,7 @@ Deno.serve(async (req: Request) => {
 
     const { data: application, error: fetchError } = await admin
       .from("lawyer_applications")
-      .select("id, auth_user_id, full_name, specializations, status")
+      .select("id, auth_user_id, full_name, specializations, jurisdictions, status")
       .eq("id", applicationId)
       .maybeSingle();
     if (fetchError) return json({ error: fetchError.message }, 500);
@@ -322,6 +322,7 @@ Deno.serve(async (req: Request) => {
         name: application.full_name,
         email: authUser.user.email,
         specialization,
+        jurisdictions: application.jurisdictions ?? [],
         avatar_initials: initialsFromName(application.full_name),
         status: "active",
         created_by: caller.email ?? "admin",

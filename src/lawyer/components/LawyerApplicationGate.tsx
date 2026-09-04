@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../shared/context/AuthContext';
 import { AuthShell } from '../../components/auth/AuthShell';
+import { JURISDICTIONS } from '../../constants/wizardOptions';
 import {
   fetchOwnApplication,
   submitApplication,
@@ -109,6 +110,7 @@ function ApplicationForm({
   const [fullName, setFullName] = useState('');
   const [barRegistrationNumber, setBarRegistrationNumber] = useState('');
   const [specializations, setSpecializations] = useState('');
+  const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const [files, setFiles] = useState<Partial<Record<DocumentType, File>>>({});
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -117,6 +119,12 @@ function ApplicationForm({
   function handleFileChange(docType: DocumentType, file: File | null) {
     if (!file) return;
     setFiles(f => ({ ...f, [docType]: file }));
+  }
+
+  function toggleJurisdiction(jurisdiction: string) {
+    setJurisdictions(current =>
+      current.includes(jurisdiction) ? current.filter(j => j !== jurisdiction) : [...current, jurisdiction],
+    );
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -128,7 +136,7 @@ function ApplicationForm({
     }
 
     setSubmitting(true);
-    const result = await submitApplication(userId, { fullName, barRegistrationNumber, specializations });
+    const result = await submitApplication(userId, { fullName, barRegistrationNumber, specializations, jurisdictions });
     if (!result.ok) {
       setSubmitting(false);
       setError(result.message);
@@ -156,6 +164,7 @@ function ApplicationForm({
       full_name: fullName.trim(),
       bar_registration_number: barRegistrationNumber.trim() || null,
       specializations: specializations.trim() || null,
+      jurisdictions,
       status: 'pending',
       reviewed_by: null,
       reviewed_at: null,
@@ -191,6 +200,26 @@ function ApplicationForm({
             value={specializations}
             onChange={e => setSpecializations(e.target.value)}
           />
+        </div>
+
+        <div className="jw-field">
+          <label className="jw-label">{t('lawyer.application.fields.jurisdictions')}</label>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {JURISDICTIONS.map(jurisdiction => {
+              const selected = jurisdictions.includes(jurisdiction);
+              return (
+                <button
+                  key={jurisdiction}
+                  type="button"
+                  aria-pressed={selected}
+                  className={`jw-btn jw-btn-sm ${selected ? 'jw-btn-primary' : 'jw-btn-outline'}`}
+                  onClick={() => toggleJurisdiction(jurisdiction)}
+                >
+                  {jurisdiction}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="jw-field">

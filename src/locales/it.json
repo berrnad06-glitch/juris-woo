@@ -1411,7 +1411,8 @@
       "table": {
         "applicant": "Candidato",
         "barNumber": "Numero d'albo",
-        "specializations": "Specializzazioni"
+        "specializations": "Specializzazioni",
+        "jurisdictions": "Giurisdizione/i"
       },
       "review": "Esamina →",
       "back": "← Indietro",
@@ -1617,6 +1618,7 @@
         "barRegistrationNumber": "Numero di iscrizione all'albo",
         "specializations": "Specializzazioni",
         "specializationsPlaceholder": "es. Diritto commerciale, PI, Diritto del lavoro",
+        "jurisdictions": "Giurisdizione/i in cui sei abilitato/a a esercitare",
         "documents": "Documenti"
       },
       "docTypes": {

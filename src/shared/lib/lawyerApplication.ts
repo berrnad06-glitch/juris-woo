@@ -10,6 +10,7 @@ export interface LawyerApplication {
   full_name: string;
   bar_registration_number: string | null;
   specializations: string | null;
+  jurisdictions: string[];
   status: ApplicationStatus;
   reviewed_by: string | null;
   reviewed_at: string | null;
@@ -40,7 +41,7 @@ export type SubmitApplicationResult = { ok: true; applicationId: string } | { ok
 
 export async function submitApplication(
   authUserId: string,
-  fields: { fullName: string; barRegistrationNumber: string; specializations: string },
+  fields: { fullName: string; barRegistrationNumber: string; specializations: string; jurisdictions: string[] },
 ): Promise<SubmitApplicationResult> {
   const { data, error } = await supabase
     .from('lawyer_applications')
@@ -49,6 +50,7 @@ export async function submitApplication(
       full_name: fields.fullName.trim(),
       bar_registration_number: fields.barRegistrationNumber.trim() || null,
       specializations: fields.specializations.trim() || null,
+      jurisdictions: fields.jurisdictions,
     })
     .select('id')
     .single();
