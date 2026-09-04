@@ -1,10 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
 import { supabase } from '../../lib/supabaseClient';
 import { lawyerFromRow, type LawyerRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
+import { EmptyState } from '../../shared/components/EmptyState';
 import { PaginationControls } from '../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import type { Lawyer } from '../../shared/types/document';
@@ -38,9 +40,22 @@ function initials(name: string) {
     .toUpperCase();
 }
 
+function CompactTags({ values, moreLabel }: { values: string[]; moreLabel: (count: number) => string }) {
+  if (values.length === 0) return <span className="adm-muted">—</span>;
+  const visible = values.slice(0, 2);
+  return (
+    <div className="adm-lawyer-tags" title={values.join(', ')}>
+      {visible.map(value => <span key={value} className="adm-lawyer-tag">{value}</span>)}
+      {values.length > visible.length && (
+        <span className="adm-lawyer-tag adm-lawyer-tag--more">{moreLabel(values.length - visible.length)}</span>
+      )}
+    </div>
+  );
+}
+
 function LawyersAdmin() {
   const { t } = useTranslation();
-  const { addLawyer, provisionLawyer, updateLawyer, setLawyerStatus } = useAdmin();
+  const { addLawyer, updateLawyer, setLawyerStatus } = useAdmin();
   const [modal, setModal] = useState<'create' | 'edit' | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -48,6 +63,7 @@ function LawyersAdmin() {
   const [saving, setSaving] = useState(false);
   const [deactivateTarget, setDeactivateTarget] = useState<Lawyer | null>(null);
   const [statusError, setStatusError] = useState('');
+  const [passwordCopied, setPasswordCopied] = useState(false);
   // Phase 6: the temp password is shown exactly once, in this piece of
   // state only — never written to localStorage, never persisted, cleared
   // the moment the reveal modal is dismissed.
@@ -58,16 +74,38 @@ function LawyersAdmin() {
   const [total, setTotal] = useState(0);
   const [rowsLoading, setRowsLoading] = useState(true);
   const [reloadToken, setReloadToken] = useState(0);
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<Lawyer['status'] | 'all'>('all');
+  const [accountFilter, setAccountFilter] = useState<'all' | 'provisioned' | 'unprovisioned'>('all');
+  const [sort, setSort] = useState<'newest' | 'oldest'>('newest');
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(search), 300);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [accountFilter, debouncedSearch, sort, statusFilter]);
 
   useEffect(() => {
     let cancelled = false;
     setRowsLoading(true);
     const from = (page - 1) * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
-    supabase
+    let query = supabase
       .from('lawyers')
-      .select('*', { count: 'exact' })
-      .order('created_at')
+      .select('*', { count: 'exact' });
+    if (debouncedSearch.trim()) {
+      const term = debouncedSearch.trim().replace(/[%,]/g, '');
+      query = query.or(`name.ilike.%${term}%,email.ilike.%${term}%`);
+    }
+    if (statusFilter !== 'all') query = query.eq('status', statusFilter);
+    if (accountFilter === 'provisioned') query = query.not('auth_user_id', 'is', null);
+    if (accountFilter === 'unprovisioned') query = query.is('auth_user_id', null);
+    query
+      .order('created_at', { ascending: sort === 'oldest' })
       .range(from, to)
       .then(({ data, error, count }) => {
         if (cancelled) return;
@@ -78,7 +116,7 @@ function LawyersAdmin() {
     return () => {
       cancelled = true;
     };
-  }, [page, reloadToken]);
+  }, [accountFilter, debouncedSearch, page, reloadToken, sort, statusFilter]);
 
   function refetchCurrentPage() {
     setReloadToken(t => t + 1);
@@ -134,6 +172,7 @@ function LawyersAdmin() {
       setModal(null);
       setEditingId(null);
       if ('tempPassword' in result) {
+        setPasswordCopied(false);
         setRevealedPassword({ name: payload.name, email: payload.email, password: result.tempPassword });
       }
       refetchCurrentPage();
@@ -144,19 +183,6 @@ function LawyersAdmin() {
       setEditingId(null);
       refetchCurrentPage();
     }
-  }
-
-  async function handleProvision(lawyer: Lawyer) {
-    setStatusError('');
-    const result = await provisionLawyer(lawyer.id);
-    if (!result.ok) {
-      setStatusError(result.message);
-      return;
-    }
-    if ('tempPassword' in result) {
-      setRevealedPassword({ name: lawyer.name, email: lawyer.email, password: result.tempPassword });
-    }
-    refetchCurrentPage();
   }
 
   async function confirmDeactivate() {
@@ -177,10 +203,73 @@ function LawyersAdmin() {
         </button>
       </div>
 
+      <div className="adm-lawyers-toolbar">
+        <div className="adm-queue-search adm-lawyers-search">
+          <Search size={16} aria-hidden="true" />
+          <input
+            className="adm-input"
+            type="search"
+            value={search}
+            placeholder={t('admin.lawyersPage.searchPlaceholder')}
+            aria-label={t('admin.lawyersPage.searchLabel')}
+            onChange={event => setSearch(event.target.value)}
+          />
+          {search && (
+            <button
+              type="button"
+              className="adm-queue-search__clear"
+              aria-label={t('admin.lawyersPage.clearSearch')}
+              onClick={() => setSearch('')}
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <select
+          className="adm-select"
+          value={statusFilter}
+          aria-label={t('admin.lawyersPage.statusFilter')}
+          onChange={event => setStatusFilter(event.target.value as Lawyer['status'] | 'all')}
+        >
+          <option value="all">{t('admin.lawyersPage.allStatuses')}</option>
+          <option value="active">{t('admin.lawyersPage.active')}</option>
+          <option value="inactive">{t('admin.lawyersPage.inactive')}</option>
+        </select>
+
+        <select
+          className="adm-select"
+          value={accountFilter}
+          aria-label={t('admin.lawyersPage.accountFilter')}
+          onChange={event => setAccountFilter(event.target.value as 'all' | 'provisioned' | 'unprovisioned')}
+        >
+          <option value="all">{t('admin.lawyersPage.allAccounts')}</option>
+          <option value="provisioned">{t('admin.lawyersPage.provisioned')}</option>
+          <option value="unprovisioned">{t('admin.lawyersPage.noLoginYet')}</option>
+        </select>
+
+        <select
+          className="adm-select"
+          value={sort}
+          aria-label={t('admin.lawyersPage.sortLabel')}
+          onChange={event => setSort(event.target.value as 'newest' | 'oldest')}
+        >
+          <option value="newest">{t('admin.lawyersPage.sortNewest')}</option>
+          <option value="oldest">{t('admin.lawyersPage.sortOldest')}</option>
+        </select>
+      </div>
+
       {statusError && <p className="adm-login-error">{statusError}</p>}
 
-      <div className="adm-table-wrap">
-        <table className="adm-table adm-table--cards">
+      {!rowsLoading && rows.length === 0 ? (
+        <EmptyState
+          icon="⚖️"
+          title={t('admin.lawyersPage.emptyTitle')}
+          body={t('admin.lawyersPage.emptyBody')}
+        />
+      ) : (
+      <div className="adm-table-wrap adm-table-wrap--panel adm-lawyers-table-wrap">
+        <table className="adm-table adm-table--cards adm-lawyers-table">
           <thead>
             <tr>
               <th>{t('admin.lawyersPage.table.lawyer')}</th>
@@ -198,17 +287,40 @@ function LawyersAdmin() {
               <TableSkeleton columns={['stacked', 'text', 'text', 'text', 'text', 'badge', 'badge', 'buttons']} />
             )}
             {rows.map(l => (
-              <tr key={l.id}>
+              <tr
+                key={l.id}
+                className={`adm-lawyer-row adm-lawyer-row--${l.status}`}
+                tabIndex={0}
+                aria-label={t('admin.lawyersPage.editLawyerLabel', { lawyer: l.name })}
+                onClick={() => openEdit(l)}
+                onKeyDown={event => {
+                  if (event.key === 'Enter') openEdit(l);
+                }}
+              >
                 <td data-label={t('admin.lawyersPage.table.lawyer')}>
-                  <div className="adm-client-cell">
-                    <span className="adm-client-name">{l.name}</span>
-                    <span className="adm-client-email">{l.email}</span>
+                  <div className="adm-review-client">
+                    <span className="adm-lawyer-table-avatar" aria-hidden="true">{l.avatar_initials || initials(l.name)}</span>
+                    <div className="adm-client-cell">
+                      <span className="adm-client-name">{l.name}</span>
+                      <span className="adm-client-email">{l.email}</span>
+                    </div>
                   </div>
                 </td>
-                <td data-label={t('admin.lawyersPage.table.specialization')}>{l.specialization.join(', ')}</td>
-                <td data-label={t('admin.lawyersPage.table.jurisdictions')}>{l.jurisdictions.join(', ')}</td>
-                <td data-label={t('admin.lawyersPage.table.languages')}>{l.languages.join(', ')}</td>
-                <td data-label={t('admin.lawyersPage.table.activeCases')}>{l.active_cases}</td>
+                <td data-label={t('admin.lawyersPage.table.specialization')}>
+                  <CompactTags values={l.specialization} moreLabel={count => t('admin.lawyersPage.moreTags', { count })} />
+                </td>
+                <td data-label={t('admin.lawyersPage.table.jurisdictions')}>
+                  <CompactTags values={l.jurisdictions} moreLabel={count => t('admin.lawyersPage.moreTags', { count })} />
+                </td>
+                <td data-label={t('admin.lawyersPage.table.languages')}>
+                  <CompactTags values={l.languages} moreLabel={count => t('admin.lawyersPage.moreTags', { count })} />
+                </td>
+                <td data-label={t('admin.lawyersPage.table.activeCases')}>
+                  <span className={`adm-workload adm-workload--${l.active_cases >= 8 ? 'high' : l.active_cases >= 4 ? 'medium' : 'low'}`}>
+                    <strong>{l.active_cases}</strong>
+                    <span>{t('admin.lawyersPage.casesShort')}</span>
+                  </span>
+                </td>
                 <td data-label={t('admin.lawyersPage.table.account')}>
                   <span className={`adm-badge adm-badge--${l.auth_user_id ? 'approved' : 'pending'}`}>
                     {l.auth_user_id ? t('admin.lawyersPage.provisioned') : t('admin.lawyersPage.noLoginYet')}
@@ -221,17 +333,21 @@ function LawyersAdmin() {
                 </td>
                 <td className="adm-table__actions-cell">
                   <div className="adm-row-actions">
-                    <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(l)}>
+                    <button
+                      className="adm-btn adm-btn--sm adm-btn--soft"
+                      onClick={event => {
+                        event.stopPropagation();
+                        openEdit(l);
+                      }}
+                    >
                       {t('common.edit')}
                     </button>
-                    {!l.auth_user_id && (
-                      <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => void handleProvision(l)}>
-                        {t('admin.lawyersPage.provisionLogin')}
-                      </button>
-                    )}
                     <button
-                      className="adm-btn adm-btn--sm adm-btn--ghost"
-                      onClick={() => setDeactivateTarget(l)}
+                      className={`adm-btn adm-btn--sm ${l.status === 'active' ? 'adm-btn--danger-ghost' : 'adm-btn--ghost'}`}
+                      onClick={event => {
+                        event.stopPropagation();
+                        setDeactivateTarget(l);
+                      }}
                     >
                       {l.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
                     </button>
@@ -243,6 +359,7 @@ function LawyersAdmin() {
         </table>
         <PaginationControls page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
       </div>
+      )}
 
       {(modal === 'create' || modal === 'edit') && (
         <div className="adm-modal-overlay" onClick={() => setModal(null)}>
@@ -324,9 +441,12 @@ function LawyersAdmin() {
             <div className="adm-modal__actions">
               <button
                 className="adm-btn adm-btn--ghost"
-                onClick={() => void navigator.clipboard.writeText(revealedPassword.password)}
+                onClick={() => {
+                  void navigator.clipboard.writeText(revealedPassword.password);
+                  setPasswordCopied(true);
+                }}
               >
-                {t('admin.lawyersPage.copy')}
+                {passwordCopied ? t('admin.lawyersPage.copied') : t('admin.lawyersPage.copy')}
               </button>
               <button className="adm-btn adm-btn--primary" onClick={() => setRevealedPassword(null)}>
                 {t('admin.lawyersPage.doneSaved')}

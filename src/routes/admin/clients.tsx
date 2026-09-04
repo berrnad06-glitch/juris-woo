@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../../admin/context/AdminContext';
@@ -64,6 +65,21 @@ function toForm(client: Profile): FormState {
   };
 }
 
+function initials(name: string) {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .map(part => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function quotaPercent(used: number, quota: number) {
+  if (quota <= 0) return 0;
+  return Math.min(100, Math.round((used / quota) * 100));
+}
+
 function Clients() {
   const { t } = useTranslation();
   // Phase 7: soft-delete/deactivate via admin-client-account — real
@@ -74,6 +90,8 @@ function Clients() {
   // Debounced separately from `search` so the query only re-fires ~300ms
   // after the user stops typing, instead of on every keystroke.
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<Profile['status'] | 'all'>('all');
+  const [sort, setSort] = useState<'newest' | 'oldest'>('newest');
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<ClientRow[]>([]);
   const [total, setTotal] = useState(0);
@@ -112,7 +130,7 @@ function Clients() {
   // not on every keystroke — this fires once the debounce above settles.
   useEffect(() => {
     setPage(1);
-  }, [debouncedSearch]);
+  }, [debouncedSearch, sort, statusFilter]);
 
   useEffect(() => {
     let cancelled = false;
@@ -124,8 +142,9 @@ function Clients() {
       const term = debouncedSearch.trim().replace(/[%,]/g, '');
       query = query.or(`name.ilike.%${term}%,email.ilike.%${term}%,company.ilike.%${term}%`);
     }
+    if (statusFilter !== 'all') query = query.eq('status', statusFilter);
     query
-      .order('created_at', { ascending: false })
+      .order('created_at', { ascending: sort === 'oldest' })
       .range(from, to)
       .then(({ data, error, count }) => {
         if (cancelled) return;
@@ -144,7 +163,7 @@ function Clients() {
     return () => {
       cancelled = true;
     };
-  }, [page, debouncedSearch, reloadToken]);
+  }, [page, debouncedSearch, reloadToken, sort, statusFilter]);
 
   function refetchCurrentPage() {
     setReloadToken(t => t + 1);
@@ -212,14 +231,49 @@ function Clients() {
 
   return (
     <div className="adm-clients">
-      <div className="adm-search-bar">
-        <input
-          className="adm-input"
-          type="search"
-          placeholder={t('admin.clients.searchPlaceholder')}
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+      <div className="adm-clients-toolbar">
+        <div className="adm-queue-search adm-clients-search">
+          <Search size={16} aria-hidden="true" />
+          <input
+            className="adm-input"
+            type="search"
+            placeholder={t('admin.clients.searchPlaceholder')}
+            aria-label={t('admin.clients.searchLabel')}
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+          />
+          {search && (
+            <button
+              type="button"
+              className="adm-queue-search__clear"
+              aria-label={t('admin.clients.clearSearch')}
+              onClick={() => setSearch('')}
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <select
+          className="adm-select"
+          value={statusFilter}
+          aria-label={t('admin.clients.statusFilter')}
+          onChange={event => setStatusFilter(event.target.value as Profile['status'] | 'all')}
+        >
+          <option value="all">{t('admin.clients.allStatuses')}</option>
+          <option value="active">{t('admin.clients.active')}</option>
+          <option value="deactivated">{t('admin.clients.deactivated')}</option>
+        </select>
+
+        <select
+          className="adm-select"
+          value={sort}
+          aria-label={t('admin.clients.sortLabel')}
+          onChange={event => setSort(event.target.value as 'newest' | 'oldest')}
+        >
+          <option value="newest">{t('admin.clients.sortNewest')}</option>
+          <option value="oldest">{t('admin.clients.sortOldest')}</option>
+        </select>
       </div>
 
       {statusError && <p className="adm-login-error">{statusError}</p>}
@@ -227,8 +281,8 @@ function Clients() {
       {!rowsLoading && rows.length === 0 ? (
         <EmptyState icon="👤" title={t('admin.clients.emptyTitle')} body={t('admin.clients.emptyBody')} />
       ) : (
-        <div className="adm-table-wrap">
-          <table className="adm-table adm-table--cards">
+        <div className="adm-table-wrap adm-table-wrap--panel adm-clients-table-wrap">
+          <table className="adm-table adm-table--cards adm-clients-table">
             <thead>
               <tr>
                 <th>{t('admin.clients.table.name')}</th>
@@ -245,20 +299,34 @@ function Clients() {
                 <TableSkeleton columns={['stacked', 'text', 'text', 'stacked', 'text', 'badge', 'buttons']} />
               )}
               {rows.map(client => (
-                <tr key={client.id}>
+                <tr
+                  key={client.id}
+                  className={`adm-client-row adm-client-row--${client.status}`}
+                  tabIndex={0}
+                  aria-label={t('admin.clients.editClientLabel', { client: client.name })}
+                  onClick={() => openEdit(client)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter') openEdit(client);
+                  }}
+                >
                   <td data-label={t('admin.clients.table.name')}>
-                    <div className="adm-client-cell">
-                      <span className="adm-client-name">{client.name}</span>
-                      <span className="adm-client-email">{client.email}</span>
+                    <div className="adm-review-client">
+                      <span className="adm-review-client__avatar" aria-hidden="true">{initials(client.name)}</span>
+                      <div className="adm-client-cell">
+                        <span className="adm-client-name">{client.name}</span>
+                        <span className="adm-client-email">{client.email}</span>
+                      </div>
                     </div>
                   </td>
                   <td data-label={t('admin.clients.table.company')}>
                     {client.companyProfileName ? (
                       <button
                         type="button"
-                        className="jw-btn-text"
-                        style={{ fontSize: 'inherit' }}
-                        onClick={() => openProfileView(client.id, client.companyProfileName!)}
+                        className="adm-company-link"
+                        onClick={event => {
+                          event.stopPropagation();
+                          openProfileView(client.id, client.companyProfileName!);
+                        }}
                       >
                         {client.companyProfileName}
                       </button>
@@ -266,14 +334,22 @@ function Clients() {
                       '—'
                     )}
                   </td>
-                  <td data-label={t('admin.clients.table.country')}>{client.country ?? '—'}</td>
+                  <td data-label={t('admin.clients.table.country')}>
+                    {client.country ? <span className="adm-data-chip adm-data-chip--neutral">{client.country}</span> : '—'}
+                  </td>
                   <td data-label={t('admin.clients.table.docsUsed')}>
-                    <div className="adm-quota-cell">
-                      <span>{docCount(client.id)} {t('admin.clients.docsTotal')}</span>
-                      <span className="adm-muted">
-                        {client.docs_used_standard}/{client.docs_quota_standard} {t('admin.clients.stdAbbr')} ·{' '}
-                        {client.docs_used_premium}/{client.docs_quota_premium} {t('admin.clients.premAbbr')}
-                      </span>
+                    <div className="adm-client-quota">
+                      <strong>{docCount(client.id)} {t('admin.clients.docsTotal')}</strong>
+                      <div className="adm-client-quota__metric">
+                        <span>{t('admin.clients.standardLabel')}</span>
+                        <div><i style={{ width: `${quotaPercent(client.docs_used_standard, client.docs_quota_standard)}%` }} /></div>
+                        <small>{client.docs_used_standard}/{client.docs_quota_standard}</small>
+                      </div>
+                      <div className="adm-client-quota__metric">
+                        <span>{t('admin.clients.premiumLabel')}</span>
+                        <div><i style={{ width: `${quotaPercent(client.docs_used_premium, client.docs_quota_premium)}%` }} /></div>
+                        <small>{client.docs_used_premium}/{client.docs_quota_premium}</small>
+                      </div>
                     </div>
                   </td>
                   <td data-label={t('admin.clients.table.subscription')}>
@@ -292,12 +368,21 @@ function Clients() {
                   </td>
                   <td className="adm-table__actions-cell">
                     <div className="adm-row-actions">
-                      <button className="adm-btn adm-btn--sm adm-btn--ghost" onClick={() => openEdit(client)}>
+                      <button
+                        className="adm-btn adm-btn--sm adm-btn--soft"
+                        onClick={event => {
+                          event.stopPropagation();
+                          openEdit(client);
+                        }}
+                      >
                         {t('common.edit')}
                       </button>
                       <button
-                        className="adm-btn adm-btn--sm adm-btn--ghost"
-                        onClick={() => setDeactivateTarget(client)}
+                        className={`adm-btn adm-btn--sm ${client.status === 'active' ? 'adm-btn--danger-ghost' : 'adm-btn--ghost'}`}
+                        onClick={event => {
+                          event.stopPropagation();
+                          setDeactivateTarget(client);
+                        }}
                       >
                         {client.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
                       </button>
