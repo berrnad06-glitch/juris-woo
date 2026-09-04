@@ -263,6 +263,7 @@
       "forgot": "Forgot your password?",
       "or": "or",
       "createAccount": "Create an account",
+      "applyAsLawyer": "Apply as a lawyer →",
       "successTitle": "You're in!",
       "successSubtitle": "Redirecting…"
     },
@@ -275,6 +276,13 @@
       "signIn": "Sign in",
       "successTitle": "Account created!",
       "successSubtitle": "Check your email to confirm."
+    },
+    "applyLawyer": {
+      "title": "Apply as a Lawyer",
+      "subtitle": "Join JurisWoo's network of certified lawyers — submit your credentials for review.",
+      "submit": "Apply now",
+      "successTitle": "Application started!",
+      "successSubtitle": "Check your email to confirm your address, then sign in to submit your credentials and documents for review."
     },
     "fields": {
       "email": "Email address",
@@ -1094,6 +1102,7 @@
       "incorporation": "Company Incorporation",
       "clients": "Clients",
       "lawyers": "Lawyers",
+      "lawyerApplications": "Lawyer Applications",
       "escalations": "Escalations",
       "enterpriseInquiries": "Enterprise Inquiries",
       "legalMonitoring": "Legal Monitoring",
@@ -1346,6 +1355,35 @@
       "manage": "Manage →",
       "back": "← Back"
     },
+    "lawyerApplications": {
+      "searchPlaceholder": "Search name, bar number or specializations…",
+      "statusFilter": "Filter by application status",
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "emptyTitle": "No lawyer applications yet",
+      "table": {
+        "applicant": "Applicant",
+        "barNumber": "Bar number",
+        "specializations": "Specializations"
+      },
+      "review": "Review →",
+      "back": "← Back",
+      "notFound": "Application not found.",
+      "documentsTitle": "Submitted documents",
+      "noDocuments": "No documents uploaded.",
+      "notUploaded": "Not uploaded",
+      "approve": "Approve",
+      "reject": "Reject",
+      "rejectConfirmTitle": "Reject this application?",
+      "rejectConfirmBody": "The applicant will not be granted workspace access. Their account itself is left untouched — this only marks the application rejected.",
+      "reviewedAt": "Reviewed on",
+      "documentPreview": {
+        "unsupported": "Preview isn't available for this file type. Use Download to save it instead."
+      }
+    },
     "enterpriseInquiries": {
       "title": "Enterprise Inquiries",
       "table": {
@@ -1504,6 +1542,33 @@
       "errorIncorrectTemp": "Your temporary password was incorrect.",
       "submitting": "Setting password…",
       "submit": "Set password and continue"
+    },
+    "application": {
+      "pendingTitle": "Your application is under review",
+      "pendingBody": "Thanks for applying — our team is reviewing your credentials and documents. You'll be able to sign in to your workspace once an admin approves your application.",
+      "rejectedTitle": "Your application was not approved",
+      "rejectedBody": "Unfortunately your application to join JurisWoo's lawyer network wasn't approved this time. Contact us if you believe this is a mistake.",
+      "approvedTitle": "Your application was approved",
+      "approvedBody": "Your workspace is being activated — try signing in again in a moment.",
+      "signOut": "Sign out",
+      "formTitle": "Complete your application",
+      "formSubtitle": "Submit your credentials and documents for admin review before your workspace is activated.",
+      "fields": {
+        "fullName": "Full name",
+        "barRegistrationNumber": "Bar registration number",
+        "specializations": "Specializations",
+        "specializationsPlaceholder": "e.g. Commercial law, IP, Employment law",
+        "documents": "Documents"
+      },
+      "docTypes": {
+        "bar_certificate": "Bar certificate",
+        "id_document": "ID document",
+        "qualifications": "Qualifications"
+      },
+      "noFileChosen": "No file chosen",
+      "errorNameRequired": "Enter your full name.",
+      "submitting": "Submitting…",
+      "submit": "Submit application"
     }
   },
   "dashboard": {
@@ -1797,6 +1862,7 @@
     "saving": "Saving…",
     "edit": "Edit",
     "loading": "Loading…",
+    "close": "Close",
     "pagination": {
       "previous": "← Previous",
       "next": "Next →",

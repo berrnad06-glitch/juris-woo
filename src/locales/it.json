@@ -280,6 +280,7 @@
       "forgot": "Password dimenticata?",
       "or": "oppure",
       "createAccount": "Crea un account",
+      "applyAsLawyer": "Candidati come avvocato →",
       "successTitle": "Accesso effettuato!",
       "successSubtitle": "Reindirizzamento…"
     },
@@ -292,6 +293,13 @@
       "signIn": "Accedi",
       "successTitle": "Account creato!",
       "successSubtitle": "Controlla la tua email per confermare l'iscrizione."
+    },
+    "applyLawyer": {
+      "title": "Candidati come avvocato",
+      "subtitle": "Entra a far parte della rete di avvocati certificati di JurisWoo — invia le tue credenziali per la revisione.",
+      "submit": "Invia candidatura",
+      "successTitle": "Candidatura avviata!",
+      "successSubtitle": "Controlla la tua email per confermare il tuo indirizzo, poi accedi per inviare le tue credenziali e i documenti per la revisione."
     },
     "fields": {
       "email": "Indirizzo email",
@@ -1133,6 +1141,7 @@
       "incorporation": "Costituzione società",
       "clients": "Clienti registrati",
       "lawyers": "Avvocati e Giuristi",
+      "lawyerApplications": "Candidature avvocati",
       "escalations": "Escalation",
       "enterpriseInquiries": "Richieste enterprise",
       "legalMonitoring": "Veille juridique",
@@ -1390,6 +1399,35 @@
       "manage": "Gestisci →",
       "back": "← Indietro"
     },
+    "lawyerApplications": {
+      "searchPlaceholder": "Cerca nome, numero d'albo o specializzazioni…",
+      "statusFilter": "Filtra per stato della candidatura",
+      "status": {
+        "pending": "In attesa",
+        "approved": "Approvata",
+        "rejected": "Respinta"
+      },
+      "emptyTitle": "Nessuna candidatura di avvocato per il momento",
+      "table": {
+        "applicant": "Candidato",
+        "barNumber": "Numero d'albo",
+        "specializations": "Specializzazioni"
+      },
+      "review": "Esamina →",
+      "back": "← Indietro",
+      "notFound": "Candidatura non trovata.",
+      "documentsTitle": "Documenti inviati",
+      "noDocuments": "Nessun documento caricato.",
+      "notUploaded": "Non caricato",
+      "approve": "Approva",
+      "reject": "Respingi",
+      "rejectConfirmTitle": "Respingere questa candidatura?",
+      "rejectConfirmBody": "Il candidato non otterrà l'accesso allo spazio di lavoro. Il suo account rimane invariato — questo segna solo la candidatura come respinta.",
+      "reviewedAt": "Esaminata il",
+      "documentPreview": {
+        "unsupported": "L'anteprima non è disponibile per questo tipo di file. Usa Scarica per salvarlo."
+      }
+    },
     "enterpriseInquiries": {
       "title": "Richieste enterprise",
       "table": {
@@ -1563,6 +1601,33 @@
       "errorIncorrectTemp": "La password temporanea non era corretta.",
       "submitting": "Impostazione password in corso…",
       "submit": "Imposta password e continua"
+    },
+    "application": {
+      "pendingTitle": "La tua candidatura è in fase di revisione",
+      "pendingBody": "Grazie per la candidatura — il nostro team sta esaminando le tue credenziali e i tuoi documenti. Potrai accedere al tuo spazio di lavoro non appena un amministratore approverà la tua candidatura.",
+      "rejectedTitle": "La tua candidatura non è stata approvata",
+      "rejectedBody": "Purtroppo la tua candidatura per entrare a far parte della rete di avvocati di JurisWoo non è stata approvata questa volta. Contattaci se ritieni che si tratti di un errore.",
+      "approvedTitle": "La tua candidatura è stata approvata",
+      "approvedBody": "Il tuo spazio di lavoro è in fase di attivazione — riprova ad accedere tra un momento.",
+      "signOut": "Esci",
+      "formTitle": "Completa la tua candidatura",
+      "formSubtitle": "Invia le tue credenziali e i documenti per la revisione dell'amministratore prima che il tuo spazio venga attivato.",
+      "fields": {
+        "fullName": "Nome completo",
+        "barRegistrationNumber": "Numero di iscrizione all'albo",
+        "specializations": "Specializzazioni",
+        "specializationsPlaceholder": "es. Diritto commerciale, PI, Diritto del lavoro",
+        "documents": "Documenti"
+      },
+      "docTypes": {
+        "bar_certificate": "Certificato di iscrizione all'albo",
+        "id_document": "Documento d'identità",
+        "qualifications": "Qualifiche"
+      },
+      "noFileChosen": "Nessun file scelto",
+      "errorNameRequired": "Inserisci il tuo nome completo.",
+      "submitting": "Invio in corso…",
+      "submit": "Invia candidatura"
     },
     "queue": {
       "title": "Pratiche disponibili",
@@ -1862,6 +1927,7 @@
     "saving": "Salvataggio…",
     "edit": "Modifica",
     "loading": "Caricamento…",
+    "close": "Chiudi",
     "pagination": {
       "previous": "← Precedente",
       "next": "Successivo →",

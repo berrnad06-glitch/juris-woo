@@ -123,6 +123,12 @@ function LoginPage() {
           <span>{t("auth.login.createAccount")}</span>
           <ArrowRight size={14} className="jw-auth-create-btn__icon" aria-hidden="true" />
         </Link>
+
+        <p className="jw-auth-foot">
+          <Link to="/apply-lawyer" className="jw-auth-foot__link">
+            {t("auth.login.applyAsLawyer")}
+          </Link>
+        </p>
       </form>
     </AuthShell>
   );

@@ -71,6 +71,7 @@ export function formatPriceEUR(cents: number | null): string {
 
 const APP_ORIGIN = "https://juris-woo.vercel.app";
 export const DASHBOARD_DOCUMENTS_URL = `${APP_ORIGIN}/dashboard/documents`;
+export const LOGIN_URL = `${APP_ORIGIN}/login`;
 
 // ─── Email frame (shared header/footer chrome, matching the confirmed
 // juriswoo-emails-transactionnels.html mockup's navy/gold identity) ────────
@@ -248,6 +249,24 @@ export function buildAlertPublishedEmail(opts: {
     html: emailShell(
       body,
       "Vous recevez cet email dans le cadre de votre abonnement Veille juridique JurisWoo. Cette alerte est fournie à titre d'information et ne constitue pas une consultation juridique individualisée.",
+    ),
+  };
+}
+
+// ─── E5 — Lawyer application approved ──────────────────────────────────────
+
+export function buildLawyerApplicationApprovedEmail(opts: { lawyerFirstName: string }): { subject: string; html: string } {
+  const subject = "Votre candidature a été approuvée — Bienvenue chez JurisWoo";
+  const body = `
+    <h2 style="font-family:Georgia,serif;color:#0A1C30;font-size:24px;font-weight:500;margin:0 0 14px;">Bienvenue dans le réseau JurisWoo, ${opts.lawyerFirstName}.</h2>
+    <p style="margin:0 0 14px;">Bonne nouvelle : votre candidature pour rejoindre notre réseau d'avocats certifiés a été <b style="color:#0A1C30;">approuvée</b>. Votre espace juriste est désormais actif — vous pouvez vous connecter dès maintenant pour commencer à recevoir des dossiers.</p>
+    ${ctaButton(LOGIN_URL, "Me connecter →")}
+  `;
+  return {
+    subject,
+    html: emailShell(
+      body,
+      "Vous recevez cet email suite à l'approbation de votre candidature d'avocat sur juriswoo.com.",
     ),
   };
 }

@@ -21,6 +21,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
     '/admin/legal-monitoring': t('admin.nav.legalMonitoring'),
     '/admin/clients':     t('admin.nav.clients'),
     '/admin/lawyers':     t('admin.nav.lawyers'),
+    '/admin/lawyer-applications': t('admin.nav.lawyerApplications'),
     '/admin/escalations': t('admin.nav.escalations'),
     '/admin/enterprise-inquiries': t('admin.nav.enterpriseInquiries'),
     '/admin/settings':    t('admin.nav.settings'),
@@ -28,11 +29,14 @@ export function TopBar({ onMenuClick }: TopBarProps) {
 
   const isDocReview = /^\/admin\/queue\/.+/.test(pathname);
   const isIncorporationCase = /^\/admin\/incorporation\/.+/.test(pathname);
+  const isLawyerApplicationCase = /^\/admin\/lawyer-applications\/.+/.test(pathname);
   const title = isDocReview
     ? t('admin.nav.documentReview')
     : isIncorporationCase
       ? t('admin.nav.incorporation')
-      : (pageTitles[pathname] ?? t('admin.brand.title'));
+      : isLawyerApplicationCase
+        ? t('admin.nav.lawyerApplications')
+        : (pageTitles[pathname] ?? t('admin.brand.title'));
 
   const initials = admin?.name
     .split(' ')

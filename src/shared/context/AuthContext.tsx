@@ -44,6 +44,15 @@ interface AuthContextValue {
   // Needed anywhere that must reference the actual auth.users row, e.g.
   // admin_section_views.admin_id.
   userId: string | null;
+  // The raw JWT metadata role, before the lawyer-row/admin-roster lookup
+  // that `role` above depends on. A self-registered lawyer applicant has a
+  // real session with sessionRole 'lawyer' the instant they verify their
+  // email, well before an admin approves them and a `lawyers` row exists —
+  // `role`/`isAuthed` correctly stay null/false for that person (no real
+  // workspace access yet), but the lawyer route guard needs this raw value
+  // to tell "never logged in" apart from "logged in, pending approval" and
+  // show the right screen instead of bouncing to /login.
+  sessionRole: Role | null;
   client: Profile | null;
   lawyer: Lawyer | null;
   admin: AdminUser | null;
@@ -54,7 +63,7 @@ interface AuthContextValue {
   // state, not lawyer-profile data.
   mustChangePassword: boolean;
   login: (email: string, password: string) => Promise<LoginResult>;
-  signup: (email: string, password: string, name: string) => Promise<SignupResult>;
+  signup: (email: string, password: string, name: string, role?: 'client' | 'lawyer') => Promise<SignupResult>;
   logout: () => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<ChangePasswordResult>;
   requestPasswordReset: (email: string) => Promise<RequestPasswordResetResult>;
@@ -213,13 +222,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { ok: true, role: resolvedRole };
   }
 
-  async function signup(email: string, password: string, name: string): Promise<SignupResult> {
-    // No manual profile insert here — the `handle_new_user` DB trigger
-    // creates the `profiles` row the instant this succeeds.
+  async function signup(email: string, password: string, name: string, role: 'client' | 'lawyer' = 'client'): Promise<SignupResult> {
+    // No manual profile insert here for a client — the `handle_new_user`
+    // DB trigger creates the `profiles` row the instant this succeeds
+    // (and, since the lawyer self-registration migration, correctly skips
+    // that insert for role='lawyer' instead of creating a bogus profile).
+    //
+    // A lawyer applicant's confirmation link needs to land on `/lawyer`
+    // (where LawyerGate renders LawyerApplicationGate's credentials form for
+    // a session with no active `lawyers` row yet) rather than the default
+    // site URL — otherwise they verify their email and land on the home
+    // page with no obvious next step. Clients keep the default redirect
+    // (their post-login destination doesn't depend on completing anything
+    // else first).
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { name, role: 'client' } },
+      options: {
+        data: { name, role },
+        ...(role === 'lawyer' ? { emailRedirectTo: `${window.location.origin}/lawyer` } : {}),
+      },
     });
     if (error) {
       const msg = error.message.toLowerCase();
@@ -303,6 +325,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthed,
         isLoading,
         userId,
+        sessionRole: metaRole,
         client: effectiveClient,
         lawyer,
         admin,

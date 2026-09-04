@@ -6,6 +6,7 @@ import { LawyerProvider } from '../lawyer/context/LawyerContext';
 import { LawyerSidebar } from '../lawyer/components/LawyerSidebar';
 import { LawyerTopBar } from '../lawyer/components/LawyerTopBar';
 import { LawyerSetPasswordScreen } from '../lawyer/components/LawyerSetPasswordScreen';
+import { LawyerApplicationGate } from '../lawyer/components/LawyerApplicationGate';
 
 export const Route = createFileRoute('/lawyer')({
   component: LawyerRoot,
@@ -16,7 +17,7 @@ function LawyerRoot() {
 }
 
 function LawyerGate() {
-  const { role, isAuthed, isLoading, mustChangePassword } = useAuth();
+  const { role, isAuthed, isLoading, mustChangePassword, sessionRole, userId } = useAuth();
   const navigate = useNavigate();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const pathname = useRouterState({ select: s => s.location.pathname });
@@ -27,6 +28,14 @@ function LawyerGate() {
 
   if (isLoading) return null;
   if (!isAuthed) {
+    // A self-registered lawyer applicant has a real session with
+    // sessionRole 'lawyer' well before admin approval creates their
+    // `lawyers` row — isAuthed correctly stays false (no real workspace
+    // access yet), but they should see their application form/status here
+    // instead of being bounced to /login as if they'd never signed up.
+    if (sessionRole === 'lawyer' && userId) {
+      return <LawyerApplicationGate userId={userId} />;
+    }
     void navigate({ to: '/login' });
     return null;
   }

@@ -263,6 +263,7 @@
       "forgot": "Mot de passe oublié ?",
       "or": "ou",
       "createAccount": "Créer un compte",
+      "applyAsLawyer": "Postuler en tant qu'avocat →",
       "successTitle": "Connexion réussie !",
       "successSubtitle": "Redirection…"
     },
@@ -275,6 +276,13 @@
       "signIn": "Se connecter",
       "successTitle": "Compte créé !",
       "successSubtitle": "Vérifiez votre email pour confirmer."
+    },
+    "applyLawyer": {
+      "title": "Postuler en tant qu'avocat",
+      "subtitle": "Rejoignez le réseau d'avocats certifiés de JurisWoo — soumettez vos qualifications pour examen.",
+      "submit": "Postuler",
+      "successTitle": "Candidature lancée !",
+      "successSubtitle": "Vérifiez votre email pour confirmer votre adresse, puis connectez-vous pour soumettre vos qualifications et documents pour examen."
     },
     "fields": {
       "email": "Adresse email",
@@ -1094,6 +1102,7 @@
       "incorporation": "Création d'entreprise",
       "clients": "Clients",
       "lawyers": "Avocats",
+      "lawyerApplications": "Candidatures avocats",
       "escalations": "Escalades",
       "enterpriseInquiries": "Demandes entreprise",
       "legalMonitoring": "Veille juridique",
@@ -1346,6 +1355,35 @@
       "manage": "Gérer →",
       "back": "← Retour"
     },
+    "lawyerApplications": {
+      "searchPlaceholder": "Rechercher un nom, numéro de barreau ou spécialisations…",
+      "statusFilter": "Filtrer par statut de candidature",
+      "status": {
+        "pending": "En attente",
+        "approved": "Approuvée",
+        "rejected": "Rejetée"
+      },
+      "emptyTitle": "Aucune candidature d'avocat pour le moment",
+      "table": {
+        "applicant": "Candidat",
+        "barNumber": "Numéro de barreau",
+        "specializations": "Spécialisations"
+      },
+      "review": "Examiner →",
+      "back": "← Retour",
+      "notFound": "Candidature introuvable.",
+      "documentsTitle": "Documents soumis",
+      "noDocuments": "Aucun document téléversé.",
+      "notUploaded": "Non téléversé",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "rejectConfirmTitle": "Rejeter cette candidature ?",
+      "rejectConfirmBody": "Le candidat n'obtiendra pas d'accès à l'espace de travail. Son compte reste inchangé — cela marque uniquement la candidature comme rejetée.",
+      "reviewedAt": "Examinée le",
+      "documentPreview": {
+        "unsupported": "Aperçu indisponible pour ce type de fichier. Utilisez Télécharger pour l'enregistrer."
+      }
+    },
     "enterpriseInquiries": {
       "title": "Demandes entreprise",
       "table": {
@@ -1504,6 +1542,33 @@
       "errorIncorrectTemp": "Votre mot de passe temporaire est incorrect.",
       "submitting": "Définition du mot de passe…",
       "submit": "Définir le mot de passe et continuer"
+    },
+    "application": {
+      "pendingTitle": "Votre candidature est en cours d'examen",
+      "pendingBody": "Merci pour votre candidature — notre équipe examine vos qualifications et documents. Vous pourrez vous connecter à votre espace dès qu'un administrateur aura approuvé votre candidature.",
+      "rejectedTitle": "Votre candidature n'a pas été approuvée",
+      "rejectedBody": "Malheureusement, votre candidature pour rejoindre le réseau d'avocats de JurisWoo n'a pas été retenue cette fois-ci. Contactez-nous si vous pensez qu'il s'agit d'une erreur.",
+      "approvedTitle": "Votre candidature a été approuvée",
+      "approvedBody": "Votre espace est en cours d'activation — réessayez de vous connecter dans un instant.",
+      "signOut": "Déconnexion",
+      "formTitle": "Complétez votre candidature",
+      "formSubtitle": "Soumettez vos qualifications et documents pour examen par l'administrateur avant l'activation de votre espace.",
+      "fields": {
+        "fullName": "Nom complet",
+        "barRegistrationNumber": "Numéro d'inscription au barreau",
+        "specializations": "Spécialisations",
+        "specializationsPlaceholder": "ex. Droit commercial, PI, Droit du travail",
+        "documents": "Documents"
+      },
+      "docTypes": {
+        "bar_certificate": "Certificat du barreau",
+        "id_document": "Pièce d'identité",
+        "qualifications": "Qualifications"
+      },
+      "noFileChosen": "Aucun fichier choisi",
+      "errorNameRequired": "Saisissez votre nom complet.",
+      "submitting": "Envoi…",
+      "submit": "Soumettre la candidature"
     }
   },
   "dashboard": {
@@ -1797,6 +1862,7 @@
     "saving": "Enregistrement…",
     "edit": "Modifier",
     "loading": "Chargement…",
+    "close": "Fermer",
     "pagination": {
       "previous": "← Précédent",
       "next": "Suivant →",

@@ -263,6 +263,7 @@
       "forgot": "¿Olvidaste tu contraseña?",
       "or": "o",
       "createAccount": "Crear una cuenta",
+      "applyAsLawyer": "Solicitar como abogado →",
       "successTitle": "¡Has entrado!",
       "successSubtitle": "Redirigiendo…"
     },
@@ -275,6 +276,13 @@
       "signIn": "Iniciar sesión",
       "successTitle": "¡Cuenta creada!",
       "successSubtitle": "Revisa tu correo para confirmar."
+    },
+    "applyLawyer": {
+      "title": "Solicitar como abogado",
+      "subtitle": "Únete a la red de abogados certificados de JurisWoo — envía tus credenciales para revisión.",
+      "submit": "Enviar solicitud",
+      "successTitle": "¡Solicitud iniciada!",
+      "successSubtitle": "Revisa tu correo para confirmar tu dirección y luego inicia sesión para enviar tus credenciales y documentos para revisión."
     },
     "fields": {
       "email": "Correo electrónico",
@@ -1094,6 +1102,7 @@
       "incorporation": "Constitución de empresas",
       "clients": "Clientes",
       "lawyers": "Abogados",
+      "lawyerApplications": "Solicitudes de abogados",
       "escalations": "Escalaciones",
       "enterpriseInquiries": "Consultas empresariales",
       "legalMonitoring": "Vigilancia legal",
@@ -1346,6 +1355,35 @@
       "manage": "Gestionar →",
       "back": "← Volver"
     },
+    "lawyerApplications": {
+      "searchPlaceholder": "Buscar nombre, número de colegiado o especializaciones…",
+      "statusFilter": "Filtrar por estado de la solicitud",
+      "status": {
+        "pending": "Pendiente",
+        "approved": "Aprobada",
+        "rejected": "Rechazada"
+      },
+      "emptyTitle": "Aún no hay solicitudes de abogados",
+      "table": {
+        "applicant": "Solicitante",
+        "barNumber": "Número de colegiado",
+        "specializations": "Especializaciones"
+      },
+      "review": "Revisar →",
+      "back": "← Volver",
+      "notFound": "Solicitud no encontrada.",
+      "documentsTitle": "Documentos enviados",
+      "noDocuments": "No se han subido documentos.",
+      "notUploaded": "No subido",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "rejectConfirmTitle": "¿Rechazar esta solicitud?",
+      "rejectConfirmBody": "El solicitante no obtendrá acceso al espacio de trabajo. Su cuenta permanece intacta — esto solo marca la solicitud como rechazada.",
+      "reviewedAt": "Revisada el",
+      "documentPreview": {
+        "unsupported": "La vista previa no está disponible para este tipo de archivo. Usa Descargar para guardarlo."
+      }
+    },
     "enterpriseInquiries": {
       "title": "Consultas empresariales",
       "table": {
@@ -1504,6 +1542,33 @@
       "errorIncorrectTemp": "Tu contraseña temporal era incorrecta.",
       "submitting": "Estableciendo contraseña…",
       "submit": "Establecer contraseña y continuar"
+    },
+    "application": {
+      "pendingTitle": "Tu solicitud está en revisión",
+      "pendingBody": "Gracias por postularte — nuestro equipo está revisando tus credenciales y documentos. Podrás iniciar sesión en tu espacio en cuanto un administrador apruebe tu solicitud.",
+      "rejectedTitle": "Tu solicitud no fue aprobada",
+      "rejectedBody": "Lamentablemente tu solicitud para unirte a la red de abogados de JurisWoo no fue aprobada esta vez. Contáctanos si crees que se trata de un error.",
+      "approvedTitle": "Tu solicitud fue aprobada",
+      "approvedBody": "Tu espacio se está activando — intenta iniciar sesión de nuevo en un momento.",
+      "signOut": "Cerrar sesión",
+      "formTitle": "Completa tu solicitud",
+      "formSubtitle": "Envía tus credenciales y documentos para revisión del administrador antes de que se active tu espacio.",
+      "fields": {
+        "fullName": "Nombre completo",
+        "barRegistrationNumber": "Número de colegiado",
+        "specializations": "Especializaciones",
+        "specializationsPlaceholder": "ej. Derecho comercial, PI, Derecho laboral",
+        "documents": "Documentos"
+      },
+      "docTypes": {
+        "bar_certificate": "Certificado de colegiación",
+        "id_document": "Documento de identidad",
+        "qualifications": "Cualificaciones"
+      },
+      "noFileChosen": "Ningún archivo seleccionado",
+      "errorNameRequired": "Introduce tu nombre completo.",
+      "submitting": "Enviando…",
+      "submit": "Enviar solicitud"
     }
   },
   "dashboard": {
@@ -1797,6 +1862,7 @@
     "saving": "Guardando…",
     "edit": "Editar",
     "loading": "Cargando…",
+    "close": "Cerrar",
     "pagination": {
       "previous": "← Anterior",
       "next": "Siguiente →",

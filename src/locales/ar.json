@@ -263,6 +263,7 @@
       "forgot": "هل نسيت كلمة المرور؟",
       "or": "أو",
       "createAccount": "إنشاء حساب",
+      "applyAsLawyer": "التقديم كمحامٍ ←",
       "successTitle": "تم تسجيل الدخول!",
       "successSubtitle": "جارٍ إعادة التوجيه…"
     },
@@ -275,6 +276,13 @@
       "signIn": "تسجيل الدخول",
       "successTitle": "تم إنشاء الحساب!",
       "successSubtitle": "تحقق من بريدك الإلكتروني للتأكيد."
+    },
+    "applyLawyer": {
+      "title": "التقديم كمحامٍ",
+      "subtitle": "انضم إلى شبكة المحامين المعتمدين في JurisWoo — قدّم مؤهلاتك للمراجعة.",
+      "submit": "تقديم الطلب",
+      "successTitle": "تم بدء الطلب!",
+      "successSubtitle": "تحقق من بريدك الإلكتروني لتأكيد عنوانك، ثم سجّل الدخول لتقديم مؤهلاتك ومستنداتك للمراجعة."
     },
     "fields": {
       "email": "البريد الإلكتروني",
@@ -1094,6 +1102,7 @@
       "incorporation": "تأسيس الشركات",
       "clients": "العملاء",
       "lawyers": "المحامون",
+      "lawyerApplications": "طلبات المحامين",
       "escalations": "التصعيدات",
       "enterpriseInquiries": "استفسارات الشركات",
       "legalMonitoring": "المتابعة القانونية",
@@ -1346,6 +1355,35 @@
       "manage": "إدارة ←",
       "back": "← رجوع"
     },
+    "lawyerApplications": {
+      "searchPlaceholder": "ابحث بالاسم أو رقم النقابة أو التخصصات…",
+      "statusFilter": "تصفية حسب حالة الطلب",
+      "status": {
+        "pending": "قيد الانتظار",
+        "approved": "مقبول",
+        "rejected": "مرفوض"
+      },
+      "emptyTitle": "لا توجد طلبات محامين بعد",
+      "table": {
+        "applicant": "مقدّم الطلب",
+        "barNumber": "رقم النقابة",
+        "specializations": "التخصصات"
+      },
+      "review": "مراجعة ←",
+      "back": "← رجوع",
+      "notFound": "الطلب غير موجود.",
+      "documentsTitle": "المستندات المقدَّمة",
+      "noDocuments": "لم يتم رفع أي مستندات.",
+      "notUploaded": "لم يتم الرفع",
+      "approve": "قبول",
+      "reject": "رفض",
+      "rejectConfirmTitle": "رفض هذا الطلب؟",
+      "rejectConfirmBody": "لن يحصل مقدّم الطلب على وصول إلى مساحة العمل. يبقى حسابه دون تغيير — هذا فقط يضع علامة على الطلب كمرفوض.",
+      "reviewedAt": "تمت المراجعة في",
+      "documentPreview": {
+        "unsupported": "المعاينة غير متاحة لهذا النوع من الملفات. استخدم زر التنزيل لحفظه."
+      }
+    },
     "enterpriseInquiries": {
       "title": "استفسارات الشركات",
       "table": {
@@ -1504,6 +1542,33 @@
       "errorIncorrectTemp": "كلمة المرور المؤقتة غير صحيحة.",
       "submitting": "جارٍ تعيين كلمة المرور…",
       "submit": "تعيين كلمة المرور والمتابعة"
+    },
+    "application": {
+      "pendingTitle": "طلبك قيد المراجعة",
+      "pendingBody": "شكرًا لتقديمك — يقوم فريقنا بمراجعة مؤهلاتك ومستنداتك. ستتمكن من تسجيل الدخول إلى مساحة عملك بمجرد موافقة المسؤول على طلبك.",
+      "rejectedTitle": "لم تتم الموافقة على طلبك",
+      "rejectedBody": "للأسف، لم تتم الموافقة على طلبك للانضمام إلى شبكة محامي JurisWoo هذه المرة. تواصل معنا إذا كنت تعتقد أن هذا خطأ.",
+      "approvedTitle": "تمت الموافقة على طلبك",
+      "approvedBody": "جارٍ تفعيل مساحة عملك — حاول تسجيل الدخول مرة أخرى بعد قليل.",
+      "signOut": "تسجيل الخروج",
+      "formTitle": "أكمل طلبك",
+      "formSubtitle": "قدّم مؤهلاتك ومستنداتك لمراجعة المسؤول قبل تفعيل مساحة عملك.",
+      "fields": {
+        "fullName": "الاسم الكامل",
+        "barRegistrationNumber": "رقم التسجيل في نقابة المحامين",
+        "specializations": "التخصصات",
+        "specializationsPlaceholder": "مثال: القانون التجاري، الملكية الفكرية، قانون العمل",
+        "documents": "المستندات"
+      },
+      "docTypes": {
+        "bar_certificate": "شهادة نقابة المحامين",
+        "id_document": "وثيقة الهوية",
+        "qualifications": "المؤهلات"
+      },
+      "noFileChosen": "لم يتم اختيار ملف",
+      "errorNameRequired": "أدخل اسمك الكامل.",
+      "submitting": "جارٍ الإرسال…",
+      "submit": "إرسال الطلب"
     }
   },
   "dashboard": {
@@ -1797,6 +1862,7 @@
     "saving": "جارٍ الحفظ…",
     "edit": "تعديل",
     "loading": "جارٍ التحميل…",
+    "close": "إغلاق",
     "pagination": {
       "previous": "← السابق",
       "next": "التالي ←",
