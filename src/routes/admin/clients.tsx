@@ -75,11 +75,6 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-function quotaPercent(used: number, quota: number) {
-  if (quota <= 0) return 0;
-  return Math.min(100, Math.round((used / quota) * 100));
-}
-
 function Clients() {
   const { t } = useTranslation();
   // Phase 7: soft-delete/deactivate via admin-client-account — real
@@ -338,19 +333,7 @@ function Clients() {
                     {client.country ? <span className="adm-data-chip adm-data-chip--neutral">{client.country}</span> : '—'}
                   </td>
                   <td data-label={t('admin.clients.table.docsUsed')}>
-                    <div className="adm-client-quota">
-                      <strong>{docCount(client.id)} {t('admin.clients.docsTotal')}</strong>
-                      <div className="adm-client-quota__metric">
-                        <span>{t('admin.clients.standardLabel')}</span>
-                        <div><i style={{ width: `${quotaPercent(client.docs_used_standard, client.docs_quota_standard)}%` }} /></div>
-                        <small>{client.docs_used_standard}/{client.docs_quota_standard}</small>
-                      </div>
-                      <div className="adm-client-quota__metric">
-                        <span>{t('admin.clients.premiumLabel')}</span>
-                        <div><i style={{ width: `${quotaPercent(client.docs_used_premium, client.docs_quota_premium)}%` }} /></div>
-                        <small>{client.docs_used_premium}/{client.docs_quota_premium}</small>
-                      </div>
-                    </div>
+                    <strong>{docCount(client.id)} {t('admin.clients.docsTotal')}</strong>
                   </td>
                   <td data-label={t('admin.clients.table.subscription')}>
                     {client.monitoringStatus ? (
