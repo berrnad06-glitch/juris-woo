@@ -313,6 +313,39 @@ Deno.serve(async (req: Request) => {
 
     const result = await runGeneration(admin, doc, { toStatus: "generated" });
     if ("error" in result) return json({ error: result.error }, 500);
+
+    // Auto-review: reverses the earlier "review is optional,
+    // client-initiated" design (see document-transition's requestReview
+    // action, which this reuses the exact same generated ->
+    // review_requested transition of, just triggered by the system
+    // instead of a client button click). A document whose catalog entry
+    // doesn't offer professional review is untouched — 'generated' stays
+    // its real terminal state, exactly as before. This branch is not the
+    // live trigger path (stripe-webhook's checkout.session.completed
+    // handler is — see its own copy of this same logic) but is kept in
+    // sync in case this endpoint is ever called again.
+    const { data: catalogRow } = await admin
+      .from("document_catalog")
+      .select("professional_review_available")
+      .eq("id", doc.catalog_id)
+      .maybeSingle<{ professional_review_available: boolean }>();
+    if (catalogRow?.professional_review_available) {
+      const { error: reviewRequestedAtError } = await admin
+        .from("document_requests")
+        .update({ review_requested_at: new Date().toISOString() })
+        .eq("id", documentId);
+      if (reviewRequestedAtError) return json({ error: reviewRequestedAtError.message }, 500);
+
+      const { data: reviewRequestedDoc, error: autoReviewError } = await admin.rpc("apply_document_transition", {
+        p_document_id: documentId,
+        p_to_status: "review_requested",
+        p_changed_by: null,
+        p_note: "Automatically submitted for professional review after generation",
+      });
+      if (autoReviewError) return json({ error: autoReviewError.message }, 500);
+      return json({ document: reviewRequestedDoc });
+    }
+
     return json({ document: result.document });
   }
 

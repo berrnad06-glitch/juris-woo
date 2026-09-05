@@ -1806,11 +1806,30 @@
         "yourActivity": "de votre secteur",
         "yourJurisdiction": "votre juridiction"
       },
-      "feedTitle": "Alertes",
+      "feedTitle": "Alertes & Veille Réglementaire",
+      "feedSubtitle": "Informations juridiques en temps réel sélectionnées pour votre entreprise et vos domaines suivis.",
+      "filterAll": "Toutes les alertes",
+      "searchPlaceholder": "Rechercher par mot-clé, sujet ou titre…",
+      "noSearchResults": "Aucune alerte ne correspond à vos critères de recherche.",
+      "clearSearch": "Effacer la recherche",
+      "allSeverities": "Toutes les gravités",
       "feedEmptyTitle": "Aucune alerte pour le moment",
-      "feedEmptySub": "Les nouvelles alertes publiées par notre équipe apparaîtront ici.",
-      "impact": "Impact :",
-      "recommendedAction": "Action recommandée :"
+      "feedEmptySub": "Les nouvelles alertes publiées par notre équipe juridique pour vos domaines apparaîtront ici.",
+      "impact": "Impact Opérationnel Direct",
+      "recommendedAction": "Actions Recommandées & Prochaines Étapes",
+      "features": {
+        "title": "Une Veille Réglementaire Continue et Adaptée à Votre Entreprise",
+        "subtitle": "Anticipez les risques de conformité, les réformes légales et les obligations transfrontalières.",
+        "f1Title": "Suivi par Domaines Ciblés",
+        "f1Desc": "Sélectionnez précisément les domaines juridiques pertinents, du RGPD & IA à la fiscalité d'entreprise.",
+        "f2Title": "Analyses Rédigées par des Juristes",
+        "f2Desc": "Des synthèses claires d'impacts et des plans d'action concrets élaborés par des spécialistes qualifiés.",
+        "f3Title": "Alertes Critiques Immédiates",
+        "f3Desc": "Des notifications prioritaires diffusées sans délai pour ne jamais manquer une échéance légale."
+      },
+      "trialPill": "Essai gratuit de 14 jours • Résiliable à tout moment",
+      "activeSubscriptionBadge": "Abonnement Veille Actif",
+      "trialSubscriptionBadge": "Période d'Essai en Cours"
     },
     "overview": {
       "title": "Bonjour, bienvenue sur JurisWoo.",

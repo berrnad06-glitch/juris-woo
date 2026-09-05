@@ -265,3 +265,42 @@ export async function runGeneration(
   if (error) return { error: error.message };
   return { document: updated };
 }
+
+export type AutoReviewResult = { error: string } | { submitted: false } | { submitted: true; document: unknown };
+
+// Auto-review: reverses the earlier "review is optional, client-initiated"
+// design (see document-transition's requestReview action, which this
+// reuses the exact same generated -> review_requested transition of, just
+// triggered by the system instead of a client button click). Called once
+// runGeneration has already landed a document at 'generated' — a document
+// whose catalog entry doesn't offer professional review is untouched,
+// 'generated' stays its real terminal state, exactly as before.
+export async function autoSubmitForReviewIfEligible(
+  admin: ReturnType<typeof createClient>,
+  documentId: string,
+  catalogId: string | null,
+): Promise<AutoReviewResult> {
+  if (!catalogId) return { submitted: false };
+
+  const { data: catalogRow } = await admin
+    .from("document_catalog")
+    .select("professional_review_available")
+    .eq("id", catalogId)
+    .maybeSingle<{ professional_review_available: boolean }>();
+  if (!catalogRow?.professional_review_available) return { submitted: false };
+
+  const { error: reviewRequestedAtError } = await admin
+    .from("document_requests")
+    .update({ review_requested_at: new Date().toISOString() })
+    .eq("id", documentId);
+  if (reviewRequestedAtError) return { error: reviewRequestedAtError.message };
+
+  const { data: updated, error: transitionError } = await admin.rpc("apply_document_transition", {
+    p_document_id: documentId,
+    p_to_status: "review_requested",
+    p_changed_by: null,
+    p_note: "Automatically submitted for professional review after generation",
+  });
+  if (transitionError) return { error: transitionError.message };
+  return { submitted: true, document: updated };
+}

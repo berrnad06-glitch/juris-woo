@@ -22,6 +22,16 @@ interface Props {
 // forever — generateDraft() always resolves to a status (real draft or
 // template fallback), so a timeout here means something is genuinely
 // slow, not that it will never finish.
+//
+// Auto-review reversal: a document whose catalog entry offers
+// professional review no longer rests at 'generated' at all — the same
+// stripe-webhook call that generates it immediately auto-submits it to
+// 'review_requested' too, so this component's own poll may never observe
+// a literal 'generated' status for such a document. The completion check
+// below fires once the document has left the pre-generation statuses
+// (pending_payment/paid) entirely, not on 'generated' specifically —
+// covers both a non-review-eligible document (settles at 'generated')
+// and a review-eligible one (settles at 'review_requested').
 export function GeneratingModal({ documentId, onGenerated, onDismiss }: Props) {
   const { t } = useTranslation();
   const { documents, refetchDocuments } = useClient();
@@ -44,8 +54,8 @@ export function GeneratingModal({ documentId, onGenerated, onDismiss }: Props) {
 
   const doc = documents.find(d => d.id === documentId);
   useEffect(() => {
-    if (doc?.status === 'generated') onGenerated();
-  }, [doc?.status, onGenerated]);
+    if (doc && doc.status !== 'pending_payment' && doc.status !== 'paid') onGenerated();
+  }, [doc, onGenerated]);
 
   function handleRetry() {
     elapsedRef.current = 0;

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Radar,
@@ -13,7 +13,13 @@ import {
   CheckCircle2,
   Sparkles,
   Plus,
-  Layers,
+  Search,
+  X,
+  CreditCard,
+  Scale,
+  BellRing,
+  ExternalLink,
+  Filter,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -69,8 +75,7 @@ function formatDate(iso: string | null): string {
 }
 
 // Whole days remaining until `iso`, floored at 0 — used only for the
-// trialing status line, never for gating access (the server/webhook is the
-// source of truth for when a trial actually ends).
+// trialing status line, never for gating access.
 function daysUntil(iso: string | null): number {
   if (!iso) return 0;
   const ms = new Date(iso).getTime() - Date.now();
@@ -90,6 +95,10 @@ function MonitoringPage() {
   const [actionError, setActionError] = useState('');
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [preferencesToast, setPreferencesToast] = useState(false);
+
+  // Search & Filter State
+  const [severityFilter, setSeverityFilter] = useState<'all' | MonitoringSeverity>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     if (checkoutResult) clearCheckoutParams();
@@ -151,8 +160,25 @@ function MonitoringPage() {
     window.location.href = result.url;
   }
 
+  // Filtered Alerts Computation
+  const filteredAlerts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return alerts.filter(alert => {
+      if (severityFilter !== 'all' && alert.severity !== severityFilter) {
+        return false;
+      }
+      if (!q) return true;
+      const inTitle = alert.title.toLowerCase().includes(q);
+      const inDesc = alert.description.toLowerCase().includes(q);
+      const inImpact = alert.impact ? alert.impact.toLowerCase().includes(q) : false;
+      const inAction = alert.recommended_action ? alert.recommended_action.toLowerCase().includes(q) : false;
+      return inTitle || inDesc || inImpact || inAction;
+    });
+  }, [alerts, severityFilter, searchQuery]);
+
   if (loading) return null;
 
+  const totalCount = alerts.length;
   const highCount = alerts.filter(a => a.severity === 'high').length;
   const monitorCount = alerts.filter(a => a.severity === 'monitor').length;
   const infoCount = alerts.filter(a => a.severity === 'info').length;
@@ -162,7 +188,7 @@ function MonitoringPage() {
     <div className="clt-dashboard">
       <div className="clt-section-header">
         <h2 className="clt-section-title">
-          <Radar size={16} className="clt-section-title-icon" aria-hidden="true" />
+          <Radar size={18} className="clt-section-title-icon" aria-hidden="true" />
           <span>{t('dashboard.monitoring.title')}</span>
         </h2>
       </div>
@@ -175,101 +201,213 @@ function MonitoringPage() {
       {actionError && <div className="jw-auth-error" style={{ marginBottom: 16 }}>{actionError}</div>}
 
       {!subscription || !isSubscribed ? (
-        <div className="clt-empty">
-          <div className="clt-empty__icon">
-            <Radar size={26} aria-hidden="true" />
-          </div>
-          <p className="clt-empty__title">{t('dashboard.monitoring.subscribeTitle')}</p>
-          <p className="clt-empty__sub">{t('dashboard.monitoring.subscribeSub')}</p>
-          <button
-            type="button"
-            className="jw-btn jw-btn-primary jw-btn-sm"
-            style={{ marginTop: 18 }}
-            disabled={starting}
-            onClick={() => void handleStart()}
-          >
-            {starting ? (
-              <Loader2 size={15} className="jw-btn-spinner" aria-hidden="true" />
-            ) : (
-              <span>{t('dashboard.monitoring.startTrial')}</span>
-            )}
-          </button>
-        </div>
-      ) : (
-        <>
-          {/* Phase 28: same clt-overview-card family as the stat cards
-              below, instead of the old plain jw-summary bar — its own
-              accent (--subscription) rather than one of the severity
-              colors, since it's the subscription itself, not an alert
-              count. */}
-          <div className="clt-overview-card clt-overview-card--subscription" style={{ marginBottom: 20 }}>
-            <div className="clt-overview-card__header">
-              <div className="clt-overview-card__icon-wrap">
-                <ShieldCheck size={22} aria-hidden="true" />
-              </div>
-            </div>
-            <div className="clt-overview-card__main">
-              <span className="clt-overview-card__label">{t('dashboard.monitoring.planName')}</span>
-              <span className="clt-overview-card__kpi" style={{ fontSize: 22 }}>
-                {t(`dashboard.monitoring.status.${subscription.status}`)}
-              </span>
-            </div>
-            {subscription.status === 'trialing' && (
-              <p className="clt-overview-card__body">
-                {t('dashboard.monitoring.trialDaysLeft', { count: daysUntil(subscription.trial_ends_at) })}
-              </p>
-            )}
-            {subscription.status === 'active' && (
-              <p className="clt-overview-card__body">{t('dashboard.monitoring.activeNote')}</p>
-            )}
+        /* ══════════════════════════════════════════════════════════════════════
+           UNSUBSCRIBED VISITOR SHOWCASE
+           ══════════════════════════════════════════════════════════════════════ */
+        <div className="clt-mon-showcase">
+          <div className="clt-mon-showcase__hero">
+            <span className="clt-mon-showcase__hero-badge">
+              <Sparkles size={13} aria-hidden="true" />
+              {t('dashboard.monitoring.trialPill')}
+            </span>
+            <h1 className="clt-mon-showcase__hero-title">
+              {t('dashboard.monitoring.subscribeTitle')}
+            </h1>
+            <p className="clt-mon-showcase__hero-sub">
+              {t('dashboard.monitoring.subscribeSub')}
+            </p>
             <button
               type="button"
-              className="jw-btn jw-btn-outline jw-btn-sm"
-              disabled={managing}
-              onClick={() => void handleManage()}
+              className="jw-btn jw-btn-primary jw-btn-lg"
+              style={{ marginTop: 8 }}
+              disabled={starting}
+              onClick={() => void handleStart()}
             >
-              {managing ? (
-                <Loader2 size={15} className="jw-btn-spinner" aria-hidden="true" />
+              {starting ? (
+                <Loader2 size={16} className="jw-btn-spinner" aria-hidden="true" />
               ) : (
-                <span>{t('dashboard.monitoring.manage')}</span>
+                <>
+                  <CreditCard size={16} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.startTrial')}</span>
+                </>
               )}
             </button>
           </div>
 
-          <div className="clt-overview-stats">
-            <div className="clt-overview-card clt-overview-card--verification">
-              <div className="clt-overview-card__header">
-                <div className="clt-overview-card__icon-wrap">
-                  <AlertTriangle size={22} aria-hidden="true" />
-                </div>
+          <div className="clt-mon-features-grid">
+            <div className="clt-mon-feature-card">
+              <div className="clt-mon-feature-card__icon">
+                <SlidersHorizontal size={22} aria-hidden="true" />
               </div>
-              <div className="clt-overview-card__main">
-                <span className="clt-overview-card__kpi">{highCount}</span>
-                <span className="clt-overview-card__label">{t('dashboard.monitoring.severity.high')}</span>
+              <h3 className="clt-mon-feature-card__title">
+                {t('dashboard.monitoring.features.f1Title')}
+              </h3>
+              <p className="clt-mon-feature-card__desc">
+                {t('dashboard.monitoring.features.f1Desc')}
+              </p>
+            </div>
+
+            <div className="clt-mon-feature-card">
+              <div className="clt-mon-feature-card__icon">
+                <Scale size={22} aria-hidden="true" />
+              </div>
+              <h3 className="clt-mon-feature-card__title">
+                {t('dashboard.monitoring.features.f2Title')}
+              </h3>
+              <p className="clt-mon-feature-card__desc">
+                {t('dashboard.monitoring.features.f2Desc')}
+              </p>
+            </div>
+
+            <div className="clt-mon-feature-card">
+              <div className="clt-mon-feature-card__icon">
+                <BellRing size={22} aria-hidden="true" />
+              </div>
+              <h3 className="clt-mon-feature-card__title">
+                {t('dashboard.monitoring.features.f3Title')}
+              </h3>
+              <p className="clt-mon-feature-card__desc">
+                {t('dashboard.monitoring.features.f3Desc')}
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* ══════════════════════════════════════════════════════════════════════
+           ACTIVE SUBSCRIBER MONITORING HUB
+           ══════════════════════════════════════════════════════════════════════ */
+        <>
+          {/* Subscription Hero Banner */}
+          <div className="clt-mon-hero">
+            <div className="clt-mon-hero__left">
+              <div className="clt-mon-hero__icon">
+                <ShieldCheck size={28} aria-hidden="true" />
+              </div>
+              <div className="clt-mon-hero__meta">
+                <div className="clt-mon-hero__badge-row">
+                  <span
+                    className={`clt-mon-hero__status-badge ${
+                      subscription.status === 'trialing'
+                        ? 'clt-mon-hero__status-badge--trialing'
+                        : 'clt-mon-hero__status-badge--active'
+                    }`}
+                  >
+                    <CheckCircle2 size={11} aria-hidden="true" />
+                    {subscription.status === 'trialing'
+                      ? t('dashboard.monitoring.trialSubscriptionBadge')
+                      : t('dashboard.monitoring.activeSubscriptionBadge')}
+                  </span>
+                  {subscription.status === 'trialing' && (
+                    <span style={{ fontSize: 12, color: '#fde68a', fontWeight: 600 }}>
+                      {t('dashboard.monitoring.trialDaysLeft', { count: daysUntil(subscription.trial_ends_at) })}
+                    </span>
+                  )}
+                </div>
+                <h3 className="clt-mon-hero__title">{t('dashboard.monitoring.planName')}</h3>
+                <p className="clt-mon-hero__subtitle">
+                  {subscription.status === 'trialing'
+                    ? t('dashboard.monitoring.subscribeSub')
+                    : t('dashboard.monitoring.activeNote')}
+                </p>
               </div>
             </div>
-            <div className="clt-overview-card clt-overview-card--progress">
-              <div className="clt-overview-card__header">
-                <div className="clt-overview-card__icon-wrap">
-                  <Eye size={22} aria-hidden="true" />
-                </div>
-              </div>
-              <div className="clt-overview-card__main">
-                <span className="clt-overview-card__kpi">{monitorCount}</span>
-                <span className="clt-overview-card__label">{t('dashboard.monitoring.severity.monitor')}</span>
-              </div>
+
+            <div className="clt-mon-hero__right">
+              <button
+                type="button"
+                className="clt-mon-hero__btn-manage"
+                disabled={managing}
+                onClick={() => void handleManage()}
+              >
+                {managing ? (
+                  <Loader2 size={15} className="jw-btn-spinner" aria-hidden="true" />
+                ) : (
+                  <>
+                    <ExternalLink size={14} aria-hidden="true" />
+                    <span>{t('dashboard.monitoring.manage')}</span>
+                  </>
+                )}
+              </button>
             </div>
-            <div className="clt-overview-card clt-overview-card--finalized">
-              <div className="clt-overview-card__header">
-                <div className="clt-overview-card__icon-wrap">
-                  <Info size={22} aria-hidden="true" />
+          </div>
+
+          {/* Interactive KPI Severity Stats (Click to filter alerts) */}
+          <div className="clt-mon-stats">
+            <button
+              type="button"
+              className={`clt-mon-stat-card clt-mon-stat-card--all ${
+                severityFilter === 'all' ? 'clt-mon-stat-card--active' : ''
+              }`}
+              onClick={() => setSeverityFilter('all')}
+            >
+              <div className="clt-mon-stat-card__top">
+                <div className="clt-mon-stat-card__icon">
+                  <Radar size={18} aria-hidden="true" />
                 </div>
+                <span className="clt-mon-stat-card__count">{totalCount}</span>
               </div>
-              <div className="clt-overview-card__main">
-                <span className="clt-overview-card__kpi">{infoCount}</span>
-                <span className="clt-overview-card__label">{t('dashboard.monitoring.severity.info')}</span>
+              <div>
+                <p className="clt-mon-stat-card__label">{t('dashboard.monitoring.filterAll')}</p>
+                <p className="clt-mon-stat-card__sub">{t('dashboard.monitoring.allSeverities')}</p>
               </div>
-            </div>
+            </button>
+
+            <button
+              type="button"
+              className={`clt-mon-stat-card clt-mon-stat-card--high ${
+                severityFilter === 'high' ? 'clt-mon-stat-card--active' : ''
+              }`}
+              onClick={() => setSeverityFilter(prev => (prev === 'high' ? 'all' : 'high'))}
+            >
+              <div className="clt-mon-stat-card__top">
+                <div className="clt-mon-stat-card__icon">
+                  <AlertTriangle size={18} aria-hidden="true" />
+                </div>
+                <span className="clt-mon-stat-card__count">{highCount}</span>
+              </div>
+              <div>
+                <p className="clt-mon-stat-card__label">{t('dashboard.monitoring.severity.high')}</p>
+                <p className="clt-mon-stat-card__sub">{highCount} active</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={`clt-mon-stat-card clt-mon-stat-card--monitor ${
+                severityFilter === 'monitor' ? 'clt-mon-stat-card--active' : ''
+              }`}
+              onClick={() => setSeverityFilter(prev => (prev === 'monitor' ? 'all' : 'monitor'))}
+            >
+              <div className="clt-mon-stat-card__top">
+                <div className="clt-mon-stat-card__icon">
+                  <Eye size={18} aria-hidden="true" />
+                </div>
+                <span className="clt-mon-stat-card__count">{monitorCount}</span>
+              </div>
+              <div>
+                <p className="clt-mon-stat-card__label">{t('dashboard.monitoring.severity.monitor')}</p>
+                <p className="clt-mon-stat-card__sub">{monitorCount} active</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={`clt-mon-stat-card clt-mon-stat-card--info ${
+                severityFilter === 'info' ? 'clt-mon-stat-card--active' : ''
+              }`}
+              onClick={() => setSeverityFilter(prev => (prev === 'info' ? 'all' : 'info'))}
+            >
+              <div className="clt-mon-stat-card__top">
+                <div className="clt-mon-stat-card__icon">
+                  <Info size={18} aria-hidden="true" />
+                </div>
+                <span className="clt-mon-stat-card__count">{infoCount}</span>
+              </div>
+              <div>
+                <p className="clt-mon-stat-card__label">{t('dashboard.monitoring.severity.info')}</p>
+                <p className="clt-mon-stat-card__sub">{infoCount} active</p>
+              </div>
+            </button>
           </div>
 
           {/* Legal Monitoring Tracked Topics Panel */}
@@ -299,7 +437,11 @@ function MonitoringPage() {
               <div className="clt-pref-panel__actions">
                 <div className="clt-pref-panel__status-badge">
                   <span
-                    className={`clt-pref-panel__status-dot ${subscription.tracked_topics.length > 0 ? 'clt-pref-panel__status-dot--active' : 'clt-pref-panel__status-dot--empty'}`}
+                    className={`clt-pref-panel__status-dot ${
+                      subscription.tracked_topics.length > 0
+                        ? 'clt-pref-panel__status-dot--active'
+                        : 'clt-pref-panel__status-dot--empty'
+                    }`}
                   />
                   <span>
                     {t('dashboard.monitoring.preferencesActiveCount', {
@@ -399,15 +541,12 @@ function MonitoringPage() {
             />
           )}
 
+          {/* Business Alignment Timeline */}
           <section className="clt-section">
             <div className="clt-section-header">
               <h2 className="clt-section-title">{t('dashboard.monitoring.whyTitle')}</h2>
             </div>
 
-            {/* Phase 26: real content once a company profile exists —
-                company profile → tracked jurisdiction → how it connects,
-                as a timeline (same jw-timeline pattern used for document
-                tracking) instead of Phase 2's static plan/status summary. */}
             {companyProfile?.company_name ? (
               <div className="jw-timeline">
                 <div className="jw-timeline-node done">
@@ -446,7 +585,11 @@ function MonitoringPage() {
                 <div>
                   <p style={{ margin: 0, fontWeight: 600 }}>{t('dashboard.monitoring.completeProfileTitle')}</p>
                   <p style={{ margin: '4px 0 0' }}>{t('dashboard.monitoring.completeProfileSub')}</p>
-                  <Link to="/dashboard/my-company" className="jw-btn jw-btn-outline jw-btn-sm" style={{ marginTop: 10, display: 'inline-flex' }}>
+                  <Link
+                    to="/dashboard/my-company"
+                    className="jw-btn jw-btn-outline jw-btn-sm"
+                    style={{ marginTop: 10, display: 'inline-flex' }}
+                  >
                     {t('dashboard.myCompany.addLink')}
                   </Link>
                 </div>
@@ -454,10 +597,77 @@ function MonitoringPage() {
             )}
           </section>
 
+          {/* Regulatory Briefings & Feed Section */}
           <section className="clt-section">
             <div className="clt-section-header">
-              <h2 className="clt-section-title">{t('dashboard.monitoring.feedTitle')}</h2>
+              <div>
+                <h2 className="clt-section-title">{t('dashboard.monitoring.feedTitle')}</h2>
+                <p className="clt-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
+                  {t('dashboard.monitoring.feedSubtitle')}
+                </p>
+              </div>
             </div>
+
+            {/* Feed Search & Filter Toolbar */}
+            <div className="clt-mon-toolbar">
+              <div className="clt-mon-search">
+                <Search size={16} className="clt-mon-search__icon" aria-hidden="true" />
+                <input
+                  type="text"
+                  className="clt-mon-search__input"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder={t('dashboard.monitoring.searchPlaceholder')}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="clt-mon-search__clear"
+                    onClick={() => setSearchQuery('')}
+                    aria-label={t('dashboard.monitoring.clearSearch')}
+                  >
+                    <X size={12} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+
+              <div className="clt-mon-filter-pills">
+                <button
+                  type="button"
+                  className={`clt-mon-pill ${severityFilter === 'all' ? 'clt-mon-pill--active' : ''}`}
+                  onClick={() => setSeverityFilter('all')}
+                >
+                  <Filter size={12} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.filterAll')}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`clt-mon-pill ${severityFilter === 'high' ? 'clt-mon-pill--active' : ''}`}
+                  onClick={() => setSeverityFilter(prev => (prev === 'high' ? 'all' : 'high'))}
+                >
+                  <AlertTriangle size={12} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.severity.high')}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`clt-mon-pill ${severityFilter === 'monitor' ? 'clt-mon-pill--active' : ''}`}
+                  onClick={() => setSeverityFilter(prev => (prev === 'monitor' ? 'all' : 'monitor'))}
+                >
+                  <Eye size={12} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.severity.monitor')}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`clt-mon-pill ${severityFilter === 'info' ? 'clt-mon-pill--active' : ''}`}
+                  onClick={() => setSeverityFilter(prev => (prev === 'info' ? 'all' : 'info'))}
+                >
+                  <Info size={12} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.severity.info')}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Alert List or Empty State */}
             {alerts.length === 0 ? (
               <div className="clt-empty">
                 <div className="clt-empty__icon">
@@ -466,9 +676,27 @@ function MonitoringPage() {
                 <p className="clt-empty__title">{t('dashboard.monitoring.feedEmptyTitle')}</p>
                 <p className="clt-empty__sub">{t('dashboard.monitoring.feedEmptySub')}</p>
               </div>
+            ) : filteredAlerts.length === 0 ? (
+              <div className="clt-empty">
+                <div className="clt-empty__icon">
+                  <Search size={24} aria-hidden="true" />
+                </div>
+                <p className="clt-empty__title">{t('dashboard.monitoring.noSearchResults')}</p>
+                <button
+                  type="button"
+                  className="jw-btn jw-btn-outline jw-btn-sm"
+                  style={{ marginTop: 12 }}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSeverityFilter('all');
+                  }}
+                >
+                  {t('dashboard.monitoring.clearSearch')}
+                </button>
+              </div>
             ) : (
               <div className="clt-alert-feed">
-                {alerts.map(alert => (
+                {filteredAlerts.map(alert => (
                   <div key={alert.id} className="clt-alert-card">
                     <div className="clt-alert-card__head">
                       <SeverityBadge severity={alert.severity} />
@@ -479,10 +707,22 @@ function MonitoringPage() {
                     {(alert.impact || alert.recommended_action) && (
                       <div className="clt-alert-card__extra">
                         {alert.impact && (
-                          <p><b>{t('dashboard.monitoring.impact')}</b> {alert.impact}</p>
+                          <div className="clt-alert-card__callout clt-alert-card__callout--impact">
+                            <span className="clt-alert-card__callout-label">
+                              <AlertTriangle size={13} aria-hidden="true" />
+                              {t('dashboard.monitoring.impact')}
+                            </span>
+                            {alert.impact}
+                          </div>
                         )}
                         {alert.recommended_action && (
-                          <p><b>{t('dashboard.monitoring.recommendedAction')}</b> {alert.recommended_action}</p>
+                          <div className="clt-alert-card__callout clt-alert-card__callout--action">
+                            <span className="clt-alert-card__callout-label">
+                              <CheckCircle2 size={13} aria-hidden="true" />
+                              {t('dashboard.monitoring.recommendedAction')}
+                            </span>
+                            {alert.recommended_action}
+                          </div>
                         )}
                       </div>
                     )}

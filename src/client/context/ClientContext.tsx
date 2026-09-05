@@ -4,8 +4,17 @@ import type { DocumentClient, JurisDocument } from '../../shared/types/document'
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { jurisDocumentFromRequestRow, type DocumentRequestRow } from '../../shared/lib/dbRows';
 
+// Reads document_requests_client_view, not document_requests directly —
+// the view nulls out generated_draft while a document is anywhere in the
+// review pipeline (review_requested/in_review/approved), so the content
+// genuinely never reaches the client's browser until delivered (or,
+// for a catalog entry with no professional review offered, once
+// generated). See the hide-document-until-delivered migration.
+// professional_review_available is a flat column here instead of the
+// document_catalog!catalog_id(...) embed the base table supports — a
+// view can't carry that FK-based embed syntax.
 const REQUEST_COLUMNS =
-  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, document_catalog!catalog_id(professional_review_available), price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used';
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, professional_review_available, price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used';
 
 interface ClientContextValue {
   documents: JurisDocument[];
@@ -98,7 +107,7 @@ export function ClientProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const { data, error } = await supabase
-      .from('document_requests')
+      .from('document_requests_client_view')
       .select(REQUEST_COLUMNS)
       .order('created_at', { ascending: false });
     if (error || !data) {

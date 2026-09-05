@@ -13,7 +13,6 @@ import { GeneratingModal } from '../../client/components/GeneratingModal';
 import { PaginationControls } from '../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import { callCreateDocumentCheckout } from '../../shared/lib/documentCheckout';
-import { callDocumentTransition } from '../../shared/lib/documentTransition';
 import {
   callListInvoices,
   formatInvoiceAmount,
@@ -29,8 +28,15 @@ const PAGE_SIZE = 20;
 // params to ClientContext itself, since other consumers (dashboard home,
 // the wizard, verification detail, GeneratingModal) still need this
 // client's *entire* document set, not one page of it.
+//
+// Reads document_requests_client_view, not document_requests directly —
+// see ClientContext.tsx's own copy of this comment (hide-document-until-
+// delivered migration): the view nulls generated_draft while a document
+// is anywhere in the review pipeline, and exposes
+// professional_review_available as a flat column instead of the base
+// table's document_catalog!catalog_id(...) embed.
 const REQUEST_COLUMNS =
-  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, document_catalog!catalog_id(professional_review_available), price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used';
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, professional_review_available, price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used';
 
 // R2: reads the `?checkout=success|cancelled&doc=<id>` query params
 // create-document-checkout's success_url/cancel_url land on — same
@@ -159,37 +165,15 @@ function rowAction(doc: JurisDocument): RowAction {
 // separate action from the PDF/DOCX buttons next to it, which download a
 // file rather than display one.
 //
-// R3: a 'generated' document whose catalog entry offers professional
-// review also gets a "Request professional review" button alongside
-// Open/Download — requesting moves the document to 'review_requested'
-// (a different status, so this button naturally disappears once
-// requested; no extra guard needed beyond the status check itself).
+// The "Request professional review" button that used to live here is
+// gone — review is now automatic (see the auto-review-submit logic in
+// stripe-webhook's checkout.session.completed handler), so a document
+// with professional review available never actually rests at 'generated'
+// long enough for a client to see this row at all; it's already at
+// 'review_requested' by the time the client's browser sees it.
 function OpenAction({ doc }: { doc: JurisDocument }) {
   const { t } = useTranslation();
-  const { refetchDocuments } = useClient();
-  const navigate = useNavigate();
   const [viewing, setViewing] = useState(false);
-  const [requesting, setRequesting] = useState(false);
-  const [requestError, setRequestError] = useState('');
-
-  // Navigates straight to this document's timeline afterward — the
-  // client should see it's entered verification immediately, not have to
-  // click back into it from this list to discover that (see the
-  // document-detail-timeline prompt's point 5).
-  async function handleRequestReview() {
-    setRequesting(true);
-    setRequestError('');
-    const result = await callDocumentTransition(doc.id, 'requestReview');
-    setRequesting(false);
-    if (!result.ok) {
-      setRequestError(result.message);
-      return;
-    }
-    await refetchDocuments();
-    void navigate({ to: '/dashboard/verification/$id', params: { id: doc.id } });
-  }
-
-  const canRequestReview = doc.status === 'generated' && doc.professional_review_available;
 
   return (
     <div className="clt-doc-actions-group">
@@ -202,17 +186,6 @@ function OpenAction({ doc }: { doc: JurisDocument }) {
         <span>{t('dashboard.documents.open')}</span>
       </button>
       <DownloadButtons doc={doc} />
-      {canRequestReview && (
-        <button
-          type="button"
-          className="jw-btn jw-btn-outline jw-btn-sm"
-          onClick={handleRequestReview}
-          disabled={requesting}
-        >
-          {requesting ? '…' : t('dashboard.documents.requestReview')}
-        </button>
-      )}
-      {requestError && <div className="clt-status-desc">{requestError}</div>}
       {viewing && <DocumentViewerModal doc={doc} onClose={() => setViewing(false)} />}
     </div>
   );
@@ -536,6 +509,7 @@ function InvoiceHistory() {
 function DocumentsPage() {
   const { t } = useTranslation();
   const { user } = useClientAuth();
+  const navigate = useNavigate();
   const [checkoutResult] = useState(checkoutResultFromUrl);
   const [checkoutDocId] = useState(checkoutDocIdFromUrl);
   const [showGenerating, setShowGenerating] = useState(checkoutResult === 'success' && !!checkoutDocId);
@@ -557,7 +531,7 @@ function DocumentsPage() {
     const from = (page - 1) * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
     supabase
-      .from('document_requests')
+      .from('document_requests_client_view')
       .select(REQUEST_COLUMNS, { count: 'exact' })
       .order('created_at', { ascending: false })
       .range(from, to)
@@ -592,8 +566,12 @@ function DocumentsPage() {
         <GeneratingModal
           documentId={checkoutDocId}
           onGenerated={() => {
+            // Straight to the Track page, not "My Documents" — the client
+            // should immediately see the document has entered verification
+            // (or, for a document with no review available, that it's
+            // ready) without navigating there themselves.
             setShowGenerating(false);
-            clearCheckoutParams();
+            void navigate({ to: '/dashboard/verification/$id', params: { id: checkoutDocId } });
           }}
           onDismiss={() => {
             setShowGenerating(false);

@@ -104,8 +104,16 @@ export interface DocumentRequestRow {
   lawyer_payout_at: string | null;
   // Postgrest embedded relation via the catalog_id FK — optional since
   // not every select embeds it; absent/null means either no catalog_id
-  // (pre-catalog document) or the caller didn't ask for it.
+  // (pre-catalog document) or the caller didn't ask for it. Used by
+  // lawyer/admin reads, which query `document_requests` directly (a real
+  // FK-backed table PostgREST can embed through).
   document_catalog?: { professional_review_available: boolean } | null;
+  // Flat equivalent, selected instead of the embed above by client-facing
+  // reads (ClientContext.tsx, dashboard/documents.tsx), which query
+  // `document_requests_client_view` — a view can't carry the FK-based
+  // embed syntax, so it exposes this as a plain column instead (see the
+  // hide-document-until-delivered migration).
+  professional_review_available?: boolean;
   // R2 (phase12), previously untyped despite being real DB columns.
   price_paid_cents: number | null;
   stripe_payment_intent_id: string | null;
@@ -182,7 +190,8 @@ export function jurisDocumentFromRequestRow(
     reviewed_at: approxReviewedAt(row),
     delivered_at: approxDeliveredAt(row),
     status_history: statusHistory,
-    professional_review_available: row.document_catalog?.professional_review_available ?? false,
+    professional_review_available:
+      row.document_catalog?.professional_review_available ?? row.professional_review_available ?? false,
     review_fee_cents: row.review_fee_cents,
     review_decision: row.review_decision,
     review_requested_at: row.review_requested_at,

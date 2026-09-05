@@ -28,6 +28,7 @@ const TOPIC_ICON_MAP: Record<MonitoringTopic, ComponentType<{ size?: number | st
   labor_law: Users,
   e_invoicing: FileSpreadsheet,
   ai: Bot,
+
   gdpr: ShieldAlert,
   cybersecurity: Lock,
   financial_regulation: Landmark,

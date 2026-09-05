@@ -13,6 +13,7 @@ import {
   Sparkles,
   SlidersHorizontal,
   Check,
+  CheckCircle2,
   CheckCheck,
   RotateCcw,
   Search,
@@ -1133,16 +1134,26 @@ function AdminLegalMonitoring() {
                     'Detailed description of the upcoming legislative update, deadline, or compliance requirement…'}
                 </p>
 
-                {(severity === 'high' || severity === 'monitor') && (
+                {(severity === 'high' || severity === 'monitor' || impact.trim() || recommendedAction.trim()) && (
                   <div className="clt-alert-card__extra">
-                    <p>
-                      <b>{t('dashboard.monitoring.impact')}</b>{' '}
-                      {impact.trim() || 'Business impact analysis and operational implications for your company.'}
-                    </p>
-                    <p>
-                      <b>{t('dashboard.monitoring.recommendedAction')}</b>{' '}
-                      {recommendedAction.trim() || 'Recommended steps and actions to take before the effective date.'}
-                    </p>
+                    {(impact.trim() || severity === 'high' || severity === 'monitor') && (
+                      <div className="clt-alert-card__callout clt-alert-card__callout--impact">
+                        <span className="clt-alert-card__callout-label">
+                          <AlertTriangle size={13} aria-hidden="true" />
+                          {t('dashboard.monitoring.impact')}
+                        </span>
+                        {impact.trim() || 'Business impact analysis and operational implications for your company.'}
+                      </div>
+                    )}
+                    {(recommendedAction.trim() || severity === 'high' || severity === 'monitor') && (
+                      <div className="clt-alert-card__callout clt-alert-card__callout--action">
+                        <span className="clt-alert-card__callout-label">
+                          <CheckCircle2 size={13} aria-hidden="true" />
+                          {t('dashboard.monitoring.recommendedAction')}
+                        </span>
+                        {recommendedAction.trim() || 'Recommended steps and actions to take before the effective date.'}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

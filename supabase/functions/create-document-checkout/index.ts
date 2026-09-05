@@ -122,9 +122,15 @@ Deno.serve(async (req: Request) => {
     if (updateError) return json({ error: updateError.message }, 500);
   }
 
-  // success_url/cancel_url land back on "My Documents" — flagged for the
-  // user to confirm final UX copy/destination rather than guessed
-  // silently. Same origin-fallback pattern as create-checkout-session.
+  // success_url/cancel_url still land on "My Documents" — Stripe redirects
+  // the browser back before generation (async, off the webhook) has
+  // necessarily finished, so this has to be a fixed URL that can show the
+  // GeneratingModal wait/poll state. Final destination is resolved
+  // client-side: once dashboard/documents.tsx's GeneratingModal detects
+  // the document has left 'pending_payment'/'paid', it forwards the
+  // client straight to the Track page (/dashboard/verification/$id)
+  // instead of leaving them on My Documents. Same origin-fallback pattern
+  // as create-checkout-session.
   const origin = req.headers.get("origin") || "https://juris-woo.vercel.app";
   const session = await stripe.checkout.sessions.create({
     mode: "payment",

@@ -1806,11 +1806,30 @@
         "yourActivity": "your",
         "yourJurisdiction": "your jurisdiction"
       },
-      "feedTitle": "Alerts",
+      "feedTitle": "Regulatory Briefings & Alerts",
+      "feedSubtitle": "Real-time legal monitoring intelligence curated for your business and active domain preferences.",
+      "filterAll": "All Alerts",
+      "searchPlaceholder": "Search alerts by keyword, topic, or title…",
+      "noSearchResults": "No alerts found matching your search criteria.",
+      "clearSearch": "Clear search filter",
+      "allSeverities": "All Severities",
       "feedEmptyTitle": "No alerts yet",
-      "feedEmptySub": "New alerts published by our team will appear here.",
-      "impact": "Impact:",
-      "recommendedAction": "Recommended action:"
+      "feedEmptySub": "New regulatory briefings published by our legal team for your tracked domains will appear here.",
+      "impact": "Direct Business Impact",
+      "recommendedAction": "Recommended Actions & Next Steps",
+      "features": {
+        "title": "Continuous Regulatory Intelligence Tailored to Your Business",
+        "subtitle": "Stay ahead of regulatory compliance risks, legal amendments, and cross-border obligations.",
+        "f1Title": "Custom Domain Tracking",
+        "f1Desc": "Select exactly the legal areas relevant to your operations, from GDPR & AI to Corporate Tax.",
+        "f2Title": "Bar-Certified Jurist Analysis",
+        "f2Desc": "Clear impact breakdowns and concrete action steps drafted by qualified legal specialists.",
+        "f3Title": "Instant Critical Alerts",
+        "f3Desc": "High-priority notices delivered directly so your company never misses a statutory deadline."
+      },
+      "trialPill": "14-Day Free Trial • Cancel Anytime",
+      "activeSubscriptionBadge": "Active Monitoring Plan",
+      "trialSubscriptionBadge": "Active Trial Period"
     },
     "overview": {
       "title": "Hello, welcome to JurisWoo.",

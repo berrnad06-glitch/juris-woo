@@ -1803,11 +1803,30 @@
         "yourActivity": "tu sector",
         "yourJurisdiction": "tu jurisdicción"
       },
-      "feedTitle": "Alertas",
+      "feedTitle": "Alertas y Novedades Normativas",
+      "feedSubtitle": "Información jurídica en tiempo real adaptada a tu actividad y a tus áreas temáticas seleccionadas.",
+      "filterAll": "Todas las alertas",
+      "searchPlaceholder": "Buscar por palabra clave, tema o título…",
+      "noSearchResults": "No se encontraron alertas con los criterios de búsqueda.",
+      "clearSearch": "Borrar búsqueda",
+      "allSeverities": "Todas las gravedades",
       "feedEmptyTitle": "Todavía no hay alertas",
-      "feedEmptySub": "Las nuevas alertas publicadas por nuestro equipo aparecerán aquí.",
-      "impact": "Impacto:",
-      "recommendedAction": "Acción recomendada:"
+      "feedEmptySub": "Las nuevas alertas publicadas por nuestro equipo legal para tus áreas seguidas aparecerán aquí.",
+      "impact": "Impacto Directo en el Negocio",
+      "recommendedAction": "Acciones Recomendadas y Siguientes Pasos",
+      "features": {
+        "title": "Vigilancia Regulatoria Continua Adaptada a tu Empresa",
+        "subtitle": "Anticípate a los riesgos de cumplimiento, cambios de ley y obligaciones internacionales.",
+        "f1Title": "Seguimiento por Áreas Específicas",
+        "f1Desc": "Selecciona con precisión los temas jurídicos relevantes, desde RGPD e IA hasta fiscalidad corporativa.",
+        "f2Title": "Análisis Elaborado por Juristas",
+        "f2Desc": "Desgloses claros del impacto y planes de acción concretos redactados por abogados especialistas.",
+        "f3Title": "Alertas Críticas Inmediatas",
+        "f3Desc": "Notificaciones prioritarias enviadas al instante para que nunca pases por alto un plazo legal."
+      },
+      "trialPill": "Prueba gratuita de 14 días • Cancela en cualquier momento",
+      "activeSubscriptionBadge": "Plan de Vigilancia Activo",
+      "trialSubscriptionBadge": "Periodo de Prueba en Curso"
     },
     "overview": {
       "title": "Hola, bienvenido a JurisWoo.",

@@ -1871,11 +1871,30 @@
         "yourActivity": "del tuo settore",
         "yourJurisdiction": "la tua giurisdizione"
       },
-      "feedTitle": "Alert",
-      "feedEmptyTitle": "Nessuna allerta al momento",
-      "feedEmptySub": "Le nuove notifiche normative pubblicate dal team appariranno qui.",
-      "impact": "Impatto:",
-      "recommendedAction": "Azione consigliata:"
+      "feedTitle": "Riepiloghi e Avvisi Normativi",
+      "feedSubtitle": "Intelligence di monitoraggio normativo in tempo reale curata per la tua azienda e i tuoi ambiti di interesse.",
+      "filterAll": "Tutti gli alert",
+      "searchPlaceholder": "Cerca per parola chiave, argomento o titolo…",
+      "noSearchResults": "Nessun alert trovato con i criteri di ricerca specificati.",
+      "clearSearch": "Cancella filtro di ricerca",
+      "allSeverities": "Tutte le gravità",
+      "feedEmptyTitle": "Nessun alert al momento",
+      "feedEmptySub": "I nuovi riepiloghi normativi pubblicati dal nostro team legale per i tuoi ambiti monitorati appariranno qui.",
+      "impact": "Impatto Diretto sull'Attività",
+      "recommendedAction": "Azioni Raccomandate e Prossimi Passi",
+      "features": {
+        "title": "Intelligence Normativa Continua su Misura per la Tua Azienda",
+        "subtitle": "Previeni i rischi di conformità, le riforme di legge e gli obblighi transfrontalieri.",
+        "f1Title": "Monitoraggio per Ambiti Mirati",
+        "f1Desc": "Seleziona con precisione le aree legali rilevanti per la tua attività, dal GDPR e IA al diritto societario e tributario.",
+        "f2Title": "Analisi Redatte da Giuristi Abilitati",
+        "f2Desc": "Sintesi chiare dell'impatto e piani d'azione pratici elaborati da esperti legali qualificati.",
+        "f3Title": "Alert Critici Immediati",
+        "f3Desc": "Notifiche ad alta priorità per non perdere mai una scadenza legale o un obbligo di adeguamento."
+      },
+      "trialPill": "14 giorni di prova gratuita • Annulla in qualsiasi momento",
+      "activeSubscriptionBadge": "Piano di Monitoraggio Attivo",
+      "trialSubscriptionBadge": "Periodo di Prova in Corso"
     },
     "overview": {
       "title": "Benvenuto su JurisWoo.",

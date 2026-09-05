@@ -105,7 +105,13 @@ export function VerificationDetail({ doc }: Props) {
   // documents.tsx, which routes unpaid documents to a resume-payment
   // action instead of "Track").
   const isPaid = doc.status !== 'pending_payment';
-  const isGenerated = !!doc.generated_draft;
+  // Not `!!doc.generated_draft` — the client-facing view nulls that
+  // column out while a document is anywhere in the review pipeline (see
+  // the hide-document-until-delivered migration), so its mere presence no
+  // longer means "has generation happened," only "is the content visible
+  // right now." Status is the real signal: 'paid' is the only real state
+  // besides 'pending_payment' where generation genuinely hasn't run yet.
+  const isGenerated = doc.status !== 'pending_payment' && doc.status !== 'paid';
   const isAssigned = !!doc.assigned_to;
   const isApproved = doc.status === 'approved';
   const isRejected = doc.status === 'rejected';
