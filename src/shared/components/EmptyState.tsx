@@ -1,7 +1,7 @@
 interface Props {
-  icon?: string;
+  icon?: string | undefined;
   title: string;
-  body?: string;
+  body?: string | undefined;
 }
 
 export function EmptyState({ icon = '📭', title, body }: Props) {

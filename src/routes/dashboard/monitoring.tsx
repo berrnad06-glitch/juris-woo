@@ -1,17 +1,36 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Radar, AlertTriangle, Eye, Info, Loader2, Building2, ShieldCheck } from 'lucide-react';
+import {
+  Radar,
+  AlertTriangle,
+  Eye,
+  Info,
+  Loader2,
+  Building2,
+  ShieldCheck,
+  SlidersHorizontal,
+  CheckCircle2,
+  Sparkles,
+  Plus,
+  Layers,
+} from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { callCreateBillingPortalSession } from '../../shared/lib/billing';
 import { fetchCompanyProfile, type CompanyProfile } from '../../shared/lib/companyProfile';
 import {
   callCreateMonitoringCheckoutSession,
+  MONITORING_TOPICS,
+  TOPIC_CATEGORIES,
+  TOPIC_METADATA_MAP,
   type MonitoringAlert,
   type MonitoringSeverity,
   type MonitoringSubscription,
+  type MonitoringTopic,
 } from '../../shared/lib/monitoring';
+import { MonitoringPreferencesModal } from '../../client/components/MonitoringPreferencesModal';
+import { MonitoringTopicIcon } from '../../client/components/MonitoringTopicIcon';
 
 export const Route = createFileRoute('/dashboard/monitoring')({
   component: MonitoringPage,
@@ -69,6 +88,8 @@ function MonitoringPage() {
   const [starting, setStarting] = useState(false);
   const [managing, setManaging] = useState(false);
   const [actionError, setActionError] = useState('');
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
+  const [preferencesToast, setPreferencesToast] = useState(false);
 
   useEffect(() => {
     if (checkoutResult) clearCheckoutParams();
@@ -85,7 +106,7 @@ function MonitoringPage() {
       const [{ data: subRow }, { data: alertRows }, profile] = await Promise.all([
         supabase
           .from('monitoring_subscriptions')
-          .select('id, client_id, stripe_subscription_id, status, trial_ends_at, created_at')
+          .select('id, client_id, stripe_subscription_id, status, trial_ends_at, created_at, tracked_topics')
           .eq('client_id', user.id)
           .maybeSingle(),
         supabase
@@ -250,6 +271,133 @@ function MonitoringPage() {
               </div>
             </div>
           </div>
+
+          {/* Legal Monitoring Tracked Topics Panel */}
+          <div className="clt-pref-panel">
+            {preferencesToast && (
+              <div className="clt-pref-panel__toast">
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>{t('dashboard.monitoring.preferencesSaved')}</span>
+              </div>
+            )}
+
+            <div className="clt-pref-panel__header">
+              <div className="clt-pref-panel__title-group">
+                <div className="clt-pref-panel__icon-badge">
+                  <SlidersHorizontal size={20} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="clt-pref-panel__title">
+                    {t('dashboard.monitoring.preferencesPanelTitle')}
+                  </h3>
+                  <p className="clt-pref-panel__subtitle">
+                    {t('dashboard.monitoring.preferencesPanelSubtitle')}
+                  </p>
+                </div>
+              </div>
+
+              <div className="clt-pref-panel__actions">
+                <div className="clt-pref-panel__status-badge">
+                  <span
+                    className={`clt-pref-panel__status-dot ${subscription.tracked_topics.length > 0 ? 'clt-pref-panel__status-dot--active' : 'clt-pref-panel__status-dot--empty'}`}
+                  />
+                  <span>
+                    {t('dashboard.monitoring.preferencesActiveCount', {
+                      count: subscription.tracked_topics.length,
+                      total: MONITORING_TOPICS.length,
+                    })}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className="jw-btn jw-btn-outline jw-btn-sm clt-pref-panel__btn"
+                  onClick={() => setPreferencesOpen(true)}
+                >
+                  <SlidersHorizontal size={14} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.preferencesCustomize')}</span>
+                </button>
+              </div>
+            </div>
+
+            {subscription.tracked_topics.length > 0 ? (
+              <div className="clt-pref-panel__body">
+                <div className="clt-pref-chips">
+                  {subscription.tracked_topics.map(topic => {
+                    const meta = TOPIC_METADATA_MAP[topic];
+                    return (
+                      <div
+                        key={topic}
+                        className={`clt-pref-chip clt-pref-chip--${meta?.category ?? 'corporate_tax'}`}
+                        onClick={() => setPreferencesOpen(true)}
+                        role="button"
+                        tabIndex={0}
+                        title={t(`dashboard.monitoring.topicDescriptions.${topic}`, {
+                          defaultValue: meta?.defaultDesc ?? '',
+                        })}
+                        onKeyDown={e => {
+                          if (e.key === ' ' || e.key === 'Enter') {
+                            e.preventDefault();
+                            setPreferencesOpen(true);
+                          }
+                        }}
+                      >
+                        <span className="clt-pref-chip__icon">
+                          <MonitoringTopicIcon topic={topic} size={14} />
+                        </span>
+                        <span className="clt-pref-chip__label">
+                          {t(`dashboard.monitoring.topics.${topic}`)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    className="clt-pref-chip clt-pref-chip--add"
+                    onClick={() => setPreferencesOpen(true)}
+                  >
+                    <Plus size={13} aria-hidden="true" />
+                    <span>{t('dashboard.monitoring.preferencesCustomize')}</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="clt-pref-empty-panel">
+                <div className="clt-pref-empty-panel__icon">
+                  <Sparkles size={24} aria-hidden="true" />
+                </div>
+                <div className="clt-pref-empty-panel__text">
+                  <h4 className="clt-pref-empty-panel__title">
+                    {t('dashboard.monitoring.preferencesEmpty')}
+                  </h4>
+                  <p className="clt-pref-empty-panel__desc">
+                    {t('dashboard.monitoring.preferencesEmptyDesc')}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="jw-btn jw-btn-primary jw-btn-sm"
+                  onClick={() => setPreferencesOpen(true)}
+                >
+                  <Plus size={14} aria-hidden="true" />
+                  <span>{t('dashboard.monitoring.preferencesCustomize')}</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {preferencesOpen && (
+            <MonitoringPreferencesModal
+              clientId={subscription.client_id}
+              trackedTopics={subscription.tracked_topics}
+              onSaved={topics => {
+                setSubscription(prev => (prev ? { ...prev, tracked_topics: topics } : prev));
+                setPreferencesToast(true);
+                setTimeout(() => setPreferencesToast(false), 4000);
+              }}
+              onClose={() => setPreferencesOpen(false)}
+            />
+          )}
 
           <section className="clt-section">
             <div className="clt-section-header">

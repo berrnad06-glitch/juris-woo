@@ -5,7 +5,14 @@ import { X, Loader2, AlertTriangle } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 import { useAdminAuth } from '../../shared/context/AuthContext';
 import { markSectionViewed } from '../../shared/lib/adminNotifications';
-import { callPublishMonitoringAlert, type MonitoringSeverity } from '../../shared/lib/monitoring';
+import {
+  callPublishMonitoringAlert,
+  MONITORING_TOPICS,
+  TOPIC_METADATA_MAP,
+  type MonitoringSeverity,
+  type MonitoringTopic,
+} from '../../shared/lib/monitoring';
+import { MonitoringTopicIcon } from '../../client/components/MonitoringTopicIcon';
 import type { CompanyProfile } from '../../shared/lib/companyProfile';
 
 export const Route = createFileRoute('/admin/legal-monitoring')({
@@ -21,6 +28,7 @@ interface SubscriberOption {
   status: SubscriptionStatus;
   trial_ends_at: string | null;
   created_at: string;
+  tracked_topics: MonitoringTopic[];
 }
 
 interface AlertHistoryRow {
@@ -30,6 +38,101 @@ interface AlertHistoryRow {
   description: string;
   created_at: string;
   profiles: { name: string; email: string } | null;
+}
+
+// Standalone "View detail" panel — reachable straight from the subscriber
+// list, independent of the alert-composing flow below (adding a client to
+// `selected` there is a separate action; this modal doesn't touch that
+// state at all). Deliberately its own render rather than sharing markup
+// with the "Recipient details" card in the publish form, so a future edit
+// to either one can't accidentally affect the other.
+function ClientDetailModal({
+  client,
+  companyProfile,
+  statusLabel,
+  onClose,
+}: {
+  client: SubscriberOption;
+  companyProfile: CompanyProfile | undefined;
+  statusLabel: string;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="clt-modal-overlay" onClick={onClose}>
+      <div className="clt-modal" onClick={e => e.stopPropagation()}>
+        <div className="clt-modal__header">
+          <h3 className="clt-modal__title">{t('admin.monitoring.detailModalTitle')}</h3>
+          <button className="clt-modal__close" onClick={onClose} aria-label={t('common.close')}>
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="adm-client-cell" style={{ marginBottom: 12 }}>
+          <span className="adm-client-name">{client.name}</span>
+          <span className="adm-client-email">{client.email}</span>
+        </div>
+
+        <span
+          className="adm-badge adm-badge--monitoring-info"
+          style={{ alignSelf: 'flex-start', display: 'inline-flex', marginBottom: 14 }}
+        >
+          {statusLabel}
+        </span>
+
+        <div className="adm-meta-block">
+          <label>{t('admin.monitoring.companyProfile')}</label>
+          {companyProfile?.company_name ? (
+            <span>
+              {companyProfile.company_name}
+              {companyProfile.activity ? ` — ${companyProfile.activity}` : ''}
+              {companyProfile.country ? ` (${companyProfile.country})` : ''}
+            </span>
+          ) : (
+            <>
+              <span className="adm-badge adm-badge--pending-review" style={{ alignSelf: 'flex-start' }}>
+                <AlertTriangle size={11} aria-hidden="true" />
+                {t('admin.monitoring.noCompanyProfile')}
+              </span>
+              <p className="adm-muted" style={{ margin: '6px 0 0' }}>{t('admin.monitoring.noCompanyProfileHint')}</p>
+            </>
+          )}
+        </div>
+
+        <div className="adm-meta-block">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+            <label style={{ margin: 0 }}>{t('admin.monitoring.trackedTopics')}</label>
+            {client.tracked_topics.length > 0 && (
+              <span className="clt-pref-panel__status-badge" style={{ fontSize: 11, padding: '2px 8px' }}>
+                {client.tracked_topics.length} / {MONITORING_TOPICS.length}
+              </span>
+            )}
+          </div>
+          {client.tracked_topics.length > 0 ? (
+            <div className="clt-pref-chips" style={{ gap: 5, marginTop: 4 }}>
+              {client.tracked_topics.map(topic => {
+                const meta = TOPIC_METADATA_MAP[topic];
+                return (
+                  <span
+                    key={topic}
+                    className={`clt-pref-chip clt-pref-chip--${meta?.category ?? 'corporate_tax'}`}
+                    style={{ fontSize: 12, padding: '4px 10px', cursor: 'default' }}
+                  >
+                    <span className="clt-pref-chip__icon" style={{ width: 18, height: 18 }}>
+                      <MonitoringTopicIcon topic={topic} size={11} />
+                    </span>
+                    <span>{t(`dashboard.monitoring.topics.${topic}`)}</span>
+                  </span>
+                );
+              })}
+            </div>
+          ) : (
+            <span>{t('admin.monitoring.noTrackedTopics')}</span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function AdminLegalMonitoring() {
@@ -43,6 +146,7 @@ function AdminLegalMonitoring() {
   const [subscribers, setSubscribers] = useState<SubscriberOption[]>([]);
   const [subscribersLoading, setSubscribersLoading] = useState(true);
   const [selected, setSelected] = useState<SubscriberOption[]>([]);
+  const [detailClient, setDetailClient] = useState<SubscriberOption | null>(null);
   // Audit finding (this fix round): this panel was built before "My
   // Company" (Phase 3) existed and never queried `client_company_profiles`
   // at all — every subscriber unconditionally showed the "no company
@@ -76,7 +180,7 @@ function AdminLegalMonitoring() {
     setSubscribersLoading(true);
     supabase
       .from('monitoring_subscriptions')
-      .select('client_id, status, trial_ends_at, created_at, profiles!client_id(name, email)')
+      .select('client_id, status, trial_ends_at, created_at, tracked_topics, profiles!client_id(name, email)')
       .in('status', ['trialing', 'active'])
       .order('created_at', { ascending: false })
       .then(({ data }) => {
@@ -86,6 +190,7 @@ function AdminLegalMonitoring() {
           status: SubscriptionStatus;
           trial_ends_at: string | null;
           created_at: string;
+          tracked_topics: MonitoringTopic[];
           profiles: { name: string; email: string } | null;
         }> | null) ?? [];
         setSubscribers(
@@ -96,6 +201,7 @@ function AdminLegalMonitoring() {
             status: r.status,
             trial_ends_at: r.trial_ends_at,
             created_at: r.created_at,
+            tracked_topics: r.tracked_topics ?? [],
           })),
         );
         setSubscribersLoading(false);
@@ -257,6 +363,13 @@ function AdminLegalMonitoring() {
                             <button
                               type="button"
                               className="adm-btn adm-btn--sm adm-btn--ghost"
+                              onClick={() => setDetailClient(sub)}
+                            >
+                              {t('admin.monitoring.viewDetail')}
+                            </button>
+                            <button
+                              type="button"
+                              className="adm-btn adm-btn--sm adm-btn--ghost"
                               onClick={() => toggleSelect(sub)}
                             >
                               {isSelected ? t('admin.monitoring.remove') : t('admin.monitoring.add')}
@@ -313,6 +426,37 @@ function AdminLegalMonitoring() {
                         <p className="adm-muted" style={{ margin: 0 }}>{t('admin.monitoring.noCompanyProfileHint')}</p>
                       </>
                     )}
+                    <div className="adm-meta-block">
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                        <label style={{ margin: 0 }}>{t('admin.monitoring.trackedTopics')}</label>
+                        {client.tracked_topics.length > 0 && (
+                          <span className="clt-pref-panel__status-badge" style={{ fontSize: 11, padding: '2px 8px' }}>
+                            {client.tracked_topics.length} / {17}
+                          </span>
+                        )}
+                      </div>
+                      {client.tracked_topics.length > 0 ? (
+                        <div className="clt-pref-chips" style={{ gap: 5, marginTop: 4 }}>
+                          {client.tracked_topics.map(topic => {
+                            const meta = TOPIC_METADATA_MAP[topic];
+                            return (
+                              <span
+                                key={topic}
+                                className={`clt-pref-chip clt-pref-chip--${meta?.category ?? 'corporate_tax'}`}
+                                style={{ fontSize: 12, padding: '4px 10px', cursor: 'default' }}
+                              >
+                                <span className="clt-pref-chip__icon" style={{ width: 18, height: 18 }}>
+                                  <MonitoringTopicIcon topic={topic} size={11} />
+                                </span>
+                                <span>{t(`dashboard.monitoring.topics.${topic}`)}</span>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <span>{t('admin.monitoring.noTrackedTopics')}</span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -425,6 +569,15 @@ function AdminLegalMonitoring() {
           </div>
         )}
       </section>
+
+      {detailClient && (
+        <ClientDetailModal
+          client={detailClient}
+          companyProfile={companyProfiles[detailClient.id]}
+          statusLabel={statusLabel(detailClient)}
+          onClose={() => setDetailClient(null)}
+        />
+      )}
     </div>
   );
 }
