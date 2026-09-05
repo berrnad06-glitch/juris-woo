@@ -1143,7 +1143,91 @@
       "noPlan": "Sin plan"
     },
     "monitoring": {
+      "pageTitle": "Operaciones de Vigilancia Legal",
+      "pageSubtitle": "Difunda alertas regulatorias dirigidas y gestione las cuentas de clientes suscritos.",
       "publishTitle": "Publicar una alerta de vigilancia legal",
+      "stats": {
+        "activeSubscribers": "Suscriptores Activos",
+        "trialingAccounts": "Cuentas en Prueba",
+        "alertsPublished": "Alertas Difundidas",
+        "topTopic": "Área Más Monitoreada"
+      },
+      "tabs": {
+        "compose": "Redactar y Difundir",
+        "subscribers": "Directorio de Suscriptores",
+        "history": "Historial de Alertas"
+      },
+      "targeting": {
+        "title": "Selección Inteligente de Destinatarios",
+        "targetByTopic": "Filtrar por Tema Seguido",
+        "allTopics": "Todos los Temas",
+        "selectAll": "Seleccionar Todos los Visibles",
+        "deselectAll": "Deseleccionar Todos",
+        "selectedCount": "{{count}} de {{total}} suscriptores seleccionados",
+        "quickSelectTopic": "Seleccionar todos los que siguen \"{{topic}}\"",
+        "selectedRecipients": "Destinatarios Dirigidos ({{count}})",
+        "clearSelection": "Borrar selección",
+        "noRecipientsSelected": "Seleccione al menos un destinatario para difundir esta alerta."
+      },
+      "severitySelect": {
+        "label": "Prioridad y Gravedad de la Alerta",
+        "highTitle": "Alta Prioridad",
+        "highDesc": "Riesgos críticos de cumplimiento, plazos inminentes o reformas legales urgentes.",
+        "monitorTitle": "Observación",
+        "monitorDesc": "Desarrollos legales en curso, proyectos normativos y tendencias del mercado.",
+        "infoTitle": "Información",
+        "infoDesc": "Avisos legales generales, orientaciones de rutina y actualizaciones estándar."
+      },
+      "preview": {
+        "title": "Vista Previa en Vivo (Panel del Cliente)",
+        "hint": "Esta tarjeta refleja exactamente cómo aparecerá la alerta en el panel del cliente.",
+        "badge": "Vista del Cliente",
+        "impactLabel": "Impacto Directo en el Negocio",
+        "actionLabel": "Acciones Recomendadas y Siguientes Pasos"
+      },
+      "subscribersTable": {
+        "title": "Suscriptores de Vigilancia",
+        "subtitle": "Todos los clientes con una suscripción activa o en periodo de prueba.",
+        "searchPlaceholder": "Buscar por nombre, correo o empresa…",
+        "filterAll": "Todos los Estados",
+        "filterActive": "Solo Activos",
+        "filterTrialing": "Solo en Prueba",
+        "clientCol": "Cliente y Cuenta",
+        "companyCol": "Perfil de Empresa",
+        "statusCol": "Estado de Suscripción",
+        "topicsCol": "Temas Seguidos",
+        "actionsCol": "Acciones",
+        "targetAction": "Difundir Alerta",
+        "noSearchResults": "No se encontraron suscriptores con los criterios especificados."
+      },
+      "historyTable": {
+        "title": "Registro de Alertas Emitidas",
+        "subtitle": "Historial completo de alertas legales enviadas a los clientes.",
+        "searchPlaceholder": "Buscar por título o destinatario…",
+        "filterAll": "Todas las Gravedades",
+        "dateCol": "Enviado el",
+        "clientCol": "Destinatario",
+        "severityCol": "Gravedad",
+        "titleCol": "Título de Alerta",
+        "actionsCol": "Acciones",
+        "viewDetail": "Ver Alerta Completa",
+        "noHistoryFound": "No se encontraron alertas emitidas."
+      },
+      "alertDetailModal": {
+        "title": "Detalles de la Alerta Emitida",
+        "dispatchedTo": "Cliente Destinatario",
+        "dispatchedOn": "Enviado el",
+        "severityLabel": "Nivel de Gravedad",
+        "contentTitle": "Contenido de la Alerta",
+        "impactTitle": "Impacto en el Negocio",
+        "actionTitle": "Acción Recomendada",
+        "close": "Cerrar"
+      },
+      "clientDetail": {
+        "targetThisClient": "Redactar Alerta para este Cliente",
+        "subscriptionInfo": "Resumen de Suscripción",
+        "allCategories": "Categorías Jurídicas Monitoreadas"
+      },
       "recipients": "Destinatarios",
       "recipientsHint": "Solo se muestran los clientes con una suscripción de Vigilancia Legal activa o en prueba.",
       "searchSubscribers": "Buscar suscriptor…",

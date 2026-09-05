@@ -1143,7 +1143,91 @@
       "noPlan": "Aucun forfait"
     },
     "monitoring": {
+      "pageTitle": "Opérations de Veille Juridique",
+      "pageSubtitle": "Diffusez des alertes réglementaires ciblées et gérez les comptes abonnés.",
       "publishTitle": "Publier une alerte de veille juridique",
+      "stats": {
+        "activeSubscribers": "Abonnés Actifs",
+        "trialingAccounts": "Comptes en Essai",
+        "alertsPublished": "Alertes Diffusées",
+        "topTopic": "Domaine le Plus Suivi"
+      },
+      "tabs": {
+        "compose": "Rédiger & Diffuser",
+        "subscribers": "Annuaire des Abonnés",
+        "history": "Historique des Alertes"
+      },
+      "targeting": {
+        "title": "Sélection Intelligente des Destinataires",
+        "targetByTopic": "Filtrer par Sujet Suivi",
+        "allTopics": "Tous les Sujets",
+        "selectAll": "Tout Sélectionner",
+        "deselectAll": "Tout Désélectionner",
+        "selectedCount": "{{count}} sur {{total}} abonnés sélectionnés",
+        "quickSelectTopic": "Sélectionner tous les abonnés suivant \"{{topic}}\"",
+        "selectedRecipients": "Destinataires Ciblés ({{count}})",
+        "clearSelection": "Effacer la sélection",
+        "noRecipientsSelected": "Veuillez sélectionner au moins un destinataire pour diffuser cette alerte."
+      },
+      "severitySelect": {
+        "label": "Priorité & Gravité de l'Alerte",
+        "highTitle": "Priorité Haute",
+        "highDesc": "Risques critiques de conformité, délais imminents ou modifications majeures.",
+        "monitorTitle": "Observation",
+        "monitorDesc": "Évolutions juridiques en cours, projets de décrets et tendances de marché.",
+        "infoTitle": "Information",
+        "infoDesc": "Avis statutaires généraux, rappels de procédure et mises à jour courantes."
+      },
+      "preview": {
+        "title": "Aperçu en Direct (Flux Client)",
+        "hint": "Cette carte reproduit fidèlement la vue que verra le client dans son tableau de bord.",
+        "badge": "Vue Tableau de Bord Client",
+        "impactLabel": "Impact Opérationnel Direct",
+        "actionLabel": "Actions Recommandées & Prochaines Étapes"
+      },
+      "subscribersTable": {
+        "title": "Abonnés à la Veille",
+        "subtitle": "Tous les clients disposant d'un abonnement de veille actif ou en période d'essai.",
+        "searchPlaceholder": "Rechercher par nom, e-mail ou entreprise…",
+        "filterAll": "Tous les Statuts",
+        "filterActive": "Actifs Uniquement",
+        "filterTrialing": "En Essai Uniquement",
+        "clientCol": "Client & Compte",
+        "companyCol": "Profil Entreprise",
+        "statusCol": "Statut de l'Abonnement",
+        "topicsCol": "Sujets Suivis",
+        "actionsCol": "Actions",
+        "targetAction": "Diffuser une Alerte",
+        "noSearchResults": "Aucun abonné ne correspond à votre recherche."
+      },
+      "historyTable": {
+        "title": "Registre des Diffusions",
+        "subtitle": "Historique complet des alertes juridiques envoyées aux clients.",
+        "searchPlaceholder": "Rechercher par titre ou destinataire…",
+        "filterAll": "Toutes les Gravités",
+        "dateCol": "Diffusé le",
+        "clientCol": "Destinataire",
+        "severityCol": "Gravité",
+        "titleCol": "Titre de l'Alerte",
+        "actionsCol": "Actions",
+        "viewDetail": "Voir l'Alerte Complète",
+        "noHistoryFound": "Aucune alerte diffusée trouvée."
+      },
+      "alertDetailModal": {
+        "title": "Détails de l'Alerte Diffusée",
+        "dispatchedTo": "Client Destinataire",
+        "dispatchedOn": "Diffusé le",
+        "severityLabel": "Niveau de Gravité",
+        "contentTitle": "Contenu de l'Alerte",
+        "impactTitle": "Impact pour l'Entreprise",
+        "actionTitle": "Recommandation d'Action",
+        "close": "Fermer"
+      },
+      "clientDetail": {
+        "targetThisClient": "Rédiger une Alerte pour ce Client",
+        "subscriptionInfo": "Aperçu de l'Abonnement",
+        "allCategories": "Catégories Juridiques Suivies"
+      },
       "recipients": "Destinataires",
       "recipientsHint": "Seuls les clients avec un abonnement Veille juridique actif ou en essai sont affichés.",
       "searchSubscribers": "Rechercher un abonné…",

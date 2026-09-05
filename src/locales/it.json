@@ -1182,7 +1182,91 @@
       "noPlan": "Nessun piano"
     },
     "monitoring": {
-      "publishTitle": "Pubblica un alert di veille juridique",
+      "pageTitle": "Operazioni di Monitoraggio Legale",
+      "pageSubtitle": "Diffondi aggiornamenti normativi mirati e gestisci gli account clienti abbonati.",
+      "publishTitle": "Pubblica un alert di monitoraggio legale",
+      "stats": {
+        "activeSubscribers": "Abbonati Attivi",
+        "trialingAccounts": "Account in Prova",
+        "alertsPublished": "Alert Diffusi",
+        "topTopic": "Area Più Monitorata"
+      },
+      "tabs": {
+        "compose": "Redigi e Diffondi",
+        "subscribers": "Elenco Abbonati",
+        "history": "Cronologia Alert"
+      },
+      "targeting": {
+        "title": "Selezione Intelligente dei Destinatari",
+        "targetByTopic": "Filtra per Argomento Monitorato",
+        "allTopics": "Tutti gli Argomenti",
+        "selectAll": "Seleziona Tutti i Visibili",
+        "deselectAll": "Deseleziona Tutti",
+        "selectedCount": "{{count}} di {{total}} abbonati selezionati",
+        "quickSelectTopic": "Seleziona tutti coloro che seguono \"{{topic}}\"",
+        "selectedRecipients": "Destinatari Selezionati ({{count}})",
+        "clearSelection": "Cancella selezione",
+        "noRecipientsSelected": "Seleziona almeno un destinatario per inviare questo alert."
+      },
+      "severitySelect": {
+        "label": "Priorità e Gravità dell'Alert",
+        "highTitle": "Alta Priorità",
+        "highDesc": "Rischi critici di conformità, scadenze imminenti o modifiche di legge urgenti.",
+        "monitorTitle": "Osservazione",
+        "monitorDesc": "Evoluzioni normative in corso, bozze di regolamento e trend di mercato.",
+        "infoTitle": "Informazione",
+        "infoDesc": "Avvisi legali generali, linee guida di routine e aggiornamenti standard."
+      },
+      "preview": {
+        "title": "Anteprima dal Vivo (Feed Cliente)",
+        "hint": "Questa scheda riproduce esattamente l'aspetto dell'alert nel pannello del cliente.",
+        "badge": "Vista Dashboard Cliente",
+        "impactLabel": "Impatto Diretto sull'Azienda",
+        "actionLabel": "Azioni Raccomandate e Prossimi Passi"
+      },
+      "subscribersTable": {
+        "title": "Abbonati al Monitoraggio",
+        "subtitle": "Tutti i clienti con un abbonamento di monitoraggio attivo o in prova.",
+        "searchPlaceholder": "Cerca per nome, email o azienda…",
+        "filterAll": "Tutti gli Stati",
+        "filterActive": "Solo Attivi",
+        "filterTrialing": "Solo in Prova",
+        "clientCol": "Cliente e Account",
+        "companyCol": "Profilo Aziendale",
+        "statusCol": "Stato Abbonamento",
+        "topicsCol": "Argomenti Monitorati",
+        "actionsCol": "Azioni",
+        "targetAction": "Invia Alert",
+        "noSearchResults": "Nessun abbonato trovato con i criteri specificati."
+      },
+      "historyTable": {
+        "title": "Registro Invii Alert",
+        "subtitle": "Archivio completo degli alert legali inviati ai clienti.",
+        "searchPlaceholder": "Cerca per titolo o destinatario…",
+        "filterAll": "Tutte le Gravità",
+        "dateCol": "Inviato il",
+        "clientCol": "Destinatario",
+        "severityCol": "Gravità",
+        "titleCol": "Titolo Alert",
+        "actionsCol": "Azioni",
+        "viewDetail": "Visualizza Alert Completo",
+        "noHistoryFound": "Nessun alert inviato trovato."
+      },
+      "alertDetailModal": {
+        "title": "Dettagli Alert Inviato",
+        "dispatchedTo": "Cliente Destinatario",
+        "dispatchedOn": "Inviato il",
+        "severityLabel": "Livello di Gravità",
+        "contentTitle": "Contenuto dell'Alert",
+        "impactTitle": "Impatto Aziendale",
+        "actionTitle": "Azione Consigliata",
+        "close": "Chiudi"
+      },
+      "clientDetail": {
+        "targetThisClient": "Redigi Alert per questo Cliente",
+        "subscriptionInfo": "Riepilogo Abbonamento",
+        "allCategories": "Categorie Legali Monitorate"
+      },
       "recipients": "Destinatari",
       "recipientsHint": "Vengono mostrati solo i clienti con un abbonamento Veille juridique attivo o in prova.",
       "searchSubscribers": "Cerca un abbonato…",

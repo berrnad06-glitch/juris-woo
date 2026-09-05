@@ -1143,7 +1143,91 @@
       "noPlan": "No plan"
     },
     "monitoring": {
+      "pageTitle": "Legal Monitoring Operations",
+      "pageSubtitle": "Broadcast targeted regulatory updates and monitor subscribed client accounts.",
       "publishTitle": "Publish a Legal Monitoring alert",
+      "stats": {
+        "activeSubscribers": "Active Subscribers",
+        "trialingAccounts": "Trial Accounts",
+        "alertsPublished": "Alerts Broadcast",
+        "topTopic": "Top Monitored Area"
+      },
+      "tabs": {
+        "compose": "Compose & Dispatch",
+        "subscribers": "Subscribers Directory",
+        "history": "Broadcast History"
+      },
+      "targeting": {
+        "title": "Smart Recipient Selection",
+        "targetByTopic": "Filter by Topic Interest",
+        "allTopics": "All Topics",
+        "selectAll": "Select All Visible",
+        "deselectAll": "Deselect All",
+        "selectedCount": "{{count}} of {{total}} subscribers selected",
+        "quickSelectTopic": "Select all tracking \"{{topic}}\"",
+        "selectedRecipients": "Targeted Recipients ({{count}})",
+        "clearSelection": "Clear selection",
+        "noRecipientsSelected": "Please select at least one recipient to dispatch this alert."
+      },
+      "severitySelect": {
+        "label": "Alert Priority & Severity",
+        "highTitle": "High Priority",
+        "highDesc": "Urgent compliance risks, imminent deadlines, or critical statutory amendments.",
+        "monitorTitle": "Observation",
+        "monitorDesc": "Emerging legal developments, regulatory drafts, and market shifts.",
+        "infoTitle": "Information",
+        "infoDesc": "General statutory notices, routine guidance, and standard regulatory updates."
+      },
+      "preview": {
+        "title": "Live Client Feed Preview",
+        "hint": "This card reflects exactly how the alert will appear inside the client's monitoring feed.",
+        "badge": "Client Dashboard View",
+        "impactLabel": "Direct Business Impact",
+        "actionLabel": "Recommended Actions & Next Steps"
+      },
+      "subscribersTable": {
+        "title": "Monitoring Subscribers",
+        "subtitle": "All clients with an active or trialing Legal Monitoring subscription.",
+        "searchPlaceholder": "Search subscribers by name, email, or company…",
+        "filterAll": "All Statuses",
+        "filterActive": "Active Only",
+        "filterTrialing": "Trialing Only",
+        "clientCol": "Client & Account",
+        "companyCol": "Company Profile",
+        "statusCol": "Subscription Status",
+        "topicsCol": "Tracked Topics",
+        "actionsCol": "Actions",
+        "targetAction": "Dispatch Alert",
+        "noSearchResults": "No subscribers found matching your criteria."
+      },
+      "historyTable": {
+        "title": "Broadcast History Log",
+        "subtitle": "Complete archive of dispatched legal alerts and recipient logs.",
+        "searchPlaceholder": "Search by alert title or recipient…",
+        "filterAll": "All Severities",
+        "dateCol": "Dispatched On",
+        "clientCol": "Recipient",
+        "severityCol": "Severity",
+        "titleCol": "Alert Title",
+        "actionsCol": "Actions",
+        "viewDetail": "View Full Alert",
+        "noHistoryFound": "No dispatched alerts found."
+      },
+      "alertDetailModal": {
+        "title": "Alert Broadcast Details",
+        "dispatchedTo": "Recipient Client",
+        "dispatchedOn": "Dispatched On",
+        "severityLabel": "Severity Level",
+        "contentTitle": "Alert Content",
+        "impactTitle": "Business Impact",
+        "actionTitle": "Recommended Action",
+        "close": "Close"
+      },
+      "clientDetail": {
+        "targetThisClient": "Draft Alert for this Client",
+        "subscriptionInfo": "Subscription Overview",
+        "allCategories": "Monitored Legal Categories"
+      },
       "recipients": "Recipients",
       "recipientsHint": "Only clients with an active or trialing Legal Monitoring subscription are shown.",
       "searchSubscribers": "Search subscribers…",

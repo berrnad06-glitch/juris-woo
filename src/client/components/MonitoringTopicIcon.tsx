@@ -41,10 +41,12 @@ const TOPIC_ICON_MAP: Record<MonitoringTopic, ComponentType<{ size?: number | st
   eu_law: Scale,
 };
 
+
 export function MonitoringTopicIcon({
   topic,
   size = 18,
   className,
+
 }: {
   topic: MonitoringTopic;
   size?: number | string;
