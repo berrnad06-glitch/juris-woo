@@ -585,6 +585,285 @@
       "whyNoticeTitle": "Pourquoi ces questions ?",
       "whyNoticeBody": "JurisWoo utilise les informations fournies pour structurer le document et déterminer le parcours applicable. Les questions peuvent varier selon le document et le pays."
     },
+    "yes": "Oui",
+    "no": "Non",
+    "partyLabels": {
+      "employer": "Employeur",
+      "employee": "Employé",
+      "transferor": "Cédant",
+      "transferee": "Cessionnaire",
+      "controller": "Responsable du traitement",
+      "processor": "Sous-traitant",
+      "supplier": "Fournisseur",
+      "distributor": "Distributeur"
+    },
+    "dynamicFields": {
+      "sectionTitle": "Informations spécifiques au document",
+      "sectionSubtitle": "Ces questions sont propres au type de document sélectionné.",
+      "pv_assemblee": {
+        "meetingType": { "label": "Type d'assemblée", "options": { "ordinary": "Assemblée générale ordinaire", "extraordinary": "Assemblée générale extraordinaire" } },
+        "meetingDateTime": { "label": "Date et heure de l'assemblée" },
+        "meetingPlace": { "label": "Lieu de l'assemblée" },
+        "attendees": { "label": "Participants", "placeholder": "Listez chaque participant et les parts/voix qu'il représente" },
+        "quorum": { "label": "Quorum atteint", "placeholder": "ex. 12/15 parts représentées" },
+        "agendaItems": { "label": "Points à l'ordre du jour", "placeholder": "Listez chaque point à l'ordre du jour" },
+        "resolutions": { "label": "Résolutions et résultats des votes", "placeholder": "Pour chaque résolution, indiquez le texte et le résultat du vote (pour / contre / abstention)" },
+        "chairName": { "label": "Président de séance" },
+        "secretaryName": { "label": "Secrétaire de séance" }
+      },
+      "reglement_interieur": {
+        "companyName": { "label": "Nom de l'entreprise" },
+        "scope": { "label": "Champ d'application", "placeholder": "Quels salariés et/ou établissements sont concernés" },
+        "disciplinaryScale": { "label": "Échelle des sanctions disciplinaires", "placeholder": "ex. avertissement, mise à pied, licenciement" },
+        "harassmentPolicyIncluded": { "label": "Inclure les dispositions obligatoires de prévention du harcèlement et des discriminations" },
+        "itUsageRules": { "label": "Règles d'utilisation du matériel informatique" },
+        "alcoholDrugsPolicy": { "label": "Inclure une politique alcool et stupéfiants" }
+      },
+      "politique_confidentialite": {
+        "controllerIdentity": { "label": "Identité du responsable de traitement", "placeholder": "Nom de l'entreprise et coordonnées" },
+        "dataCategories": { "label": "Catégories de données personnelles collectées" },
+        "processingPurposes": { "label": "Finalités du traitement" },
+        "legalBasis": { "label": "Base légale", "options": { "consent": "Consentement", "contract": "Exécution d'un contrat", "legitimate_interest": "Intérêt légitime" } },
+        "retentionPeriods": { "label": "Durées de conservation" },
+        "rightsContact": { "label": "Contact pour l'exercice des droits des personnes concernées" },
+        "internationalTransfers": { "label": "Y a-t-il des transferts internationaux de données ?" },
+        "transferDestination": { "label": "Destination(s) du transfert" }
+      },
+      "politique_cookies": {
+        "siteIdentity": { "label": "Identité du site / de l'application" },
+        "cookieCategories": { "label": "Catégories de cookies utilisées", "options": { "essential": "Essentiels", "analytics": "Analytiques", "marketing": "Marketing" } },
+        "thirdPartyProviders": { "label": "Prestataires tiers nommés", "placeholder": "ex. Google Analytics, Meta Pixel" },
+        "consentMechanism": { "label": "Mécanisme de consentement", "placeholder": "Comment le consentement est recueilli et peut être retiré" }
+      },
+      "terms_and_conditions": {
+        "serviceDescription": { "label": "Description du service / de la plateforme" },
+        "eligibilityRequirements": { "label": "Conditions d'éligibilité des utilisateurs" },
+        "acceptableUse": { "label": "Restrictions d'usage acceptable" },
+        "ipOwnership": { "label": "Propriété intellectuelle du contenu de la plateforme" },
+        "ugcLicense": { "label": "Conditions de licence du contenu généré par l'utilisateur", "placeholder": "Laissez vide si non applicable" }
+      },
+      "mentions_legales": {
+        "companyLegalName": { "label": "Dénomination sociale" },
+        "legalForm": { "label": "Forme juridique" },
+        "shareCapital": { "label": "Capital social" },
+        "registeredAddress": { "label": "Adresse du siège social" },
+        "registrationNumber": { "label": "Numéro d'immatriculation (RCS/SIRET ou équivalent)" },
+        "publicationDirector": { "label": "Nom du directeur de publication" },
+        "hostingProvider": { "label": "Identité et adresse de l'hébergeur" }
+      },
+      "cgv": {
+        "sellerIdentity": { "label": "Identité légale et informations d'immatriculation du vendeur" },
+        "productCategories": { "label": "Catégories de produits / services vendus" },
+        "customerType": { "label": "Type de clientèle", "options": { "B2C": "Particuliers (B2C)", "B2B": "Professionnels (B2B)" } },
+        "deliveryTerms": { "label": "Conditions de livraison" },
+        "withdrawalRightApplies": { "label": "Le droit de rétractation obligatoire de 14 jours s'applique" }
+      },
+      "milestoneList": {
+        "namePlaceholder": "Nom du jalon",
+        "deliverablePlaceholder": "Livrable",
+        "add": "+ Ajouter un jalon",
+        "remove": "Retirer"
+      },
+      "service_agreement": {
+        "scopeOfWork": { "label": "Périmètre de la mission / livrables", "placeholder": "Décrivez les livrables concrets et les étapes clés de cette mission" },
+        "liabilityCap": { "label": "Plafond de responsabilité", "placeholder": "ex. total des honoraires versés sur les 12 derniers mois" },
+        "terminationNotice": { "label": "Préavis de résiliation", "placeholder": "ex. 30 jours de préavis écrit" }
+      },
+      "sales_agreement": {
+        "scopeOfWork": { "label": "Périmètre de la mission / livrables", "placeholder": "Décrivez les livrables concrets et les étapes clés de cette mission" },
+        "liabilityCap": { "label": "Plafond de responsabilité", "placeholder": "ex. total des honoraires versés sur les 12 derniers mois" },
+        "terminationNotice": { "label": "Préavis de résiliation", "placeholder": "ex. 30 jours de préavis écrit" },
+        "goodsDescription": { "label": "Description des biens / produits", "placeholder": "Décrivez les biens vendus, y compris leurs caractéristiques" },
+        "quantity": { "label": "Quantité" },
+        "deliveryIncoterm": {
+          "label": "Conditions de livraison (Incoterm)",
+          "options": {
+            "EXW": "EXW – À l'usine",
+            "FCA": "FCA – Franco transporteur",
+            "CPT": "CPT – Port payé jusqu'à",
+            "CIP": "CIP – Port payé, assurance comprise, jusqu'à",
+            "DAP": "DAP – Rendu au lieu de destination",
+            "DPU": "DPU – Rendu au lieu déchargé",
+            "DDP": "DDP – Rendu droits acquittés",
+            "FAS": "FAS – Franco le long du navire",
+            "FOB": "FOB – Franco bord",
+            "CFR": "CFR – Coût et fret",
+            "CIF": "CIF – Coût, assurance et fret"
+          }
+        }
+      },
+      "contrat_fournisseur": {
+        "scopeOfWork": { "label": "Périmètre de la mission / livrables", "placeholder": "Décrivez les livrables concrets et les étapes clés de cette mission" },
+        "liabilityCap": { "label": "Plafond de responsabilité", "placeholder": "ex. total des honoraires versés sur les 12 derniers mois" },
+        "terminationNotice": { "label": "Préavis de résiliation", "placeholder": "ex. 30 jours de préavis écrit" },
+        "goodsDescription": { "label": "Description des biens / produits", "placeholder": "Décrivez les biens vendus, y compris leurs caractéristiques" },
+        "quantity": { "label": "Quantité" },
+        "deliveryIncoterm": {
+          "label": "Conditions de livraison (Incoterm)",
+          "options": {
+            "EXW": "EXW – À l'usine",
+            "FCA": "FCA – Franco transporteur",
+            "CPT": "CPT – Port payé jusqu'à",
+            "CIP": "CIP – Port payé, assurance comprise, jusqu'à",
+            "DAP": "DAP – Rendu au lieu de destination",
+            "DPU": "DPU – Rendu au lieu déchargé",
+            "DDP": "DDP – Rendu droits acquittés",
+            "FAS": "FAS – Franco le long du navire",
+            "FOB": "FOB – Franco bord",
+            "CFR": "CFR – Coût et fret",
+            "CIF": "CIF – Coût, assurance et fret"
+          }
+        },
+        "volumeCommitments": { "label": "Engagements de volume", "placeholder": "ex. quantités minimales de commande par période" }
+      },
+      "freelance_agreement": {
+        "scopeOfWork": { "label": "Périmètre de la mission / livrables", "placeholder": "Décrivez les livrables concrets et les étapes clés de cette mission" },
+        "liabilityCap": { "label": "Plafond de responsabilité", "placeholder": "ex. total des honoraires versés sur les 12 derniers mois" },
+        "terminationNotice": { "label": "Préavis de résiliation", "placeholder": "ex. 30 jours de préavis écrit" },
+        "independentContractorAck": { "label": "Je confirme qu'il s'agit d'une prestation réellement indépendante, et non d'un salariat déguisé" }
+      },
+      "it_development_agreement": {
+        "scopeOfWork": { "label": "Périmètre de la mission / livrables", "placeholder": "Décrivez les livrables concrets et les étapes clés de cette mission" },
+        "liabilityCap": { "label": "Plafond de responsabilité", "placeholder": "ex. total des honoraires versés sur les 12 derniers mois" },
+        "terminationNotice": { "label": "Préavis de résiliation", "placeholder": "ex. 30 jours de préavis écrit" },
+        "milestones": { "label": "Spécifications techniques et jalons" },
+        "ipOwnership": { "label": "Propriété du code / de la PI", "options": { "full_assignment": "Cession totale au client", "license": "Concédée sous licence au client" } },
+        "acceptanceTestingCriteria": { "label": "Critères de recette", "placeholder": "Comment les livrables seront testés et validés" },
+        "sourceCodeEscrow": { "label": "Inclure un dispositif d'entiercement du code source" }
+      },
+      "nda_confidentiality": {
+        "ndaType": { "label": "Type d'accord de confidentialité", "options": { "unilateral": "Unilatéral", "mutual": "Réciproque" } },
+        "disclosurePurpose": { "label": "Finalité de la divulgation", "placeholder": "ex. évaluation d'un partenariat potentiel" },
+        "survivalPeriod": { "label": "Durée de survie de la confidentialité", "placeholder": "ex. 5 ans après la fin du contrat" },
+        "permittedExceptions": { "label": "Exceptions de divulgation autorisées", "placeholder": "ex. information déjà publique, exigée par la loi, développée indépendamment" }
+      },
+      "nda_international": {
+        "ndaType": { "label": "Type d'accord de confidentialité", "options": { "unilateral": "Unilatéral", "mutual": "Réciproque" } },
+        "disclosurePurpose": { "label": "Finalité de la divulgation", "placeholder": "ex. évaluation d'un partenariat potentiel" },
+        "survivalPeriod": { "label": "Durée de survie de la confidentialité", "placeholder": "ex. 5 ans après la fin du contrat" },
+        "permittedExceptions": { "label": "Exceptions de divulgation autorisées", "placeholder": "ex. information déjà publique, exigée par la loi, développée indépendamment" },
+        "governingLaw": { "label": "Droit applicable" },
+        "disputeForum": { "label": "Instance de résolution des litiges", "placeholder": "ex. arbitrage CCI à Paris, ou les tribunaux de..." }
+      },
+      "partyList": {
+        "namePlaceholder": "Nom complet",
+        "nationalityAddressPlaceholder": "Nationalité / adresse",
+        "sharesPlaceholder": "Parts",
+        "percentagePlaceholder": "% détenu",
+        "add": "+ Ajouter",
+        "contributionTypes": {
+          "cash": "Numéraire",
+          "in_kind": "En nature",
+          "industry": "Industrie (compétences/services)"
+        }
+      },
+      "statuts_de_societe": {
+        "companyName": { "label": "Dénomination sociale" },
+        "legalForm": { "label": "Forme juridique", "options": { "SARL": "SARL", "SAS": "SAS", "SA": "SA", "EURL": "EURL", "SASU": "SASU" } },
+        "shareCapital": { "label": "Montant du capital social" },
+        "founders": { "label": "Fondateurs" },
+        "registeredOfficeAddress": { "label": "Adresse du siège social" },
+        "corporatePurpose": { "label": "Objet social", "placeholder": "Décrivez l'activité de la société" },
+        "duration": { "label": "Durée" },
+        "managementStructure": { "label": "Structure de gérance", "placeholder": "Nom du gérant/président et pouvoirs" },
+        "fiscalYearEnd": { "label": "Date de clôture de l'exercice" },
+        "decisionMajorityRules": { "label": "Règles de décision & majorités", "placeholder": "Majorité requise pour les résolutions ordinaires vs. extraordinaires" }
+      },
+      "pacte_associes": {
+        "companyIdentification": { "label": "Identification de la société", "placeholder": "Dénomination sociale et numéro d'immatriculation" },
+        "shareholders": { "label": "Associés" },
+        "governanceRights": { "label": "Droits de gouvernance", "placeholder": "Sièges au conseil, droits de veto" },
+        "shareTransferRestrictions": { "label": "Restrictions de cession de parts", "placeholder": "Droit de préemption, clauses d'agrément" },
+        "exitMechanisms": { "label": "Mécanismes de sortie", "options": { "drag_along": "Droit de sortie forcée (drag-along)", "tag_along": "Droit de sortie conjointe (tag-along)", "put_option": "Option de vente (put)", "call_option": "Option d'achat (call)" } },
+        "nonCompete": { "label": "Inclure une clause de non-concurrence" },
+        "nonCompeteDuration": { "label": "Durée de la clause de non-concurrence" },
+        "deadlockResolution": { "label": "Mécanisme de résolution des blocages" },
+        "term": { "label": "Durée du pacte" }
+      },
+      "cession_parts_actions": {
+        "companyName": { "label": "Société cédée" },
+        "companyRegistrationNumber": { "label": "Numéro d'immatriculation de la société" },
+        "shareClassQuantity": { "label": "Catégorie / quantité de parts" },
+        "pricePerShare": { "label": "Prix par part" },
+        "totalPrice": { "label": "Prix total" },
+        "paymentSchedule": { "label": "Échéancier de paiement" },
+        "warrantyClause": { "label": "Garantie", "placeholder": "Garantie d'actif et de passif" },
+        "conditionsPrecedent": { "label": "Conditions suspensives applicables", "placeholder": "ex. accord des autres associés, renonciation à la préemption" },
+        "conditionsPrecedentDetail": { "label": "Détail des conditions suspensives" }
+      },
+      "partnership_agreement": {
+        "jointVentureObjective": { "label": "Objectif du partenariat / de la coentreprise" },
+        "partyAContribution": { "label": "Apport de la partie A", "placeholder": "Capital, ressources, expertise" },
+        "partyBContribution": { "label": "Apport de la partie B", "placeholder": "Capital, ressources, expertise" },
+        "profitLossSharing": { "label": "Formule de répartition des profits / pertes" },
+        "governanceDecisionMaking": { "label": "Gouvernance / prise de décision" },
+        "exitTerminationConditions": { "label": "Conditions de sortie / résiliation" },
+        "nonCompete": { "label": "Inclure une clause de non-concurrence" },
+        "jointIpOwnership": { "label": "Répartition de la propriété intellectuelle conjointe", "options": { "party_a": "Partie A", "party_b": "Partie B", "shared": "Partagée", "other": "Autre" } }
+      },
+      "contrat_travail": {
+        "jobTitle": { "label": "Intitulé du poste / classification" },
+        "contractType": { "label": "Type de contrat", "options": { "cdi": "CDI", "cdd": "CDD" } },
+        "trialPeriodDuration": { "label": "Durée de la période d'essai" },
+        "paymentFrequency": { "label": "Fréquence de versement", "options": { "monthly": "Mensuelle", "biweekly": "Bimensuelle", "weekly": "Hebdomadaire" } },
+        "workingHoursSchedule": { "label": "Horaires de travail" },
+        "workplaceLocation": { "label": "Lieu de travail" },
+        "startDate": { "label": "Date de début" },
+        "collectiveBargainingAgreement": { "label": "Convention collective applicable", "placeholder": "Optionnel — numéro/nom de référence" },
+        "noticePeriod": { "label": "Préavis" },
+        "nonCompete": { "label": "Inclure une clause de non-concurrence (rappel : le droit français exige une contrepartie financière)" }
+      },
+      "accord_teletravail": {
+        "employmentContractReference": { "label": "Référence au contrat de travail sous-jacent", "placeholder": "Il s'agit normalement d'un avenant, non d'un contrat autonome" },
+        "remoteWorkSchedule": { "label": "Rythme de télétravail", "placeholder": "ex. 2 jours/semaine" },
+        "equipmentProvided": { "label": "Équipement fourni" },
+        "expenseReimbursement": { "label": "Modalités de remboursement des frais" },
+        "rightToDisconnect": { "label": "Clause de droit à la déconnexion" },
+        "reversibilityClause": { "label": "Clause de réversibilité", "placeholder": "Conditions de retour au travail sur site" }
+      },
+      "accord_sous_traitance_donnees": {
+        "processingSubjectPurpose": { "label": "Objet & finalité du traitement" },
+        "dataSubjectsAndTypes": { "label": "Catégories de personnes concernées et de données" },
+        "securityMeasures": { "label": "Mesures de sécurité (art. 32)", "options": { "encryption": "Chiffrement", "access_control": "Contrôle d'accès", "pseudonymization": "Pseudonymisation", "backup": "Sauvegarde & récupération", "incident_response": "Plan de réponse aux incidents" } },
+        "securityMeasuresOther": { "label": "Autres mesures de sécurité", "placeholder": "Texte libre facultatif" },
+        "subProcessorAuthorized": { "label": "Les sous-traitants ultérieurs sont autorisés" },
+        "subProcessorDetail": { "label": "Règles d'autorisation des sous-traitants ultérieurs" },
+        "breachNotificationTimeline": { "label": "Délai de notification de violation", "placeholder": "ex. 72 heures" },
+        "dataDeletionOrReturn": { "label": "Suppression / restitution des données en fin de contrat", "options": { "delete": "Suppression", "return": "Restitution" } },
+        "auditRights": { "label": "Inclure un droit d'audit" }
+      },
+      "contrat_commercial_international": {
+        "governingLaw": { "label": "Droit applicable" },
+        "disputeResolution": { "label": "Mécanisme de résolution des litiges", "placeholder": "Institution d'arbitrage, ou contentieux + tribunal" },
+        "paymentCurrency": { "label": "Devise de paiement" },
+        "incoterms": {
+          "label": "Incoterms",
+          "options": {
+            "EXW": "EXW – Ex Works",
+            "FCA": "FCA – Free Carrier",
+            "CPT": "CPT – Carriage Paid To",
+            "CIP": "CIP – Carriage and Insurance Paid To",
+            "DAP": "DAP – Delivered at Place",
+            "DPU": "DPU – Delivered at Place Unloaded",
+            "DDP": "DDP – Delivered Duty Paid",
+            "FAS": "FAS – Free Alongside Ship",
+            "FOB": "FOB – Free on Board",
+            "CFR": "CFR – Cost and Freight",
+            "CIF": "CIF – Cost, Insurance and Freight"
+          }
+        },
+        "forceMajeure": { "label": "Inclure une clause de force majeure standard" }
+      },
+      "contrat_distribution": {
+        "territoryOfDistribution": { "label": "Territoire de distribution" },
+        "exclusive": { "label": "Distribution exclusive (décoché = non-exclusive)" },
+        "minimumPurchaseCommitments": { "label": "Engagements d'achat minimum" },
+        "terminationNoticeCompensation": { "label": "Préavis de résiliation & indemnisation", "placeholder": "De nombreuses juridictions imposent une indemnité légale — décrivez les modalités applicables" },
+        "postTerminationNonCompete": { "label": "Inclure une clause de non-concurrence post-résiliation" },
+        "postTerminationNonCompeteDuration": { "label": "Durée de la non-concurrence post-résiliation" },
+        "trademarkLicenseTerms": { "label": "Modalités de licence de marque" }
+      }
+    },
     "verification": {
       "title": "Vérification locale",
       "subtitle": "Indiquez le niveau d'intervention souhaité pour ce parcours.",

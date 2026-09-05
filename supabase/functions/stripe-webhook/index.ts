@@ -65,10 +65,56 @@ interface DocumentRow {
   catalog_id: string | null;
   payment_status: string;
   created_at: string;
+  // Audit 13 / Per-Document Forms Phase 1: answers to a document type's
+  // own dynamic fields (document_catalog.question_schema) — populated by
+  // the wizard for the 7 zero-parties types, '{}' for everything else.
+  type_answers: Record<string, unknown> | null;
 }
 
 const DOCUMENT_COLUMNS =
-  "id, client_id, status, generated_draft, is_premium, review_type, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, catalog_id, payment_status, created_at";
+  "id, client_id, status, generated_draft, is_premium, review_type, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, catalog_id, payment_status, created_at, type_answers";
+
+// camelCase field id -> readable label, e.g. "meetingDateTime" ->
+// "Meeting Date Time". Field ids come from document_catalog.question_schema
+// (see the per-document-fields-phase1 migration) — doesn't need to match
+// the wizard's own i18n labels exactly, just needs to read clearly to the
+// model, in English, regardless of the document's own output language.
+function humanizeFieldId(id: string): string {
+  return id.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()).trim();
+}
+
+function formatTypeAnswerValue(v: unknown): string {
+  if (Array.isArray(v)) {
+    if (v.length === 0) return "—";
+    // Phase 2: IT Development Agreement's milestoneList stores an array
+    // of {name, deliverable, date} objects, not option strings — each
+    // entry's own values are joined so the model sees e.g. "Design phase
+    // — UI mockups — 2026-10-01" instead of "[object Object]".
+    if (typeof v[0] === "object" && v[0] !== null) {
+      return v
+        .map((entry) =>
+          Object.values(entry as Record<string, unknown>)
+            .filter((x) => x !== "" && x !== null && x !== undefined)
+            .join(" — "),
+        )
+        .join("; ");
+    }
+    return v.join(", ");
+  }
+  if (typeof v === "boolean") return v ? "Yes" : "No";
+  if (v === null || v === undefined || v === "") return "—";
+  return String(v);
+}
+
+// Appended to both templateFallback() and buildUserPrompt() below — this
+// is the actual quality fix Audit 13 exists for; collecting the fields in
+// the wizard without threading them into the prompt would improve
+// nothing.
+function buildTypeAnswersSection(typeAnswers: Record<string, unknown> | null | undefined): string {
+  if (!typeAnswers || Object.keys(typeAnswers).length === 0) return "";
+  const lines = Object.entries(typeAnswers).map(([k, v]) => `- ${humanizeFieldId(k)}: ${formatTypeAnswerValue(v)}`);
+  return `\n\nTYPE-SPECIFIC DETAILS\n${lines.join("\n")}`;
+}
 
 // ─── Inlined from _shared/sendEmail.ts (see comment above) ────────────────
 
@@ -234,6 +280,7 @@ ${(doc.clauses ?? []).length ? (doc.clauses ?? []).map(c => "- " + c).join("\n")
 
 ADDITIONAL NOTES
 ${dash(doc.notes)}
+${buildTypeAnswersSection(doc.type_answers)}
 
 ---
 This is a template-generated draft (model_used: template_fallback — no AI model was used yet). It will be reviewed by JurisWoo's legal team before delivery, unless no verification was requested for this document.`;
@@ -250,7 +297,8 @@ Rules:
 - Write the document in the language specified for it. If no language is specified, write in professional English.
 - Incorporate every provided detail (parties, jurisdiction, dates, amounts, payment terms, clauses, objective, notes) naturally into the drafted text — do not ignore the objective or notes fields.
 - Where a detail is missing or unspecified, use a clearly marked placeholder (e.g. "[TO BE COMPLETED]") rather than inventing facts.
-- This is a genuine working draft that will be reviewed by a licensed lawyer before delivery to the client — write it at that level of quality and seriousness, not a toy example.`;
+- This is a genuine working draft that will be reviewed by a licensed lawyer before delivery to the client — write it at that level of quality and seriousness, not a toy example.
+- When a "TYPE-SPECIFIC DETAILS" section is present, it contains the information genuinely required for this specific document type (e.g. meeting resolutions for minutes, data-processing purposes for a privacy policy, registration details for a legal notice) — treat it as the primary structural content of the document, not a supplementary note, and do not substitute the generic party/context fields for it where the two would conflict.`;
 
 function buildUserPrompt(doc: DocumentRow): string {
   const clauses = (doc.clauses ?? []).length ? (doc.clauses ?? []).map(c => `- ${c}`).join("\n") : "- (none specified)";
@@ -281,7 +329,8 @@ CLAUSES TO INCLUDE
 ${clauses}
 
 ADDITIONAL NOTES FROM CLIENT
-${dash(doc.notes)}`;
+${dash(doc.notes)}
+${buildTypeAnswersSection(doc.type_answers)}`;
 }
 
 interface DraftResult {

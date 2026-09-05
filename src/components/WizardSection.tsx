@@ -18,7 +18,18 @@ const WIZARD_STEP_KEYS = ["jurisdiction", "need", "parties", "context", "validat
 import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
-import { fetchCatalog, formatCatalogPrice, getCatalogName, getCatalogDescription, type CatalogRow } from "../shared/lib/catalog";
+import {
+  fetchCatalog,
+  formatCatalogPrice,
+  getCatalogName,
+  getCatalogDescription,
+  parseQuestionSchema,
+  type CatalogRow,
+  type DynamicField,
+  type MilestoneEntry,
+  type PartyListEntry,
+  type QuestionSchema,
+} from "../shared/lib/catalog";
 import { fetchCompanyProfile } from "../shared/lib/companyProfile";
 import { EnterpriseInquiryModal } from "../client/components/EnterpriseInquiryModal";
 
@@ -51,6 +62,28 @@ type Form = {
   paymentTerms: string;
   notes: string;
 };
+
+// Audit 13 / Per-Document Forms Phase 1: answers to a document type's own
+// dynamic fields (document_catalog.question_schema), keyed by field id.
+// Kept separate from Form rather than folded in — Form's shape is fixed
+// across every document type, this one is entirely schema-driven and
+// reset whenever the selected catalog id changes.
+type DynamicAnswers = Record<string, string | boolean | string[] | MilestoneEntry[] | PartyListEntry[]>;
+
+// Phase 3: pre-fills any field carrying a `defaultValue` (currently just
+// Articles of Association's `duration`) the moment its document type is
+// selected — every other field still starts genuinely blank, same as
+// Phases 1/2. Takes the just-clicked catalog row directly rather than
+// re-deriving questionSchema from state, since the click handler that
+// calls this also sets form.catalogId in the same render pass.
+function buildInitialDynamicAnswers(row: CatalogRow): DynamicAnswers {
+  const schema = parseQuestionSchema(row.question_schema);
+  const answers: DynamicAnswers = {};
+  for (const f of schema.fields) {
+    if (f.defaultValue !== undefined) answers[f.id] = f.defaultValue;
+  }
+  return answers;
+}
 
 const EMPTY_FORM: Form = {
   documentType: "",
@@ -164,7 +197,20 @@ function checkAccess(auth: WizardAuth): AccessResult {
 //   document type in the catalog (e.g. Articles of Association has no
 //   natural "payment terms"), so forcing them would block legitimate
 //   documents rather than catch missing ones.
-function getStepErrors(step: number, form: Form, t: TFunction): Record<string, string> {
+// Audit 13 / Per-Document Forms Phase 1: hasParties/questionSchema/
+// dynamicAnswers added — when a document type has no real "parties"
+// concept (question_schema.hasParties === false), the Parties step is
+// never validated (it's skipped in the step sequence, see
+// attemptNavigateTo/the Next+Back handlers below), and its own required
+// dynamic fields are validated on the Context step instead.
+function getStepErrors(
+  step: number,
+  form: Form,
+  t: TFunction,
+  hasParties: boolean,
+  questionSchema: QuestionSchema,
+  dynamicAnswers: DynamicAnswers,
+): Record<string, string> {
   const required = t("wizard.errors.required");
   const e: Record<string, string> = {};
   if (step === STEP_JURISDICTION && !form.jurisdiction) e["jurisdiction"] = required;
@@ -172,7 +218,7 @@ function getStepErrors(step: number, form: Form, t: TFunction): Record<string, s
     if (!form.documentType) e["documentType"] = required;
     if (!form.objective.trim()) e["objective"] = required;
   }
-  if (step === STEP_PARTIES) {
+  if (step === STEP_PARTIES && hasParties) {
     if (!form.partyA.trim()) e["partyA"] = required;
     if (!form.partyACountry) e["partyACountry"] = required;
     if (form.hasSecondParty) {
@@ -180,35 +226,126 @@ function getStepErrors(step: number, form: Form, t: TFunction): Record<string, s
       if (!form.partyBCountry) e["partyBCountry"] = required;
     }
   }
-  if (step === STEP_CONTEXT && !form.language) e["language"] = required;
+  if (step === STEP_CONTEXT) {
+    if (!form.language) e["language"] = required;
+    for (const f of questionSchema.fields) {
+      if (!f.required || f.type === "checkbox") continue;
+      if (f.showIf) {
+        const dep = dynamicAnswers[f.showIf.field];
+        const visible = f.showIf.equals !== undefined ? dep === f.showIf.equals : !!dep;
+        if (!visible) continue;
+      }
+      const v = dynamicAnswers[f.id];
+      const empty = v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
+      if (empty) e[f.id] = required;
+    }
+  }
   return e;
 }
 
-function buildPreview(form: Form, displayDocumentType: string, selectedClauses: string[], t: TFunction) {
+// Renders one dynamic-field value for the plain-text preview/summary —
+// shared logic, needs the field's type to disambiguate a select's stored
+// option value from its display label, an array (checkboxGroup) from a
+// single value, etc.
+function formatDynamicValue(f: DynamicField, raw: unknown, t: TFunction, catalogId: string): string {
+  const base = `wizard.dynamicFields.${catalogId}.${f.id}`;
+  // Phase 2: milestoneList's array entries are {name, deliverable, date}
+  // objects, not option strings — checked before the generic
+  // Array.isArray(checkboxGroup) branch below, which assumes strings.
+  if (f.type === "milestoneList") {
+    const entries = Array.isArray(raw) ? (raw as MilestoneEntry[]) : [];
+    return entries.length
+      ? entries.map((m) => `${m.name || "—"} — ${m.deliverable || "—"} (${m.date || "—"})`).join("; ")
+      : "—";
+  }
+  // Phase 3: partyList's array entries are {name, nationalityAddress,
+  // shares, contributionType, percentage?} objects — same
+  // checked-before-generic-Array.isArray placement as milestoneList above.
+  if (f.type === "partyList") {
+    const entries = Array.isArray(raw) ? (raw as PartyListEntry[]) : [];
+    return entries.length
+      ? entries
+          .map((p) => {
+            const contribution = p.contributionType
+              ? t(`wizard.dynamicFields.partyList.contributionTypes.${p.contributionType}`, { defaultValue: p.contributionType })
+              : "—";
+            const pct = p.percentage ? ` — ${p.percentage}%` : "";
+            return `${p.name || "—"} (${p.nationalityAddress || "—"}) — ${p.shares || "—"} shares, ${contribution}${pct}`;
+          })
+          .join("; ")
+      : "—";
+  }
+  if (Array.isArray(raw)) {
+    return raw.length ? raw.map((o) => t(`${base}.options.${o}`, { defaultValue: o })).join(", ") : "—";
+  }
+  if (typeof raw === "boolean") return raw ? t("wizard.yes") : t("wizard.no");
+  if (f.type === "select" && raw) {
+    const optionsBase = f.optionsI18nBase ?? `${base}.options`;
+    return t(`${optionsBase}.${raw}`, { defaultValue: String(raw) });
+  }
+  return raw ? String(raw) : "—";
+}
+
+// Audit 13 / Per-Document Forms Phase 1: hasParties/questionSchema/
+// dynamicAnswers added. For a no-parties document type, the "BETWEEN
+// Party A/B" block and the relationship-type line (neither means anything
+// for e.g. a Privacy Policy or Meeting Minutes) are omitted entirely
+// instead of printing placeholders, and a new block lists that type's own
+// answers instead.
+function buildPreview(
+  form: Form,
+  displayDocumentType: string,
+  selectedClauses: string[],
+  t: TFunction,
+  hasParties: boolean,
+  questionSchema: QuestionSchema,
+  dynamicAnswers: DynamicAnswers,
+) {
   const dash = (v: string) => v || "—";
   const country = (v: string) => (v ? t(`wizard.countries.${v}`, { defaultValue: v }) : "—");
+  const partiesBlock = hasParties
+    ? `${t("wizard.preview.between")}\n- ${dash(form.partyA)} (${country(form.partyACountry)})${
+        form.hasSecondParty ? `\n- ${dash(form.partyB)} (${country(form.partyBCountry)})` : ""
+      }\n\n`
+    : "";
+  // Phase 3: hideFields (currently just Employment Contract's
+  // relationshipType — B2B/B2C/Mixed means nothing for an
+  // employer/employee relationship) drops this line entirely rather than
+  // printing a permanent "—".
+  const showRelationshipType = hasParties && !questionSchema.hideFields?.includes("relationshipType");
+  const relationshipLine = showRelationshipType
+    ? `${t("wizard.preview.relationshipType")}: ${
+        form.relationshipType ? t(`wizard.relationshipTypes.${form.relationshipType}`, { defaultValue: form.relationshipType }) : "—"
+      }\n`
+    : "";
+  // Fix round: hideFields extended beyond relationshipType — Amount/
+  // Payment terms/Clauses/Business context are meaningless for the
+  // zero-parties/unilateral document types (Legal Notice, Cookie Policy,
+  // etc.) that aren't describing a transaction, so those types now hide
+  // whichever of these don't apply instead of always printing them.
+  const showAmount = !questionSchema.hideFields?.includes("amount");
+  const showPaymentTerms = !questionSchema.hideFields?.includes("paymentTerms");
+  const showClauses = !questionSchema.hideFields?.includes("clauses");
+  const showBusinessContext = !questionSchema.hideFields?.includes("businessContext");
+  const contextBlock = showBusinessContext ? `${t("wizard.preview.context")}\n${dash(form.businessContext)}\n\n` : "";
+  const amountLine = showAmount ? `\n- ${t("wizard.preview.amount")}: ${dash(form.amount)}` : "";
+  const paymentTermsLine = showPaymentTerms ? `\n- ${t("wizard.preview.paymentTerms")}: ${dash(form.paymentTerms)}` : "";
+  const clausesBlock = showClauses
+    ? `\n\n${t("wizard.preview.plannedClauses")}\n${selectedClauses.map((c) => "- " + t(`wizard.clauses.${c}`, { defaultValue: c })).join("\n")}`
+    : "";
+  const dynamicBlock = questionSchema.fields.length
+    ? `${t("wizard.dynamicFields.sectionTitle")}\n${questionSchema.fields
+        .map((f) => `- ${t(`wizard.dynamicFields.${form.catalogId}.${f.id}.label`)}: ${formatDynamicValue(f, dynamicAnswers[f.id], t, form.catalogId)}`)
+        .join("\n")}\n\n`
+    : "";
   return `${(displayDocumentType || t("wizard.preview.document")).toUpperCase()}
 
-${t("wizard.preview.between")}
-- ${dash(form.partyA)} (${country(form.partyACountry)})${form.hasSecondParty ? `\n- ${dash(form.partyB)} (${country(form.partyBCountry)})` : ""}
-
-${t("wizard.preview.mainJurisdiction")}: ${country(form.jurisdiction)}
+${partiesBlock}${t("wizard.preview.mainJurisdiction")}: ${country(form.jurisdiction)}
 ${t("wizard.preview.documentLanguage")}: ${dash(form.language)}
-${t("wizard.preview.relationshipType")}: ${
-    form.relationshipType ? t(`wizard.relationshipTypes.${form.relationshipType}`, { defaultValue: form.relationshipType }) : "—"
-  }
-
-${t("wizard.preview.context")}
-${dash(form.businessContext)}
-
-${t("wizard.preview.mainParameters")}
+${relationshipLine}
+${contextBlock}${dynamicBlock}${t("wizard.preview.mainParameters")}
 - ${t("wizard.preview.effectiveDate")}: ${dash(form.effectiveDate)}
-- ${t("wizard.preview.duration")}: ${dash(form.duration)}
-- ${t("wizard.preview.amount")}: ${dash(form.amount)}
-- ${t("wizard.preview.paymentTerms")}: ${dash(form.paymentTerms)}
-
-${t("wizard.preview.plannedClauses")}
-${selectedClauses.map((c) => "- " + t(`wizard.clauses.${c}`, { defaultValue: c })).join("\n")}
+- ${t("wizard.preview.duration")}: ${dash(form.duration)}${amountLine}${paymentTermsLine}${clausesBlock}
 
 ${t("wizard.preview.draftHeader")}
 ${t("wizard.preview.draftFooter")}`;
@@ -218,6 +355,11 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   const { t, i18n } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
+  // Audit 13 / Per-Document Forms Phase 1: reset whenever the selected
+  // catalog id changes (see the document-type card onClick below) so a
+  // stale answer from a previously-browsed type never survives into a
+  // different one's submission.
+  const [dynamicAnswers, setDynamicAnswers] = useState<DynamicAnswers>({});
   const [selectedClauses, setSelectedClauses] = useState<string[]>(DEFAULT_CLAUSES);
   const [genState, setGenState] = useState<GenState>("idle");
   const [generatedPreview, setGeneratedPreview] = useState("");
@@ -245,6 +387,14 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   useEffect(() => {
     void fetchCatalog().then(setCatalogRows);
   }, []);
+  // Audit 13 / Per-Document Forms Phase 1: drives the Parties-step skip
+  // and the Context step's dynamic fields — computed early (right after
+  // catalogRows) since attemptNavigateTo/allStepsComplete below both need
+  // it. See parseQuestionSchema for why an unset/'[]' question_schema
+  // always resolves to the generic (hasParties: true, no dynamic fields)
+  // shape, unchanged from before.
+  const questionSchema = parseQuestionSchema(catalogRows.find((row) => row.id === form.catalogId)?.question_schema);
+  const hasParties = questionSchema.hasParties;
   // Phase 26: pre-fill Party A from the client's saved "My Company"
   // profile, if one exists — still fully editable, and only applied where
   // the field is still empty (same "don't clobber an edit" rule as the
@@ -294,6 +444,19 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     });
   };
 
+  // Audit 13 / Per-Document Forms Phase 1: same clear-stale-error
+  // behavior as set() above, keyed by the dynamic field's own id instead
+  // of a fixed Form key.
+  const setDynamicAnswer = (id: string, value: string | boolean | string[] | MilestoneEntry[] | PartyListEntry[]) => {
+    setDynamicAnswers((a) => ({ ...a, [id]: value }));
+    setStepErrors((errs) => {
+      if (!(id in errs)) return errs;
+      const next = { ...errs };
+      delete next[id];
+      return next;
+    });
+  };
+
   // Attempts to move from currentStep forward to target, validating every
   // step in between (so a sidebar-pill click straight to a later step
   // can't skip the fields Next() would have blocked on) — lands on and
@@ -307,7 +470,12 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       return;
     }
     for (let s = currentStep; s < target; s++) {
-      const errs = getStepErrors(s, form, t);
+      // Audit 13 / Per-Document Forms Phase 1: the Parties step is
+      // skipped entirely for a no-parties document type — never
+      // validated, never landed on, even when it falls inside this
+      // loop's range (e.g. jumping from Need straight to Context).
+      if (s === STEP_PARTIES && !hasParties) continue;
+      const errs = getStepErrors(s, form, t, hasParties, questionSchema, dynamicAnswers);
       if (Object.keys(errs).length > 0) {
         setStepErrors(errs);
         setCurrentStep(s);
@@ -320,8 +488,11 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
 
   // Drives the final submit button's disabled state — must stay accurate
   // regardless of which step is currently on screen (see spec point 4).
-  const allStepsComplete = [STEP_JURISDICTION, STEP_NEED, STEP_PARTIES, STEP_CONTEXT].every(
-    (s) => Object.keys(getStepErrors(s, form, t)).length === 0,
+  // Audit 13 / Per-Document Forms Phase 1: STEP_PARTIES dropped from this
+  // list for a no-parties document type — it's never shown, so it can
+  // never legitimately block submission.
+  const allStepsComplete = [STEP_JURISDICTION, STEP_NEED, ...(hasParties ? [STEP_PARTIES] : []), STEP_CONTEXT].every(
+    (s) => Object.keys(getStepErrors(s, form, t, hasParties, questionSchema, dynamicAnswers)).length === 0,
   );
 
   // Same live-filter behavior as the HTML's script: match against name +
@@ -414,7 +585,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       if (result.status === "not_logged_in") return setGenState("gate_login");
       setGenState("generating");
       window.setTimeout(() => {
-        setGeneratedPreview(buildPreview(form, selectedDisplayName, selectedClauses, t));
+        setGeneratedPreview(buildPreview(form, selectedDisplayName, selectedClauses, t, hasParties, questionSchema, dynamicAnswers));
         setGenState("preview");
       }, 1100);
     }, 500);
@@ -447,23 +618,32 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
           document_type: form.documentType,
           jurisdiction: form.jurisdiction,
           objective: form.objective || null,
-          party_a_name: form.partyA || null,
-          party_a_country: form.partyACountry || null,
-          party_b_name: form.hasSecondParty ? form.partyB || null : null,
-          party_b_country: form.hasSecondParty ? form.partyBCountry || null : null,
-          relationship_type: form.relationshipType || null,
+          // Audit 13 / Per-Document Forms Phase 1: a no-parties document
+          // type never collected these (the step was skipped) — force
+          // null explicitly rather than trust the form's own
+          // still-empty-string defaults.
+          party_a_name: hasParties ? form.partyA || null : null,
+          party_a_country: hasParties ? form.partyACountry || null : null,
+          party_b_name: hasParties && form.hasSecondParty ? form.partyB || null : null,
+          party_b_country: hasParties && form.hasSecondParty ? form.partyBCountry || null : null,
+          relationship_type: showRelationshipType ? form.relationshipType || null : null,
           contract_date: form.effectiveDate || null,
           duration: form.duration || null,
-          amount: parseAmount(form.amount),
-          payment_terms: form.paymentTerms || null,
+          // Fix round: hidden fields must submit as genuinely empty, not
+          // whatever the form's defaults happen to hold — this matters
+          // most for clauses, which default to a non-empty preset
+          // (DEFAULT_CLAUSES) the client never even sees for these types.
+          amount: showAmount ? parseAmount(form.amount) : null,
+          payment_terms: showPaymentTerms ? form.paymentTerms || null : null,
           language: form.language || null,
-          business_context: form.businessContext || null,
-          clauses: selectedClauses,
+          business_context: showBusinessContext ? form.businessContext || null : null,
+          clauses: showClauses ? selectedClauses : [],
           notes: form.notes || null,
           is_premium: isPremiumDoc,
           catalog_id: catalogId,
           status: "pending_payment",
           payment_status: "unpaid",
+          type_answers: dynamicAnswers,
         })
         .select("id")
         .single();
@@ -484,6 +664,22 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     setGenState("submitted");
   };
 
+  // Phase 3: hideFields (currently just Employment Contract) drops just
+  // the relationshipType row/field while keeping the rest of the Parties
+  // step intact — distinct from hasParties, which drops the whole step.
+  const showRelationshipType = hasParties && !questionSchema.hideFields?.includes("relationshipType");
+  // Fix round: same hideFields mechanism, extended to the other generic
+  // Context fields that don't apply to the zero-parties/unilateral group
+  // (Legal Notice, Cookie Policy, etc.) — none of those are transactional
+  // documents, so Amount/Payment terms/Clauses read as noise there.
+  const showAmount = !questionSchema.hideFields?.includes("amount");
+  const showPaymentTerms = !questionSchema.hideFields?.includes("paymentTerms");
+  const showClauses = !questionSchema.hideFields?.includes("clauses");
+  const showBusinessContext = !questionSchema.hideFields?.includes("businessContext");
+
+  // Audit 13 / Per-Document Forms Phase 1: relationshipType/parties rows
+  // dropped for a no-parties document type (neither means anything for
+  // e.g. a Privacy Policy), replaced with one row per dynamic field.
   const summary: Array<[string, ReactNode]> = [
     [t("wizard.summary.documentType"), selectedDisplayName || "—"],
     [
@@ -492,39 +688,69 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     ],
     [t("wizard.summary.objective"), form.objective || "—"],
     [t("wizard.summary.language"), form.language || "—"],
-    [
-      t("wizard.summary.relationshipType"),
-      form.relationshipType
-        ? t(`wizard.relationshipTypes.${form.relationshipType}`, { defaultValue: form.relationshipType })
-        : "—",
-    ],
-    [
-      t("wizard.summary.parties"),
-      `${form.partyA || "—"} (${
-        form.partyACountry ? t(`wizard.countries.${form.partyACountry}`, { defaultValue: form.partyACountry }) : "—"
-      })${
-        form.hasSecondParty
-          ? ` ↔ ${form.partyB || "—"} (${
-              form.partyBCountry ? t(`wizard.countries.${form.partyBCountry}`, { defaultValue: form.partyBCountry }) : "—"
-            })`
-          : ""
-      }`,
-    ],
+    ...(showRelationshipType
+      ? ([
+          [
+            t("wizard.summary.relationshipType"),
+            form.relationshipType
+              ? t(`wizard.relationshipTypes.${form.relationshipType}`, { defaultValue: form.relationshipType })
+              : "—",
+          ],
+        ] as Array<[string, ReactNode]>)
+      : []),
+    ...(hasParties
+      ? ([
+          [
+            t("wizard.summary.parties"),
+            `${form.partyA || "—"} (${
+              form.partyACountry ? t(`wizard.countries.${form.partyACountry}`, { defaultValue: form.partyACountry }) : "—"
+            })${
+              form.hasSecondParty
+                ? ` ↔ ${form.partyB || "—"} (${
+                    form.partyBCountry ? t(`wizard.countries.${form.partyBCountry}`, { defaultValue: form.partyBCountry }) : "—"
+                  })`
+                : ""
+            }`,
+          ],
+        ] as Array<[string, ReactNode]>)
+      : []),
     [t("wizard.summary.durationAndDate"), `${form.duration || "—"} · ${form.effectiveDate || "—"}`],
-    [t("wizard.summary.amount"), form.amount || "—"],
-    [t("wizard.summary.paymentTerms"), form.paymentTerms || "—"],
-    [
-      t("wizard.summary.clauses"),
-      selectedClauses.length
-        ? selectedClauses.map((c) => t(`wizard.clauses.${c}`, { defaultValue: c })).join(", ")
-        : "—",
-    ],
-    [t("wizard.summary.context"), form.businessContext || "—"],
+    ...(showAmount ? ([[t("wizard.summary.amount"), form.amount || "—"]] as Array<[string, ReactNode]>) : []),
+    ...(showPaymentTerms
+      ? ([[t("wizard.summary.paymentTerms"), form.paymentTerms || "—"]] as Array<[string, ReactNode]>)
+      : []),
+    ...questionSchema.fields.map(
+      (f): [string, ReactNode] => [
+        t(`wizard.dynamicFields.${form.catalogId}.${f.id}.label`),
+        formatDynamicValue(f, dynamicAnswers[f.id], t, form.catalogId),
+      ],
+    ),
+    ...(showClauses
+      ? ([
+          [
+            t("wizard.summary.clauses"),
+            selectedClauses.length
+              ? selectedClauses.map((c) => t(`wizard.clauses.${c}`, { defaultValue: c })).join(", ")
+              : "—",
+          ],
+        ] as Array<[string, ReactNode]>)
+      : []),
+    ...(showBusinessContext
+      ? ([[t("wizard.summary.context"), form.businessContext || "—"]] as Array<[string, ReactNode]>)
+      : []),
     [t("wizard.summary.notes"), form.notes || "—"],
   ];
 
   const busy = genState === "checking" || genState === "generating";
   const submitted = genState === "submitted";
+  // Audit 13 / Per-Document Forms Phase 1: the sidebar pills and progress
+  // dots drop the "parties" step entirely for a no-parties document type
+  // — real removal from the visible sequence, not just a relabel. `i`
+  // stays the real step index (used by attemptNavigateTo/currentStep
+  // comparisons); only which entries render is filtered.
+  const visibleSteps = WIZARD_STEP_KEYS.map((key, i) => ({ key, i })).filter(
+    ({ key }) => hasParties || key !== "parties",
+  );
 
   return (
     <section className="jw-section" id="wizard" style={{ padding: "40px 0" }}>
@@ -539,7 +765,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
             <h3>{t("wizard.aside.title")}</h3>
             <p>{t("wizard.aside.subtitle")}</p>
             <div className="jw-step-pills">
-              {WIZARD_STEP_KEYS.map((key, i) => (
+              {visibleSteps.map(({ key, i }) => (
                 <button
                   type="button"
                   key={key}
@@ -556,7 +782,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
             <h2>{t("wizard.card.title")}</h2>
             <p className="jw-note-md">{t("wizard.card.subtitle")}</p>
             <div className="jw-progress lg" style={{ margin: "16px 0 20px" }}>
-              {[0, 1, 2, 3, 4].map((i) => (
+              {visibleSteps.map(({ i }) => (
                 <i key={i} className={i <= currentStep ? "on" : ""} />
               ))}
             </div>
@@ -651,6 +877,14 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                                   onClick={() => {
                                     set("documentType", row.name);
                                     set("catalogId", row.id);
+                                    // Audit 13 / Per-Document Forms Phase 1:
+                                    // a stale answer from a previously
+                                    // browsed type must never survive
+                                    // into a different one's submission.
+                                    // Phase 3: seeded from this type's own
+                                    // defaultValue fields (if any) instead
+                                    // of always starting fully blank.
+                                    setDynamicAnswers(buildInitialDynamicAnswers(row));
                                   }}
                                 >
                                   <span className="jw-doctype-card__name">{displayName}</span>
@@ -685,7 +919,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
               </div>
             )}
 
-            {currentStep === STEP_PARTIES && (
+            {currentStep === STEP_PARTIES && hasParties && (
               <div className="jw-pane" key="s2">
                 <h4 className="jw-h4">{t("wizard.step2.title")}</h4>
                 <p className="jw-subcopy">{t("wizard.step2.subtitle")}</p>
@@ -716,7 +950,11 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                 </label>
                 <div className="jw-form-grid">
                   <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step2.partyAName")}</label>
+                    <label className="jw-label">
+                      {questionSchema.partyLabels
+                        ? t(`wizard.partyLabels.${questionSchema.partyLabels.a}`)
+                        : t("wizard.step2.partyAName")}
+                    </label>
                     <input
                       className="jw-input"
                       value={form.partyA}
@@ -726,7 +964,11 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                   </div>
                   {form.hasSecondParty && (
                     <div className="jw-field">
-                      <label className="jw-label">{t("wizard.step2.partyBName")}</label>
+                      <label className="jw-label">
+                        {questionSchema.partyLabels
+                          ? t(`wizard.partyLabels.${questionSchema.partyLabels.b}`)
+                          : t("wizard.step2.partyBName")}
+                      </label>
                       <input
                         className="jw-input"
                         value={form.partyB}
@@ -804,61 +1046,71 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       ))}
                     </select>
                   </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step3.relationshipType")}</label>
-                    <select
-                      className="jw-select"
-                      value={form.relationshipType}
-                      onChange={(e) => set("relationshipType", e.target.value)}
-                    >
-                      <option value="">{t("wizard.select")}</option>
-                      {RELATIONSHIP_TYPES.map((o) => (
-                        <option key={o} value={o}>{t(`wizard.relationshipTypes.${o}`, { defaultValue: o })}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step3.amount")}</label>
-                    <input
-                      className="jw-input"
-                      placeholder={t("wizard.step3.amountPlaceholder")}
-                      value={form.amount}
-                      onChange={(e) => set("amount", e.target.value)}
-                    />
-                  </div>
-                  <div className="jw-field">
-                    <label className="jw-label">{t("wizard.step3.paymentTerms")}</label>
-                    <input
-                      className="jw-input"
-                      placeholder={t("wizard.step3.paymentTermsPlaceholder")}
-                      value={form.paymentTerms}
-                      onChange={(e) => set("paymentTerms", e.target.value)}
-                    />
-                  </div>
-                  <div className="jw-field full">
-                    <label className="jw-label">{t("wizard.step3.businessContext")}</label>
-                    <textarea
-                      className="jw-textarea"
-                      placeholder={t("wizard.step3.businessContextPlaceholder")}
-                      value={form.businessContext}
-                      onChange={(e) => set("businessContext", e.target.value)}
-                    />
-                  </div>
-                  <div className="jw-field full">
-                    <label className="jw-label">{t("wizard.step3.clauses")}</label>
-                    <div className="jw-check-list">
-                      {CLAUSES.map((clause) => (
-                        <label className="jw-check" key={clause}>
-                          <input
-                            type="checkbox"
-                            checked={selectedClauses.includes(clause)}
-                            onChange={() => toggleClause(clause)}
-                          />
-                          {t(`wizard.clauses.${clause}`, { defaultValue: clause })}
-                        </label>
-                      ))}
+                  {showRelationshipType && (
+                    <div className="jw-field">
+                      <label className="jw-label">{t("wizard.step3.relationshipType")}</label>
+                      <select
+                        className="jw-select"
+                        value={form.relationshipType}
+                        onChange={(e) => set("relationshipType", e.target.value)}
+                      >
+                        <option value="">{t("wizard.select")}</option>
+                        {RELATIONSHIP_TYPES.map((o) => (
+                          <option key={o} value={o}>{t(`wizard.relationshipTypes.${o}`, { defaultValue: o })}</option>
+                        ))}
+                      </select>
                     </div>
-                  </div>
+                  )}
+                  {showAmount && (
+                    <div className="jw-field">
+                      <label className="jw-label">{t("wizard.step3.amount")}</label>
+                      <input
+                        className="jw-input"
+                        placeholder={t("wizard.step3.amountPlaceholder")}
+                        value={form.amount}
+                        onChange={(e) => set("amount", e.target.value)}
+                      />
+                    </div>
+                  )}
+                  {showPaymentTerms && (
+                    <div className="jw-field">
+                      <label className="jw-label">{t("wizard.step3.paymentTerms")}</label>
+                      <input
+                        className="jw-input"
+                        placeholder={t("wizard.step3.paymentTermsPlaceholder")}
+                        value={form.paymentTerms}
+                        onChange={(e) => set("paymentTerms", e.target.value)}
+                      />
+                    </div>
+                  )}
+                  {showBusinessContext && (
+                    <div className="jw-field full">
+                      <label className="jw-label">{t("wizard.step3.businessContext")}</label>
+                      <textarea
+                        className="jw-textarea"
+                        placeholder={t("wizard.step3.businessContextPlaceholder")}
+                        value={form.businessContext}
+                        onChange={(e) => set("businessContext", e.target.value)}
+                      />
+                    </div>
+                  )}
+                  {showClauses && (
+                    <div className="jw-field full">
+                      <label className="jw-label">{t("wizard.step3.clauses")}</label>
+                      <div className="jw-check-list">
+                        {CLAUSES.map((clause) => (
+                          <label className="jw-check" key={clause}>
+                            <input
+                              type="checkbox"
+                              checked={selectedClauses.includes(clause)}
+                              onChange={() => toggleClause(clause)}
+                            />
+                            {t(`wizard.clauses.${clause}`, { defaultValue: clause })}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="jw-field full">
                     <label className="jw-label">{t("wizard.step3.notes")}</label>
                     <textarea
@@ -869,6 +1121,284 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     />
                   </div>
                 </div>
+
+                {/* Audit 13 / Per-Document Forms Phase 1: this document
+                    type's own fields (document_catalog.question_schema),
+                    added alongside the generic fields above rather than
+                    replacing them — none of the 7 types this phase covers
+                    need amount/paymentTerms/etc. removed, they just need
+                    these on top. */}
+                {questionSchema.fields.length > 0 && (
+                  <>
+                    <h4 className="jw-h4" style={{ marginTop: 28 }}>{t("wizard.dynamicFields.sectionTitle")}</h4>
+                    <p className="jw-subcopy">{t("wizard.dynamicFields.sectionSubtitle")}</p>
+                    <div className="jw-form-grid">
+                      {questionSchema.fields.map((f) => {
+                        if (f.showIf) {
+                          const dep = dynamicAnswers[f.showIf.field];
+                          const visible = f.showIf.equals !== undefined ? dep === f.showIf.equals : !!dep;
+                          if (!visible) return null;
+                        }
+                        const base = `wizard.dynamicFields.${form.catalogId}.${f.id}`;
+                        const label = t(`${base}.label`);
+                        const placeholder = t(`${base}.placeholder`, { defaultValue: "" });
+                        const value = dynamicAnswers[f.id];
+                        const isFull =
+                          f.type === "textarea" || f.type === "checkboxGroup" || f.type === "milestoneList" || f.type === "partyList";
+                        return (
+                          <div className={`jw-field${isFull ? " full" : ""}`} key={f.id}>
+                            {f.type !== "checkbox" && <label className="jw-label">{label}</label>}
+                            {f.type === "text" && (
+                              <input
+                                className="jw-input"
+                                placeholder={placeholder}
+                                value={(value as string) ?? ""}
+                                onChange={(e) => setDynamicAnswer(f.id, e.target.value)}
+                              />
+                            )}
+                            {f.type === "datetime" && (
+                              <input
+                                type="datetime-local"
+                                className="jw-input"
+                                value={(value as string) ?? ""}
+                                onChange={(e) => setDynamicAnswer(f.id, e.target.value)}
+                              />
+                            )}
+                            {f.type === "date" && (
+                              <input
+                                type="date"
+                                className="jw-input"
+                                value={(value as string) ?? ""}
+                                onChange={(e) => setDynamicAnswer(f.id, e.target.value)}
+                              />
+                            )}
+                            {f.type === "textarea" && (
+                              <textarea
+                                className="jw-textarea"
+                                placeholder={placeholder}
+                                value={(value as string) ?? ""}
+                                onChange={(e) => setDynamicAnswer(f.id, e.target.value)}
+                              />
+                            )}
+                            {f.type === "select" && (
+                              <select
+                                className="jw-select"
+                                value={(value as string) ?? ""}
+                                onChange={(e) => setDynamicAnswer(f.id, e.target.value)}
+                              >
+                                <option value="">{t("wizard.select")}</option>
+                                {(f.options ?? []).map((o) => (
+                                  <option key={o} value={o}>
+                                    {t(`${f.optionsI18nBase ?? `${base}.options`}.${o}`, { defaultValue: o })}
+                                  </option>
+                                ))}
+                              </select>
+                            )}
+                            {f.type === "checkbox" && (
+                              <label className="jw-check">
+                                <input
+                                  type="checkbox"
+                                  checked={!!value}
+                                  onChange={(e) => setDynamicAnswer(f.id, e.target.checked)}
+                                />
+                                {label}
+                              </label>
+                            )}
+                            {f.type === "checkboxGroup" && (
+                              <div className="jw-check-list">
+                                {(f.options ?? []).map((o) => {
+                                  const arr = Array.isArray(value) ? (value as string[]) : [];
+                                  return (
+                                    <label className="jw-check" key={o}>
+                                      <input
+                                        type="checkbox"
+                                        checked={arr.includes(o)}
+                                        onChange={() =>
+                                          setDynamicAnswer(f.id, arr.includes(o) ? arr.filter((x) => x !== o) : [...arr, o])
+                                        }
+                                      />
+                                      {t(`${base}.options.${o}`, { defaultValue: o })}
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            )}
+                            {f.type === "milestoneList" && (
+                              <div className="jw-milestone-list">
+                                {(Array.isArray(value) ? (value as MilestoneEntry[]) : []).map((m, idx) => (
+                                  <div className="jw-milestone-row" key={idx} style={{ display: "flex", gap: 8, marginBottom: 8, flexWrap: "wrap", alignItems: "center" }}>
+                                    <input
+                                      className="jw-input"
+                                      style={{ flex: "1 1 160px" }}
+                                      placeholder={t("wizard.dynamicFields.milestoneList.namePlaceholder")}
+                                      value={m.name}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as MilestoneEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", deliverable: "", date: "" };
+                                        list[idx] = { ...current, name: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    />
+                                    <input
+                                      className="jw-input"
+                                      style={{ flex: "1 1 200px" }}
+                                      placeholder={t("wizard.dynamicFields.milestoneList.deliverablePlaceholder")}
+                                      value={m.deliverable}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as MilestoneEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", deliverable: "", date: "" };
+                                        list[idx] = { ...current, deliverable: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    />
+                                    <input
+                                      type="date"
+                                      className="jw-input"
+                                      style={{ flex: "0 1 160px" }}
+                                      value={m.date}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as MilestoneEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", deliverable: "", date: "" };
+                                        list[idx] = { ...current, date: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    />
+                                    <button
+                                      type="button"
+                                      className="jw-btn-text"
+                                      onClick={() => {
+                                        const list = (Array.isArray(value) ? (value as MilestoneEntry[]) : []).filter((_, i) => i !== idx);
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    >
+                                      {t("wizard.dynamicFields.milestoneList.remove")}
+                                    </button>
+                                  </div>
+                                ))}
+                                <button
+                                  type="button"
+                                  className="jw-btn jw-btn-outline jw-btn-sm"
+                                  onClick={() =>
+                                    setDynamicAnswer(f.id, [
+                                      ...(Array.isArray(value) ? (value as MilestoneEntry[]) : []),
+                                      { name: "", deliverable: "", date: "" },
+                                    ])
+                                  }
+                                >
+                                  {t("wizard.dynamicFields.milestoneList.add")}
+                                </button>
+                              </div>
+                            )}
+                            {f.type === "partyList" && (
+                              <div className="jw-milestone-list">
+                                {(Array.isArray(value) ? (value as PartyListEntry[]) : []).map((p, idx) => (
+                                  <div
+                                    className="jw-milestone-row"
+                                    key={idx}
+                                    style={{ display: "flex", gap: 8, marginBottom: 8, flexWrap: "wrap", alignItems: "center" }}
+                                  >
+                                    <input
+                                      className="jw-input"
+                                      style={{ flex: "1 1 160px" }}
+                                      placeholder={t("wizard.dynamicFields.partyList.namePlaceholder")}
+                                      value={p.name}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as PartyListEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", nationalityAddress: "", shares: "", contributionType: "" };
+                                        list[idx] = { ...current, name: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    />
+                                    <input
+                                      className="jw-input"
+                                      style={{ flex: "1 1 200px" }}
+                                      placeholder={t("wizard.dynamicFields.partyList.nationalityAddressPlaceholder")}
+                                      value={p.nationalityAddress}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as PartyListEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", nationalityAddress: "", shares: "", contributionType: "" };
+                                        list[idx] = { ...current, nationalityAddress: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    />
+                                    <input
+                                      className="jw-input"
+                                      style={{ flex: "0 1 120px" }}
+                                      placeholder={t("wizard.dynamicFields.partyList.sharesPlaceholder")}
+                                      value={p.shares}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as PartyListEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", nationalityAddress: "", shares: "", contributionType: "" };
+                                        list[idx] = { ...current, shares: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    />
+                                    <select
+                                      className="jw-select"
+                                      style={{ flex: "1 1 160px" }}
+                                      value={p.contributionType}
+                                      onChange={(e) => {
+                                        const list = [...(Array.isArray(value) ? (value as PartyListEntry[]) : [])];
+                                        const current = list[idx] ?? { name: "", nationalityAddress: "", shares: "", contributionType: "" };
+                                        list[idx] = { ...current, contributionType: e.target.value };
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    >
+                                      <option value="">{t("wizard.select")}</option>
+                                      {["cash", "in_kind", "industry"].map((o) => (
+                                        <option key={o} value={o}>
+                                          {t(`wizard.dynamicFields.partyList.contributionTypes.${o}`)}
+                                        </option>
+                                      ))}
+                                    </select>
+                                    {f.includePercentage && (
+                                      <input
+                                        className="jw-input"
+                                        style={{ flex: "0 1 100px" }}
+                                        placeholder={t("wizard.dynamicFields.partyList.percentagePlaceholder")}
+                                        value={p.percentage ?? ""}
+                                        onChange={(e) => {
+                                          const list = [...(Array.isArray(value) ? (value as PartyListEntry[]) : [])];
+                                          const current = list[idx] ?? { name: "", nationalityAddress: "", shares: "", contributionType: "" };
+                                          list[idx] = { ...current, percentage: e.target.value };
+                                          setDynamicAnswer(f.id, list);
+                                        }}
+                                      />
+                                    )}
+                                    <button
+                                      type="button"
+                                      className="jw-btn-text"
+                                      onClick={() => {
+                                        const list = (Array.isArray(value) ? (value as PartyListEntry[]) : []).filter((_, i) => i !== idx);
+                                        setDynamicAnswer(f.id, list);
+                                      }}
+                                    >
+                                      {t("wizard.dynamicFields.milestoneList.remove")}
+                                    </button>
+                                  </div>
+                                ))}
+                                <button
+                                  type="button"
+                                  className="jw-btn jw-btn-outline jw-btn-sm"
+                                  onClick={() =>
+                                    setDynamicAnswer(f.id, [
+                                      ...(Array.isArray(value) ? (value as PartyListEntry[]) : []),
+                                      { name: "", nationalityAddress: "", shares: "", contributionType: "" },
+                                    ])
+                                  }
+                                >
+                                  {t("wizard.dynamicFields.partyList.add")}
+                                </button>
+                              </div>
+                            )}
+                            {stepErrors[f.id] && <div className="jw-field-error">{stepErrors[f.id]}</div>}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+
                 <div className="jw-notice">
                   <b>{t("wizard.step3.whyNoticeTitle")}</b>
                   {t("wizard.step3.whyNoticeBody")}
@@ -911,6 +1441,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         setGenState("idle");
                         setGeneratedPreview("");
                         setForm(EMPTY_FORM);
+                        setDynamicAnswers({});
                         setSelectedClauses(DEFAULT_CLAUSES);
                         setConfirmChecked(false);
                         setSubmittedDocId(null);
@@ -1041,7 +1572,15 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                         setGenState("idle");
                         setGeneratedPreview("");
                       } else {
-                        setCurrentStep((s) => Math.max(0, s - 1));
+                        setCurrentStep((s) => {
+                          const prev = s - 1;
+                          // Audit 13 / Per-Document Forms Phase 1: skip
+                          // back over the Parties step for a no-parties
+                          // document type — it was never shown going
+                          // forward either.
+                          if (prev === STEP_PARTIES && !hasParties) return STEP_NEED;
+                          return Math.max(0, prev);
+                        });
                       }
                     }}
                   >
@@ -1052,7 +1591,9 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                   <button
                     className="jw-btn jw-btn-primary"
                     disabled={currentStep === STEP_JURISDICTION && !form.jurisdiction}
-                    onClick={() => attemptNavigateTo(currentStep + 1)}
+                    onClick={() =>
+                      attemptNavigateTo(currentStep === STEP_NEED && !hasParties ? STEP_CONTEXT : currentStep + 1)
+                    }
                   >
                     {t("wizard.actions.next")}
                   </button>

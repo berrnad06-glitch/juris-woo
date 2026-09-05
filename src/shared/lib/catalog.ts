@@ -21,17 +21,145 @@ export interface CatalogRow {
   category: string | null;
   price_cents: number | null; // null only for 'custom' tier (quote-based)
   currency: string;
+  // Audit 13 / Per-Document Forms Phase 1: raw jsonb, shape validated by
+  // parseQuestionSchema() below. '[]' (the column's own default, still
+  // true for every catalog row this phase doesn't touch) means "generic —
+  // has parties, no dynamic fields."
+  question_schema: unknown;
 }
 
 export async function fetchCatalog(): Promise<CatalogRow[]> {
   const { data, error } = await supabase
     .from('document_catalog')
     .select(
-      'id, name, description, name_fr, name_es, name_ar, description_fr, description_es, description_ar, category, price_cents, currency',
+      'id, name, description, name_fr, name_es, name_ar, description_fr, description_es, description_ar, category, price_cents, currency, question_schema',
     )
     .eq('active', true);
   if (error || !data) return [];
   return data as CatalogRow[];
+}
+
+// ─── Per-document question schema (Audit 13 / Phase 1) ─────────────────────
+//
+// Structural definition only (which fields, what type, order, validation) —
+// field labels/placeholders/option labels are NOT stored in the DB, they
+// live in the app's i18n locale files under wizard.dynamicFields.<catalogId>.*,
+// same as every other piece of wizard UI text (see WizardSection.tsx).
+// Phase 2 (Audit 13 §6): 'milestoneList' is the one field shape that
+// isn't a plain scalar — IT Development Agreement's technical
+// specification needs a repeatable milestone name/deliverable/date, not a
+// single value. See MilestoneEntry below for its stored shape.
+// Phase 3: 'partyList' is a second repeatable-row shape, for the two
+// company-formation types (Articles of Association, Shareholders'
+// Agreement) whose signing entities are a variable-length list of
+// founders/shareholders rather than a fixed Party A/B pair — it replaces
+// the Parties step entirely (hasParties: false) rather than sitting
+// alongside it. See PartyListEntry below for its stored shape.
+export type DynamicFieldType =
+  | 'text'
+  | 'textarea'
+  | 'select'
+  | 'checkbox'
+  | 'checkboxGroup'
+  | 'datetime'
+  | 'date'
+  | 'milestoneList'
+  | 'partyList';
+
+export interface MilestoneEntry {
+  name: string;
+  deliverable: string;
+  date: string;
+}
+
+export interface PartyListEntry {
+  name: string;
+  nationalityAddress: string;
+  shares: string;
+  contributionType: string;
+  // Only collected/rendered when the field's own includePercentage is
+  // true (Shareholders' Agreement) — left undefined otherwise (Articles
+  // of Association's founders list has no per-founder percentage).
+  percentage?: string;
+}
+
+export interface DynamicFieldShowIf {
+  field: string;
+  // When omitted, the condition is "the referenced field is truthy"
+  // (used for boolean/checkbox gates like internationalTransfers). When
+  // present, the condition is "the referenced field's value === equals"
+  // (used for a specific select option, e.g. customerType === 'B2C').
+  equals?: string;
+}
+
+export interface DynamicField {
+  id: string;
+  type: DynamicFieldType;
+  required?: boolean;
+  options?: string[];
+  showIf?: DynamicFieldShowIf;
+  // Phase 2: lets a field's option labels resolve against a different,
+  // already-translated i18n namespace instead of this field's own
+  // wizard.dynamicFields.<catalogId>.<fieldId>.options.* — used by
+  // nda_international's governingLaw (a jurisdiction dropdown) to reuse
+  // the app's existing wizard.countries.* translations rather than
+  // duplicating all 7 country names under a new key.
+  optionsI18nBase?: string;
+  // Phase 3: pre-fills this field's dynamicAnswers entry the moment its
+  // document type is selected (see the doc-type card onClick in
+  // WizardSection.tsx), rather than leaving it blank like every other
+  // field — only used for Articles of Association's `duration`, whose
+  // real-world default (99 years) is worth suggesting but must stay
+  // editable, not hardcoded as a placeholder that never gets saved.
+  defaultValue?: string;
+  // Phase 3: partyList only — whether each row also collects a
+  // percentage-of-ownership field (Shareholders' Agreement) or not
+  // (Articles of Association's founders list has no per-founder %).
+  includePercentage?: boolean;
+}
+
+export interface QuestionSchema {
+  hasParties: boolean;
+  fields: DynamicField[];
+  // Phase 3: generic Form fields (WizardSection's fixed Context-step
+  // fields, e.g. "relationshipType") to hide for this document type —
+  // distinct from `fields` (this type's own extra questions). Currently
+  // only Employment Contract uses it: B2B/B2C/Mixed is meaningless for an
+  // employer/employee relationship.
+  hideFields?: string[];
+  // Phase 3: relabels the Parties step's "Party A"/"Party B" wording for
+  // document types where a more specific role name reads far more
+  // naturally (Employer/Employee, Controller/Processor, etc.) — purely a
+  // display label, the underlying partyA/partyB form fields and DB
+  // columns are unchanged. `a`/`b` are keys under wizard.partyLabels.*.
+  partyLabels?: { a: string; b: string };
+}
+
+const GENERIC_SCHEMA: QuestionSchema = { hasParties: true, fields: [] };
+
+// The column's default/unmodified shape is a bare '[]' — every catalog
+// row this phase doesn't touch. Only a genuine per-type schema (a plain
+// object with hasParties/fields) is treated as anything other than
+// "generic form, same as before."
+export function parseQuestionSchema(raw: unknown): QuestionSchema {
+  if (!raw || Array.isArray(raw) || typeof raw !== 'object') return GENERIC_SCHEMA;
+  const obj = raw as Record<string, unknown>;
+  const fields = Array.isArray(obj['fields']) ? (obj['fields'] as DynamicField[]) : [];
+  const hideFields = Array.isArray(obj['hideFields']) ? (obj['hideFields'] as string[]) : undefined;
+  const partyLabelsRaw = obj['partyLabels'];
+  const partyLabels =
+    partyLabelsRaw && typeof partyLabelsRaw === 'object' && !Array.isArray(partyLabelsRaw)
+      ? (partyLabelsRaw as { a: string; b: string })
+      : undefined;
+  // exactOptionalPropertyTypes: an optional property must simply be
+  // absent, not present-with-value-undefined — so hideFields/partyLabels
+  // are only spread into the result when genuinely set.
+  return {
+    hasParties: obj['hasParties'] !== false,
+    fields,
+    ...(hideFields !== undefined ? { hideFields } : {}),
+    ...(partyLabels !== undefined ? { partyLabels } : {}),
+  };
 }
 
 export function getCatalogName(row: CatalogRow, lang: string): string {

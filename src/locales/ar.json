@@ -585,6 +585,285 @@
       "whyNoticeTitle": "لماذا هذه الأسئلة؟",
       "whyNoticeBody": "تستخدم JurisWoo المعلومات المقدمة لهيكلة المستند وتحديد المسار المطبق. قد تختلف الأسئلة حسب المستند والبلد."
     },
+    "yes": "نعم",
+    "no": "لا",
+    "partyLabels": {
+      "employer": "صاحب العمل",
+      "employee": "الموظف",
+      "transferor": "المتنازل",
+      "transferee": "المتنازل إليه",
+      "controller": "المتحكم بالبيانات",
+      "processor": "معالج البيانات",
+      "supplier": "المورد",
+      "distributor": "الموزع"
+    },
+    "dynamicFields": {
+      "sectionTitle": "معلومات خاصة بالمستند",
+      "sectionSubtitle": "هذه الأسئلة خاصة بنوع المستند الذي اخترته.",
+      "pv_assemblee": {
+        "meetingType": { "label": "نوع الاجتماع", "options": { "ordinary": "جمعية عامة عادية", "extraordinary": "جمعية عامة غير عادية" } },
+        "meetingDateTime": { "label": "تاريخ ووقت الاجتماع" },
+        "meetingPlace": { "label": "مكان الاجتماع" },
+        "attendees": { "label": "الحضور", "placeholder": "اذكر كل حاضر والحصص/الأصوات التي يمثلها" },
+        "quorum": { "label": "النصاب القانوني المحقق", "placeholder": "مثال: 12/15 من الحصص ممثَّلة" },
+        "agendaItems": { "label": "بنود جدول الأعمال", "placeholder": "اذكر كل بند في جدول الأعمال" },
+        "resolutions": { "label": "القرارات ونتائج التصويت", "placeholder": "بالنسبة لكل قرار، اذكر النص ونتيجة التصويت (موافق / معارض / ممتنع)" },
+        "chairName": { "label": "رئيس الجلسة" },
+        "secretaryName": { "label": "أمين سر الجلسة" }
+      },
+      "reglement_interieur": {
+        "companyName": { "label": "اسم الشركة" },
+        "scope": { "label": "نطاق التطبيق", "placeholder": "الموظفون و/أو المواقع المعنية" },
+        "disciplinaryScale": { "label": "سلم العقوبات التأديبية", "placeholder": "مثال: إنذار شفهي، إنذار كتابي، توقيف، فصل" },
+        "harassmentPolicyIncluded": { "label": "تضمين الأحكام الإلزامية لمنع التحرش والتمييز" },
+        "itUsageRules": { "label": "قواعد استخدام المعدات المعلوماتية" },
+        "alcoholDrugsPolicy": { "label": "تضمين سياسة بشأن الكحول والمخدرات" }
+      },
+      "politique_confidentialite": {
+        "controllerIdentity": { "label": "هوية المتحكم في البيانات", "placeholder": "اسم الشركة وبيانات التواصل" },
+        "dataCategories": { "label": "فئات البيانات الشخصية المجمَّعة" },
+        "processingPurposes": { "label": "أغراض المعالجة" },
+        "legalBasis": { "label": "الأساس القانوني", "options": { "consent": "الموافقة", "contract": "تنفيذ عقد", "legitimate_interest": "المصلحة المشروعة" } },
+        "retentionPeriods": { "label": "مدد الاحتفاظ بالبيانات" },
+        "rightsContact": { "label": "جهة الاتصال لممارسة حقوق الأشخاص المعنيين" },
+        "internationalTransfers": { "label": "هل تتضمن نقل بيانات دولي؟" },
+        "transferDestination": { "label": "وجهة (وجهات) النقل" }
+      },
+      "politique_cookies": {
+        "siteIdentity": { "label": "هوية الموقع / التطبيق" },
+        "cookieCategories": { "label": "فئات ملفات تعريف الارتباط المستخدمة", "options": { "essential": "أساسية", "analytics": "تحليلية", "marketing": "تسويقية" } },
+        "thirdPartyProviders": { "label": "مزودو الخدمة الخارجيون المحددون", "placeholder": "مثال: Google Analytics، Meta Pixel" },
+        "consentMechanism": { "label": "آلية الموافقة", "placeholder": "كيفية جمع الموافقة وكيفية سحبها" }
+      },
+      "terms_and_conditions": {
+        "serviceDescription": { "label": "وصف الخدمة / المنصة" },
+        "eligibilityRequirements": { "label": "شروط أهلية المستخدم" },
+        "acceptableUse": { "label": "قيود الاستخدام المقبول" },
+        "ipOwnership": { "label": "ملكية المحتوى الفكرية للمنصة" },
+        "ugcLicense": { "label": "شروط ترخيص المحتوى الذي ينشئه المستخدم", "placeholder": "اتركه فارغًا إذا لم يكن قابلاً للتطبيق" }
+      },
+      "mentions_legales": {
+        "companyLegalName": { "label": "الاسم القانوني للشركة" },
+        "legalForm": { "label": "الشكل القانوني" },
+        "shareCapital": { "label": "رأس المال" },
+        "registeredAddress": { "label": "العنوان المسجل" },
+        "registrationNumber": { "label": "رقم التسجيل (RCS/SIRET أو ما يعادله)" },
+        "publicationDirector": { "label": "اسم مدير النشر" },
+        "hostingProvider": { "label": "هوية وعنوان مزود الاستضافة" }
+      },
+      "cgv": {
+        "sellerIdentity": { "label": "الهوية القانونية وبيانات تسجيل البائع" },
+        "productCategories": { "label": "فئات المنتجات / الخدمات المباعة" },
+        "customerType": { "label": "نوع العميل", "options": { "B2C": "أفراد (B2C)", "B2B": "شركات (B2B)" } },
+        "deliveryTerms": { "label": "شروط التسليم" },
+        "withdrawalRightApplies": { "label": "ينطبق حق الرجوع الإلزامي لمدة 14 يومًا" }
+      },
+      "milestoneList": {
+        "namePlaceholder": "اسم المرحلة",
+        "deliverablePlaceholder": "المخرج",
+        "add": "+ إضافة مرحلة",
+        "remove": "إزالة"
+      },
+      "service_agreement": {
+        "scopeOfWork": { "label": "نطاق العمل / المخرجات", "placeholder": "صف المخرجات الملموسة والمراحل الرئيسية لهذه المهمة" },
+        "liabilityCap": { "label": "سقف المسؤولية", "placeholder": "مثال: إجمالي الأتعاب المدفوعة خلال آخر 12 شهرًا" },
+        "terminationNotice": { "label": "مهلة الإنهاء", "placeholder": "مثال: إشعار كتابي مدته 30 يومًا" }
+      },
+      "sales_agreement": {
+        "scopeOfWork": { "label": "نطاق العمل / المخرجات", "placeholder": "صف المخرجات الملموسة والمراحل الرئيسية لهذه المهمة" },
+        "liabilityCap": { "label": "سقف المسؤولية", "placeholder": "مثال: إجمالي الأتعاب المدفوعة خلال آخر 12 شهرًا" },
+        "terminationNotice": { "label": "مهلة الإنهاء", "placeholder": "مثال: إشعار كتابي مدته 30 يومًا" },
+        "goodsDescription": { "label": "وصف السلع / المنتجات", "placeholder": "صف السلع المباعة، بما في ذلك مواصفاتها" },
+        "quantity": { "label": "الكمية" },
+        "deliveryIncoterm": {
+          "label": "شروط التسليم (Incoterm)",
+          "options": {
+            "EXW": "EXW – التسليم في المصنع",
+            "FCA": "FCA – التسليم للناقل",
+            "CPT": "CPT – الشحن مدفوع حتى",
+            "CIP": "CIP – الشحن والتأمين مدفوعان حتى",
+            "DAP": "DAP – التسليم في المكان المتفق عليه",
+            "DPU": "DPU – التسليم في المكان مع التفريغ",
+            "DDP": "DDP – التسليم مع دفع الرسوم",
+            "FAS": "FAS – التسليم بجانب السفينة",
+            "FOB": "FOB – التسليم على ظهر السفينة",
+            "CFR": "CFR – التكلفة والشحن",
+            "CIF": "CIF – التكلفة والتأمين والشحن"
+          }
+        }
+      },
+      "contrat_fournisseur": {
+        "scopeOfWork": { "label": "نطاق العمل / المخرجات", "placeholder": "صف المخرجات الملموسة والمراحل الرئيسية لهذه المهمة" },
+        "liabilityCap": { "label": "سقف المسؤولية", "placeholder": "مثال: إجمالي الأتعاب المدفوعة خلال آخر 12 شهرًا" },
+        "terminationNotice": { "label": "مهلة الإنهاء", "placeholder": "مثال: إشعار كتابي مدته 30 يومًا" },
+        "goodsDescription": { "label": "وصف السلع / المنتجات", "placeholder": "صف السلع المباعة، بما في ذلك مواصفاتها" },
+        "quantity": { "label": "الكمية" },
+        "deliveryIncoterm": {
+          "label": "شروط التسليم (Incoterm)",
+          "options": {
+            "EXW": "EXW – التسليم في المصنع",
+            "FCA": "FCA – التسليم للناقل",
+            "CPT": "CPT – الشحن مدفوع حتى",
+            "CIP": "CIP – الشحن والتأمين مدفوعان حتى",
+            "DAP": "DAP – التسليم في المكان المتفق عليه",
+            "DPU": "DPU – التسليم في المكان مع التفريغ",
+            "DDP": "DDP – التسليم مع دفع الرسوم",
+            "FAS": "FAS – التسليم بجانب السفينة",
+            "FOB": "FOB – التسليم على ظهر السفينة",
+            "CFR": "CFR – التكلفة والشحن",
+            "CIF": "CIF – التكلفة والتأمين والشحن"
+          }
+        },
+        "volumeCommitments": { "label": "التزامات الحجم", "placeholder": "مثال: الحد الأدنى لكميات الطلب لكل فترة" }
+      },
+      "freelance_agreement": {
+        "scopeOfWork": { "label": "نطاق العمل / المخرجات", "placeholder": "صف المخرجات الملموسة والمراحل الرئيسية لهذه المهمة" },
+        "liabilityCap": { "label": "سقف المسؤولية", "placeholder": "مثال: إجمالي الأتعاب المدفوعة خلال آخر 12 شهرًا" },
+        "terminationNotice": { "label": "مهلة الإنهاء", "placeholder": "مثال: إشعار كتابي مدته 30 يومًا" },
+        "independentContractorAck": { "label": "أؤكد أن هذه علاقة عمل حر حقيقية، وليست علاقة عمل مقنّعة" }
+      },
+      "it_development_agreement": {
+        "scopeOfWork": { "label": "نطاق العمل / المخرجات", "placeholder": "صف المخرجات الملموسة والمراحل الرئيسية لهذه المهمة" },
+        "liabilityCap": { "label": "سقف المسؤولية", "placeholder": "مثال: إجمالي الأتعاب المدفوعة خلال آخر 12 شهرًا" },
+        "terminationNotice": { "label": "مهلة الإنهاء", "placeholder": "مثال: إشعار كتابي مدته 30 يومًا" },
+        "milestones": { "label": "المواصفات التقنية والمراحل" },
+        "ipOwnership": { "label": "ملكية الشيفرة / الملكية الفكرية", "options": { "full_assignment": "تنازل كامل للعميل", "license": "مرخصة للعميل" } },
+        "acceptanceTestingCriteria": { "label": "معايير اختبار القبول", "placeholder": "كيفية اختبار المخرجات وقبولها" },
+        "sourceCodeEscrow": { "label": "تضمين ترتيب إيداع الشيفرة المصدرية لدى طرف ثالث" }
+      },
+      "nda_confidentiality": {
+        "ndaType": { "label": "نوع اتفاقية السرية", "options": { "unilateral": "من جانب واحد", "mutual": "متبادلة" } },
+        "disclosurePurpose": { "label": "غرض الإفصاح", "placeholder": "مثال: تقييم شراكة محتملة" },
+        "survivalPeriod": { "label": "مدة استمرار السرية", "placeholder": "مثال: 5 سنوات بعد انتهاء العقد" },
+        "permittedExceptions": { "label": "استثناءات الإفصاح المسموح بها", "placeholder": "مثال: معلومات متاحة للعموم بالفعل، مطلوبة بموجب القانون، تم تطويرها بشكل مستقل" }
+      },
+      "nda_international": {
+        "ndaType": { "label": "نوع اتفاقية السرية", "options": { "unilateral": "من جانب واحد", "mutual": "متبادلة" } },
+        "disclosurePurpose": { "label": "غرض الإفصاح", "placeholder": "مثال: تقييم شراكة محتملة" },
+        "survivalPeriod": { "label": "مدة استمرار السرية", "placeholder": "مثال: 5 سنوات بعد انتهاء العقد" },
+        "permittedExceptions": { "label": "استثناءات الإفصاح المسموح بها", "placeholder": "مثال: معلومات متاحة للعموم بالفعل، مطلوبة بموجب القانون، تم تطويرها بشكل مستقل" },
+        "governingLaw": { "label": "القانون الواجب التطبيق" },
+        "disputeForum": { "label": "جهة تسوية النزاعات", "placeholder": "مثال: التحكيم بغرفة التجارة الدولية في باريس، أو محاكم..." }
+      },
+      "partyList": {
+        "namePlaceholder": "الاسم الكامل",
+        "nationalityAddressPlaceholder": "الجنسية / العنوان",
+        "sharesPlaceholder": "عدد الحصص",
+        "percentagePlaceholder": "% الملكية",
+        "add": "+ إضافة",
+        "contributionTypes": {
+          "cash": "نقدًا",
+          "in_kind": "عينيًا",
+          "industry": "حصة صناعية (مهارات/خدمات)"
+        }
+      },
+      "statuts_de_societe": {
+        "companyName": { "label": "اسم الشركة" },
+        "legalForm": { "label": "الشكل القانوني", "options": { "SARL": "SARL", "SAS": "SAS", "SA": "SA", "EURL": "EURL", "SASU": "SASU" } },
+        "shareCapital": { "label": "مبلغ رأس المال" },
+        "founders": { "label": "المؤسسون" },
+        "registeredOfficeAddress": { "label": "عنوان المقر الاجتماعي" },
+        "corporatePurpose": { "label": "الغرض من الشركة", "placeholder": "صف نشاط الشركة" },
+        "duration": { "label": "المدة" },
+        "managementStructure": { "label": "هيكل الإدارة", "placeholder": "اسم المدير/الرئيس وصلاحياته" },
+        "fiscalYearEnd": { "label": "نهاية السنة المالية" },
+        "decisionMajorityRules": { "label": "قواعد القرار والأغلبية", "placeholder": "الأغلبية المطلوبة للقرارات العادية مقابل غير العادية" }
+      },
+      "pacte_associes": {
+        "companyIdentification": { "label": "بيانات تعريف الشركة", "placeholder": "اسم الشركة ورقم التسجيل" },
+        "shareholders": { "label": "المساهمون" },
+        "governanceRights": { "label": "حقوق الحوكمة", "placeholder": "مقاعد مجلس الإدارة، بنود حق الاعتراض" },
+        "shareTransferRestrictions": { "label": "قيود نقل الحصص", "placeholder": "حق الأولوية في الشراء، بنود الموافقة" },
+        "exitMechanisms": { "label": "آليات الخروج", "options": { "drag_along": "حق الإجبار على البيع (drag-along)", "tag_along": "حق المشاركة في البيع (tag-along)", "put_option": "خيار البيع", "call_option": "خيار الشراء" } },
+        "nonCompete": { "label": "تضمين بند عدم المنافسة" },
+        "nonCompeteDuration": { "label": "مدة عدم المنافسة" },
+        "deadlockResolution": { "label": "آلية حل حالات الجمود" },
+        "term": { "label": "مدة الاتفاقية" }
+      },
+      "cession_parts_actions": {
+        "companyName": { "label": "الشركة محل التنازل" },
+        "companyRegistrationNumber": { "label": "رقم تسجيل الشركة" },
+        "shareClassQuantity": { "label": "فئة / عدد الحصص" },
+        "pricePerShare": { "label": "السعر لكل حصة" },
+        "totalPrice": { "label": "السعر الإجمالي" },
+        "paymentSchedule": { "label": "جدول الدفع" },
+        "warrantyClause": { "label": "بند الضمان", "placeholder": "ضمان الأصول والخصوم" },
+        "conditionsPrecedent": { "label": "تنطبق شروط إيقافية", "placeholder": "مثال: موافقة الشركاء الآخرين، التنازل عن حق الأولوية" },
+        "conditionsPrecedentDetail": { "label": "تفاصيل الشروط الإيقافية" }
+      },
+      "partnership_agreement": {
+        "jointVentureObjective": { "label": "هدف الشراكة / المشروع المشترك" },
+        "partyAContribution": { "label": "مساهمة الطرف الأول", "placeholder": "رأس المال، الموارد، الخبرة" },
+        "partyBContribution": { "label": "مساهمة الطرف الثاني", "placeholder": "رأس المال، الموارد، الخبرة" },
+        "profitLossSharing": { "label": "صيغة توزيع الأرباح / الخسائر" },
+        "governanceDecisionMaking": { "label": "الحوكمة / اتخاذ القرار" },
+        "exitTerminationConditions": { "label": "شروط الخروج / الإنهاء" },
+        "nonCompete": { "label": "تضمين بند عدم المنافسة" },
+        "jointIpOwnership": { "label": "توزيع الملكية الفكرية المشتركة", "options": { "party_a": "الطرف الأول", "party_b": "الطرف الثاني", "shared": "مشتركة", "other": "أخرى" } }
+      },
+      "contrat_travail": {
+        "jobTitle": { "label": "المسمى الوظيفي / التصنيف" },
+        "contractType": { "label": "نوع العقد", "options": { "cdi": "عقد غير محدد المدة", "cdd": "عقد محدد المدة" } },
+        "trialPeriodDuration": { "label": "مدة فترة التجربة" },
+        "paymentFrequency": { "label": "دورية الدفع", "options": { "monthly": "شهرية", "biweekly": "نصف شهرية", "weekly": "أسبوعية" } },
+        "workingHoursSchedule": { "label": "ساعات ومواعيد العمل" },
+        "workplaceLocation": { "label": "مكان العمل" },
+        "startDate": { "label": "تاريخ البدء" },
+        "collectiveBargainingAgreement": { "label": "اتفاقية العمل الجماعية المطبقة", "placeholder": "اختياري — رقم/اسم المرجع" },
+        "noticePeriod": { "label": "مهلة الإشعار" },
+        "nonCompete": { "label": "تضمين بند عدم المنافسة (ملاحظة: يشترط القانون الفرنسي تعويضًا في حال استخدامه)" }
+      },
+      "accord_teletravail": {
+        "employmentContractReference": { "label": "الإشارة إلى عقد العمل الأساسي", "placeholder": "عادة ما يكون هذا ملحقًا وليس عقدًا مستقلاً" },
+        "remoteWorkSchedule": { "label": "جدول العمل عن بعد", "placeholder": "مثال: يومان/أسبوع" },
+        "equipmentProvided": { "label": "المعدات الموفرة" },
+        "expenseReimbursement": { "label": "شروط استرداد المصاريف" },
+        "rightToDisconnect": { "label": "بند الحق في قطع الاتصال" },
+        "reversibilityClause": { "label": "بند إمكانية العودة", "placeholder": "شروط العودة إلى العمل في الموقع" }
+      },
+      "accord_sous_traitance_donnees": {
+        "processingSubjectPurpose": { "label": "موضوع وغرض المعالجة" },
+        "dataSubjectsAndTypes": { "label": "فئات الأشخاص المعنيين وأنواع البيانات" },
+        "securityMeasures": { "label": "التدابير الأمنية (المادة 32)", "options": { "encryption": "التشفير", "access_control": "التحكم في الوصول", "pseudonymization": "الاستعارة", "backup": "النسخ الاحتياطي والاسترجاع", "incident_response": "خطة الاستجابة للحوادث" } },
+        "securityMeasuresOther": { "label": "تدابير أمنية أخرى", "placeholder": "نص حر اختياري" },
+        "subProcessorAuthorized": { "label": "يُسمح بمعالجين فرعيين" },
+        "subProcessorDetail": { "label": "قواعد ترخيص المعالجين الفرعيين" },
+        "breachNotificationTimeline": { "label": "مهلة الإخطار بالخرق", "placeholder": "مثال: 72 ساعة" },
+        "dataDeletionOrReturn": { "label": "حذف / إعادة البيانات عند نهاية العقد", "options": { "delete": "حذف", "return": "إعادة" } },
+        "auditRights": { "label": "تضمين حق التدقيق" }
+      },
+      "contrat_commercial_international": {
+        "governingLaw": { "label": "القانون الواجب التطبيق" },
+        "disputeResolution": { "label": "آلية تسوية النزاعات", "placeholder": "مؤسسة تحكيم، أو تقاضٍ + محكمة" },
+        "paymentCurrency": { "label": "عملة الدفع" },
+        "incoterms": {
+          "label": "شروط التجارة الدولية (Incoterms)",
+          "options": {
+            "EXW": "EXW – تسليم من المصنع",
+            "FCA": "FCA – تسليم للناقل",
+            "CPT": "CPT – النقل مدفوع إلى",
+            "CIP": "CIP – النقل والتأمين مدفوعان إلى",
+            "DAP": "DAP – التسليم في المكان",
+            "DPU": "DPU – التسليم في المكان بعد التفريغ",
+            "DDP": "DDP – التسليم مع دفع الرسوم",
+            "FAS": "FAS – التسليم بجانب السفينة",
+            "FOB": "FOB – التسليم على ظهر السفينة",
+            "CFR": "CFR – التكلفة والشحن",
+            "CIF": "CIF – التكلفة والتأمين والشحن"
+          }
+        },
+        "forceMajeure": { "label": "تضمين بند القوة القاهرة القياسي" }
+      },
+      "contrat_distribution": {
+        "territoryOfDistribution": { "label": "إقليم التوزيع" },
+        "exclusive": { "label": "توزيع حصري (غير محدد = غير حصري)" },
+        "minimumPurchaseCommitments": { "label": "التزامات الشراء الأدنى" },
+        "terminationNoticeCompensation": { "label": "مهلة الإنهاء والتعويض", "placeholder": "تفرض العديد من الأنظمة القانونية تعويضًا قانونيًا — صف الشروط المطبقة" },
+        "postTerminationNonCompete": { "label": "تضمين بند عدم منافسة بعد الإنهاء" },
+        "postTerminationNonCompeteDuration": { "label": "مدة عدم المنافسة بعد الإنهاء" },
+        "trademarkLicenseTerms": { "label": "شروط ترخيص العلامة التجارية" }
+      }
+    },
     "verification": {
       "title": "التحقق المحلي",
       "subtitle": "حدد مستوى التدخل الذي ترغب فيه لهذا المسار.",
