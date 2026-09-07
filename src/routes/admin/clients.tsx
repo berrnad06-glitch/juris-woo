@@ -132,7 +132,11 @@ function Clients() {
     setRowsLoading(true);
     const from = (page - 1) * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
-    let query = supabase.from('profiles').select(PROFILE_COLUMNS, { count: 'exact' });
+    // `profiles.role` (denormalized from auth.users, see the migration
+    // comment) filters out the small number of legacy admin/lawyer
+    // accounts that have a stray profiles row from before handle_new_user
+    // was gated to client-only inserts — this list is clients only.
+    let query = supabase.from('profiles').select(PROFILE_COLUMNS, { count: 'exact' }).eq('role', 'client');
     if (debouncedSearch.trim()) {
       const term = debouncedSearch.trim().replace(/[%,]/g, '');
       query = query.or(`name.ilike.%${term}%,email.ilike.%${term}%,company.ilike.%${term}%`);
