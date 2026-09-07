@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { Upload, Download, RefreshCw, Loader2 } from 'lucide-react';
+import { Upload, Download, RefreshCw, Loader2, Trash2 } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { supabase } from '../../lib/supabaseClient';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -24,6 +24,7 @@ import {
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
 import { callCreateYousignRequest } from '../../shared/lib/yousignMandate';
+import { requestDeletion } from '../../shared/lib/deletionRequests';
 
 const YOUSIGN_SDK_URL = 'https://cdn.yousign.tech/iframe-sdk-1.6.0.min.js';
 const YOUSIGN_IFRAME_CONTAINER_ID = 'yousign-mandate-iframe';
@@ -69,6 +70,7 @@ interface IncorpRow {
   status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
   mandate_signature_status: 'unsigned' | 'pending' | 'signed';
   mandate_signed_doc_path: string | null;
+  deletion_requested_at: string | null;
 }
 
 const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
@@ -193,6 +195,10 @@ export function CompanyIncorporationWizard() {
   const [signatureLink, setSignatureLink] = useState<string | null>(null);
   const [signaturePending, setSignaturePending] = useState(false);
   const [signatureConfirming, setSignatureConfirming] = useState(false);
+  const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -220,6 +226,7 @@ export function CompanyIncorporationWizard() {
           setStatus(row.status);
           setMandateStatus(row.mandate_signature_status);
           setMandateSignedPath(row.mandate_signed_doc_path);
+          setDeletionRequestedAt(row.deletion_requested_at);
         }
         setLoading(false);
       });
@@ -498,6 +505,41 @@ export function CompanyIncorporationWizard() {
     setStatus('in_progress');
     setStepErrors({});
     setCheckoutError('');
+    setDeletionRequestedAt(null);
+  }
+
+  // Unpaid case, no real work yet — matches document_requests' own
+  // pending_payment exception exactly: direct delete, no admin approval
+  // needed. RLS (incorp_client_delete_own_unpaid) enforces the same
+  // "unpaid only" boundary server-side regardless of what this UI shows.
+  async function handleDeleteUnpaid() {
+    if (!requestId) return;
+    setDeleting(true);
+    setDeleteError('');
+    const { error } = await supabase.from('company_incorporation_requests').delete().eq('id', requestId);
+    setDeleting(false);
+    if (error) {
+      setDeleteError(error.message);
+      return;
+    }
+    setConfirmDeleteOpen(false);
+    startNew();
+  }
+
+  // Paid/in-progress case — no direct delete; request it and wait for
+  // admin approval, same mechanism as documents past pending_payment.
+  async function handleRequestDeletion() {
+    if (!requestId) return;
+    setDeleting(true);
+    setDeleteError('');
+    const result = await requestDeletion('incorporation', requestId);
+    setDeleting(false);
+    if (!result.ok) {
+      setDeleteError(result.message);
+      return;
+    }
+    setConfirmDeleteOpen(false);
+    setDeletionRequestedAt(new Date().toISOString());
   }
 
   if (loading) return null;
@@ -574,11 +616,65 @@ export function CompanyIncorporationWizard() {
               </div>
             )}
 
+            {deletionRequestedAt ? (
+              <p className="clt-status-desc" style={{ color: '#b45309', marginTop: 18 }}>
+                {t('incorporation.deletion.pending')}
+              </p>
+            ) : (
+              <button
+                type="button"
+                className="jw-btn jw-btn-outline jw-btn-sm"
+                style={{ marginTop: 18, display: 'inline-flex', alignItems: 'center', gap: 6, color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.35)' }}
+                onClick={() => setConfirmDeleteOpen(true)}
+              >
+                <Trash2 size={13} aria-hidden="true" />
+                <span>{t('incorporation.deletion.requestDeletion')}</span>
+              </button>
+            )}
+
             <button className="jw-btn-text" style={{ marginTop: 18 }} onClick={startNew}>
               {t('incorporation.actions.startNew')}
             </button>
           </div>
         </div>
+
+        {confirmDeleteOpen && (
+          <div className="clt-modal-overlay" onClick={() => !deleting && setConfirmDeleteOpen(false)}>
+            <div className="clt-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 440 }}>
+              <div className="clt-modal__header">
+                <h3 className="clt-modal__title" style={{ fontSize: 16 }}>{t('incorporation.deletion.requestConfirmTitle')}</h3>
+                <button type="button" className="clt-modal__close" onClick={() => !deleting && setConfirmDeleteOpen(false)} aria-label={t('dashboard.documents.close')}>
+                  ✕
+                </button>
+              </div>
+              <p style={{ fontSize: 13.5, color: 'var(--jw-sub, #475569)', lineHeight: 1.55, margin: '14px 0 20px' }}>
+                {t('incorporation.deletion.requestConfirmDesc')}
+              </p>
+              {deleteError && <div className="clt-status-desc" style={{ color: '#ef4444', marginBottom: 12 }}>{deleteError}</div>}
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+                <button type="button" className="jw-btn jw-btn-outline jw-btn-sm" onClick={() => setConfirmDeleteOpen(false)} disabled={deleting}>
+                  {t('dashboard.documents.cancel')}
+                </button>
+                <button
+                  type="button"
+                  className="jw-btn jw-btn-primary jw-btn-sm"
+                  onClick={() => void handleRequestDeletion()}
+                  disabled={deleting}
+                  style={{ background: '#ef4444', borderColor: '#ef4444', color: '#ffffff' }}
+                >
+                  {deleting ? (
+                    <>
+                      <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                      <span>{t('dashboard.documents.requesting')}</span>
+                    </>
+                  ) : (
+                    <span>{t('incorporation.deletion.requestDeletion')}</span>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -587,10 +683,61 @@ export function CompanyIncorporationWizard() {
     <div className="clt-wizard-wrap">
       <input ref={fileInputRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
 
-      <div className="jw-section-head" style={{ marginBottom: 0 }}>
-        <h2 className="jw-h2">{t('incorporation.title')}</h2>
-        <p className="jw-h2-sub">{t('incorporation.subtitle')}</p>
+      <div className="jw-section-head" style={{ marginBottom: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+        <div>
+          <h2 className="jw-h2">{t('incorporation.title')}</h2>
+          <p className="jw-h2-sub">{t('incorporation.subtitle')}</p>
+        </div>
+        {requestId && (
+          <button
+            type="button"
+            className="jw-btn jw-btn-outline jw-btn-sm"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.35)', flexShrink: 0 }}
+            onClick={() => setConfirmDeleteOpen(true)}
+          >
+            <Trash2 size={13} aria-hidden="true" />
+            <span>{t('incorporation.deletion.deleteCase')}</span>
+          </button>
+        )}
       </div>
+
+      {confirmDeleteOpen && (
+        <div className="clt-modal-overlay" onClick={() => !deleting && setConfirmDeleteOpen(false)}>
+          <div className="clt-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 440 }}>
+            <div className="clt-modal__header">
+              <h3 className="clt-modal__title" style={{ fontSize: 16 }}>{t('incorporation.deletion.deleteConfirmTitle')}</h3>
+              <button type="button" className="clt-modal__close" onClick={() => !deleting && setConfirmDeleteOpen(false)} aria-label={t('dashboard.documents.close')}>
+                ✕
+              </button>
+            </div>
+            <p style={{ fontSize: 13.5, color: 'var(--jw-sub, #475569)', lineHeight: 1.55, margin: '14px 0 20px' }}>
+              {t('incorporation.deletion.deleteConfirmDesc')}
+            </p>
+            {deleteError && <div className="clt-status-desc" style={{ color: '#ef4444', marginBottom: 12 }}>{deleteError}</div>}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+              <button type="button" className="jw-btn jw-btn-outline jw-btn-sm" onClick={() => setConfirmDeleteOpen(false)} disabled={deleting}>
+                {t('dashboard.documents.cancel')}
+              </button>
+              <button
+                type="button"
+                className="jw-btn jw-btn-primary jw-btn-sm"
+                onClick={() => void handleDeleteUnpaid()}
+                disabled={deleting}
+                style={{ background: '#ef4444', borderColor: '#ef4444', color: '#ffffff' }}
+              >
+                {deleting ? (
+                  <>
+                    <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                    <span>{t('dashboard.documents.deleting')}</span>
+                  </>
+                ) : (
+                  <span>{t('dashboard.documents.deleteConfirmBtn')}</span>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="jw-wizard-card" style={{ margin: '20px 0' }}>
         <h2 style={{ fontSize: 17, margin: '0 0 4px' }}>{t('incorporation.country.title')}</h2>

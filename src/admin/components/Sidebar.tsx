@@ -24,6 +24,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     { to: '/admin/clients', label: t('admin.nav.clients'), icon: '👥', exact: false },
     { to: '/admin/lawyers', label: t('admin.nav.lawyers'), icon: '⚖', exact: false },
     { to: '/admin/lawyer-applications', label: t('admin.nav.lawyerApplications'), icon: '📝', exact: false },
+    { to: '/admin/deletion-requests', label: t('admin.nav.deletionRequests'), icon: '🗑', exact: false },
     { to: '/admin/escalations', label: t('admin.nav.escalations'), icon: '⚠', exact: false },
     { to: '/admin/enterprise-inquiries', label: t('admin.nav.enterpriseInquiries'), icon: '🏢', exact: false },
     { to: '/admin/settings', label: t('admin.nav.settings'), icon: '⚙', exact: false },

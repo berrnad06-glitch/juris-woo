@@ -6380,7 +6380,16 @@ p.jw-sub {
   background: var(--jw-white);
   border: 1px solid var(--jw-border);
   border-radius: var(--jw-radius-md);
-  overflow: hidden;
+  /* overflow-x: auto (not `overflow: hidden`) — on a narrower desktop
+     window the actions column (View/PDF/DOCX/Request deletion, etc.) is
+     wider than the wrapper before the mobile card layout kicks in at
+     640px; hidden was clipping the last button instead of letting the
+     row scroll into view. overflow-y stays hidden so the wrapper's own
+     rounded corners/shadow still read cleanly (rows never overflow
+     vertically). */
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--jw-shadow-sm);
 }
 

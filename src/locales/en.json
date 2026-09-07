@@ -2,6 +2,15 @@
   "incorporation": {
     "title": "Create My Company",
     "subtitle": "Incorporate your business in France or Algeria, step by step.",
+    "deletion": {
+      "deleteCase": "Delete this case",
+      "deleteConfirmTitle": "Delete this case?",
+      "deleteConfirmDesc": "This case hasn't been paid yet, so it can be deleted directly. It will be permanently removed.",
+      "requestDeletion": "Request deletion",
+      "requestConfirmTitle": "Request deletion of this case?",
+      "requestConfirmDesc": "This case already has real work on it, so it can't be deleted directly. An admin will review your request and either delete it or reject it.",
+      "pending": "Deletion requested — pending admin approval"
+    },
     "country": {
       "title": "Where would you like to incorporate?",
       "subtitle": "JurisWoo adapts the steps, documents, and pricing to the country you choose."
@@ -1382,6 +1391,7 @@
       "clients": "Clients",
       "lawyers": "Lawyers",
       "lawyerApplications": "Lawyer Applications",
+      "deletionRequests": "Deletion Requests",
       "escalations": "Escalations",
       "enterpriseInquiries": "Enterprise Inquiries",
       "legalMonitoring": "Legal Monitoring",
@@ -1752,6 +1762,25 @@
         "unsupported": "Preview isn't available for this file type. Use Download to save it instead."
       }
     },
+    "deletionRequests": {
+      "emptyTitle": "No pending requests",
+      "emptyBody": "Deletion and queue-removal requests from clients and lawyers will show up here.",
+      "table": {
+        "type": "Type",
+        "requester": "Requester",
+        "detail": "Detail",
+        "requestedAt": "Requested"
+      },
+      "kind": {
+        "documentDeletion": "Document deletion",
+        "incorporationDeletion": "Incorporation deletion",
+        "queueRemoval": "Queue removal"
+      },
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveConfirmTitle": "Approve this deletion?",
+      "approveConfirmBody": "\"{{detail}}\" will be permanently deleted. This cannot be undone."
+    },
     "enterpriseInquiries": {
       "title": "Enterprise Inquiries",
       "table": {
@@ -1823,7 +1852,11 @@
       "title": "My cases",
       "emptyTitle": "No active cases",
       "emptyBody": "Documents appear here once Admin assigns them to you.",
-      "awaitingDelivery": "Awaiting delivery"
+      "awaitingDelivery": "Awaiting delivery",
+      "requestRemoval": "Request removal from my cases",
+      "requestRemovalConfirmTitle": "Request removal from your cases?",
+      "requestRemovalConfirmBody": "This only removes the case from your personal queue once an admin approves it — the document itself is not deleted or otherwise affected.",
+      "removalPending": "Removal requested — pending admin approval"
     },
     "completed": {
       "title": "Completed",
@@ -2223,6 +2256,12 @@
       "deleting": "Deleting…",
       "deleteSuccess": "Document deleted successfully.",
       "deleteError": "Failed to delete this document. Please try again.",
+      "requestDeletion": "Request deletion",
+      "requestDeletionConfirmTitle": "Request deletion of this document?",
+      "requestDeletionConfirmDesc": "This document already has real work on it, so it can't be deleted directly. An admin will review your request and either delete it or reject it.",
+      "requestDeletionConfirmBtn": "Request deletion",
+      "requesting": "Requesting…",
+      "deletionPending": "Deletion requested — pending admin approval",
       "checkoutCancelled": "Payment was cancelled — you were not charged. Use the \"Resume payment\" button on this document to try again.",
       "requestReview": "Request professional review",
       "generatingTitle": "Generating your document…",

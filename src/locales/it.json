@@ -2,6 +2,15 @@
   "incorporation": {
     "title": "Costituisci la tua azienda",
     "subtitle": "Crea la tua azienda in Francia o in Algeria, passo dopo passo.",
+    "deletion": {
+      "deleteCase": "Elimina questo caso",
+      "deleteConfirmTitle": "Eliminare questo caso?",
+      "deleteConfirmDesc": "Questo caso non è ancora stato pagato, quindi può essere eliminato direttamente. Verrà rimosso definitivamente.",
+      "requestDeletion": "Richiedi eliminazione",
+      "requestConfirmTitle": "Richiedere l'eliminazione di questo caso?",
+      "requestConfirmDesc": "Questo caso ha già un lavoro reale, quindi non può essere eliminato direttamente. Un amministratore esaminerà la tua richiesta e lo eliminerà oppure la rifiuterà.",
+      "pending": "Eliminazione richiesta — in attesa di approvazione dell'amministratore"
+    },
     "country": {
       "title": "Dove desideri costituire la tua azienda?",
       "subtitle": "JurisWoo adatta i passaggi, i documenti e le tariffe al Paese selezionato."
@@ -1421,6 +1430,7 @@
       "clients": "Clienti registrati",
       "lawyers": "Avvocati e Giuristi",
       "lawyerApplications": "Candidature avvocati",
+      "deletionRequests": "Richieste di eliminazione",
       "escalations": "Escalation",
       "enterpriseInquiries": "Richieste enterprise",
       "legalMonitoring": "Veille juridique",
@@ -1796,6 +1806,25 @@
         "unsupported": "L'anteprima non è disponibile per questo tipo di file. Usa Scarica per salvarlo."
       }
     },
+    "deletionRequests": {
+      "emptyTitle": "Nessuna richiesta in sospeso",
+      "emptyBody": "Le richieste di eliminazione e di rimozione dalla coda da parte di clienti e avvocati appariranno qui.",
+      "table": {
+        "type": "Tipo",
+        "requester": "Richiedente",
+        "detail": "Dettaglio",
+        "requestedAt": "Richiesta il"
+      },
+      "kind": {
+        "documentDeletion": "Eliminazione documento",
+        "incorporationDeletion": "Eliminazione caso di costituzione",
+        "queueRemoval": "Rimozione dalla coda"
+      },
+      "approve": "Approva",
+      "reject": "Rifiuta",
+      "approveConfirmTitle": "Approvare questa eliminazione?",
+      "approveConfirmBody": "\"{{detail}}\" verrà eliminato definitivamente. Questa azione non può essere annullata."
+    },
     "enterpriseInquiries": {
       "title": "Richieste enterprise",
       "table": {
@@ -1882,7 +1911,11 @@
       "reviewAction": "Revisiona",
       "emptyTitle": "Nessun caso attivo",
       "emptyBody": "I documenti appariranno qui non appena l'amministrazione te li assegnerà.",
-      "awaitingDelivery": "In attesa di consegna"
+      "awaitingDelivery": "In attesa di consegna",
+      "requestRemoval": "Richiedi la rimozione dai miei casi",
+      "requestRemovalConfirmTitle": "Richiedere la rimozione dai tuoi casi?",
+      "requestRemovalConfirmBody": "Questo rimuove il caso dalla tua coda personale solo dopo l'approvazione di un amministratore — il documento stesso non viene eliminato né modificato.",
+      "removalPending": "Rimozione richiesta — in attesa di approvazione dell'amministratore"
     },
     "completed": {
       "title": "Completati",
@@ -2288,6 +2321,12 @@
       "deleting": "Eliminazione in corso…",
       "deleteSuccess": "Documento eliminato con successo.",
       "deleteError": "Impossibile eliminare questo documento. Riprova.",
+      "requestDeletion": "Richiedi eliminazione",
+      "requestDeletionConfirmTitle": "Richiedere l'eliminazione di questo documento?",
+      "requestDeletionConfirmDesc": "Questo documento ha già un lavoro reale, quindi non può essere eliminato direttamente. Un amministratore esaminerà la tua richiesta e lo eliminerà oppure la rifiuterà.",
+      "requestDeletionConfirmBtn": "Richiedi eliminazione",
+      "requesting": "Invio della richiesta…",
+      "deletionPending": "Eliminazione richiesta — in attesa di approvazione dell'amministratore",
       "checkoutCancelled": "Il pagamento è stato annullato — non ti è stato addebitato alcun importo. Usa il pulsante «Riprendi il pagamento» per riprovare.",
       "requestReview": "Richiedi revisione professionale",
       "generatingTitle": "Generazione del tuo documento…",

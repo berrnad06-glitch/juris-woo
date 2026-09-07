@@ -13,6 +13,7 @@ import { GeneratingModal } from '../../client/components/GeneratingModal';
 import { PaginationControls } from '../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import { callCreateDocumentCheckout } from '../../shared/lib/documentCheckout';
+import { requestDeletion } from '../../shared/lib/deletionRequests';
 import {
   callListInvoices,
   formatInvoiceAmount,
@@ -36,7 +37,7 @@ const PAGE_SIZE = 20;
 // professional_review_available as a flat column instead of the base
 // table's document_catalog!catalog_id(...) embed.
 const REQUEST_COLUMNS =
-  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, professional_review_available, price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used';
+  'id, client_id, assigned_lawyer_id, document_type, jurisdiction, objective, party_a_name, party_a_country, party_b_name, party_b_country, relationship_type, contract_date, duration, amount, payment_terms, language, business_context, clauses, notes, review_type, generated_draft, is_premium, status, created_at, updated_at, catalog_id, payment_status, review_requested_at, professional_review_available, price_paid_cents, stripe_payment_intent_id, delivered_at, vigilance_note, minor_revision_used, deletion_requested_at';
 
 // R2: reads the `?checkout=success|cancelled&doc=<id>` query params
 // create-document-checkout's success_url/cancel_url land on — same
@@ -350,6 +351,93 @@ export function ResumePaymentAction({
   );
 }
 
+// Once a document has any real work on it (past pending_payment), the
+// client can no longer delete it outright — they request it, and admin
+// approves (real delete) or rejects (item returns to normal). Shown
+// alongside whatever the row's normal action already is (Open/Track/
+// plain status text), not replacing it.
+function RequestDeletionAction({ doc, onRequested }: { doc: JurisDocument; onRequested: (id: string) => void }) {
+  const { t } = useTranslation();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleRequest() {
+    setRequesting(true);
+    setError('');
+    const result = await requestDeletion('document', doc.id);
+    setRequesting(false);
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+    setConfirmOpen(false);
+    onRequested(doc.id);
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className="jw-btn jw-btn-outline jw-btn-sm clt-doc-action"
+        onClick={() => setConfirmOpen(true)}
+        title={t('dashboard.documents.requestDeletion')}
+        aria-label={t('dashboard.documents.requestDeletion')}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.35)' }}
+      >
+        <Trash2 size={13} aria-hidden="true" />
+        <span>{t('dashboard.documents.requestDeletion')}</span>
+      </button>
+
+      {confirmOpen && (
+        <div className="clt-modal-overlay" onClick={() => !requesting && setConfirmOpen(false)}>
+          <div className="clt-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 440 }}>
+            <div className="clt-modal__header">
+              <div>
+                <h3 className="clt-modal__title" style={{ fontSize: 16 }}>{t('dashboard.documents.requestDeletionConfirmTitle')}</h3>
+                <span className="clt-modal__sub">{doc.document_type}</span>
+              </div>
+              <button
+                type="button"
+                className="clt-modal__close"
+                onClick={() => !requesting && setConfirmOpen(false)}
+                aria-label={t('dashboard.documents.close')}
+              >
+                ✕
+              </button>
+            </div>
+            <p style={{ fontSize: 13.5, color: 'var(--jw-sub, #475569)', lineHeight: 1.55, margin: '14px 0 20px' }}>
+              {t('dashboard.documents.requestDeletionConfirmDesc')}
+            </p>
+            {error && <div className="clt-status-desc" style={{ color: '#ef4444', marginBottom: 12 }}>{error}</div>}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+              <button type="button" className="jw-btn jw-btn-outline jw-btn-sm" onClick={() => setConfirmOpen(false)} disabled={requesting}>
+                {t('dashboard.documents.cancel')}
+              </button>
+              <button
+                type="button"
+                className="jw-btn jw-btn-primary jw-btn-sm"
+                onClick={handleRequest}
+                disabled={requesting}
+                style={{ background: '#ef4444', borderColor: '#ef4444', color: '#ffffff' }}
+              >
+                {requesting ? (
+                  <>
+                    <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                    <span>{t('dashboard.documents.requesting')}</span>
+                  </>
+                ) : (
+                  <span>{t('dashboard.documents.requestDeletionConfirmBtn')}</span>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 export function DownloadButtons({ doc }: { doc: JurisDocument }) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState<'pdf' | 'docx' | null>(null);
@@ -653,45 +741,61 @@ function DocumentsPage() {
                         </div>
                       </td>
                       <td data-label={t('dashboard.documents.actions')} className="clt-table__actions-cell">
-                        {(() => {
-                          switch (rowAction(doc)) {
-                            case 'open':
-                              return <OpenAction doc={doc} />;
-                            case 'resume_payment':
-                              return (
-                                <ResumePaymentAction
-                                  doc={doc}
-                                  onDeleted={(deletedId) => {
-                                    setRows((prev) => prev.filter((r) => r.id !== deletedId));
-                                    setTotal((prev) => Math.max(0, prev - 1));
-                                  }}
-                                />
-                              );
-                            case 'track':
-                              return (
-                                <div className="clt-doc-actions-group">
-                                  <Link
-                                    to="/dashboard/verification/$id"
-                                    params={{ id: doc.id }}
-                                    className="clt-track-btn"
-                                  >
-                                    <ShieldCheck size={14} aria-hidden="true" />
-                                    <span>{t('dashboard.documents.track')}</span>
-                                  </Link>
-                                  {/* Same downloadable gate VerificationDetail itself uses
-                                      (isDelivered) — 'delivered' is the only status among the
-                                      'track' set where the file is actually final. Lets the
-                                      client grab PDF/DOCX straight from this row instead of
-                                      being forced to open Track first just for the file. */}
-                                  {doc.status === 'delivered' && doc.generated_draft && (
-                                    <DownloadButtons doc={doc} />
-                                  )}
-                                </div>
-                              );
-                            default:
-                              return <span className="clt-status-desc">{STATUS_CONFIG[doc.status].desc}</span>;
-                          }
-                        })()}
+                        {doc.deletion_requested_at ? (
+                          <span className="clt-status-desc" style={{ color: '#b45309' }}>
+                            {t('dashboard.documents.deletionPending')}
+                          </span>
+                        ) : (
+                          <div className="clt-doc-actions-group">
+                            {(() => {
+                              switch (rowAction(doc)) {
+                                case 'open':
+                                  return <OpenAction doc={doc} />;
+                                case 'resume_payment':
+                                  return (
+                                    <ResumePaymentAction
+                                      doc={doc}
+                                      onDeleted={(deletedId) => {
+                                        setRows((prev) => prev.filter((r) => r.id !== deletedId));
+                                        setTotal((prev) => Math.max(0, prev - 1));
+                                      }}
+                                    />
+                                  );
+                                case 'track':
+                                  return (
+                                    <div className="clt-doc-actions-group">
+                                      <Link
+                                        to="/dashboard/verification/$id"
+                                        params={{ id: doc.id }}
+                                        className="clt-track-btn"
+                                      >
+                                        <ShieldCheck size={14} aria-hidden="true" />
+                                        <span>{t('dashboard.documents.track')}</span>
+                                      </Link>
+                                      {/* Same downloadable gate VerificationDetail itself uses
+                                          (isDelivered) — 'delivered' is the only status among the
+                                          'track' set where the file is actually final. Lets the
+                                          client grab PDF/DOCX straight from this row instead of
+                                          being forced to open Track first just for the file. */}
+                                      {doc.status === 'delivered' && doc.generated_draft && (
+                                        <DownloadButtons doc={doc} />
+                                      )}
+                                    </div>
+                                  );
+                                default:
+                                  return <span className="clt-status-desc">{STATUS_CONFIG[doc.status].desc}</span>;
+                              }
+                            })()}
+                            {doc.status !== 'pending_payment' && (
+                              <RequestDeletionAction
+                                doc={doc}
+                                onRequested={(id) => {
+                                  setRows((prev) => prev.map((r) => (r.id === id ? { ...r, deletion_requested_at: new Date().toISOString() } : r)));
+                                }}
+                              />
+                            )}
+                          </div>
+                        )}
                       </td>
                     </tr>
                   );

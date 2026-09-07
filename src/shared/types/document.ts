@@ -124,6 +124,11 @@ export interface JurisDocument {
   // lawyer's own risk-flagging note to the client). Null until a
   // revision has actually been requested; never cleared afterward.
   minor_revision_note: string | null;
+  // Deletion/queue-removal request flow — set once the client (deletion)
+  // or the assigned lawyer (queue removal) requests it; cleared back to
+  // null on rejection, or the row is gone entirely on deletion approval.
+  deletion_requested_at: string | null;
+  removal_from_queue_requested_at: string | null;
 }
 
 export interface Lawyer {

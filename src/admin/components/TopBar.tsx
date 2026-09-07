@@ -22,6 +22,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
     '/admin/clients':     t('admin.nav.clients'),
     '/admin/lawyers':     t('admin.nav.lawyers'),
     '/admin/lawyer-applications': t('admin.nav.lawyerApplications'),
+    '/admin/deletion-requests': t('admin.nav.deletionRequests'),
     '/admin/escalations': t('admin.nav.escalations'),
     '/admin/enterprise-inquiries': t('admin.nav.enterpriseInquiries'),
     '/admin/settings':    t('admin.nav.settings'),

@@ -125,6 +125,12 @@ export interface DocumentRequestRow {
   // doesn't need to re-display the client's own note back to them), so
   // this is undefined rather than null on rows that didn't select it.
   minor_revision_note?: string | null;
+  // Deletion/queue-removal request flow — optional since not every select
+  // requests these (mirrors minor_revision_note above).
+  deletion_requested_at?: string | null;
+  deletion_requested_by?: string | null;
+  removal_from_queue_requested_at?: string | null;
+  removal_from_queue_requested_by?: string | null;
 }
 
 // document_requests has no separate reviewed_at column — status_history
@@ -203,6 +209,8 @@ export function jurisDocumentFromRequestRow(
     vigilance_note: row.vigilance_note,
     minor_revision_used: row.minor_revision_used,
     minor_revision_note: row.minor_revision_note ?? null,
+    deletion_requested_at: row.deletion_requested_at ?? null,
+    removal_from_queue_requested_at: row.removal_from_queue_requested_at ?? null,
   };
 }
 

@@ -2,6 +2,15 @@
   "incorporation": {
     "title": "إنشاء شركتي",
     "subtitle": "أسس شركتك في فرنسا أو الجزائر، خطوة بخطوة.",
+    "deletion": {
+      "deleteCase": "حذف هذه الحالة",
+      "deleteConfirmTitle": "هل تريد حذف هذه الحالة؟",
+      "deleteConfirmDesc": "لم يتم دفع هذه الحالة بعد، لذا يمكن حذفها مباشرة. سيتم حذفها نهائيًا.",
+      "requestDeletion": "طلب الحذف",
+      "requestConfirmTitle": "هل تريد طلب حذف هذه الحالة؟",
+      "requestConfirmDesc": "تحتوي هذه الحالة بالفعل على عمل حقيقي، لذا لا يمكن حذفها مباشرة. سيراجع المسؤول طلبك وإما يحذفها أو يرفضه.",
+      "pending": "تم طلب الحذف — بانتظار موافقة المسؤول"
+    },
     "country": {
       "title": "أين ترغب في تأسيس شركتك؟",
       "subtitle": "يُكيّف JurisWoo الخطوات والمستندات والأسعار حسب البلد الذي تختاره."
@@ -1382,6 +1391,7 @@
       "clients": "العملاء",
       "lawyers": "المحامون",
       "lawyerApplications": "طلبات المحامين",
+      "deletionRequests": "طلبات الحذف",
       "escalations": "التصعيدات",
       "enterpriseInquiries": "استفسارات الشركات",
       "legalMonitoring": "المتابعة القانونية",
@@ -1752,6 +1762,25 @@
         "unsupported": "المعاينة غير متاحة لهذا النوع من الملفات. استخدم زر التنزيل لحفظه."
       }
     },
+    "deletionRequests": {
+      "emptyTitle": "لا توجد طلبات معلّقة",
+      "emptyBody": "ستظهر هنا طلبات الحذف وطلبات الإزالة من قائمة الانتظار من العملاء والمحامين.",
+      "table": {
+        "type": "النوع",
+        "requester": "مقدّم الطلب",
+        "detail": "التفاصيل",
+        "requestedAt": "تاريخ الطلب"
+      },
+      "kind": {
+        "documentDeletion": "حذف مستند",
+        "incorporationDeletion": "حذف ملف تأسيس شركة",
+        "queueRemoval": "إزالة من قائمة الانتظار"
+      },
+      "approve": "موافقة",
+      "reject": "رفض",
+      "approveConfirmTitle": "هل تريد الموافقة على هذا الحذف؟",
+      "approveConfirmBody": "سيتم حذف \"{{detail}}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
+    },
     "enterpriseInquiries": {
       "title": "استفسارات الشركات",
       "table": {
@@ -1823,7 +1852,11 @@
       "title": "قضاياي",
       "emptyTitle": "لا توجد قضايا نشطة",
       "emptyBody": "تظهر المستندات هنا بعد أن يعينها المسؤول لك.",
-      "awaitingDelivery": "بانتظار التسليم"
+      "awaitingDelivery": "بانتظار التسليم",
+      "requestRemoval": "طلب الإزالة من قضاياي",
+      "requestRemovalConfirmTitle": "هل تريد طلب الإزالة من قضاياك؟",
+      "requestRemovalConfirmBody": "هذا يزيل القضية فقط من قائمتك الشخصية بعد موافقة المسؤول — المستند نفسه لا يُحذف ولا يتأثر.",
+      "removalPending": "تم طلب الإزالة — بانتظار موافقة المسؤول"
     },
     "completed": {
       "title": "المكتملة",
@@ -2223,6 +2256,12 @@
       "deleting": "جارٍ الحذف…",
       "deleteSuccess": "تم حذف المستند بنجاح.",
       "deleteError": "تعذر حذف المستند. يرجى المحاولة مرة أخرى.",
+      "requestDeletion": "طلب الحذف",
+      "requestDeletionConfirmTitle": "هل تريد طلب حذف هذا المستند؟",
+      "requestDeletionConfirmDesc": "يحتوي هذا المستند بالفعل على عمل حقيقي، لذا لا يمكن حذفه مباشرة. سيراجع المسؤول طلبك وإما يحذفه أو يرفضه.",
+      "requestDeletionConfirmBtn": "طلب الحذف",
+      "requesting": "جارٍ إرسال الطلب…",
+      "deletionPending": "تم طلب الحذف — بانتظار موافقة المسؤول",
       "checkoutCancelled": "تم إلغاء عملية الدفع — لم يتم خصم أي مبلغ. استخدم زر «استئناف الدفع» على هذا المستند للمحاولة مرة أخرى.",
       "requestReview": "طلب مراجعة احترافية",
       "generatingTitle": "جارٍ إنشاء مستندك…",

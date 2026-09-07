@@ -38,6 +38,7 @@ import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
 import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
 import { Route as LawyerCompletedRouteImport } from './routes/lawyer/completed'
 import { Route as LawyerMyCasesRouteImport } from './routes/lawyer/my-cases'
+import { Route as AdminDeletionRequestsIndexRouteImport } from './routes/admin/deletion-requests/index'
 import { Route as AdminIncorporationIndexRouteImport } from './routes/admin/incorporation/index'
 import { Route as AdminIncorporationIdRouteImport } from './routes/admin/incorporation/$id'
 import { Route as AdminLawyerApplicationsIndexRouteImport } from './routes/admin/lawyer-applications/index'
@@ -196,6 +197,12 @@ const LawyerMyCasesRoute = LawyerMyCasesRouteImport.update({
   path: '/my-cases',
   getParentRoute: () => LawyerRoute,
 } as any)
+const AdminDeletionRequestsIndexRoute =
+  AdminDeletionRequestsIndexRouteImport.update({
+    id: '/deletion-requests/',
+    path: '/deletion-requests/',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminIncorporationIndexRoute = AdminIncorporationIndexRouteImport.update({
   id: '/incorporation/',
   path: '/incorporation/',
@@ -293,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
   '/lawyer/incorporation-cases/$id': typeof LawyerIncorporationCasesIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
+  '/admin/deletion-requests/': typeof AdminDeletionRequestsIndexRoute
   '/admin/incorporation/': typeof AdminIncorporationIndexRoute
   '/admin/lawyer-applications/': typeof AdminLawyerApplicationsIndexRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
@@ -332,6 +340,7 @@ export interface FileRoutesByTo {
   '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
   '/lawyer/incorporation-cases/$id': typeof LawyerIncorporationCasesIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
+  '/admin/deletion-requests': typeof AdminDeletionRequestsIndexRoute
   '/admin/incorporation': typeof AdminIncorporationIndexRoute
   '/admin/lawyer-applications': typeof AdminLawyerApplicationsIndexRoute
   '/admin/queue': typeof AdminQueueIndexRoute
@@ -375,6 +384,7 @@ export interface FileRoutesById {
   '/dashboard/verification/$id': typeof DashboardVerificationIdRoute
   '/lawyer/incorporation-cases/$id': typeof LawyerIncorporationCasesIdRoute
   '/lawyer/queue/$id': typeof LawyerQueueIdRoute
+  '/admin/deletion-requests/': typeof AdminDeletionRequestsIndexRoute
   '/admin/incorporation/': typeof AdminIncorporationIndexRoute
   '/admin/lawyer-applications/': typeof AdminLawyerApplicationsIndexRoute
   '/admin/queue/': typeof AdminQueueIndexRoute
@@ -419,6 +429,7 @@ export interface FileRouteTypes {
     | '/dashboard/verification/$id'
     | '/lawyer/incorporation-cases/$id'
     | '/lawyer/queue/$id'
+    | '/admin/deletion-requests/'
     | '/admin/incorporation/'
     | '/admin/lawyer-applications/'
     | '/admin/queue/'
@@ -458,6 +469,7 @@ export interface FileRouteTypes {
     | '/dashboard/verification/$id'
     | '/lawyer/incorporation-cases/$id'
     | '/lawyer/queue/$id'
+    | '/admin/deletion-requests'
     | '/admin/incorporation'
     | '/admin/lawyer-applications'
     | '/admin/queue'
@@ -500,6 +512,7 @@ export interface FileRouteTypes {
     | '/dashboard/verification/$id'
     | '/lawyer/incorporation-cases/$id'
     | '/lawyer/queue/$id'
+    | '/admin/deletion-requests/'
     | '/admin/incorporation/'
     | '/admin/lawyer-applications/'
     | '/admin/queue/'
@@ -725,6 +738,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LawyerMyCasesRouteImport
       parentRoute: typeof LawyerRoute
     }
+    '/admin/deletion-requests/': {
+      id: '/admin/deletion-requests/'
+      path: '/deletion-requests'
+      fullPath: '/admin/deletion-requests/'
+      preLoaderRoute: typeof AdminDeletionRequestsIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/incorporation/': {
       id: '/admin/incorporation/'
       path: '/incorporation'
@@ -817,6 +837,7 @@ interface AdminRouteChildren {
   AdminIncorporationIdRoute: typeof AdminIncorporationIdRoute
   AdminLawyerApplicationsIdRoute: typeof AdminLawyerApplicationsIdRoute
   AdminQueueIdRoute: typeof AdminQueueIdRoute
+  AdminDeletionRequestsIndexRoute: typeof AdminDeletionRequestsIndexRoute
   AdminIncorporationIndexRoute: typeof AdminIncorporationIndexRoute
   AdminLawyerApplicationsIndexRoute: typeof AdminLawyerApplicationsIndexRoute
   AdminQueueIndexRoute: typeof AdminQueueIndexRoute
@@ -834,6 +855,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminIncorporationIdRoute: AdminIncorporationIdRoute,
   AdminLawyerApplicationsIdRoute: AdminLawyerApplicationsIdRoute,
   AdminQueueIdRoute: AdminQueueIdRoute,
+  AdminDeletionRequestsIndexRoute: AdminDeletionRequestsIndexRoute,
   AdminIncorporationIndexRoute: AdminIncorporationIndexRoute,
   AdminLawyerApplicationsIndexRoute: AdminLawyerApplicationsIndexRoute,
   AdminQueueIndexRoute: AdminQueueIndexRoute,

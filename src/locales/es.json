@@ -2,6 +2,15 @@
   "incorporation": {
     "title": "Crear mi empresa",
     "subtitle": "Constituye tu empresa en Francia o Argelia, paso a paso.",
+    "deletion": {
+      "deleteCase": "Eliminar este caso",
+      "deleteConfirmTitle": "¿Eliminar este caso?",
+      "deleteConfirmDesc": "Este caso aún no se ha pagado, por lo que puede eliminarse directamente. Se eliminará de forma permanente.",
+      "requestDeletion": "Solicitar eliminación",
+      "requestConfirmTitle": "¿Solicitar la eliminación de este caso?",
+      "requestConfirmDesc": "Este caso ya tiene trabajo real realizado, por lo que no se puede eliminar directamente. Un administrador revisará su solicitud y lo eliminará o la rechazará.",
+      "pending": "Eliminación solicitada — pendiente de aprobación del admin"
+    },
     "country": {
       "title": "¿Dónde deseas constituir tu empresa?",
       "subtitle": "JurisWoo adapta los pasos, documentos y precios al país elegido."
@@ -1382,6 +1391,7 @@
       "clients": "Clientes",
       "lawyers": "Abogados",
       "lawyerApplications": "Solicitudes de abogados",
+      "deletionRequests": "Solicitudes de eliminación",
       "escalations": "Escalaciones",
       "enterpriseInquiries": "Consultas empresariales",
       "legalMonitoring": "Vigilancia legal",
@@ -1752,6 +1762,25 @@
         "unsupported": "La vista previa no está disponible para este tipo de archivo. Usa Descargar para guardarlo."
       }
     },
+    "deletionRequests": {
+      "emptyTitle": "No hay solicitudes pendientes",
+      "emptyBody": "Las solicitudes de eliminación y de retiro de cola de clientes y abogados aparecerán aquí.",
+      "table": {
+        "type": "Tipo",
+        "requester": "Solicitante",
+        "detail": "Detalle",
+        "requestedAt": "Solicitada"
+      },
+      "kind": {
+        "documentDeletion": "Eliminación de documento",
+        "incorporationDeletion": "Eliminación de caso de constitución",
+        "queueRemoval": "Retiro de la cola"
+      },
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "approveConfirmTitle": "¿Aprobar esta eliminación?",
+      "approveConfirmBody": "\"{{detail}}\" se eliminará de forma permanente. Esto no se puede deshacer."
+    },
     "enterpriseInquiries": {
       "title": "Consultas empresariales",
       "table": {
@@ -1823,7 +1852,11 @@
       "title": "Mis casos",
       "emptyTitle": "Sin casos activos",
       "emptyBody": "Los documentos aparecen aquí una vez que el administrador te los asigna.",
-      "awaitingDelivery": "Pendiente de entrega"
+      "awaitingDelivery": "Pendiente de entrega",
+      "requestRemoval": "Solicitar retiro de mis casos",
+      "requestRemovalConfirmTitle": "¿Solicitar el retiro de sus casos?",
+      "requestRemovalConfirmBody": "Esto solo retira el caso de su cola personal una vez que un administrador lo aprueba — el documento en sí no se elimina ni se ve afectado.",
+      "removalPending": "Retiro solicitado — pendiente de aprobación del admin"
     },
     "completed": {
       "title": "Completados",
@@ -2223,6 +2256,12 @@
       "deleting": "Eliminando…",
       "deleteSuccess": "Documento eliminado con éxito.",
       "deleteError": "No se pudo eliminar este documento. Inténtelo de nuevo.",
+      "requestDeletion": "Solicitar eliminación",
+      "requestDeletionConfirmTitle": "¿Solicitar la eliminación de este documento?",
+      "requestDeletionConfirmDesc": "Este documento ya tiene trabajo real realizado, por lo que no se puede eliminar directamente. Un administrador revisará su solicitud y lo eliminará o la rechazará.",
+      "requestDeletionConfirmBtn": "Solicitar eliminación",
+      "requesting": "Enviando solicitud…",
+      "deletionPending": "Eliminación solicitada — pendiente de aprobación del admin",
       "checkoutCancelled": "El pago ha sido cancelado — no se le ha cobrado. Utilice el botón « Reanudar el pago » en este documento para volver a intentarlo.",
       "requestReview": "Solicitar revisión profesional",
       "generatingTitle": "Generando tu documento…",

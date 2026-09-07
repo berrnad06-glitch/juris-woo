@@ -2,6 +2,15 @@
   "incorporation": {
     "title": "Créer mon entreprise",
     "subtitle": "Créez votre entreprise en France ou en Algérie, étape par étape.",
+    "deletion": {
+      "deleteCase": "Supprimer ce dossier",
+      "deleteConfirmTitle": "Supprimer ce dossier ?",
+      "deleteConfirmDesc": "Ce dossier n'a pas encore été payé, il peut donc être supprimé directement. Il sera définitivement supprimé.",
+      "requestDeletion": "Demander la suppression",
+      "requestConfirmTitle": "Demander la suppression de ce dossier ?",
+      "requestConfirmDesc": "Ce dossier comporte déjà un travail réel, il ne peut donc pas être supprimé directement. Un administrateur examinera votre demande et le supprimera ou la rejettera.",
+      "pending": "Suppression demandée — en attente d'approbation admin"
+    },
     "country": {
       "title": "Où souhaitez-vous créer votre entreprise ?",
       "subtitle": "JurisWoo adapte les étapes, les documents et les tarifs au pays sélectionné."
@@ -1382,6 +1391,7 @@
       "clients": "Clients",
       "lawyers": "Avocats",
       "lawyerApplications": "Candidatures avocats",
+      "deletionRequests": "Demandes de suppression",
       "escalations": "Escalades",
       "enterpriseInquiries": "Demandes entreprise",
       "legalMonitoring": "Veille juridique",
@@ -1752,6 +1762,25 @@
         "unsupported": "Aperçu indisponible pour ce type de fichier. Utilisez Télécharger pour l'enregistrer."
       }
     },
+    "deletionRequests": {
+      "emptyTitle": "Aucune demande en attente",
+      "emptyBody": "Les demandes de suppression et de retrait de file d'attente des clients et avocats apparaîtront ici.",
+      "table": {
+        "type": "Type",
+        "requester": "Demandeur",
+        "detail": "Détail",
+        "requestedAt": "Demandée le"
+      },
+      "kind": {
+        "documentDeletion": "Suppression de document",
+        "incorporationDeletion": "Suppression de dossier d'entreprise",
+        "queueRemoval": "Retrait de la file"
+      },
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "approveConfirmTitle": "Approuver cette suppression ?",
+      "approveConfirmBody": "« {{detail}} » sera définitivement supprimé. Cette action est irréversible."
+    },
     "enterpriseInquiries": {
       "title": "Demandes entreprise",
       "table": {
@@ -1823,7 +1852,11 @@
       "title": "Mes dossiers",
       "emptyTitle": "Aucun dossier actif",
       "emptyBody": "Les documents apparaissent ici une fois assignés par l'administrateur.",
-      "awaitingDelivery": "En attente de livraison"
+      "awaitingDelivery": "En attente de livraison",
+      "requestRemoval": "Demander le retrait de mes dossiers",
+      "requestRemovalConfirmTitle": "Demander le retrait de vos dossiers ?",
+      "requestRemovalConfirmBody": "Cela ne retire le dossier de votre file personnelle qu'une fois qu'un administrateur l'a approuvé — le document lui-même n'est ni supprimé ni modifié.",
+      "removalPending": "Retrait demandé — en attente d'approbation admin"
     },
     "completed": {
       "title": "Terminés",
@@ -2223,6 +2256,12 @@
       "deleting": "Suppression…",
       "deleteSuccess": "Document supprimé avec succès.",
       "deleteError": "Impossible de supprimer ce document. Veuillez réessayer.",
+      "requestDeletion": "Demander la suppression",
+      "requestDeletionConfirmTitle": "Demander la suppression de ce document ?",
+      "requestDeletionConfirmDesc": "Ce document comporte déjà un travail réel, il ne peut donc pas être supprimé directement. Un administrateur examinera votre demande et le supprimera ou la rejettera.",
+      "requestDeletionConfirmBtn": "Demander la suppression",
+      "requesting": "Envoi de la demande…",
+      "deletionPending": "Suppression demandée — en attente d'approbation admin",
       "checkoutCancelled": "Le paiement a été annulé — vous n'avez pas été débité. Utilisez le bouton « Reprendre le paiement » sur ce document pour réessayer.",
       "requestReview": "Demander une révision professionnelle",
       "generatingTitle": "Génération de votre document…",
