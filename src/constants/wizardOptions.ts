@@ -35,18 +35,20 @@ export const JURISDICTIONS = [
 // Wizard's new dedicated jurisdiction step (card grid, not a dropdown) —
 // a deliberately narrower list than the full JURISDICTIONS array above
 // (which stays the source for party-country dropdowns elsewhere). Client
-// confirmed these 5 as the real supported set for now (Morocco/Tunisia
-// swapped for Spain/Italy); anything else routes to the "Other
-// jurisdiction" card instead of a dropdown option. No document count
-// shown per card — document_catalog.jurisdictions is null for every row
-// today (Audit 11), so there's no real per-country count to display,
-// only invented ones.
+// confirmed these as the real supported set for document generation
+// (originally 5 — Morocco/Tunisia swapped for Spain/Italy; USA added
+// after, document-generation only, since it was already a supported
+// JURISDICTIONS entry); anything else routes to the "Other jurisdiction"
+// card instead of a dropdown option. No document count shown per card —
+// document_catalog.jurisdictions is null for every row today (Audit 11),
+// so there's no real per-country count to display, only invented ones.
 export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
   { country: "France", flag: "🇫🇷" },
   { country: "Algeria", flag: "🇩🇿" },
   { country: "Spain", flag: "🇪🇸" },
   { country: "Italy", flag: "🇮🇹" },
   { country: "UAE", flag: "🇦🇪" },
+  { country: "United States", flag: "🇺🇸" },
 ];
 
 // Flag glyphs for the full JURISDICTIONS list (JURISDICTION_CARDS above only
