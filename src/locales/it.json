@@ -1014,25 +1014,13 @@
   },
   "pricing": {
     "hero": {
-      "eyebrow": "Un solo abbonamento, non due",
-      "title": "Ogni piano JurisWoo include già i tuoi documenti IA",
-      "subtitle": "Il cliente non sottoscrive un piano principale e poi un secondo abbonamento per i documenti. Sceglie un unico piano, che include già un volume mensile di generazione documenti IA. Oltre la quota inclusa, è possibile attivare componenti aggiuntivi su richiesta.",
-      "note": "14 giorni di prova gratuita, nessun impegno richiesto.",
-      "clarityLabel": "Formulazione consigliata da mostrare sul sito",
-      "clarityText": "I documenti generati dall'IA sono inclusi in ogni abbonamento, con una quota mensile adeguata al piano scelto. Non è necessario sottoscrivere un secondo piano per accedere al generatore."
+      "eyebrow": "Prezzi semplici e trasparenti",
+      "title": "Paghi solo per quello che ti serve davvero",
+      "subtitle": "Nessun abbonamento da decifrare, nessuna quota nascosta. Tre prodotti distinti, ciascuno con un prezzo coerente con il suo utilizzo reale."
     },
+    "viewFullPricing": "Vedi tutti i prezzi →",
+    "excludingVat": "IVA esclusa",
     "recommended": "★ CONSIGLIATO",
-    "viewFullPricing": "Vedi il confronto completo, i componenti aggiuntivi e le FAQ →",
-    "teaser": {
-      "title": "I nostri piani"
-    },
-    "subnav": {
-      "label": "Navigazione della pagina prezzi",
-      "plans": "Piani",
-      "comparison": "Confronto",
-      "addons": "Componenti aggiuntivi",
-      "faq": "FAQ"
-    },
     "groups": {
       "monitoring": "MONITORAGGIO E CONSULENZA",
       "ai": "GENERAZIONE DOCUMENTI IA"
@@ -1147,276 +1135,95 @@
         "cta": "Richiedi un preventivo"
       }
     },
-    "comparison": {
-      "title": "Confronta i piani",
-      "subtitle": "Volume, complessità, giurisdizioni e accesso a competenze umane.",
-      "feature": "Funzionalità",
-      "rows": [
-        {
-          "group": "MONITORING & ADVISORY"
-        },
-        {
-          "label": "Delivery",
-          "values": [
-            "72h",
-            "48h",
-            "24h",
-            "SLA"
-          ]
-        },
-        {
-          "label": "Alerts/month",
-          "values": [
-            "2",
-            "6",
-            "12",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Audits/month",
-          "values": [
-            "0",
-            "1",
-            "3",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Appointments",
-          "values": [
-            "1×20min/qtr",
-            "1×30min/mo",
-            "2×45min/mo",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Languages",
-          "values": [
-            "1",
-            "2",
-            "3",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Jurisdictions",
-          "values": [
-            "1",
-            "3",
-            "7",
-            "Custom"
-          ]
-        },
-        {
-          "group": "AI DOCUMENT GENERATION"
-        },
-        {
-          "label": "Standard docs/month",
-          "values": [
-            "2",
-            "6",
-            "12",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Premium docs/month",
-          "values": [
-            "0",
-            "2",
-            "6",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Bilingual export",
-          "values": [
-            "✕",
-            "1/month",
-            "✓",
-            "✓"
-          ]
-        },
-        {
-          "label": "Risk summary",
-          "values": [
-            "Basic",
-            "✓",
-            "Advanced",
-            "Advanced"
-          ]
-        },
-        {
-          "label": "Expert review",
-          "values": [
-            "No",
-            "No",
-            "1/month",
-            "Per contract"
-          ]
-        },
-        {
-          "label": "Monthly price",
-          "values": [
-            "€49",
-            "€149",
-            "€349",
-            "Custom"
-          ]
-        }
-      ]
+    "teaser": {
+      "title": "Prezzi semplici e trasparenti",
+      "subtitle": "Documenti, costituzione società e monitoraggio legale — fatturati separatamente, in base al loro utilizzo reale."
     },
-    "definitions": {
-      "title": "Definizioni chiare da mostrare sotto la tabella",
-      "subtitle": "Questi tre blocchi aiutano il cliente a capire la differenza tra ambito incluso, complessità e casi esclusi.",
-      "cards": [
-        {
-          "title": "Standard documents",
-          "text": "Simple, frequent, low-sensitivity documents for everyday operational needs: NDA, simple freelance agreement, simple service agreement, internal document, or standard formal notice."
-        },
-        {
-          "title": "Premium documents",
-          "text": "More complex, more sensitive, longer documents, or those requiring multi-jurisdiction logic or advanced clauses: partnership, distribution, cross-border sale, more structured Terms & Conditions."
-        },
-        {
-          "title": "Out of scope",
-          "text": "Litigation, representation, pleadings, regulated filings, locally-reserved acts, or cases requiring mandatory human validation."
-        }
-      ]
+    "subnav": {
+      "label": "Navigazione della pagina prezzi",
+      "documents": "Documenti",
+      "incorporation": "Costituzione società",
+      "monitoring": "Monitoraggio legale",
+      "faq": "FAQ"
     },
-    "addons": {
-      "title": "Componenti aggiuntivi",
-      "subtitle": "Superamenti di quota, complessità e competenze umane — disponibili à la carte.",
-      "cards": [
-        {
-          "title": "Additional documents",
-          "items": [
-            [
-              "Additional standard document",
-              "€19"
-            ],
-            [
-              "Additional premium document",
-              "€49"
-            ],
-            [
-              "5 standard documents pack",
-              "€79"
-            ],
-            [
-              "3 premium documents pack",
-              "€129"
-            ]
-          ]
-        },
-        {
-          "title": "Document options",
-          "items": [
-            [
-              "Additional bilingual version",
-              "€15"
-            ],
-            [
-              "Additional jurisdiction",
-              "€25"
-            ],
-            [
-              "Advanced clause customization",
-              "€29"
-            ],
-            [
-              "Express processing",
-              "€39"
-            ]
-          ]
-        },
-        {
-          "title": "Human expertise",
-          "items": [
-            [
-              "Standard expert review",
-              "€90"
-            ],
-            [
-              "Cross-border expert review",
-              "€190"
-            ],
-            [
-              "Full local adaptation",
-              "From €250"
-            ],
-            [
-              "30-minute expert call",
-              "€120"
-            ]
-          ]
-        }
+    "documents": {
+      "eyebrow": "PAGAMENTO PER DOCUMENTO",
+      "title": "Generazione documenti",
+      "subtitle": "Contratti, NDA e tutti gli altri documenti del catalogo — un prezzo unico, senza abbonamento.",
+      "price": "89",
+      "period": "per documento",
+      "desc": "Un prezzo unico per ogni tipo di documento — non un sistema a fasce.",
+      "features": [
+        "Revisione da parte di un esperto inclusa in ogni documento",
+        "Consegnato direttamente nella tua dashboard non appena pronto",
+        "23 tipi di documento in 5 categorie: Costituzione, Commerciale, Lavoro, Conformità, Internazionale"
       ],
-      "note": {
-        "title": "Nota sui prezzi",
-        "text": "Il messaggio giusto non è 'illimitato', ma 'incluso nel tuo abbonamento, con un volume adeguato al tuo utilizzo'. Questo previene abusi, migliora la chiarezza commerciale e protegge la redditività."
+      "cta": "Genera un documento"
+    },
+    "incorporation": {
+      "eyebrow": "COSTITUZIONE SOCIETÀ",
+      "title": "Costituzione società",
+      "subtitle": "Due paesi, due modelli di prezzo — adattati al reale funzionamento di ciascuna procedura.",
+      "france": {
+        "title": "Francia",
+        "cta": "Avvia la mia costituzione"
       },
-      "never": {
-        "title": "Cosa non è mai incluso",
-        "items": [
-          "Litigation and court proceedings",
-          "Representation before courts",
-          "Legally regulated filings",
-          "Pleadings and lawyer-reserved acts"
-        ],
-        "caption": "Queste questioni vengono indirizzate a un partner legale qualificato."
+      "algeria": {
+        "title": "Algeria",
+        "badge": "PACCHETTO FORFETTARIO",
+        "price": "2.490",
+        "period": "pagamento unico",
+        "cta": "Avvia la mia costituzione"
       }
+    },
+    "monitoring": {
+      "eyebrow": "MONITORAGGIO LEGALE",
+      "title": "Monitoraggio legale",
+      "subtitle": "Resta aggiornato sulle novità normative che riguardano la tua attività.",
+      "price": "79",
+      "period": "/mese",
+      "trialNote": "14 giorni di prova gratuita, nessun impegno richiesto.",
+      "features": [
+        "Alert settimanali sulle novità normative",
+        "Scegli i temi che vuoi monitorare",
+        "Disdici quando vuoi"
+      ],
+      "cta": "Avvia la prova gratuita"
     },
     "faq": {
       "title": "Domande frequenti",
       "items": [
         [
-          "Are AI-generated documents included in the subscription?",
-          "Yes. Every plan includes a monthly quota of AI-generated documents, alongside monitoring and advisory services."
+          "C'è un abbonamento per la generazione dei documenti?",
+          "No. I documenti sono fatturati a documento singolo al prezzo unico di 89€ — senza quote né impegno mensile."
         ],
         [
-          "What happens when I exceed my quota?",
-          "You can purchase additional documents individually or as a pack, without changing your plan."
+          "Cosa include il prezzo di 89€?",
+          "Ogni documento include una revisione da parte di un esperto prima di essere consegnato nella tua dashboard."
         ],
         [
-          "What is the difference between a standard and premium document?",
-          "Standard documents cover simple recurring cases. Premium documents address complex, sensitive, or multi-jurisdiction matters."
+          "Il pacchetto Algeria ha fasce di prezzo come la Francia?",
+          "No — l'Algeria è un pacchetto forfettario unico a 2.490€. Le tre fasce (Essentiel, Accompagné, Premium) si applicano solo alla Francia."
         ],
         [
-          "Is expert review included?",
-          "It is included in the Premium plan (1 per month) and available as a paid add-on in other plans."
+          "Il monitoraggio legale viene fatturato mensilmente?",
+          "Sì — è un abbonamento ricorrente a 79€/mese con 14 giorni di prova gratuita, disdicibile in qualsiasi momento."
         ],
         [
-          "Do I need to subscribe to a second plan to access documents?",
-          "No. The generator is already included in JurisWoo subscriptions. No second subscription is required."
-        ],
-        [
-          "When does something move to custom quoted pricing?",
-          "When it involves litigation, regulated filings, representation, or a very specific need requiring in-depth human intervention."
+          "Devo sottoscrivere tutti e tre i prodotti?",
+          "No. Documenti, costituzione società e monitoraggio legale sono indipendenti — puoi sottoscriverne uno senza gli altri."
         ]
       ]
     },
     "bottom": {
-      "title": "Inizia con 14 giorni gratuiti",
-      "text": "Nessuna carta di credito richiesta. Scegli il tuo piano, genera i tuoi primi documenti e cresci quando ne hai bisogno.",
-      "primary": "Scegli un piano",
+      "title": "Pronto per iniziare?",
+      "text": "Crea il tuo account e scegli esattamente ciò di cui hai bisogno.",
+      "primary": "Crea un account",
       "ghost": "Parla con il team"
     },
     "meta": {
-      "title": "Prezzi — Piani JurisWoo per le PMI",
-      "description": "Confronta gli abbonamenti JurisWoo: monitoraggio legale, alert, audit e quote mensili di generazione documenti IA, a partire da €49/mese."
-    },
-    "features": {
-      "standardDocs": "Documenti standard inclusi",
-      "premiumDocs": "Documenti premium inclusi",
-      "lawyerReviews": "Revisioni da avvocati abilitati",
-      "exportFormats": "Esportazione PDF e Word DOCX",
-      "multilingual": "Contratti bilingui e multilingue",
-      "monitoring": "Monitoraggio e vigilanza legale",
-      "support": "Supporto dedicato",
-      "apiAccess": "Accesso API per team"
+      "title": "Prezzi — JurisWoo",
+      "description": "I prezzi reali e attuali di JurisWoo: 89€ per documento, costituzione società a partire da 79€ in Francia o pacchetto forfettario a 2.490€ in Algeria, e monitoraggio legale a 79€/mese con 14 giorni di prova gratuita."
     }
   },
   "admin": {

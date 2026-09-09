@@ -2205,6 +2205,18 @@ p.jw-sub {
   box-shadow: 0 4px 16px rgba(13, 59, 90, 0.08);
 }
 
+.jwp-country-label {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--jw-primary);
+  margin: 40px 0 4px;
+}
+.jwp-country-sub {
+  color: var(--jw-muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
 .jwp-see-full {
   text-align: center;
   margin-top: 32px;

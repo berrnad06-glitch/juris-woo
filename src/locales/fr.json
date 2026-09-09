@@ -985,25 +985,13 @@
   },
   "pricing": {
     "hero": {
-      "eyebrow": "Un abonnement unique, pas deux",
-      "title": "Chaque formule JurisWoo inclut déjà vos documents IA",
-      "subtitle": "Le client ne souscrit pas à un abonnement principal puis à un second abonnement documents. Il choisit une formule unique, et cette formule inclut déjà un volume mensuel de génération documentaire par IA. Au-delà du quota inclus, des options complémentaires peuvent être activées à la demande.",
-      "note": "14 jours d'essai gratuit, sans engagement.",
-      "clarityLabel": "Formulation recommandée à afficher sur le site",
-      "clarityText": "Les documents générés par IA sont inclus dans chaque abonnement, avec un quota mensuel adapté à la formule choisie. Il n'est pas nécessaire de souscrire à un second abonnement pour accéder au générateur."
+      "eyebrow": "Des tarifs simples et transparents",
+      "title": "Ne payez que ce dont vous avez réellement besoin",
+      "subtitle": "Pas d'abonnement à décrypter, pas de quota caché. Trois produits distincts, chacun facturé selon son usage réel."
     },
+    "viewFullPricing": "Voir tous les tarifs →",
+    "excludingVat": "HT",
     "recommended": "★ RECOMMANDÉ",
-    "viewFullPricing": "Voir la comparaison complète, les options et la FAQ →",
-    "teaser": {
-      "title": "Nos formules"
-    },
-    "subnav": {
-      "label": "Navigation de la page tarifs",
-      "plans": "Offres",
-      "comparison": "Comparatif",
-      "addons": "Options",
-      "faq": "FAQ"
-    },
     "groups": {
       "monitoring": "SURVEILLANCE & CONSEIL",
       "ai": "GÉNÉRATION DOCUMENTS IA"
@@ -1118,266 +1106,95 @@
         "cta": "Demander un devis"
       }
     },
-    "comparison": {
-      "title": "Comparer les formules",
-      "subtitle": "Volume, complexité, juridictions et accès à l'expertise humaine.",
-      "feature": "Critère",
-      "rows": [
-        {
-          "group": "SURVEILLANCE & CONSEIL"
-        },
-        {
-          "label": "Délai",
-          "values": [
-            "72h",
-            "48h",
-            "24h",
-            "SLA"
-          ]
-        },
-        {
-          "label": "Alertes/mois",
-          "values": [
-            "2",
-            "6",
-            "12",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Audits/mois",
-          "values": [
-            "0",
-            "1",
-            "3",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Rendez-vous",
-          "values": [
-            "1×20min/trim",
-            "1×30min/mois",
-            "2×45min/mois",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Langues",
-          "values": [
-            "1",
-            "2",
-            "3",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Juridictions",
-          "values": [
-            "1",
-            "3",
-            "7",
-            "Custom"
-          ]
-        },
-        {
-          "group": "GÉNÉRATION DOCUMENTS IA"
-        },
-        {
-          "label": "Docs standard/mois",
-          "values": [
-            "2",
-            "6",
-            "12",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Docs premium/mois",
-          "values": [
-            "0",
-            "2",
-            "6",
-            "Custom"
-          ]
-        },
-        {
-          "label": "Export bilingue",
-          "values": [
-            "✕",
-            "1/mois",
-            "✓",
-            "✓"
-          ]
-        },
-        {
-          "label": "Résumé des risques",
-          "values": [
-            "Basique",
-            "✓",
-            "Avancé",
-            "Avancé"
-          ]
-        },
-        {
-          "label": "Relecture expert",
-          "values": [
-            "Non",
-            "Non",
-            "1/mois",
-            "Selon contrat"
-          ]
-        },
-        {
-          "label": "Prix mensuel",
-          "values": [
-            "€49",
-            "€149",
-            "€349",
-            "Sur devis"
-          ]
-        }
-      ]
+    "teaser": {
+      "title": "Des tarifs simples et transparents",
+      "subtitle": "Documents, création d'entreprise et surveillance juridique — facturés séparément, selon leur usage réel."
     },
-    "definitions": {
-      "title": "Définitions claires à afficher sous le tableau",
-      "subtitle": "Ces trois blocs aident le client à comprendre la différence entre le périmètre inclus, la complexité et les cas hors champ.",
-      "cards": [
-        {
-          "title": "Documents standard",
-          "text": "Documents simples, fréquents, peu sensibles, destinés aux besoins opérationnels du quotidien : NDA, contrat freelance simple, contrat de prestation simple, document interne ou mise en demeure standard."
-        },
-        {
-          "title": "Documents premium",
-          "text": "Documents plus complexes, plus sensibles, plus longs, ou nécessitant une logique multi-juridictionnelle ou des clauses avancées : partenariat, distribution, vente transfrontalière, CGV plus structurées."
-        },
-        {
-          "title": "Hors périmètre",
-          "text": "Contentieux, représentation, plaidoirie, formalités réglementées, actes réservés localement, ou dossiers nécessitant une validation humaine obligatoire."
-        }
-      ]
+    "subnav": {
+      "label": "Navigation de la page tarifs",
+      "documents": "Documents",
+      "incorporation": "Création d'entreprise",
+      "monitoring": "Surveillance juridique",
+      "faq": "FAQ"
     },
-    "addons": {
-      "title": "Options supplémentaires",
-      "subtitle": "Dépassement de quota, complexité et expertise humaine — disponibles à la carte.",
-      "cards": [
-        {
-          "title": "Documents supplémentaires",
-          "items": [
-            [
-              "Document standard supplémentaire",
-              "€19"
-            ],
-            [
-              "Document premium supplémentaire",
-              "€49"
-            ],
-            [
-              "Pack 5 documents standard",
-              "€79"
-            ],
-            [
-              "Pack 3 documents premium",
-              "€129"
-            ]
-          ]
-        },
-        {
-          "title": "Options documentaires",
-          "items": [
-            [
-              "Version bilingue supplémentaire",
-              "€15"
-            ],
-            [
-              "Juridiction additionnelle",
-              "€25"
-            ],
-            [
-              "Personnalisation clause avancée",
-              "€29"
-            ],
-            [
-              "Traitement express",
-              "€39"
-            ]
-          ]
-        },
-        {
-          "title": "Expertise humaine",
-          "items": [
-            [
-              "Relecture expert standard",
-              "€90"
-            ],
-            [
-              "Relecture expert cross-border",
-              "€190"
-            ],
-            [
-              "Adaptation locale complète",
-              "À partir de 250€"
-            ],
-            [
-              "Échange 30 min avec expert",
-              "€120"
-            ]
-          ]
-        }
+    "documents": {
+      "eyebrow": "PAIEMENT À L'UNITÉ",
+      "title": "Génération de documents",
+      "subtitle": "Contrats, NDA et tous les autres documents du catalogue — un tarif unique, sans abonnement.",
+      "price": "89",
+      "period": "par document",
+      "desc": "Un tarif unique pour chaque type de document — pas de système de forfaits.",
+      "features": [
+        "Relecture par un expert incluse sur chaque document",
+        "Livré directement dans votre espace client une fois prêt",
+        "23 types de documents répartis en 5 catégories : Création, Commercial, Emploi, Conformité, International"
       ],
-      "note": {
-        "title": "Note pricing",
-        "text": "Le bon message n'est pas « illimité », mais « inclus dans votre abonnement, avec un volume adapté à votre usage ». Cela évite les abus, améliore la clarté commerciale et protège la rentabilité."
+      "cta": "Générer un document"
+    },
+    "incorporation": {
+      "eyebrow": "CRÉATION D'ENTREPRISE",
+      "title": "Création d'entreprise",
+      "subtitle": "Deux pays, deux modèles tarifaires — adaptés au fonctionnement réel de chaque procédure.",
+      "france": {
+        "title": "France",
+        "cta": "Démarrer ma création"
       },
-      "never": {
-        "title": "Ce qui n'est jamais inclus",
-        "items": [
-          "Contentieux et procédures judiciaires",
-          "Représentation devant les juridictions",
-          "Formalités réglementées par la loi",
-          "Plaidoiries et actes réservés aux avocats"
-        ],
-        "caption": "Ces prestations font l'objet d'une orientation vers un partenaire juridique qualifié."
+      "algeria": {
+        "title": "Algérie",
+        "badge": "PACK FORFAITAIRE",
+        "price": "2 490",
+        "period": "paiement unique",
+        "cta": "Démarrer ma création"
       }
+    },
+    "monitoring": {
+      "eyebrow": "SURVEILLANCE JURIDIQUE",
+      "title": "Surveillance juridique",
+      "subtitle": "Anticipez les évolutions réglementaires qui concernent votre activité.",
+      "price": "79",
+      "period": "/mois",
+      "trialNote": "14 jours d'essai gratuit, sans engagement.",
+      "features": [
+        "Alertes hebdomadaires sur les évolutions réglementaires",
+        "Choisissez les thématiques que vous souhaitez suivre",
+        "Résiliable à tout moment"
+      ],
+      "cta": "Démarrer l'essai gratuit"
     },
     "faq": {
       "title": "Questions fréquentes",
       "items": [
         [
-          "Les documents générés sont-ils inclus dans l'abonnement ?",
-          "Oui. Chaque formule inclut un quota mensuel de génération de documents par IA, en plus des services de surveillance et de conseil."
+          "Y a-t-il un abonnement pour la génération de documents ?",
+          "Non. Les documents sont facturés à l'unité, au tarif unique de 89€ — sans quota ni engagement mensuel."
         ],
         [
-          "Que se passe-t-il si je dépasse mon quota ?",
-          "Vous pouvez acheter des documents supplémentaires à l'unité ou en pack, sans changer de formule."
+          "Qu'est-ce qui est inclus dans les 89€ ?",
+          "Chaque document inclut une relecture par un expert avant d'être livré dans votre espace client."
         ],
         [
-          "Quelle est la différence entre document standard et premium ?",
-          "Les documents standard couvrent les cas simples et récurrents. Les documents premium concernent les cas complexes, sensibles ou multi-juridictionnels."
+          "Le pack Algérie propose-t-il des forfaits comme en France ?",
+          "Non — l'Algérie est un pack forfaitaire unique à 2 490€. Les trois forfaits (Essentiel, Accompagné, Premium) s'appliquent uniquement à la France."
         ],
         [
-          "La relecture par un expert est-elle incluse ?",
-          "Elle est incluse dans le forfait Premium (1 par mois) et disponible en option dans les autres formules."
+          "La surveillance juridique est-elle facturée mensuellement ?",
+          "Oui — c'est un abonnement récurrent à 79€/mois avec 14 jours d'essai gratuit, résiliable à tout moment."
         ],
         [
-          "Faut-il souscrire à un deuxième abonnement pour accéder aux documents ?",
-          "Non. Le générateur est déjà inclus dans les abonnements JurisWoo. Aucun second abonnement n'est nécessaire."
-        ],
-        [
-          "Quand passe-t-on à une prestation sur devis ?",
-          "Lorsqu'il s'agit de contentieux, de formalités réglementées, de représentation ou d'un besoin très spécifique nécessitant une intervention humaine approfondie."
+          "Dois-je souscrire aux trois produits ?",
+          "Non. Documents, création d'entreprise et surveillance juridique sont indépendants — vous pouvez souscrire à l'un sans les autres."
         ]
       ]
     },
     "bottom": {
-      "title": "Commencez avec 14 jours gratuits",
-      "text": "Aucune carte bancaire requise. Choisissez votre formule, générez vos premiers documents et passez à l'échelle quand vous en avez besoin.",
-      "primary": "Choisir un forfait",
+      "title": "Prêt à commencer ?",
+      "text": "Créez votre compte et choisissez exactement ce dont vous avez besoin.",
+      "primary": "Créer un compte",
       "ghost": "Parler à l'équipe"
     },
     "meta": {
-      "title": "Tarifs — Formules JurisWoo pour PME",
-      "description": "Comparez les abonnements JurisWoo : surveillance juridique, alertes, audits et quotas mensuels de documents générés par IA, dès 49€/mois."
+      "title": "Tarifs — JurisWoo",
+      "description": "Les tarifs réels et actuels de JurisWoo : 89€ par document, création d'entreprise dès 79€ en France ou pack forfaitaire à 2 490€ en Algérie, et surveillance juridique à 79€/mois avec 14 jours d'essai gratuit."
     }
   },
   "admin": {

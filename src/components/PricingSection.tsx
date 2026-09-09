@@ -1,105 +1,77 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { fetchPlans, formatAmount, type PlanRow } from "../shared/lib/plans";
+import { FRANCE_PLANS, ALGERIA_PACK } from "../shared/lib/companyIncorporation";
 
-type PlanKey = "essential" | "business" | "premium" | "enterprise";
-const PLAN_KEYS: PlanKey[] = ["essential", "business", "premium", "enterprise"];
-
-type Plan = {
-  name: string;
-  price: string;
-  period: string;
-  desc: string;
-  g1: string[];
-  g1x: string[];
-  g2ai: string[];
-  g2: string[];
-  cta: string;
-};
-
-function Feature({ text, no, ai }: { text: string; no?: boolean; ai?: boolean }) {
-  return (
-    <li className={no ? "no" : ai ? "ai" : undefined}>
-      <span className="jwp-tick" aria-hidden="true">{no ? "✕" : "✓"}</span>
-      <span>{text}</span>
-    </li>
-  );
-}
-
+// Teaser for the homepage — mirrors the 3 real products shown in full on
+// /pricing (src/routes/pricing.tsx), same jwp-plan card family, same
+// source-of-truth constants (FRANCE_PLANS/ALGERIA_PACK) so this can't
+// drift from the real prices. Kept intentionally light: one line per
+// product rather than the full feature lists shown on the pricing page.
 export function PricingSection() {
   const { t } = useTranslation();
-  const opts = { returnObjects: true } as const;
-  const plans = PLAN_KEYS.map((k) => t(`pricing.plans.${k}`, opts) as unknown as Plan);
-
-  // Real prices/quotas come from the plans table (Phase 10) — editorial
-  // copy (badge, desc, feature bullets, cta label) stays static/localized.
-  const [planRows, setPlanRows] = useState<PlanRow[] | null>(null);
-  useEffect(() => {
-    void fetchPlans().then(setPlanRows);
-  }, []);
-  const priceFor = (key: PlanKey): string | null => {
-    const row = planRows?.find((r) => r.id === key);
-    return row ? formatAmount(row) : null;
-  };
+  const franceFrom = Math.min(...Object.values(FRANCE_PLANS).map((p) => p.priceCents)) / 100;
 
   return (
     <section className="jw-section jwp-plans" id="pricing" style={{ paddingTop: 60, paddingBottom: 60 }}>
       <div className="jw-container">
         <div className="jw-section-head fade-up" style={{ marginBottom: 40 }}>
           <h2 className="jw-h2">{t("pricing.teaser.title")}</h2>
-          <p className="jw-h2-sub">{t("pricing.hero.note")}</p>
+          <p className="jw-h2-sub">{t("pricing.teaser.subtitle")}</p>
         </div>
 
-        <div className="jwp-plans-grid">
-          {plans.map((plan, i) => {
-            const key = PLAN_KEYS[i]!;
-            const featured = key === "premium";
-            const custom = key === "enterprise";
-            return (
-              <div
-                key={key}
-                className={`jwp-plan fade-up${featured ? " featured" : ""}`}
-                style={{ transitionDelay: `${i * 80}ms` }}
-              >
-                {featured && <span className="jwp-reco">{t("pricing.recommended")}</span>}
-                <h3>{key.toUpperCase()}</h3>
-                <div className="jwp-price">
-                  <b className={custom ? "sm" : undefined}>
-                    {custom ? plan.price : priceFor(key) !== null ? `€${priceFor(key)}` : "…"}
-                  </b>
-                  {plan.period && <span>{plan.period}</span>}
-                </div>
-                <p className="jwp-plan-desc">{plan.desc}</p>
+        <div className="jwp-plans-grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+          <div className="jwp-plan fade-up">
+            <h3>{t("pricing.documents.title")}</h3>
+            <div className="jwp-price">
+              <b>€{t("pricing.documents.price")}</b>
+              <span>{t("pricing.documents.period")}</span>
+            </div>
+            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-muted)", marginTop: 2, marginBottom: 0 }}>
+              {t("pricing.excludingVat")}
+            </p>
+            <p className="jwp-plan-desc">{t("pricing.documents.desc")}</p>
+            <div className="jwp-cta-wrap">
+              <Link to="/signup" className="jwp-cta jwp-cta-secondary">
+                {t("pricing.documents.cta")}
+              </Link>
+            </div>
+          </div>
 
-                <div className="jwp-sep" />
-                <span className="jwp-glabel">{t("pricing.groups.monitoring")}</span>
-                <ul className="jwp-flist">
-                  {plan.g1.map((f) => <Feature key={f} text={f} />)}x
-                  {plan.g1x.map((f) => <Feature key={f} text={f} no />)}
-                </ul>
+          <div className="jwp-plan featured fade-up" style={{ transitionDelay: "80ms" }}>
+            <h3>{t("pricing.incorporation.title")}</h3>
+            <div className="jwp-price">
+              <b className="sm">€{franceFrom}</b>
+              <span>{t("pricing.incorporation.france.title")}</span>
+            </div>
+            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-muted)", marginTop: 2, marginBottom: 0 }}>
+              {t("pricing.excludingVat")}
+            </p>
+            <p className="jwp-plan-desc">
+              €{(ALGERIA_PACK.priceCents / 100).toLocaleString()} {t("pricing.incorporation.algeria.title")}
+            </p>
+            <div className="jwp-cta-wrap">
+              <Link to="/signup" className="jwp-cta jwp-cta-primary">
+                {t("pricing.incorporation.france.cta")}
+              </Link>
+            </div>
+          </div>
 
-                <div className="jwp-sep" />
-                <span className="jwp-glabel">{t("pricing.groups.ai")}</span>
-                <ul className="jwp-flist">
-                  {plan.g2ai.map((f) => <Feature key={f} text={f} ai />)}
-                  {plan.g2.map((f) => <Feature key={f} text={f} />)}
-                </ul>
-
-                <div className="jwp-cta-wrap">
-                  {custom ? (
-                    <Link to="/signup" search={{ plan: "enterprise" }} className="jwp-cta jwp-cta-secondary">
-                      {plan.cta}
-                    </Link>
-                  ) : (
-                    <Link to="/signup" className={`jwp-cta ${featured ? "jwp-cta-primary" : "jwp-cta-secondary"}`}>
-                      {plan.cta}
-                    </Link>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+          <div className="jwp-plan fade-up" style={{ transitionDelay: "160ms" }}>
+            <h3>{t("pricing.monitoring.title")}</h3>
+            <div className="jwp-price">
+              <b>€{t("pricing.monitoring.price")}</b>
+              <span>{t("pricing.monitoring.period")}</span>
+            </div>
+            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-muted)", marginTop: 2, marginBottom: 0 }}>
+              {t("pricing.excludingVat")}
+            </p>
+            <p className="jwp-plan-desc">{t("pricing.monitoring.trialNote")}</p>
+            <div className="jwp-cta-wrap">
+              <Link to="/signup" className="jwp-cta jwp-cta-secondary">
+                {t("pricing.monitoring.cta")}
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div className="jwp-see-full fade-up">
