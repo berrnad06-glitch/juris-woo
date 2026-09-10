@@ -236,8 +236,10 @@
       "postalCode": "Postal code",
       "localType": "Proof of premises type",
       "directorName": "Full name",
-      "role": "Role",
+      "role": "Acting in the capacity of",
+      "roleOther": "Please specify",
       "birthDate": "Date of birth",
+      "birthPlace": "Place of birth",
       "nationality": "Nationality",
       "directorAddress": "Address",
       "ownership": "Capital split",
@@ -247,6 +249,14 @@
       "capitalMode": "Payment terms (optional)",
       "domiciliationMode": "Registered address type",
       "qualification": "Authorization / qualification (if applicable)"
+    },
+    "mandateRoles": {
+      "founder_partner": "Partner / Founder",
+      "president": "President",
+      "manager": "Manager",
+      "legal_representative": "Legal representative",
+      "sole_trader": "Sole trader",
+      "other": "Other"
     },
     "notes": {
       "seatLocal": "The proof of premises (title deed or notarized lease in the company's name) is your responsibility — it will be uploaded at the Documents step.",
@@ -331,7 +341,10 @@
       "devBypass": "Skip signature (dev only)",
       "confirming": "Signature received — confirming…",
       "confirmTimeout": "Confirmation is taking longer than expected. Please try again shortly.",
-      "signedConfirmation": "The mandate has been signed successfully."
+      "signedConfirmation": "The mandate has been signed successfully.",
+      "downloadFrench": "Download in French (signed)",
+      "downloadEnglish": "Download in English (translation)",
+      "englishTranslationNote": "The English version is an informational translation provided for convenience. Only the signed French version is legally binding."
     },
     "countries": {
       "France": "France",

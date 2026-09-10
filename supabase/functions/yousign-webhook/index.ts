@@ -114,13 +114,17 @@ Deno.serve(async (req: Request) => {
     return json({ error: uploadError.message }, 500);
   }
 
+  // Audit-trail completeness: explicit signed-at moment, distinct from
+  // updated_at (which also moves on unrelated row edits).
+  const signedAt = new Date().toISOString();
   const { error: updateError } = await admin
     .from("company_incorporation_requests")
     .update({
       mandate_signature_status: "signed",
       mandate_signed_doc_path: path,
       mandate_signed_via: "yousign",
-      updated_at: new Date().toISOString(),
+      mandate_signed_at: signedAt,
+      updated_at: signedAt,
     })
     .eq("id", incorp.id);
   if (updateError) return json({ error: updateError.message }, 500);

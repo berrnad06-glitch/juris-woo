@@ -236,8 +236,10 @@
       "postalCode": "الرمز البريدي",
       "localType": "نوع إثبات المحل",
       "directorName": "الاسم الكامل",
-      "role": "الوظيفة",
+      "role": "يتصرف بصفته",
+      "roleOther": "يرجى التحديد",
       "birthDate": "تاريخ الميلاد",
+      "birthPlace": "مكان الميلاد",
       "nationality": "الجنسية",
       "directorAddress": "العنوان",
       "ownership": "توزيع رأس المال",
@@ -247,6 +249,14 @@
       "capitalMode": "طريقة التحرير (اختياري)",
       "domiciliationMode": "نوع المقر الاجتماعي",
       "qualification": "ترخيص / مؤهل (إن وجد)"
+    },
+    "mandateRoles": {
+      "founder_partner": "شريك / مؤسس",
+      "president": "الرئيس",
+      "manager": "المدير",
+      "legal_representative": "الممثل القانوني",
+      "sole_trader": "صاحب مشروع فردي",
+      "other": "أخرى"
     },
     "notes": {
       "seatLocal": "إثبات المحل (سند ملكية أو عقد إيجار موثق باسم الشركة) يبقى على عاتقك — سيتم تحميله في خطوة المستندات.",
@@ -331,7 +341,10 @@
       "devBypass": "تخطي التوقيع (للتطوير فقط)",
       "confirming": "تم استلام التوقيع — جارٍ التأكيد…",
       "confirmTimeout": "التأكيد يستغرق وقتًا أطول من المتوقع. حاول مرة أخرى بعد قليل.",
-      "signedConfirmation": "تم توقيع التفويض بنجاح."
+      "signedConfirmation": "تم توقيع التفويض بنجاح.",
+      "downloadFrench": "تنزيل بالفرنسية (الموقّعة)",
+      "downloadEnglish": "تنزيل بالإنجليزية (ترجمة)",
+      "englishTranslationNote": "النسخة الإنجليزية ترجمة إخبارية مقدَّمة للتسهيل فقط. النسخة الفرنسية الموقّعة هي وحدها الملزمة قانونًا."
     },
     "countries": {
       "France": "فرنسا",

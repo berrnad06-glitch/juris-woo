@@ -236,8 +236,10 @@
       "postalCode": "Código postal",
       "localType": "Tipo de justificante del local",
       "directorName": "Nombre completo",
-      "role": "Cargo",
+      "role": "Actuando en calidad de",
+      "roleOther": "Precise",
       "birthDate": "Fecha de nacimiento",
+      "birthPlace": "Lugar de nacimiento",
       "nationality": "Nacionalidad",
       "directorAddress": "Dirección",
       "ownership": "Reparto del capital",
@@ -247,6 +249,14 @@
       "capitalMode": "Condiciones de desembolso (opcional)",
       "domiciliationMode": "Tipo de domicilio social",
       "qualification": "Autorización / titulación (si aplica)"
+    },
+    "mandateRoles": {
+      "founder_partner": "Socio(a) / Fundador(a)",
+      "president": "Presidente(a)",
+      "manager": "Gerente",
+      "legal_representative": "Representante legal",
+      "sole_trader": "Empresario individual",
+      "other": "Otro"
     },
     "notes": {
       "seatLocal": "El justificante del local (escritura de propiedad o contrato de alquiler notarial a nombre de la empresa) corre por tu cuenta — se subirá en el paso Documentos.",
@@ -331,7 +341,10 @@
       "devBypass": "Omitir firma (solo desarrollo)",
       "confirming": "Firma recibida — confirmando…",
       "confirmTimeout": "La confirmación está tardando más de lo esperado. Inténtelo de nuevo en unos instantes.",
-      "signedConfirmation": "El mandato se ha firmado correctamente."
+      "signedConfirmation": "El mandato se ha firmado correctamente.",
+      "downloadFrench": "Descargar en francés (firmado)",
+      "downloadEnglish": "Descargar en inglés (traducción)",
+      "englishTranslationNote": "La versión en inglés es una traducción informativa proporcionada por comodidad. Solo la versión francesa firmada es legalmente vinculante."
     },
     "countries": {
       "France": "Francia",

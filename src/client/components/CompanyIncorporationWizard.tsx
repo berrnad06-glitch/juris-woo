@@ -29,12 +29,15 @@ import {
   validateUploadFile,
   sourceForDoc,
   ALLOWED_UPLOAD_MIME_TYPE,
+  MANDATE_ROLE_KEYS,
+  translateMandateRole,
   type IncorporationCountry,
   type StepKind,
 } from '../../shared/lib/companyIncorporation';
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
 import { callCreateYousignRequest } from '../../shared/lib/yousignMandate';
+import { callDownloadMandateTranslationEnglish } from '../../shared/lib/mandateTranslation';
 import { requestDeletion } from '../../shared/lib/deletionRequests';
 
 const YOUSIGN_SDK_URL = 'https://cdn.yousign.tech/iframe-sdk-1.6.0.min.js';
@@ -123,6 +126,7 @@ function getStepErrors(
       break;
     case 'directors':
       if (!(answers['director'] || '').trim()) e['director'] = required;
+      if (!(answers['role'] || '').trim()) e['role'] = required;
       break;
     case 'capital':
       if (!(answers['capital'] || '').trim()) e['capital'] = required;
@@ -132,6 +136,8 @@ function getStepErrors(
       break;
     case 'identityActivity':
       if (!(answers['activity'] || '').trim()) e['activity'] = required;
+      if (!(answers['director'] || '').trim()) e['director'] = required;
+      if (!(answers['role'] || '').trim()) e['role'] = required;
       break;
     case 'formule':
       if (country === 'France' && !plan) e['plan'] = required;
@@ -180,6 +186,48 @@ function Field({
   );
 }
 
+// Shared Mandant identity block (Mandat JurisWoo step's Section 1 source
+// data) — rendered from both the 'directors' step (SAS/SARL/EURL/etc, one
+// named director/associate signs) and the 'identityActivity' step (EI/
+// Micro, the sole entrepreneur signs). Same answer keys either way so
+// buildMandatePdf (create-yousign-request edge function) reads a single
+// consistent shape regardless of legal form.
+function MandatePersonFields({
+  answers,
+  setAnswer,
+  errors,
+  t,
+}: {
+  answers: Answers;
+  setAnswer: (key: string, value: string) => void;
+  errors: Record<string, string>;
+  t: TFunction;
+}) {
+  const role = answers['role'] || '';
+  return (
+    <>
+      <Field label={t('incorporation.fields.directorName')} full value={answers['director'] || ''} onChange={(v) => setAnswer('director', v)} error={errors['director']} />
+      <div className="jw-field">
+        <label className="jw-label">{t('incorporation.fields.role')}</label>
+        <select className="jw-select" value={role} onChange={(e) => setAnswer('role', e.target.value)}>
+          <option value="">{t('wizard.select')}</option>
+          {MANDATE_ROLE_KEYS.map((key) => (
+            <option key={key} value={key}>{translateMandateRole(key, t)}</option>
+          ))}
+        </select>
+        {errors['role'] && <div className="jw-field-error">{errors['role']}</div>}
+      </div>
+      {role === 'other' && (
+        <Field label={t('incorporation.fields.roleOther')} value={answers['roleOther'] || ''} onChange={(v) => setAnswer('roleOther', v)} />
+      )}
+      <Field label={t('incorporation.fields.birthDate')} type="date" value={answers['birthDate'] || ''} onChange={(v) => setAnswer('birthDate', v)} />
+      <Field label={t('incorporation.fields.birthPlace')} value={answers['birthPlace'] || ''} onChange={(v) => setAnswer('birthPlace', v)} />
+      <Field label={t('incorporation.fields.nationality')} value={answers['nationality'] || ''} onChange={(v) => setAnswer('nationality', v)} />
+      <Field label={t('incorporation.fields.directorAddress')} full value={answers['directorAddress'] || ''} onChange={(v) => setAnswer('directorAddress', v)} />
+    </>
+  );
+}
+
 export function CompanyIncorporationWizard() {
   const { t, i18n } = useTranslation();
   const { user } = useClientAuth();
@@ -206,6 +254,7 @@ export function CompanyIncorporationWizard() {
   const [mandateSignedPath, setMandateSignedPath] = useState<string | null>(null);
   const [signatureLink, setSignatureLink] = useState<string | null>(null);
   const [signaturePending, setSignaturePending] = useState(false);
+  const [englishDownloadPending, setEnglishDownloadPending] = useState(false);
   const [signatureConfirming, setSignatureConfirming] = useState(false);
   const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -400,6 +449,23 @@ export function CompanyIncorporationWizard() {
   async function downloadDoc(path: string) {
     const url = await getIncorporationDocSignedUrl(path);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  // English informational translation of the (already French-signed)
+  // Mandate — generated on demand, never stored, never a second signable
+  // document. See mandate-translation edge function for why.
+  async function downloadMandateEnglishTranslation() {
+    if (!requestId) return;
+    setEnglishDownloadPending(true);
+    const result = await callDownloadMandateTranslationEnglish(requestId);
+    setEnglishDownloadPending(false);
+    if (!result.ok) {
+      toast.error(result.message);
+      return;
+    }
+    const url = URL.createObjectURL(result.blob);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   async function handleStartSigning() {
@@ -909,11 +975,7 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <Field label={t('incorporation.fields.directorName')} full value={answers['director'] || ''} onChange={(v) => setAnswer('director', v)} error={stepErrors['director']} />
-                <Field label={t('incorporation.fields.role')} value={answers['role'] || ''} onChange={(v) => setAnswer('role', v)} />
-                <Field label={t('incorporation.fields.birthDate')} type="date" value={answers['birthDate'] || ''} onChange={(v) => setAnswer('birthDate', v)} />
-                <Field label={t('incorporation.fields.nationality')} value={answers['nationality'] || ''} onChange={(v) => setAnswer('nationality', v)} />
-                <Field label={t('incorporation.fields.directorAddress')} full value={answers['directorAddress'] || ''} onChange={(v) => setAnswer('directorAddress', v)} />
+                <MandatePersonFields answers={answers} setAnswer={setAnswer} errors={stepErrors} t={t} />
                 <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
               </div>
             </div>
@@ -1049,6 +1111,7 @@ export function CompanyIncorporationWizard() {
                 <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
                 <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
                 <Field label={t('incorporation.fields.qualification')} value={answers['qualification'] || ''} onChange={(v) => setAnswer('qualification', v)} />
+                <MandatePersonFields answers={answers} setAnswer={setAnswer} errors={stepErrors} t={t} />
               </div>
             </div>
           )}
@@ -1092,17 +1155,28 @@ export function CompanyIncorporationWizard() {
               {mandateStatus === 'signed' ? (
                 <div className="jw-notice" style={{ marginTop: 15 }}>
                   <p>{t('incorporation.mandate.signedConfirmation')}</p>
-                  {mandateSignedPath && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                    {mandateSignedPath && (
+                      <button
+                        type="button"
+                        className="upload-btn upload-btn--download"
+                        onClick={() => downloadDoc(mandateSignedPath)}
+                      >
+                        <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                        <span>{t('incorporation.mandate.downloadFrench')}</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="upload-btn upload-btn--download"
-                      style={{ marginTop: 8 }}
-                      onClick={() => downloadDoc(mandateSignedPath)}
+                      onClick={downloadMandateEnglishTranslation}
+                      disabled={englishDownloadPending}
                     >
                       <Download size={13} className="upload-btn__icon" aria-hidden="true" />
-                      <span>{t('incorporation.actions.download')}</span>
+                      <span>{englishDownloadPending ? '…' : t('incorporation.mandate.downloadEnglish')}</span>
                     </button>
-                  )}
+                  </div>
+                  <p className="jw-subcopy" style={{ marginTop: 6 }}>{t('incorporation.mandate.englishTranslationNote')}</p>
                 </div>
               ) : signatureConfirming ? (
                 <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.mandate.confirming')}</div>

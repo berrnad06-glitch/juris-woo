@@ -700,6 +700,37 @@ export function translateLegalFormDescription(form: string, t: TFunction): strin
   return t(`incorporation.legalFormDescriptions.${form}`, { defaultValue: fallback });
 }
 
+// ─── Mandate role/capacity (Mandat JurisWoo step) ──────────────────────
+// Canonical keys stored in `answers['role']` — single-select matching the
+// confirmed reference document (Mandat_de_formalités_de_création_
+// d_entreprise.pdf) exactly. 'other' pairs with a free-text `roleOther`
+// answer, same canonical-key/display-label split as the rest of this file
+// (see translateIncorporationText above).
+export const MANDATE_ROLE_KEYS = [
+  'founder_partner',
+  'president',
+  'manager',
+  'legal_representative',
+  'sole_trader',
+  'other',
+] as const;
+
+export type MandateRoleKey = (typeof MANDATE_ROLE_KEYS)[number];
+
+const MANDATE_ROLE_LABELS_FR: Record<MandateRoleKey, string> = {
+  founder_partner: 'Associé(e) / Fondateur(trice)',
+  president: 'Président(e)',
+  manager: 'Gérant(e)',
+  legal_representative: 'Représentant(e) légal(e)',
+  sole_trader: 'Entrepreneur individuel',
+  other: 'Autre',
+};
+
+export function translateMandateRole(key: string, t: TFunction): string {
+  const fallback = MANDATE_ROLE_LABELS_FR[key as MandateRoleKey] ?? key;
+  return t(`incorporation.mandateRoles.${key}`, { defaultValue: fallback });
+}
+
 // ─── Step-content classification ───────────────────────────────────────
 // Classifies a step by name into which generic content block it needs.
 // Kept name-driven (not index-driven) since several different per-form

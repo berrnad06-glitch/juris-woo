@@ -236,8 +236,10 @@
       "postalCode": "Codice postale",
       "localType": "Tipo di prova della sede",
       "directorName": "Nome e cognome",
-      "role": "Ruolo / Carica",
+      "role": "Agisce in qualità di",
+      "roleOther": "Specificare",
       "birthDate": "Data di nascita",
+      "birthPlace": "Luogo di nascita",
       "nationality": "Nazionalità",
       "directorAddress": "Indirizzo",
       "ownership": "Ripartizione del capitale",
@@ -247,6 +249,14 @@
       "capitalMode": "Modalità di versamento (facoltativo)",
       "domiciliationMode": "Modalità di domiciliazione",
       "qualification": "Autorizzazione / Qualifica (se applicabile)"
+    },
+    "mandateRoles": {
+      "founder_partner": "Socio/a / Fondatore/trice",
+      "president": "Presidente",
+      "manager": "Amministratore/trice",
+      "legal_representative": "Rappresentante legale",
+      "sole_trader": "Imprenditore individuale",
+      "other": "Altro"
     },
     "notes": {
       "seatLocal": "La prova della sede (atto di proprietà o contratto di locazione notarile a nome della società) è a tuo carico — andrà caricata nel passaggio Documenti.",
@@ -331,7 +341,10 @@
       "devBypass": "Salta firma (solo sviluppo)",
       "confirming": "Firma ricevuta — conferma in corso…",
       "confirmTimeout": "La conferma sta richiedendo più tempo del previsto. Riprova tra qualche istante.",
-      "signedConfirmation": "Il mandato è stato firmato con successo."
+      "signedConfirmation": "Il mandato è stato firmato con successo.",
+      "downloadFrench": "Scarica in francese (firmato)",
+      "downloadEnglish": "Scarica in inglese (traduzione)",
+      "englishTranslationNote": "La versione inglese è una traduzione informativa fornita per comodità. Solo la versione francese firmata è legalmente vincolante."
     },
     "countries": {
       "France": "Francia",

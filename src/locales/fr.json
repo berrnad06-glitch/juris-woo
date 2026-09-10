@@ -236,8 +236,10 @@
       "postalCode": "Code postal",
       "localType": "Type de justificatif du local",
       "directorName": "Nom et prénom",
-      "role": "Fonction",
+      "role": "Agissant en qualité de",
+      "roleOther": "Précisez",
       "birthDate": "Date de naissance",
+      "birthPlace": "Lieu de naissance",
       "nationality": "Nationalité",
       "directorAddress": "Adresse",
       "ownership": "Répartition du capital",
@@ -247,6 +249,14 @@
       "capitalMode": "Modalités de libération (facultatif)",
       "domiciliationMode": "Mode de domiciliation",
       "qualification": "Autorisation / qualification (si applicable)"
+    },
+    "mandateRoles": {
+      "founder_partner": "Associé(e) / Fondateur(trice)",
+      "president": "Président(e)",
+      "manager": "Gérant(e)",
+      "legal_representative": "Représentant(e) légal(e)",
+      "sole_trader": "Entrepreneur individuel",
+      "other": "Autre"
     },
     "notes": {
       "seatLocal": "Le justificatif du local (acte de propriété ou contrat de location notarié au nom de la société) reste à votre charge — il sera à téléverser à l'étape Documents.",
@@ -331,7 +341,10 @@
       "devBypass": "Ignorer la signature (dev uniquement)",
       "confirming": "Signature reçue — confirmation en cours…",
       "confirmTimeout": "La confirmation prend plus de temps que prévu. Réessayez dans quelques instants.",
-      "signedConfirmation": "Le mandat a été signé avec succès."
+      "signedConfirmation": "Le mandat a été signé avec succès.",
+      "downloadFrench": "Télécharger en français (signé)",
+      "downloadEnglish": "Télécharger en anglais (traduction)",
+      "englishTranslationNote": "La version anglaise est une traduction informative fournie à titre pratique. Seule la version française signée fait foi."
     },
     "countries": {
       "France": "France",
