@@ -12,9 +12,11 @@ import {
   ALGERIA_OFFICIAL_SOURCES,
   getSteps,
   getWorkflow,
+  legalFormDisplayName,
   classifyStep,
   translateCountryName,
   translateStepName,
+  translateIncorporationText,
   translateDocName,
   translateDocDescription,
   translateLegalFormDescription,
@@ -582,7 +584,7 @@ export function CompanyIncorporationWizard() {
             <div className="jw-summary" style={{ marginTop: 18 }}>
               <div className="jw-summary-row">
                 <span>{t('incorporation.payment.form')}</span>
-                <div>{legalForm ?? '—'}</div>
+                <div>{legalFormDisplayName(legalForm)}</div>
               </div>
               <div className="jw-summary-row">
                 <span>{t('incorporation.payment.country')}</span>
@@ -820,7 +822,7 @@ export function CompanyIncorporationWizard() {
                     className={`jw-doctype-card${legalForm === form ? ' on' : ''}`}
                     onClick={() => handleChooseForm(form)}
                   >
-                    <span className="jw-doctype-card__name">{form}</span>
+                    <span className="jw-doctype-card__name">{legalFormDisplayName(form)}</span>
                     <span className="jw-doctype-card__desc">{translateLegalFormDescription(form, t)}</span>
                   </button>
                 ))}
@@ -856,7 +858,7 @@ export function CompanyIncorporationWizard() {
                 <div style={{ marginTop: 16 }}>
                   <label className="jw-label">{t(country === 'Algérie' ? 'incorporation.sourceSteps.algeriaTitle' : 'incorporation.sourceSteps.franceTitle')}</label>
                   <ol style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
-                    {workflow.steps.map((step) => <li key={step}>{step}</li>)}
+                    {workflow.steps.map((step) => <li key={step}>{translateIncorporationText(step, t)}</li>)}
                   </ol>
                 </div>
               )}
@@ -1198,7 +1200,7 @@ export function CompanyIncorporationWizard() {
               <h4 className="jw-h4">{t('incorporation.payment.title')}</h4>
               <p className="jw-subcopy">{t('incorporation.payment.subtitle')}</p>
               <div className="jw-notice">
-                <b>{t('incorporation.payment.form')}:</b> {legalForm ?? '—'}<br />
+                <b>{t('incorporation.payment.form')}:</b> {legalFormDisplayName(legalForm)}<br />
                 <b>{t('incorporation.payment.amount')}:</b>{' '}
                 {country === 'Algérie'
                   ? `${(ALGERIA_PACK.priceCents / 100).toFixed(0)} €`
@@ -1223,7 +1225,7 @@ export function CompanyIncorporationWizard() {
               <p className="jw-subcopy">{t('incorporation.finalization.subtitle')}</p>
               <div className="jw-notice">
                 <b>{t('incorporation.payment.company')}:</b> {answers['company'] || answers['project'] || '—'}<br />
-                <b>{t('incorporation.payment.form')}:</b> {legalForm ?? '—'}<br />
+                <b>{t('incorporation.payment.form')}:</b> {legalFormDisplayName(legalForm)}<br />
                 <b>{t('incorporation.payment.country')}:</b> {translateCountryName(country, t)}<br />
                 <b>{t('incorporation.finalization.status')}:</b> {t('incorporation.finalization.statusPending')}
               </div>

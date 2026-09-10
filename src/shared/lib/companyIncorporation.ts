@@ -5,7 +5,7 @@
 //   Algeria: JurisWoo_Creation_Entreprises_Algerie_FINAL_2026.html `forms`
 //   France:  "preview (6).html" `forms`
 // — content only (conditions/questions/steps/docs/law/fiscal/sources), not
-// their visual styling. Source steps are displayed verbatim; wizardSteps
+// their visual styling. Source content is translated for display; wizardSteps
 // retain the operational navigation used by the component's step dispatch.
 
 import type { TFunction } from 'i18next';
@@ -597,25 +597,25 @@ export const ALGERIA_OFFICIAL_SOURCES: { labelKey: string; fallbackLabel: string
 export function translateAlgeriaLaw(form: string, t: TFunction): string | null {
   const workflow = FORM_WORKFLOWS.Algérie[form as LegalForm];
   if (!workflow?.law) return null;
-  return t(`incorporation.law.${form}`, { defaultValue: workflow.law });
+  return translateIncorporationText(workflow.law, t);
 }
 
 export function translateAlgeriaConditions(form: string, t: TFunction): string[] {
   const workflow = FORM_WORKFLOWS.Algérie[form as LegalForm];
   if (!workflow?.conditions) return [];
-  return workflow.conditions.map((c, i) => t(`incorporation.conditions.${form}.${i}`, { defaultValue: c }));
+  return workflow.conditions.map((text) => translateIncorporationText(text, t));
 }
 
 export function translateFranceQuestions(form: string, t: TFunction): string[] {
   const workflow = FORM_WORKFLOWS.France[form as LegalForm];
   if (!workflow?.questions) return [];
-  return workflow.questions.map((q, i) => t(`incorporation.questions.${form}.${i}`, { defaultValue: q }));
+  return workflow.questions.map((text) => translateIncorporationText(text, t));
 }
 
 export function translateAlgeriaFiscal(form: string, t: TFunction): string | null {
   const workflow = FORM_WORKFLOWS.Algérie[form as LegalForm];
   if (!workflow?.fiscal) return null;
-  return t(`incorporation.fiscalText.${form}`, { defaultValue: workflow.fiscal });
+  return translateIncorporationText(workflow.fiscal, t);
 }
 
 // ─── Upload constraints (Guichet Unique's real requirements, per both
@@ -657,6 +657,10 @@ export function getWorkflow(country: IncorporationCountry, legalForm: string | n
   return FORM_WORKFLOWS[country]?.[legalForm as LegalForm] ?? null;
 }
 
+export function legalFormDisplayName(form: string | null | undefined): string {
+  return form === 'Micro' ? 'Micro-entreprise' : form ?? '—';
+}
+
 export function getSteps(country: IncorporationCountry, legalForm: string | null | undefined): string[] {
   return getWorkflow(country, legalForm)?.wizardSteps ?? [];
 }
@@ -677,11 +681,18 @@ export function translateStepName(name: string, t: TFunction): string {
 }
 
 export function translateDocName(name: string, t: TFunction): string {
-  return t(`incorporation.docNames.${name}`, { defaultValue: name });
+  return translateIncorporationText(name, t);
 }
 
 export function translateDocDescription(text: string, t: TFunction): string {
-  return t(`incorporation.docDescriptions.${text}`, { defaultValue: text });
+  return translateIncorporationText(text, t);
+}
+
+// The exact French source strings identify translations without changing item
+// order, document IDs, source mappings or the operational navigation sequence.
+export function translateIncorporationText(text: string, t: TFunction): string {
+  // Colons in fiscal/legal sentences are text, not i18next namespace separators.
+  return t(`incorporation.legalContent.${text}`, { defaultValue: text, nsSeparator: false });
 }
 
 export function translateLegalFormDescription(form: string, t: TFunction): string {
