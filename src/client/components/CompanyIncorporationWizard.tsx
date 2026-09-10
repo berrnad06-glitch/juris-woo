@@ -9,17 +9,24 @@ import {
   LEGAL_FORMS_BY_COUNTRY,
   FRANCE_PLANS,
   ALGERIA_PACK,
+  ALGERIA_OFFICIAL_SOURCES,
   getSteps,
   getWorkflow,
   classifyStep,
-  docCategory,
   translateCountryName,
   translateStepName,
   translateDocName,
-  translateDocStatusText,
+  translateDocDescription,
   translateLegalFormDescription,
-  translateAlgeriaLegalFact,
-  translateFiscalRatesNote,
+  translateAlgeriaLaw,
+  translateAlgeriaConditions,
+  translateFranceQuestions,
+  translateAlgeriaFiscal,
+  translateMicroEligibilityNote,
+  translateGuichetUniqueDisclaimer,
+  validateUploadFile,
+  sourceForDoc,
+  ALLOWED_UPLOAD_MIME_TYPE,
   type IncorporationCountry,
   type StepKind,
 } from '../../shared/lib/companyIncorporation';
@@ -190,6 +197,7 @@ export function CompanyIncorporationWizard() {
   const [checkoutPending, setCheckoutPending] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+  const [uploadError, setUploadError] = useState('');
   const pendingUploadIndex = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [mandateStatus, setMandateStatus] = useState<IncorpRow['mandate_signature_status']>('unsigned');
@@ -332,6 +340,7 @@ export function CompanyIncorporationWizard() {
   };
 
   function triggerUpload(idx: number) {
+    setUploadError('');
     pendingUploadIndex.current = idx;
     fileInputRef.current?.click();
   }
@@ -341,6 +350,14 @@ export function CompanyIncorporationWizard() {
     const idx = pendingUploadIndex.current;
     ev.target.value = '';
     if (!file || idx === null) return;
+    // Real Guichet Unique constraint: PDF only, 10MB max — rejected before
+    // ever touching the network/storage, with a clear reason shown inline.
+    const validationError = validateUploadFile(file, t);
+    if (validationError) {
+      setUploadError(validationError);
+      pendingUploadIndex.current = null;
+      return;
+    }
     const id = await ensureRequestId();
     if (!id) return;
     setUploadingIndex(idx);
@@ -352,6 +369,8 @@ export function CompanyIncorporationWizard() {
         .from('company_incorporation_requests')
         .update({ uploaded_docs: next, updated_at: new Date().toISOString() })
         .eq('id', id);
+    } else {
+      setUploadError(result.message);
     }
     setUploadingIndex(null);
     pendingUploadIndex.current = null;
@@ -588,17 +607,16 @@ export function CompanyIncorporationWizard() {
                 <h4 className="jw-h4" style={{ fontSize: 15 }}>{t('incorporation.notes.documentsIntro')}</h4>
                 <div className="clt-doc-checklist">
                   {workflow.docs.map((doc, idx) => {
-                    const cat = docCategory(doc);
                     const meta = uploadedDocs[String(idx)];
                     return (
                       <div className="clt-doc-checklist__row" key={idx}>
                         <div className="clt-doc-checklist__info">
-                          <span className="clt-doc-checklist__name">{translateDocName(doc[0], t)}</span>
-                          <span className="clt-doc-checklist__desc">{translateDocStatusText(doc[2], t)}</span>
+                          <span className="clt-doc-checklist__name">{translateDocName(doc.name, t)}</span>
+                          <span className="clt-doc-checklist__desc">{translateDocDescription(doc.description, t)}</span>
                         </div>
                         <div className="clt-doc-checklist__actions">
-                          <span className={`clt-status clt-status--incorp-${meta?.path ? 'uploaded' : cat.key}`}>
-                            {meta?.path ? t('incorporation.docStatus.uploaded') : t(cat.labelKey)}
+                          <span className={`clt-status clt-status--incorp-${meta?.path ? 'uploaded' : 'included'}`}>
+                            {meta?.path ? t('incorporation.docStatus.uploaded') : (doc.status === 'required' ? t('incorporation.docStatus.required') : t('incorporation.docStatus.conditional'))}
                           </span>
                           {meta?.path && (
                             <button
@@ -683,7 +701,7 @@ export function CompanyIncorporationWizard() {
 
   return (
     <div className="clt-wizard-wrap">
-      <input ref={fileInputRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
+      <input ref={fileInputRef} type="file" accept={ALLOWED_UPLOAD_MIME_TYPE} style={{ display: 'none' }} onChange={handleFileChange} />
 
       <div className="jw-section-head" style={{ marginBottom: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
@@ -808,6 +826,40 @@ export function CompanyIncorporationWizard() {
                 ))}
               </div>
               {stepErrors['legalForm'] && <div className="jw-field-error">{stepErrors['legalForm']}</div>}
+
+              {country === 'Algérie' && legalForm && translateAlgeriaLaw(legalForm, t) && (
+                <div className="jw-notice" style={{ marginTop: 16 }}>{translateAlgeriaLaw(legalForm, t)}</div>
+              )}
+
+              {country === 'Algérie' && legalForm && (
+                <div style={{ marginTop: 16 }}>
+                  <label className="jw-label">{t('incorporation.conditions.title')}</label>
+                  <ul style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
+                    {translateAlgeriaConditions(legalForm, t).map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {country === 'France' && legalForm && (
+                <div style={{ marginTop: 16 }}>
+                  <label className="jw-label">{t('incorporation.questions.title')}</label>
+                  <ul style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
+                    {translateFranceQuestions(legalForm, t).map((q) => (
+                      <li key={q}>{q}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {legalForm && workflow && (
+                <div style={{ marginTop: 16 }}>
+                  <label className="jw-label">{t(country === 'Algérie' ? 'incorporation.sourceSteps.algeriaTitle' : 'incorporation.sourceSteps.franceTitle')}</label>
+                  <ol style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
+                    {workflow.steps.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                </div>
+              )}
             </div>
           )}
 
@@ -857,7 +909,7 @@ export function CompanyIncorporationWizard() {
               <div className="jw-form-grid">
                 <Field label={t('incorporation.fields.directorName')} full value={answers['director'] || ''} onChange={(v) => setAnswer('director', v)} error={stepErrors['director']} />
                 <Field label={t('incorporation.fields.role')} value={answers['role'] || ''} onChange={(v) => setAnswer('role', v)} />
-                <Field label={t('incorporation.fields.birthDate')} value={answers['birthDate'] || ''} onChange={(v) => setAnswer('birthDate', v)} />
+                <Field label={t('incorporation.fields.birthDate')} type="date" value={answers['birthDate'] || ''} onChange={(v) => setAnswer('birthDate', v)} />
                 <Field label={t('incorporation.fields.nationality')} value={answers['nationality'] || ''} onChange={(v) => setAnswer('nationality', v)} />
                 <Field label={t('incorporation.fields.directorAddress')} full value={answers['directorAddress'] || ''} onChange={(v) => setAnswer('directorAddress', v)} />
                 <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
@@ -868,9 +920,6 @@ export function CompanyIncorporationWizard() {
           {currentKind === 'capital' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
-              {country === 'Algérie' && legalForm && translateAlgeriaLegalFact(legalForm, t) && (
-                <div className="jw-notice">{translateAlgeriaLegalFact(legalForm, t)}</div>
-              )}
               <div className="jw-form-grid">
                 <Field label={t('incorporation.fields.capital')} full type="number" value={answers['capital'] || ''} onChange={(v) => setAnswer('capital', v)} error={stepErrors['capital']} />
                 <Field label={t('incorporation.fields.cashContribution')} type="number" value={answers['cash'] || ''} onChange={(v) => setAnswer('cash', v)} />
@@ -899,54 +948,61 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <p className="jw-subcopy">{t('incorporation.notes.documentsIntro')}</p>
+              {country === 'France' && (
+                <div className="jw-notice">{translateGuichetUniqueDisclaimer(t)}</div>
+              )}
+              <p className="jw-subcopy" style={{ marginTop: 8 }}>{t('incorporation.notes.uploadConstraints')}</p>
+              {uploadError && <div className="jw-field-error">{uploadError}</div>}
               <div className="clt-doc-checklist">
                 {(workflow?.docs ?? []).map((doc, idx) => {
-                  const cat = docCategory(doc);
                   const uploaded = uploadedDocs[String(idx)];
                   return (
                     <div className="clt-doc-checklist__row" key={idx}>
                       <div className="clt-doc-checklist__info">
-                        <span className="clt-doc-checklist__name">{translateDocName(doc[0], t)}</span>
-                        <span className="clt-doc-checklist__desc">{translateDocStatusText(doc[2], t)}</span>
+                        <span className="clt-doc-checklist__name">{translateDocName(doc.name, t)}</span>
+                        <span className="clt-doc-checklist__desc">{translateDocDescription(doc.description, t)}</span>
                       </div>
                       <div className="clt-doc-checklist__actions">
-                        <span className={`clt-status clt-status--incorp-${uploaded ? 'uploaded' : cat.key}`}>
-                          {uploaded ? t('incorporation.docStatus.uploaded') : t(cat.labelKey)}
-                        </span>
-                        {cat.key === 'client' && (
-                          <button
-                            type="button"
-                            className="upload-btn upload-btn--upload"
-                            onClick={() => triggerUpload(idx)}
-                            disabled={uploadingIndex === idx}
-                          >
-                            {uploadingIndex === idx ? (
-                              <>
-                                <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
-                                <span>Uploading…</span>
-                              </>
-                            ) : uploaded ? (
-                              <>
-                                <RefreshCw size={13} className="upload-btn__icon" aria-hidden="true" />
-                                <span>{t('incorporation.replace')}</span>
-                              </>
-                            ) : (
-                              <>
-                                <Upload size={13} className="upload-btn__icon" aria-hidden="true" />
-                                <span>{t('incorporation.upload')}</span>
-                              </>
-                            )}
-                          </button>
+                        {doc.status && (
+                          <span className={`clt-status clt-status--incorp-${doc.status === 'required' ? 'client' : 'included'}`}>
+                            {doc.status === 'required' ? t('incorporation.docStatus.required') : t('incorporation.docStatus.conditional')}
+                          </span>
                         )}
-                        {cat.key !== 'client' && uploaded?.path && (
-                          <button
-                            type="button"
+                        {uploaded && (
+                          <span className="clt-status clt-status--incorp-uploaded">{t('incorporation.docStatus.uploaded')}</span>
+                        )}
+                        <button
+                          type="button"
+                          className="upload-btn upload-btn--upload"
+                          onClick={() => triggerUpload(idx)}
+                          disabled={uploadingIndex === idx}
+                        >
+                          {uploadingIndex === idx ? (
+                            <>
+                              <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                              <span>Uploading…</span>
+                            </>
+                          ) : uploaded ? (
+                            <>
+                              <RefreshCw size={13} className="upload-btn__icon" aria-hidden="true" />
+                              <span>{t('incorporation.replace')}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Upload size={13} className="upload-btn__icon" aria-hidden="true" />
+                              <span>{t('incorporation.upload')}</span>
+                            </>
+                          )}
+                        </button>
+                        {country === 'Algérie' && doc.sourceKey !== undefined && (
+                          <a
                             className="upload-btn upload-btn--download"
-                            onClick={() => downloadDoc(uploaded.path)}
+                            href={sourceForDoc(doc.sourceKey)}
+                            target="_blank"
+                            rel="noreferrer"
                           >
-                            <Download size={13} className="upload-btn__icon" aria-hidden="true" />
-                            <span>{t('incorporation.actions.download')}</span>
-                          </button>
+                            {t('incorporation.actions.source')}
+                          </a>
                         )}
                       </div>
                     </div>
@@ -954,6 +1010,21 @@ export function CompanyIncorporationWizard() {
                 })}
               </div>
               <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.notes.documentsFooter')}</div>
+
+              {country === 'Algérie' && (
+                <div style={{ marginTop: 20 }}>
+                  <label className="jw-label">{t('incorporation.sources.title')}</label>
+                  <ul style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.8 }}>
+                    {ALGERIA_OFFICIAL_SOURCES.map((src) => (
+                      <li key={src.url}>
+                        <a href={src.url} target="_blank" rel="noreferrer">
+                          {t(src.labelKey, { defaultValue: src.fallbackLabel })}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 
@@ -972,9 +1043,6 @@ export function CompanyIncorporationWizard() {
           {currentKind === 'identityActivity' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
-              {country === 'Algérie' && legalForm === 'AE' && translateAlgeriaLegalFact('AE', t) && (
-                <div className="jw-notice">{translateAlgeriaLegalFact('AE', t)}</div>
-              )}
               <div className="jw-form-grid">
                 <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
                 <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
@@ -993,7 +1061,24 @@ export function CompanyIncorporationWizard() {
           {currentKind === 'fiscalFormalities' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
-              <div className="jw-notice">{translateFiscalRatesNote(t)}</div>
+              {legalForm && translateAlgeriaFiscal(legalForm, t) && (
+                <div className="jw-notice">{translateAlgeriaFiscal(legalForm, t)}</div>
+              )}
+              <p className="jw-subcopy" style={{ marginTop: 10 }}>
+                {t('incorporation.sources.dgiLabel')}{': '}
+                <a href={ALGERIA_OFFICIAL_SOURCES[4]?.url} target="_blank" rel="noreferrer">{t('incorporation.sources.dgiIBS')}</a>
+                {' · '}
+                <a href={ALGERIA_OFFICIAL_SOURCES[5]?.url} target="_blank" rel="noreferrer">{t('incorporation.sources.dgiTVA')}</a>
+                {' · '}
+                <a href={ALGERIA_OFFICIAL_SOURCES[6]?.url} target="_blank" rel="noreferrer">{t('incorporation.sources.dgiTLS')}</a>
+              </p>
+            </div>
+          )}
+
+          {currentKind === 'microEligibility' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{translateMicroEligibilityNote(t)}</div>
             </div>
           )}
 

@@ -1,5 +1,26 @@
 {
   "incorporation": {
+    "questions": {
+      "title": "Points à vérifier"
+    },
+    "sourceSteps": {
+      "franceTitle": "Étapes du dossier",
+      "algeriaTitle": "Parcours de constitution"
+    },
+    "conditions": {
+      "title": "Conditions juridiques"
+    },
+    "sources": {
+      "title": "Sources officielles",
+      "dgiLabel": "Sources DGI",
+      "commerce": "Ministère du Commerce — choix de la forme juridique",
+      "code": "Code de commerce — Ministère du Commerce",
+      "cnrc": "CNRC / Sidjilcom",
+      "docs": "Documents et formulaires CNRC",
+      "dgiIBS": "DGI — IBS",
+      "dgiTVA": "DGI — TVA",
+      "dgiTLS": "DGI — TLS"
+    },
     "title": "Créer mon entreprise",
     "subtitle": "Créez votre entreprise en France ou en Algérie, étape par étape.",
     "deletion": {
@@ -63,9 +84,14 @@
         "SNC": "Minimum 2 associés. Aucun capital minimum légal. Responsabilité solidaire et indéfinie de tous les associés.",
         "SPA": "Minimum 7 actionnaires. Capital minimum : 1 000 000 DA (sans appel public à l'épargne) ou 5 000 000 DA (avec appel public à l'épargne). Conseil d'administration : 3 à 12 membres.",
         "AE": "Aucun capital social. Régime régi par la loi n°22-23 du 18 décembre 2022. Le plafond de chiffre d'affaires et le taux de l'IFU doivent être vérifiés auprès de l'ANAE/DGI au moment de la demande."
-      }
+      },
+      "microEligibility": "Le régime micro-entrepreneur est soumis à des plafonds de chiffre d'affaires qui varient selon l'activité et sont révisés périodiquement — à vérifier auprès des seuils officiels en vigueur avant de valider ce choix.",
+      "guichetUniqueDisclaimer": "Le Guichet Unique détermine les pièces exigées en fonction des informations déclarées. Cette liste est une aide à la préparation de votre dossier, non une garantie d'exhaustivité.",
+      "uploadConstraints": "Formats acceptés : PDF uniquement, 10 Mo maximum par fichier."
     },
     "docStatus": {
+      "required": "Obligatoire",
+      "conditional": "Conditionnelle",
       "client": "À télécharger",
       "created": "Créé par JurisWoo",
       "obtained": "Obtenu par JurisWoo",
@@ -112,9 +138,12 @@
     },
     "errors": {
       "paymentRequired": "Le paiement est requis pour continuer.",
-      "mandateRequired": "La signature du mandat est requise pour continuer."
+      "mandateRequired": "La signature du mandat est requise pour continuer.",
+      "uploadNotPdf": "Seuls les fichiers PDF sont acceptés.",
+      "uploadTooLarge": "Le fichier dépasse la taille maximale autorisée de 10 Mo."
     },
     "actions": {
+      "source": "Source",
       "startNew": "← Démarrer une nouvelle création",
       "download": "Télécharger"
     },
@@ -137,7 +166,8 @@
       "EI": "Entreprise individuelle.",
       "SNC": "Société de personnes avec au moins deux associés.",
       "SPA": "Société par actions.",
-      "AE": "Auto-entrepreneur — régime simplifié, sans capital social."
+      "AE": "Auto-entrepreneur — régime simplifié, sans capital social.",
+      "Micro": "Entreprise individuelle sous régime micro-entrepreneur."
     },
     "stepNames": {
       "Projet": "Projet",
@@ -169,6 +199,7 @@
       "Dossier CNRC": "Dossier CNRC",
       "Dossier ANAE": "Dossier ANAE",
       "Formalités fiscales": "Formalités fiscales",
+      "Éligibilité micro-entreprise": "Éligibilité micro-entreprise",
       "Pack Algérie": "Pack Algérie",
       "Associés & gérance": "Associés & gérance",
       "Actionnaires": "Actionnaires",
@@ -220,7 +251,9 @@
       "Statuts SPA": "Statuts SPA",
       "Documents de capital / souscription": "Documents de capital / souscription",
       "Déclaration du bénéficiaire effectif": "Déclaration du bénéficiaire effectif",
-      "Déclaration d’activité ANAE": "Déclaration d’activité ANAE"
+      "Déclaration d’activité ANAE": "Déclaration d’activité ANAE",
+      "Copie du contrat CAPE": "Copie du contrat CAPE",
+      "Déclaration notariée d’insaisissabilité": "Déclaration notariée d’insaisissabilité"
     },
     "docStatusText": {
       "Obligatoire": "Obligatoire",
@@ -238,7 +271,20 @@
       "Selon situation": "Selon situation",
       "À fournir": "À fournir",
       "Contrôle": "Contrôle",
-      "Selon montage": "Selon montage"
+      "Selon montage": "Selon montage",
+      "Obligatoire — Préparation par JurisWoo": "Obligatoire — Préparation par JurisWoo",
+      "Obligatoire — Obtention par JurisWoo": "Obligatoire — Obtention par JurisWoo",
+      "Obligatoire — pour les dirigeants concernés": "Obligatoire — pour les dirigeants concernés",
+      "Obligatoire — pour le(s) gérant(s)": "Obligatoire — pour le(s) gérant(s)",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "Conditionnel — uniquement si des apports en numéraire sont prévus",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "Conditionnel — uniquement si des apports en nature sont prévus",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités",
+      "Conditionnel — uniquement si l’activité est réglementée": "Conditionnel — uniquement si l’activité est réglementée",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "Conditionnel — selon les informations déclarées — Préparation par JurisWoo",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "Conditionnel — uniquement pour les associés concernés selon le dossier",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE",
+      "Conditionnel — uniquement si une déclaration a été établie": "Conditionnel — uniquement si une déclaration a été établie"
     }
   },
   "enterpriseInquiry": {

@@ -1,13 +1,12 @@
 import { createFileRoute, Link, useParams } from '@tanstack/react-router';
 import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, Download, Upload, RefreshCw, Loader2 } from 'lucide-react';
+import { Eye, Upload, RefreshCw, Loader2 } from 'lucide-react';
 import { supabase } from '../../../lib/supabaseClient';
 import {
   getWorkflow,
-  docCategory,
   translateDocName,
-  translateDocStatusText,
+  translateDocDescription,
   type IncorporationCountry,
 } from '../../../shared/lib/companyIncorporation';
 import {
@@ -158,20 +157,18 @@ function AdminIncorporationCase() {
         {uploadError && <div className="jw-auth-error" style={{ marginBottom: 12 }}>{uploadError}</div>}
         <div className="clt-doc-checklist">
           {(workflow?.docs ?? []).map((doc, idx) => {
-            const cat = docCategory(doc);
             const meta = row.uploaded_docs[String(idx)];
-            const isClientDoc = cat.key === 'client';
             return (
               <div className="clt-doc-checklist__row" key={idx}>
                 <div className="clt-doc-checklist__info">
-                  <span className="clt-doc-checklist__name">{translateDocName(doc[0], t)}</span>
-                  <span className="clt-doc-checklist__desc">{translateDocStatusText(doc[2], t)}</span>
+                  <span className="clt-doc-checklist__name">{translateDocName(doc.name, t)}</span>
+                  <span className="clt-doc-checklist__desc">{translateDocDescription(doc.description, t)}</span>
                 </div>
                 <div className="clt-doc-checklist__actions">
-                  <span className={`clt-status clt-status--incorp-${meta?.path ? 'uploaded' : cat.key}`}>
-                    {meta?.path ? t('incorporation.docStatus.uploaded') : t(cat.labelKey)}
+                  <span className={`clt-status clt-status--incorp-${meta?.path ? 'uploaded' : 'included'}`}>
+                    {meta?.path ? t('incorporation.docStatus.uploaded') : (doc.status === 'required' ? t('incorporation.docStatus.required') : t('incorporation.docStatus.conditional'))}
                   </span>
-                  {isClientDoc && meta?.path && (
+                  {meta?.path && (
                     <button
                       type="button"
                       className="upload-btn upload-btn--view"
@@ -181,43 +178,29 @@ function AdminIncorporationCase() {
                       <span>{t('lawyer.incorporation.view')}</span>
                     </button>
                   )}
-                  {!isClientDoc && (
-                    <>
-                      {meta?.path && (
-                        <button
-                          type="button"
-                          className="upload-btn upload-btn--download"
-                          onClick={() => viewDoc(meta.path)}
-                        >
-                          <Download size={13} className="upload-btn__icon" aria-hidden="true" />
-                          <span>{t('incorporation.actions.download')}</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        className="upload-btn upload-btn--upload"
-                        onClick={() => triggerUpload(idx)}
-                        disabled={uploadingIndex === idx}
-                      >
-                        {uploadingIndex === idx ? (
-                          <>
-                            <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
-                            <span>Uploading…</span>
-                          </>
-                        ) : meta?.path ? (
-                          <>
-                            <RefreshCw size={13} className="upload-btn__icon" aria-hidden="true" />
-                            <span>{t('incorporation.replace')}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Upload size={13} className="upload-btn__icon" aria-hidden="true" />
-                            <span>{t('incorporation.upload')}</span>
-                          </>
-                        )}
-                      </button>
-                    </>
-                  )}
+                  <button
+                    type="button"
+                    className="upload-btn upload-btn--upload"
+                    onClick={() => triggerUpload(idx)}
+                    disabled={uploadingIndex === idx}
+                  >
+                    {uploadingIndex === idx ? (
+                      <>
+                        <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                        <span>Uploading…</span>
+                      </>
+                    ) : meta?.path ? (
+                      <>
+                        <RefreshCw size={13} className="upload-btn__icon" aria-hidden="true" />
+                        <span>{t('incorporation.replace')}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload size={13} className="upload-btn__icon" aria-hidden="true" />
+                        <span>{t('incorporation.upload')}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             );

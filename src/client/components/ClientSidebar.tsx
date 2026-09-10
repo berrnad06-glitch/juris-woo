@@ -98,7 +98,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
                   <Icon size={17} aria-hidden="true" />
                 </span>
                 <span>{t(item.label)}</span>
-              </Link>
+              </Link> 
             );
           })}
         </nav>

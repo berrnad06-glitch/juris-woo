@@ -1,214 +1,536 @@
 // Phase 3 (client's numbering): Company Incorporation service.
-// FORM_WORKFLOWS below is a direct, exact transcription of the
-// `FORM_WORKFLOWS` object from `JurisWoo_Creation_Entreprise_FINAL_v2_corrige_1.html`
-// (see AUDIT_12.md §2.1/§2.2) — not the mockup's dead `STEPS` object, which
-// is never actually used there (overwritten every render). Step names and
-// document lists are transcribed verbatim (including French wording) since
-// the step-content dispatch in the wizard component matches against these
-// exact strings.
+//
+// Full-fidelity pass: FORM_WORKFLOWS below is a literal transcription of
+// the client's two source files —
+//   Algeria: JurisWoo_Creation_Entreprises_Algerie_FINAL_2026.html `forms`
+//   France:  "preview (6).html" `forms`
+// — content only (conditions/questions/steps/docs/law/fiscal/sources), not
+// their visual styling. Source steps are displayed verbatim; wizardSteps
+// retain the operational navigation used by the component's step dispatch.
 
 import type { TFunction } from 'i18next';
 
 export type IncorporationCountry = 'France' | 'Algérie';
 
-export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE';
+export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE' | 'Micro';
 
-// [name, providedBy, statusText] — same 3-tuple shape as the mockup's own
-// `docs` arrays, kept as a tuple (not an object) so the transcription below
-// reads as close to the source as possible.
-export type IncorporationDocTuple = [name: string, providedBy: string, statusText: string];
+// One checklist document. `status` (required/conditional) is the France
+// source's own 2nd tuple field — Algeria's source has no such field, so it
+// stays undefined there. `sourceKey` is Algeria's source's 3rd tuple field
+// (a key into `sourceFor()`, i.e. ALGERIA_SOURCE_FOR below) — France's
+// source has no such field, so it stays undefined there.
+export interface IncorporationDoc {
+  name: string;
+  description: string;
+  status?: 'required' | 'conditional';
+  sourceKey?: string;
+}
 
 export interface IncorporationWorkflow {
   label: string;
+  // Algeria only — the source's own `law` field (legal-citation text).
+  law?: string;
+  // Algeria only — the source's own `conditions[]` ("Conditions juridiques").
+  conditions?: string[];
+  // France only — the source's own `questions[]` ("Points à vérifier").
+  questions?: string[];
+  // Literal source steps, displayed as the constitution/dossier reference.
   steps: string[];
-  docs: IncorporationDocTuple[];
+  // Operational navigation keeps data collection, uploads and checkout reachable.
+  wizardSteps: string[];
+  docs: IncorporationDoc[];
+  // Algeria only — source fiscal text, with the requested TLS/TAP note
+  // appended for forms whose source paragraph does not already include it.
+  fiscal?: string;
 }
 
 export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalForm, IncorporationWorkflow>>> = {
   France: {
-    SASU: {
-      label: 'SASU',
-      steps: ['Projet', 'Forme juridique', 'Dénomination & siège', 'Président', 'Capital & apports', 'Statuts', 'Annonce légale', 'Documents', 'Mandat JurisWoo', 'Formule', 'Paiement', 'Dépôt', 'Finalisation'],
-      docs: [
-        ['Pièce d’identité du président', 'Client', 'Obligatoire'],
-        ['Justificatif du siège social', 'Client', 'Obligatoire'],
-        ['Déclaration de non-condamnation + filiation', 'Client', 'Obligatoire'],
-        ['Statuts SASU', 'JurisWoo', 'Préparation'],
-        ['Attestation de dépôt des fonds', 'JurisWoo', 'Selon le cas'],
-        ['Attestation de parution', 'JurisWoo', 'Obtention'],
-        ['Mandat de formalités', 'Client', 'Si JurisWoo dépose'],
-        ['Autorisation / qualification', 'Client', 'Si activité réglementée'],
-        ['Déclaration des bénéficiaires effectifs', 'JurisWoo', 'Préparation'],
-      ],
-    },
+    // Literal transcription of forms.SAS from the France source file.
     SAS: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Associés & président","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
       label: 'SAS',
-      steps: ['Projet', 'Forme juridique', 'Dénomination & siège', 'Associés & président', 'Capital & apports', 'Statuts', 'Annonce légale', 'Documents', 'Mandat JurisWoo', 'Formule', 'Paiement', 'Dépôt', 'Finalisation'],
+      questions: ['Un ou plusieurs associés', 'Président désigné', 'Siège social en France', 'Capital social défini'],
+      steps: [
+        "Choisir la dénomination et vérifier sa disponibilité",
+        "Rédiger et signer les statuts",
+        "Définir le capital et effectuer les apports",
+        "Publier l'avis de constitution dans un support d'annonces légales",
+        "Préparer les informations et justificatifs des dirigeants/associés",
+        "Déclarer la création via le Guichet unique"
+      ],
+
       docs: [
-        ['Pièces d’identité des dirigeants', 'Client', 'Obligatoire selon dossier'],
-        ['Pièces d’identité des associés concernés', 'Client', 'Selon dossier'],
-        ['Justificatif du siège social', 'Client', 'Obligatoire'],
-        ['Déclarations de non-condamnation + filiations', 'Client', 'Pour dirigeants concernés'],
-        ['Statuts SAS', 'JurisWoo', 'Préparation'],
-        ['Attestation de dépôt des fonds', 'JurisWoo', 'Selon le cas'],
-        ['Attestation de parution', 'JurisWoo', 'Obtention'],
-        ['Mandat de formalités', 'Client', 'Si JurisWoo dépose'],
-        ['Rapport du commissaire aux apports', 'JurisWoo', 'Si apports concernés'],
-        ['Bénéficiaires effectifs', 'JurisWoo', 'Préparation'],
+        {
+          "name": "Statuts de la société datés et signés",
+          "status": "required",
+          "description": "Statuts constitutifs"
+        },
+        {
+          "name": "Justificatif de domiciliation du siège social",
+          "status": "required",
+          "description": "Adresse clairement identifiable"
+        },
+        {
+          "name": "Attestation de parution de l'avis de constitution",
+          "status": "required",
+          "description": "Support d'annonces légales"
+        },
+        {
+          "name": "Pièce d'identité du président / représentant",
+          "status": "required",
+          "description": "Dirigeant"
+        },
+        {
+          "name": "Déclaration de non-condamnation et attestation de filiation",
+          "status": "required",
+          "description": "Dirigeant concerné"
+        },
+        {
+          "name": "Justificatif de dépôt des fonds",
+          "status": "conditional",
+          "description": "À fournir lorsque des apports en numéraire sont concernés"
+        },
+        {
+          "name": "Déclaration des bénéficiaires effectifs",
+          "status": "conditional",
+          "description": "Selon les informations déclarées"
+        },
+        {
+          "name": "Mandat",
+          "status": "conditional",
+          "description": "Uniquement si un mandataire réalise la formalité"
+        },
+        {
+          "name": "Autorisation, diplôme ou titre professionnel",
+          "status": "conditional",
+          "description": "Uniquement si l'activité est réglementée"
+        }
       ],
     },
-    EURL: {
-      label: 'EURL',
-      steps: ['Projet', 'Forme juridique', 'Dénomination & siège', 'Gérant', 'Capital & apports', 'Statuts', 'Annonce légale', 'Documents', 'Mandat JurisWoo', 'Formule', 'Paiement', 'Dépôt', 'Finalisation'],
+    // Literal transcription of forms.SASU.
+    SASU: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Président","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      label: 'SASU',
+      questions: ['Un associé unique', 'Président désigné', 'Siège social en France', 'Capital social défini'],
+      steps: [
+        "Choisir la dénomination",
+        "Rédiger et signer les statuts",
+        "Définir le capital et effectuer les apports",
+        "Publier l'avis de constitution",
+        "Préparer les justificatifs",
+        "Déclarer la création via le Guichet unique"
+      ],
+
       docs: [
-        ['Pièce d’identité du gérant', 'Client', 'Obligatoire'],
-        ['Justificatif du siège social', 'Client', 'Obligatoire'],
-        ['Déclaration de non-condamnation + filiation', 'Client', 'Obligatoire'],
-        ['Statuts EURL', 'JurisWoo', 'Préparation'],
-        ['Attestation de dépôt des fonds', 'JurisWoo', 'Selon le cas'],
-        ['Attestation de parution', 'JurisWoo', 'Obtention'],
-        ['Mandat de formalités', 'Client', 'Si JurisWoo dépose'],
-        ['Rapport du commissaire aux apports', 'JurisWoo', 'Si nécessaire'],
-        ['Bénéficiaires effectifs', 'JurisWoo', 'Préparation'],
-        ['Autorisation / qualification', 'Client', 'Si activité réglementée'],
+        {
+          "name": "Statuts de la société datés et signés",
+          "status": "required",
+          "description": "Statuts constitutifs"
+        },
+        {
+          "name": "Justificatif de domiciliation du siège social",
+          "status": "required",
+          "description": "Adresse clairement identifiable"
+        },
+        {
+          "name": "Attestation de parution de l'avis de constitution",
+          "status": "required",
+          "description": "Support d'annonces légales"
+        },
+        {
+          "name": "Pièce d'identité du président",
+          "status": "required",
+          "description": "Dirigeant"
+        },
+        {
+          "name": "Déclaration de non-condamnation et attestation de filiation",
+          "status": "required",
+          "description": "Dirigeant concerné"
+        },
+        {
+          "name": "Justificatif de dépôt des fonds",
+          "status": "conditional",
+          "description": "Selon la nature des apports"
+        },
+        {
+          "name": "Déclaration des bénéficiaires effectifs",
+          "status": "conditional",
+          "description": "Selon les informations déclarées"
+        },
+        {
+          "name": "Mandat",
+          "status": "conditional",
+          "description": "Si un mandataire intervient"
+        },
+        {
+          "name": "Autorisation, diplôme ou titre professionnel",
+          "status": "conditional",
+          "description": "Si activité réglementée"
+        }
       ],
     },
+    // Literal transcription of forms.SARL (France).
     SARL: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Associés & gérant(s)","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
       label: 'SARL',
-      steps: ['Projet', 'Forme juridique', 'Dénomination & siège', 'Associés & gérant(s)', 'Capital & apports', 'Statuts', 'Annonce légale', 'Documents', 'Mandat JurisWoo', 'Formule', 'Paiement', 'Dépôt', 'Finalisation'],
+      questions: ['2 à 100 associés', 'Un ou plusieurs gérants', 'Siège social en France', 'Capital social défini'],
+      steps: [
+        'Choisir la dénomination',
+        'Rédiger et signer les statuts',
+        'Définir le capital et effectuer les apports',
+        "Publier l'avis de constitution",
+        'Préparer les justificatifs des dirigeants',
+        'Déclarer la création via le Guichet unique',
+      ],
       docs: [
-        ['Pièces d’identité des gérant(s)', 'Client', 'Obligatoire'],
-        ['Pièces d’identité des associés concernés', 'Client', 'Selon dossier'],
-        ['Justificatif du siège social', 'Client', 'Obligatoire'],
-        ['Déclarations de non-condamnation + filiations', 'Client', 'Pour gérant(s)'],
-        ['Statuts SARL', 'JurisWoo', 'Préparation'],
-        ['Attestation de dépôt des fonds', 'JurisWoo', 'Selon le cas'],
-        ['Attestation de parution', 'JurisWoo', 'Obtention'],
-        ['Mandat de formalités', 'Client', 'Si JurisWoo dépose'],
-        ['Rapport du commissaire aux apports', 'JurisWoo', 'Si nécessaire'],
-        ['Bénéficiaires effectifs', 'JurisWoo', 'Préparation'],
-        ['Autorisation / qualification', 'Client', 'Si activité réglementée'],
+        {
+          "name": "Statuts de la société datés et signés",
+          "status": "required",
+          "description": "Statuts constitutifs"
+        },
+        {
+          "name": "Justificatif de domiciliation du siège social",
+          "status": "required",
+          "description": "Adresse clairement identifiable"
+        },
+        {
+          "name": "Attestation de parution de l'avis de constitution",
+          "status": "required",
+          "description": "Support d'annonces légales"
+        },
+        {
+          "name": "Pièce d'identité du ou des gérants",
+          "status": "required",
+          "description": "Dirigeant(s)"
+        },
+        {
+          "name": "Déclaration de non-condamnation et attestation de filiation",
+          "status": "required",
+          "description": "Gérant(s) concerné(s)"
+        },
+        {
+          "name": "Justificatif de dépôt des fonds",
+          "status": "conditional",
+          "description": "Selon la nature des apports"
+        },
+        {
+          "name": "Déclaration des bénéficiaires effectifs",
+          "status": "conditional",
+          "description": "Selon les informations déclarées"
+        },
+        {
+          "name": "Mandat",
+          "status": "conditional",
+          "description": "Si un mandataire intervient"
+        },
+        {
+          "name": "Autorisation, diplôme ou titre professionnel",
+          "status": "conditional",
+          "description": "Si activité réglementée"
+        }
       ],
     },
-    EI: {
-      label: 'Entreprise individuelle',
-      steps: ['Projet', 'Forme juridique', 'Identité & activité', 'Domiciliation', 'Activité réglementée', 'Documents', 'Mandat JurisWoo', 'Formule', 'Paiement', 'Guichet unique', 'Finalisation'],
+    // Literal transcription of forms.EURL (France).
+    EURL: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Gérant","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      label: 'EURL',
+      questions: ['Un associé unique', 'Gérant désigné', 'Siège social en France', 'Capital social défini'],
+      steps: [
+        'Choisir la dénomination',
+        'Rédiger et signer les statuts',
+        'Définir le capital et effectuer les apports',
+        "Publier l'avis de constitution",
+        'Préparer les justificatifs',
+        'Déclarer la création via le Guichet unique',
+      ],
       docs: [
-        ['Pièce d’identité de l’entrepreneur', 'Client', 'Obligatoire'],
-        ['Justificatif de domiciliation', 'Client', 'Obligatoire'],
-        ['Déclaration de non-condamnation + filiation', 'Client', 'Obligatoire'],
-        ['Justificatif du local / domiciliation', 'Client', 'Selon situation'],
-        ['Autorisation / diplôme / qualification', 'Client', 'Si activité réglementée'],
-        ['Mandat de formalités', 'Client', 'Si JurisWoo dépose'],
+        {
+          "name": "Statuts de la société datés et signés",
+          "status": "required",
+          "description": "Statuts constitutifs"
+        },
+        {
+          "name": "Justificatif de domiciliation du siège social",
+          "status": "required",
+          "description": "Adresse clairement identifiable"
+        },
+        {
+          "name": "Attestation de parution de l'avis de constitution",
+          "status": "required",
+          "description": "Support d'annonces légales"
+        },
+        {
+          "name": "Pièce d'identité du gérant",
+          "status": "required",
+          "description": "Dirigeant"
+        },
+        {
+          "name": "Déclaration de non-condamnation et attestation de filiation",
+          "status": "required",
+          "description": "Gérant concerné"
+        },
+        {
+          "name": "Justificatif de dépôt des fonds",
+          "status": "conditional",
+          "description": "Les apports en numéraire suivent les règles applicables"
+        },
+        {
+          "name": "Déclaration des bénéficiaires effectifs",
+          "status": "conditional",
+          "description": "Selon les informations déclarées"
+        },
+        {
+          "name": "Mandat",
+          "status": "conditional",
+          "description": "Si un mandataire intervient"
+        },
+        {
+          "name": "Autorisation, diplôme ou titre professionnel",
+          "status": "conditional",
+          "description": "Si activité réglementée"
+        }
+      ],
+    },
+    // Literal transcription of forms.EI.
+    EI: {
+      wizardSteps: ["Projet","Forme juridique","Identité & activité","Domiciliation","Activité réglementée","Documents","Mandat JurisWoo","Formule","Paiement","Guichet unique","Finalisation"],
+      label: 'Entreprise individuelle',
+      questions: ['Activité définie', "Adresse de l'entreprise", 'Entrepreneur identifié', 'Régime fiscal/social à déterminer'],
+      steps: [
+        "Définir l'activité",
+        "Vérifier les conditions d'accès à l'activité",
+        "Définir l'adresse de l'entreprise",
+        'Préparer les justificatifs',
+        'Déclarer la création via le Guichet unique',
+      ],
+      docs: [
+        { name: "Justificatif de domiciliation de l'entreprise", status: 'required', description: 'Adresse clairement identifiable' },
+        { name: "Pièce d'identité de l'entrepreneur", status: 'required', description: 'Entrepreneur' },
+        { name: 'Déclaration de non-condamnation et attestation de filiation', status: 'required', description: 'Datée et signée' },
+        { name: 'Autorisation, diplôme ou titre professionnel', status: 'conditional', description: 'Si activité réglementée' },
+        { name: 'Copie du contrat CAPE', status: 'conditional', description: "Uniquement si l'entrepreneur bénéficie d'un CAPE" },
+        { name: "Déclaration notariée d'insaisissabilité", status: 'conditional', description: 'Si elle a été établie' },
+        { name: 'Mandat', status: 'conditional', description: 'Si un mandataire intervient' },
+      ],
+    },
+    // Literal transcription of forms.MICRO.
+    Micro: {
+      wizardSteps: ["Projet","Forme juridique","Identité & activité","Éligibilité micro-entreprise","Domiciliation","Activité réglementée","Documents","Mandat JurisWoo","Formule","Paiement","Guichet unique","Finalisation"],
+      label: 'Micro-entreprise',
+      questions: ['Activité définie', "Adresse de l'entreprise", 'Entrepreneur identifié', 'Éligibilité au régime vérifiée'],
+      steps: [
+        "Définir l'activité",
+        "Vérifier l'éligibilité au régime micro",
+        "Définir l'adresse",
+        'Préparer les justificatifs',
+        'Déclarer la création via le Guichet unique',
+      ],
+      docs: [
+        { name: "Justificatif de domiciliation de l'entreprise", status: 'required', description: 'Adresse clairement identifiable' },
+        { name: "Pièce d'identité de l'entrepreneur", status: 'required', description: 'Entrepreneur' },
+        { name: 'Déclaration de non-condamnation et attestation de filiation', status: 'required', description: 'Datée et signée' },
+        { name: 'Autorisation, diplôme ou titre professionnel', status: 'conditional', description: 'Si activité réglementée' },
+        { name: 'Copie du contrat CAPE', status: 'conditional', description: 'Uniquement si un CAPE a été conclu' },
+        { name: 'Mandat', status: 'conditional', description: 'Si un mandataire intervient' },
       ],
     },
   },
   Algérie: {
-    EURL: {
-      label: 'EURL',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associé unique & gérant', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
-      docs: [
-        ['Pièce d’identité du gérant', 'Client', 'À fournir'],
-        ['Extrait d’acte de naissance du gérant', 'Client', 'À fournir'],
-        ['Extrait de casier judiciaire du gérant', 'Client', 'À fournir'],
-        ['Justificatif du local / contrat de location notarié', 'Client', 'À fournir'],
-        ['Certificat / réservation de dénomination', 'JurisWoo', 'Obtention'],
-        ['Statuts EURL', 'JurisWoo + notaire', 'Préparation'],
-        ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
-        ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
-        ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
-        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
-        ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
-      ],
-    },
+    // Literal transcription of forms.SARL (Algeria).
     SARL: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associés & gérant(s)","Capital","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
       label: 'SARL',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associés & gérant(s)', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
-      docs: [
-        ['Pièces d’identité des gérant(s)', 'Client', 'À fournir'],
-        ['Pièces d’identité des associés concernés', 'Client', 'Selon dossier'],
-        ['Extraits d’acte de naissance des gérant(s)', 'Client', 'À fournir'],
-        ['Casier judiciaire des gérant(s)', 'Client', 'À fournir'],
-        ['Justificatif du local / contrat de location notarié', 'Client', 'À fournir'],
-        ['Certificat / réservation de dénomination', 'JurisWoo', 'Obtention'],
-        ['Statuts SARL', 'JurisWoo + notaire', 'Préparation'],
-        ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
-        ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
-        ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
-        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
-        ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
+      law: "La loi n°15-20 a modifié le régime de la SARL. Pour cette version, JurisWoo retient 2 à 50 associés et un capital librement fixé dans les statuts, sous réserve de la version applicable du Code de commerce.",
+      conditions: [
+        'Minimum 2 associés.',
+        'Maximum 50 associés ; au-delà, transformation en société par actions dans le délai légal.',
+        'Capital social : montant fixé dans les statuts ; ne pas afficher 650 € ni 100 000 DA comme minimum légal dans ce parcours.',
+        'Un ou plusieurs gérants, associés ou non.',
+        'Responsabilité des associés limitée à leurs apports.',
+        'Acte constitutif authentique et formalités de publicité/immatriculation.',
       ],
-    },
-    SNC: {
-      label: 'SNC',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associés & gérance', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
-      docs: [
-        ['Pièces d’identité de tous les associés', 'Client', 'À fournir'],
-        ['Pièces des gérants', 'Client', 'Selon dossier'],
-        ['Extraits d’acte de naissance des gérants', 'Client', 'À fournir'],
-        ['Casier judiciaire des gérants', 'Client', 'À fournir'],
-        ['Justificatif du local / contrat de location notarié', 'Client', 'À fournir'],
-        ['Certificat / réservation de dénomination', 'JurisWoo', 'Obtention'],
-        ['Statuts SNC', 'JurisWoo + notaire', 'Préparation'],
-        ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
-        ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
-        ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
-        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
-        ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
+      steps: [
+        'Choisir et vérifier la dénomination',
+        'Définir associés, répartition des parts, capital et gérance',
+        'Préparer et signer les statuts avec le notaire',
+        'Réaliser les formalités de constitution et de publicité',
+        "Déposer le dossier d'immatriculation au CNRC",
+        'Effectuer les formalités fiscales et déclaratives post-création',
+        "Déclarer le bénéficiaire effectif lorsque l'obligation s'applique",
       ],
+      docs: [
+        { name: "Pièce d'identité des associés/gérant(s)", description: 'À confirmer selon la composition du dossier', sourceKey: 'identity' },
+        { name: 'Statuts de la société', description: 'Acte constitutif à établir dans la forme requise', sourceKey: 'statuts' },
+        { name: 'Justificatif du siège/local', description: 'Document correspondant au local déclaré', sourceKey: 'siege' },
+        { name: "Preuve de publication de l'avis légal / BOAL", description: 'Selon les formalités applicables', sourceKey: 'boal' },
+        { name: "Formulaire d'immatriculation personne morale", description: 'Formulaire CNRC officiel', sourceKey: 'cnrc' },
+        { name: "Justificatifs de paiement des droits d'immatriculation", description: 'Selon le dossier CNRC', sourceKey: 'fees' },
+        { name: 'Autorisation ou agrément', description: "Uniquement si l'activité est réglementée", sourceKey: 'permit' },
+        { name: 'Déclaration du bénéficiaire effectif', description: 'Obligation à prendre en compte pour les personnes morales concernées', sourceKey: 'benef' },
+      ],
+      fiscal: "IBS : 19 % production de biens ; 23 % BTPH, tourisme et thermal (hors agences de voyages) ; 26 % autres activités. TVA : 19 % normal / 9 % réduit selon l'opération. La TAP a été supprimée ; la TLS a un champ d'application spécifique.",
     },
+    // Literal transcription of forms.EURL (Algeria).
+    EURL: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associé unique & gérant","Capital","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
+      label: 'EURL',
+      law: "Le Ministère du Commerce indique un associé unique et un capital minimum de 100 000 DA sur sa page de choix de forme juridique. JurisWoo doit conserver cette référence officielle dans son parcours, tout en affichant la date de vérification.",
+      conditions: [
+        "Un associé unique.",
+        "Capital social minimum indiqué par le Ministère du Commerce : 100 000 DA.",
+        "Gérant : l'associé unique ou un tiers selon les statuts.",
+        "Patrimoine personnel distinct de celui de l'entreprise, responsabilité à concurrence des apports.",
+        "Siège/local à justifier pour l'immatriculation.",
+        "Formalités d'immatriculation et de publicité."
+      ],
+      steps: [
+        'Choisir et vérifier la dénomination',
+        "Définir l'associé unique, le capital et la gérance",
+        'Établir les statuts avec le notaire',
+        'Réaliser publicité et formalités de constitution',
+        'Déposer le dossier au CNRC',
+        'Effectuer les formalités fiscales post-création',
+        "Déclarer le bénéficiaire effectif lorsque l'obligation s'applique",
+      ],
+      docs: [
+        { name: "Pièce d'identité de l'associé unique/gérant", description: 'À confirmer selon le dossier', sourceKey: 'identity' },
+        { name: "Statuts de l'EURL", description: 'Acte constitutif', sourceKey: 'statuts' },
+        { name: 'Justificatif du siège/local', description: 'Document correspondant au local déclaré', sourceKey: 'siege' },
+        { name: "Preuve de publication de l'avis légal / BOAL", description: 'Selon les formalités applicables', sourceKey: 'boal' },
+        { name: "Formulaire d'immatriculation personne morale", description: 'Formulaire CNRC officiel', sourceKey: 'cnrc' },
+        { name: 'Justificatifs de paiement des droits', description: 'Selon le dossier CNRC', sourceKey: 'fees' },
+        { name: 'Autorisation ou agrément', description: 'Si activité réglementée', sourceKey: 'permit' },
+        { name: 'Déclaration du bénéficiaire effectif', description: 'À intégrer au parcours de conformité', sourceKey: 'benef' },
+      ],
+      fiscal: "IBS/TVA selon l'activité et le régime fiscal applicable. Les taux IBS de référence DGI sont 19 %, 23 % et 26 % selon l'activité ; TVA 19 % ou 9 % selon l'opération. La TAP a été supprimée ; la TLS a un champ d'application spécifique.",
+    },
+    // Literal transcription of forms.SPA.
     SPA: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Actionnaires","Capital","Organes de gestion","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
       label: 'SPA',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Actionnaires', 'Capital', 'Organes de gestion', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
-      docs: [
-        ['Pièces d’identité des dirigeants concernés', 'Client', 'À fournir'],
-        ['Pièces des actionnaires concernés', 'Client', 'Selon dossier'],
-        ['Extraits d’acte de naissance des dirigeants', 'Client', 'À fournir'],
-        ['Casier judiciaire des dirigeants concernés', 'Client', 'À fournir'],
-        ['Justificatif du local / contrat de location notarié', 'Client', 'À fournir'],
-        ['Certificat / réservation de dénomination', 'JurisWoo', 'Obtention'],
-        ['Statuts SPA', 'JurisWoo + notaire', 'Préparation'],
-        ['Documents de capital / souscription', 'JurisWoo + notaire', 'Selon montage'],
-        ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
-        ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
-        ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
-        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
-        ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
+      law: "Le Ministère du Commerce indique au minimum 7 actionnaires et un capital de 1 000 000 DA hors appel public à l'épargne, ou 5 000 000 DA en cas d'appel public à l'épargne.",
+      conditions: [
+        "Minimum 7 actionnaires, sauf régime particulier prévu par la loi.",
+        "Capital minimum : 1 000 000 DA sans appel public à l'épargne.",
+        "Capital minimum : 5 000 000 DA en cas d'appel public à l'épargne.",
+        "Conseil d'administration : 3 à 12 administrateurs, ou structure directoire/conseil de surveillance prévue par le Code.",
+        "Responsabilité des actionnaires limitée aux apports.",
+        "Gouvernance et obligations plus lourdes qu'une SARL/EURL."
       ],
+      steps: [
+        'Choisir et vérifier la dénomination',
+        'Réunir les actionnaires et définir le capital',
+        'Établir les statuts et organiser la gouvernance',
+        'Effectuer les formalités de constitution/publicité',
+        'Immatriculer la société au CNRC',
+        'Mettre en place les organes sociaux et obligations comptables',
+        "Déclarer le bénéficiaire effectif lorsque l'obligation s'applique",
+      ],
+      docs: [
+        { name: "Pièces d'identité des actionnaires/dirigeants", description: 'À adapter à la structure retenue', sourceKey: 'identity' },
+        { name: 'Statuts de la SPA', description: 'Acte constitutif', sourceKey: 'statuts' },
+        { name: 'Justificatif du siège/local', description: 'Document correspondant au siège', sourceKey: 'siege' },
+        { name: "Procès-verbal de l'assemblée constitutive", description: 'Selon le mode de constitution', sourceKey: 'pv' },
+        { name: 'Documents relatifs aux organes de gouvernance', description: 'CA ou directoire/conseil de surveillance', sourceKey: 'governance' },
+        { name: "Formulaire d'immatriculation personne morale", description: 'CNRC', sourceKey: 'cnrc' },
+        { name: 'Preuve de publication et droits', description: 'Selon le dossier', sourceKey: 'fees' },
+        { name: 'Déclaration du bénéficiaire effectif', description: 'À intégrer au dossier', sourceKey: 'benef' },
+      ],
+      fiscal: "IBS : 19 %, 23 % ou 26 % selon l'activité. TVA : 19 % ou 9 % selon l'opération. Obligations comptables et de gouvernance plus lourdes. La TAP a été supprimée ; la TLS a un champ d'application spécifique.",
     },
-    // New 5th Algeria form (loi n°22-23 du 18 décembre 2022) — simplified
-    // individual regime, no share capital, no notarized statutes, no
-    // beneficial-owner declaration (sole trader, no associate structure to
-    // disclose). Registers with ANAE instead of CNRC.
-    AE: {
-      label: 'AE',
-      steps: ['Projet', 'Forme juridique', 'Identité & activité', 'Domiciliation', 'Documents', 'Dossier ANAE', 'Paiement', 'Finalisation'],
-      docs: [
-        ['Pièce d’identité de l’entrepreneur', 'Client', 'À fournir'],
-        ['Justificatif de domiciliation', 'Client', 'À fournir'],
-        ['Déclaration d’activité ANAE', 'JurisWoo', 'Préparation'],
-        ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
+    // Literal transcription of forms.SNC.
+    SNC: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associés & gérance","Capital","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
+      label: 'SNC',
+      law: "Le Ministère du Commerce indique au minimum 2 associés, sans minimum légal de capital social, et une responsabilité indéfinie et solidaire des associés.",
+      conditions: [
+        'Minimum 2 associés.',
+        'Pas de minimum légal de capital social indiqué par le Ministère du Commerce.',
+        'Tous les associés répondent indéfiniment et solidairement des dettes.',
+        'Les associés ont la qualité de commerçant après immatriculation.',
+        'Gérance par un ou plusieurs gérants selon les statuts.',
+        'Forme généralement adaptée à une structure fondée sur la confiance entre associés.',
       ],
+      steps: [
+        'Choisir et vérifier la dénomination',
+        'Définir les associés, apports et gérance',
+        'Établir les statuts',
+        'Réaliser les formalités de publicité',
+        'Immatriculer la société au CNRC',
+        'Effectuer les formalités fiscales post-création',
+        'Déclarer le bénéficiaire effectif si applicable',
+      ],
+      docs: [
+        { name: "Pièces d'identité des associés/gérant(s)", description: 'À adapter au dossier', sourceKey: 'identity' },
+        { name: 'Statuts de la SNC', description: 'Acte constitutif', sourceKey: 'statuts' },
+        { name: 'Justificatif du siège/local', description: 'Document correspondant au siège', sourceKey: 'siege' },
+        { name: 'Preuve de publication légale / BOAL', description: 'Selon les formalités', sourceKey: 'boal' },
+        { name: "Formulaire d'immatriculation personne morale", description: 'CNRC', sourceKey: 'cnrc' },
+        { name: 'Justificatifs de paiement des droits', description: 'Selon le dossier', sourceKey: 'fees' },
+        { name: 'Déclaration du bénéficiaire effectif', description: 'À vérifier selon le dossier', sourceKey: 'benef' },
+      ],
+      fiscal: "Le régime fiscal dépend de l'activité et de la situation fiscale. Ne pas déduire le taux d'imposition de la seule forme SNC. La TAP a été supprimée ; la TLS a un champ d'application spécifique.",
+    },
+    // Literal transcription of forms.AE (Algeria's auto-entrepreneur/ANAE
+    // form). `badge` in the source is "ANAE"; kept as key 'AE' here since
+    // LegalForm already uses that code.
+    AE: {
+      wizardSteps: ["Projet","Forme juridique","Identité & activité","Domiciliation","Documents","Dossier ANAE","Formalités fiscales","Paiement","Finalisation"],
+      label: 'AE',
+      law: "Le statut de l'auto-entrepreneur est régi par la loi n°22-23 du 18 décembre 2022. Les seuils, activités éligibles et obligations doivent être récupérés depuis les sources ANAE et les textes à jour avant affichage contractuel.",
+      conditions: [
+        "Activité individuelle éligible au statut d'auto-entrepreneur.",
+        "Pas de capital social à constituer.",
+        "Dispense d'inscription au registre du commerce dans les conditions prévues par la loi.",
+        "Le régime fiscal applicable doit être vérifié selon l'activité et la réglementation en vigueur.",
+        "Le parcours JurisWoo doit vérifier l'activité avant de confirmer l'éligibilité.",
+        "Ne pas afficher un plafond de 32 000 € ou un taux IFU de 0,5 % comme règle universelle sans validation de la version réglementaire applicable."
+      ],
+      steps: [
+        "Vérifier l'activité dans la nomenclature ANAE",
+        "Créer/déposer la demande ANAE",
+        "Fournir les justificatifs demandés",
+        "Obtenir l'inscription au registre national",
+        "Effectuer les obligations fiscales et déclaratives applicables"
+      ],
+      docs: [
+        {
+          "name": "Pièce d'identité",
+          "description": "Selon les exigences ANAE",
+          "sourceKey": "identity"
+        },
+        {
+          "name": "Informations sur l'activité",
+          "description": "Activité et code correspondant",
+          "sourceKey": "activity"
+        },
+        {
+          "name": "Justificatifs spécifiques à l'activité",
+          "description": "Uniquement lorsqu'ils sont exigés",
+          "sourceKey": "permit"
+        },
+        {
+          "name": "Justificatif d'adresse",
+          "description": "Selon le dossier ANAE",
+          "sourceKey": "siege"
+        }
+      ],
+      fiscal: "Ne pas présenter un taux ou un plafond comme universel sans validation ANAE/DGI à la date de la demande. La TAP a été supprimée ; la TLS a un champ d'application spécifique.",
     },
   },
 };
 
-// Same order the mockup's own `forms=[...]` arrays use per country (step 2
-// legal-form picker) — France excludes EI's "already covered" siblings,
-// Algeria has no SASU/SAS/EI equivalent at all.
 export const LEGAL_FORMS_BY_COUNTRY: Record<IncorporationCountry, LegalForm[]> = {
-  France: ['SASU', 'SAS', 'EURL', 'SARL', 'EI'],
+  France: ['SASU', 'SAS', 'EURL', 'SARL', 'EI', 'Micro'],
   Algérie: ['EURL', 'SARL', 'SNC', 'SPA', 'AE'],
 };
 
-// Mirrors the mockup's own `desc` lookup in `choiceHtml()` — short
-// one-liner per legal form shown on its picker card. Deliberately kept
-// generic/non-numeric here since this map is shared between France and
-// Algeria for EURL/SARL (same LegalForm code, different country-specific
-// capital rules) — putting Algeria's corrected DA figures here would wrongly
-// leak onto France's cards too. The real corrected figures (capital,
-// associate/shareholder counts, board size) live in ALGERIA_LEGAL_FACTS
-// below instead, which is only ever rendered for country === 'Algérie'.
+// Short one-liner per legal form shown on its picker card. Deliberately
+// generic/non-numeric — this map is shared between France and Algeria for
+// EURL/SARL (same LegalForm code, different country-specific capital
+// rules); Algeria's real corrected figures live in `law`/`conditions`
+// above instead, only ever rendered for country === 'Algérie'.
 export const LEGAL_FORM_DESCRIPTIONS: Record<LegalForm, string> = {
   SASU: 'Un associé unique, structure souple.',
   SAS: 'Plusieurs associés, fonctionnement flexible.',
@@ -218,36 +540,116 @@ export const LEGAL_FORM_DESCRIPTIONS: Record<LegalForm, string> = {
   SNC: 'Société de personnes avec au moins deux associés.',
   SPA: 'Société par actions.',
   AE: 'Auto-entrepreneur — régime simplifié, sans capital social.',
+  Micro: 'Entreprise individuelle sous régime micro-entrepreneur.',
 };
 
-// ─── Algeria legal-fact corrections (client-confirmed final version) ────
-// Capital minimums, associate/shareholder counts, and board size — Algeria
-// only, never shown for France. AE has none of France's fiscal note (its
-// turnover cap / IFU rate need separate verification against current
-// ANAE/DGI rules, per the client's own caveat — deliberately not stated as
-// fact anywhere in this app).
-export const ALGERIA_LEGAL_FACTS: Partial<Record<LegalForm, string>> = {
-  EURL: 'Associé unique. Capital minimum légal : 100 000 DA (référence Ministère du Commerce).',
-  SARL: '2 à 50 associés. Aucun capital minimum légal — librement fixé dans les statuts. Un ou plusieurs gérants. Base légale : loi n°15-20.',
-  SNC: 'Minimum 2 associés. Aucun capital minimum légal. Responsabilité solidaire et indéfinie de tous les associés.',
-  SPA: 'Minimum 7 actionnaires. Capital minimum : 1 000 000 DA (sans appel public à l’épargne) ou 5 000 000 DA (avec appel public à l’épargne). Conseil d’administration : 3 à 12 membres.',
-  AE: 'Aucun capital social. Régime régi par la loi n°22-23 du 18 décembre 2022. Le plafond de chiffre d’affaires et le taux de l’IFU doivent être vérifiés auprès de l’ANAE/DGI au moment de la demande.',
+// ─── Algeria official sources (literal transcription of `SOURCES` and
+// `sourceFor()` from the Algeria source file) ────────────────────────────
+export const ALGERIA_SOURCES = {
+  commerce: 'https://www.commerce.gov.dz/fr/choix-de-la-forme-juridique-de-votre-entreprise',
+  code: 'https://www.commerce.gov.dz/media/reglementation/source/concurrence/code-commerce/fr/llivre5ccfr.pdf',
+  cnrc: 'https://sidjilcom.cnrc.dz/',
+  docs: 'https://sidjilcom.cnrc.dz/en/web/sidjilcom/documents?files=form',
+  dgiIBS: 'https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs',
+  dgiTVA: 'https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/la-taxe-sur-la-valeur-ajoutee',
+  dgiTLS: 'https://mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/tls',
+  // Not in the source's own SOURCES object — it's inlined directly in
+  // `sourceFor()`'s map for the 'activity' key ("https://anae.dz/").
+  anae: 'https://anae.dz/',
+} as const;
+
+type AlgeriaSourceKey = keyof typeof ALGERIA_SOURCES;
+
+// Literal transcription of the source's `sourceFor(type)` map.
+const ALGERIA_SOURCE_FOR: Record<string, AlgeriaSourceKey> = {
+  cnrc: 'docs',
+  benef: 'docs',
+  statuts: 'commerce',
+  identity: 'commerce',
+  siege: 'docs',
+  boal: 'docs',
+  pv: 'commerce',
+  governance: 'commerce',
+  fees: 'docs',
+  permit: 'commerce',
+  activity: 'anae',
 };
 
-export function translateAlgeriaLegalFact(form: string, t: TFunction): string | null {
-  const fallback = ALGERIA_LEGAL_FACTS[form as LegalForm];
-  if (!fallback) return null;
-  return t(`incorporation.notes.algeriaLegalFacts.${form}`, { defaultValue: fallback });
+// `sourceFor()` in the source file defaults to SOURCES.docs for any
+// unmapped type — same fallback here.
+export function sourceForDoc(sourceKey: string | undefined): string {
+  if (!sourceKey) return ALGERIA_SOURCES.docs;
+  return ALGERIA_SOURCES[ALGERIA_SOURCE_FOR[sourceKey] ?? 'docs'];
 }
 
-// IBS/TVA overview shown on every Algeria form's new "Formalités fiscales"
-// step except AE (its turnover cap / IFU rate need separate verification,
-// see ALGERIA_LEGAL_FACTS.AE above — no fiscal step exists for AE at all).
-const FISCAL_RATES_FALLBACK =
-  'IBS : 19 % (production de biens) / 23 % (BTPH, tourisme) / 26 % (autres activités). TVA : 19 % (taux normal) / 9 % (taux réduit) selon la nature de l’opération.';
+// The source file's own "Sources officielles" reference section — same 7
+// links, same order, every form's panel.
+export const ALGERIA_OFFICIAL_SOURCES: { labelKey: string; fallbackLabel: string; url: string }[] = [
+  { labelKey: 'incorporation.sources.commerce', fallbackLabel: 'Ministère du Commerce — choix de la forme juridique', url: ALGERIA_SOURCES.commerce },
+  { labelKey: 'incorporation.sources.code', fallbackLabel: 'Code de commerce — Ministère du Commerce', url: ALGERIA_SOURCES.code },
+  { labelKey: 'incorporation.sources.cnrc', fallbackLabel: 'CNRC / Sidjilcom', url: ALGERIA_SOURCES.cnrc },
+  { labelKey: 'incorporation.sources.docs', fallbackLabel: 'Documents et formulaires CNRC', url: ALGERIA_SOURCES.docs },
+  { labelKey: 'incorporation.sources.dgiIBS', fallbackLabel: 'DGI — IBS', url: ALGERIA_SOURCES.dgiIBS },
+  { labelKey: 'incorporation.sources.dgiTVA', fallbackLabel: 'DGI — TVA', url: ALGERIA_SOURCES.dgiTVA },
+  { labelKey: 'incorporation.sources.dgiTLS', fallbackLabel: 'DGI — TLS', url: ALGERIA_SOURCES.dgiTLS },
+];
 
-export function translateFiscalRatesNote(t: TFunction): string {
-  return t('incorporation.notes.fiscalRates', { defaultValue: FISCAL_RATES_FALLBACK });
+export function translateAlgeriaLaw(form: string, t: TFunction): string | null {
+  const workflow = FORM_WORKFLOWS.Algérie[form as LegalForm];
+  if (!workflow?.law) return null;
+  return t(`incorporation.law.${form}`, { defaultValue: workflow.law });
+}
+
+export function translateAlgeriaConditions(form: string, t: TFunction): string[] {
+  const workflow = FORM_WORKFLOWS.Algérie[form as LegalForm];
+  if (!workflow?.conditions) return [];
+  return workflow.conditions.map((c, i) => t(`incorporation.conditions.${form}.${i}`, { defaultValue: c }));
+}
+
+export function translateFranceQuestions(form: string, t: TFunction): string[] {
+  const workflow = FORM_WORKFLOWS.France[form as LegalForm];
+  if (!workflow?.questions) return [];
+  return workflow.questions.map((q, i) => t(`incorporation.questions.${form}.${i}`, { defaultValue: q }));
+}
+
+export function translateAlgeriaFiscal(form: string, t: TFunction): string | null {
+  const workflow = FORM_WORKFLOWS.Algérie[form as LegalForm];
+  if (!workflow?.fiscal) return null;
+  return t(`incorporation.fiscalText.${form}`, { defaultValue: workflow.fiscal });
+}
+
+// ─── Upload constraints (Guichet Unique's real requirements, per both
+// source files: "Seuls les PDF sont acceptés... taille maximale... 10 Mo") ─
+export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+export const ALLOWED_UPLOAD_MIME_TYPE = 'application/pdf';
+
+export function validateUploadFile(file: File, t: TFunction): string | null {
+  if (file.type !== ALLOWED_UPLOAD_MIME_TYPE) {
+    return t('incorporation.errors.uploadNotPdf');
+  }
+  if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+    return t('incorporation.errors.uploadTooLarge');
+  }
+  return null;
+}
+
+// France-only disclaimer shown near the document checklist (literal
+// transcription of the France source's `.official` box text).
+const GUICHET_UNIQUE_DISCLAIMER_FALLBACK =
+  'Le Guichet Unique détermine les pièces exigées en fonction des informations déclarées. Cette liste est une aide à la préparation de votre dossier, non une garantie d’exhaustivité.';
+
+export function translateGuichetUniqueDisclaimer(t: TFunction): string {
+  return t('incorporation.notes.guichetUniqueDisclaimer', { defaultValue: GUICHET_UNIQUE_DISCLAIMER_FALLBACK });
+}
+
+// Micro-entreprise's own eligibility caveat — deliberately no turnover
+// ceiling figure stated (thresholds vary by activity and are revised
+// periodically), same reasoning as Algeria's AE form above.
+const MICRO_ELIGIBILITY_FALLBACK =
+  'Le régime micro-entrepreneur est soumis à des plafonds de chiffre d’affaires qui varient selon l’activité et sont révisés périodiquement — à vérifier auprès des seuils officiels en vigueur avant de valider ce choix.';
+
+export function translateMicroEligibilityNote(t: TFunction): string {
+  return t('incorporation.notes.microEligibility', { defaultValue: MICRO_ELIGIBILITY_FALLBACK });
 }
 
 export function getWorkflow(country: IncorporationCountry, legalForm: string | null | undefined): IncorporationWorkflow | null {
@@ -256,22 +658,16 @@ export function getWorkflow(country: IncorporationCountry, legalForm: string | n
 }
 
 export function getSteps(country: IncorporationCountry, legalForm: string | null | undefined): string[] {
-  return getWorkflow(country, legalForm)?.steps ?? [];
+  return getWorkflow(country, legalForm)?.wizardSteps ?? [];
 }
 
 // ─── i18n for the transcribed FORM_WORKFLOWS content ───────────────────
-// Step names, document names/status text, legal-form descriptions, and
+// Step names, document names/descriptions, legal-form descriptions, and
 // country names are all literal French strings transcribed from the
-// source mockup — same class of bug as the wizard step labels and
-// document catalog before it (never wired through t()). Rather than
-// restructuring FORM_WORKFLOWS itself (which needs the exact French
-// strings for step-content dispatch via classifyStep/docCategory), each
-// helper below looks up a translation keyed by the literal French string,
-// falling back to that string itself if no translation exists — same
-// safe-fallback pattern as wizard.countries/wizard.clauses. Legal form
-// CODES (SASU, SARL, EURL, etc.) are deliberately NOT translated here —
-// they're official French/Algerian legal-entity-type designations, not
-// descriptive text (no more translatable than "LLC" or "Inc").
+// source files — looked up by exact string, falling back to that string
+// itself if no translation exists yet. Legal form CODES (SASU, SARL,
+// EURL, etc.) are deliberately NOT translated — official designations,
+// no more translatable than "LLC" or "Inc".
 export function translateCountryName(country: IncorporationCountry, t: TFunction): string {
   return t(`incorporation.countries.${country}`, { defaultValue: country });
 }
@@ -284,8 +680,8 @@ export function translateDocName(name: string, t: TFunction): string {
   return t(`incorporation.docNames.${name}`, { defaultValue: name });
 }
 
-export function translateDocStatusText(text: string, t: TFunction): string {
-  return t(`incorporation.docStatusText.${text}`, { defaultValue: text });
+export function translateDocDescription(text: string, t: TFunction): string {
+  return t(`incorporation.docDescriptions.${text}`, { defaultValue: text });
 }
 
 export function translateLegalFormDescription(form: string, t: TFunction): string {
@@ -293,34 +689,11 @@ export function translateLegalFormDescription(form: string, t: TFunction): strin
   return t(`incorporation.legalFormDescriptions.${form}`, { defaultValue: fallback });
 }
 
-// ─── Document checklist status categorization ──────────────────────────
-// Exact transcription of the mockup's `docCategory()` — driven by
-// providedBy + whether the raw status text contains "Préparation" or
-// "Obtention" (substring match, not the raw text itself), NOT a clean
-// enum on the data. See AUDIT_12.md §2.2. `.clt-status--incorp-*` (added
-// in juriswoo.css) extends the existing status-pill family with these 4
-// keys, plus a 5th ("uploaded") applied once the client has actually
-// uploaded the file — same shape as the mockup's `doc-uploaded` state.
-
-export type IncorporationDocStatusKey = 'client' | 'created' | 'obtained' | 'included';
-
-export function docCategory(doc: IncorporationDocTuple): { key: IncorporationDocStatusKey; labelKey: string } {
-  const providedBy = doc[1] || '';
-  const statusText = doc[2] || '';
-  if (providedBy === 'Client') return { key: 'client', labelKey: 'incorporation.docStatus.client' };
-  if (statusText.includes('Préparation')) return { key: 'created', labelKey: 'incorporation.docStatus.created' };
-  if (statusText.includes('Obtention')) return { key: 'obtained', labelKey: 'incorporation.docStatus.obtained' };
-  return { key: 'included', labelKey: 'incorporation.docStatus.included' };
-}
-
 // ─── Step-content classification ───────────────────────────────────────
-// Cleaner equivalent of the mockup's step-name if/else chain in render() —
-// classifies a step by name into which generic content block it needs.
-// Kept name-driven (not index-driven) for the same reason the mockup does
-// it this way: several different per-form step arrays reuse the same step
-// name (e.g. every "Documents" step across every form/country renders
-// identically), so matching by name is what makes one shared component
-// work across all 9 workflows without a step-by-step special case per form.
+// Classifies a step by name into which generic content block it needs.
+// Kept name-driven (not index-driven) since several different per-form
+// step arrays reuse the same step name (e.g. every "Documents" step
+// across every form/country renders identically).
 
 export type StepKind =
   | 'project'
@@ -336,6 +709,7 @@ export type StepKind =
   | 'identityActivity'
   | 'registryOffice'
   | 'fiscalFormalities'
+  | 'microEligibility'
   | 'mandate'
   | 'formule'
   | 'payment'
@@ -367,6 +741,7 @@ export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Identité & activité' || stepName === 'Activité réglementée') return 'identityActivity';
   if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt') return 'registryOffice';
   if (stepName === 'Formalités fiscales') return 'fiscalFormalities';
+  if (stepName === 'Éligibilité micro-entreprise') return 'microEligibility';
   if (stepName === 'Mandat JurisWoo') return 'mandate';
   if (stepName === 'Formule' || stepName === 'Pack Algérie') return 'formule';
   if (stepName === 'Paiement') return 'payment';
@@ -375,10 +750,9 @@ export function classifyStep(stepName: string): StepKind {
 }
 
 // ─── Pricing ────────────────────────────────────────────────────────────
-// France: 3 flat tiers, no per-form price variation (AUDIT_12 §2.3).
-// Algeria: single flat pack, no tier choice. Stripe Price/Product ids
-// supplied directly by the client (Slack) for this phase — real one-time
-// Prices, not placeholders.
+// France: 3 flat tiers, no per-form price variation. Algeria: single flat
+// pack, no tier choice. Stripe Price/Product ids supplied directly by the
+// client — real one-time Prices, not placeholders.
 export type FrancePlanKey = '79' | '149' | '229';
 
 export interface IncorporationPlanOption {
@@ -388,17 +762,9 @@ export interface IncorporationPlanOption {
   stripeProductId: string;
 }
 
-// No tier is marked "featured" here — deliberate choice, flagged in the
-// phase report: the mockup's own Formule step doesn't mark one either
-// (unlike the app's real PricingSection, which always highlights one).
-// Recommending "Accompagné" as featured would be inventing a business
-// decision (which tier JurisWoo actually wants to upsell) that was never
-// stated for this specific service — left unmarked rather than guessed.
-// 2026-09-02 fix: the original 4 Price ids (see git history) were created
-// as recurring/subscription prices in Stripe by mistake — Stripe rejects
-// a recurring price under `mode: 'payment'` (confirmed live: "You
-// specified `payment` mode but passed a recurring price"). Replaced with
-// new one-time Prices at the same amounts.
+// No tier is marked "featured" — the wizard's own Formule step doesn't
+// mark one either. Recommending "Accompagné" as featured would be
+// inventing a business decision never stated for this specific service.
 export const FRANCE_PLANS: Record<FrancePlanKey, IncorporationPlanOption> = {
   '79': { key: '79', priceCents: 7900, stripePriceId: 'price_1UBCuYR9zg2xXfrLKB4SOhBe', stripeProductId: 'prod_VBa4CednTpTEjO' },
   '149': { key: '149', priceCents: 14900, stripePriceId: 'price_1UBCwCR9zg2xXfrLT8agHSYO', stripeProductId: 'prod_VBa6PkMC7CEC8w' },

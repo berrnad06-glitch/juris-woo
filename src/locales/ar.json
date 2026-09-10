@@ -1,5 +1,26 @@
 {
   "incorporation": {
+    "questions": {
+      "title": "نقاط يجب التحقق منها"
+    },
+    "sourceSteps": {
+      "franceTitle": "مراحل الملف",
+      "algeriaTitle": "إجراءات التأسيس"
+    },
+    "conditions": {
+      "title": "الشروط القانونية"
+    },
+    "sources": {
+      "title": "المصادر الرسمية",
+      "dgiLabel": "مصادر المديرية العامة للضرائب",
+      "commerce": "وزارة التجارة — اختيار الشكل القانوني",
+      "code": "القانون التجاري — وزارة التجارة",
+      "cnrc": "المركز الوطني للسجل التجاري / Sidjilcom",
+      "docs": "وثائق واستمارات المركز الوطني للسجل التجاري",
+      "dgiIBS": "المديرية العامة للضرائب — الضريبة على أرباح الشركات",
+      "dgiTVA": "المديرية العامة للضرائب — الرسم على القيمة المضافة",
+      "dgiTLS": "المديرية العامة للضرائب — الرسم المحلي للتضامن"
+    },
     "title": "إنشاء شركتي",
     "subtitle": "أسس شركتك في فرنسا أو الجزائر، خطوة بخطوة.",
     "deletion": {
@@ -63,9 +84,14 @@
         "SNC": "حد أدنى شريكان. لا يوجد حد أدنى قانوني لرأس المال. مسؤولية تضامنية وغير محدودة لجميع الشركاء.",
         "SPA": "حد أدنى 7 مساهمين. الحد الأدنى لرأس المال: 1,000,000 دج (دون طرح عام) أو 5,000,000 دج (مع طرح عام). مجلس الإدارة: من 3 إلى 12 عضوًا.",
         "AE": "بدون رأس مال. نظام يخضع للقانون رقم 22-23 المؤرخ في 18 ديسمبر 2022. يجب التحقق من سقف رقم الأعمال ونسبة الضريبة الجزافية الوحيدة (IFU) لدى ANAE وDGI عند تقديم الطلب."
-      }
+      },
+      "microEligibility": "يخضع نظام المقاول الذاتي المصغّر (micro-entrepreneur) لسقوف رقم أعمال تختلف حسب النشاط ويتم تحديثها دوريًا — يجب التحقق من الحدود الرسمية المعمول بها حاليًا قبل تأكيد هذا الاختيار.",
+      "guichetUniqueDisclaimer": "يحدد الشباك الموحد (Guichet Unique) المستندات المطلوبة بناءً على المعلومات المصرح بها. هذه القائمة هي مساعدة لتحضير ملفك، وليست ضمانًا لاكتمال المستندات.",
+      "uploadConstraints": "الصيغ المقبولة: PDF فقط، بحد أقصى 10 ميجابايت لكل ملف."
     },
     "docStatus": {
+      "required": "إلزامي",
+      "conditional": "مشروط",
       "client": "للتحميل",
       "created": "أنشأه JurisWoo",
       "obtained": "حصل عليه JurisWoo",
@@ -112,9 +138,12 @@
     },
     "errors": {
       "paymentRequired": "الدفع مطلوب للمتابعة.",
-      "mandateRequired": "يجب توقيع التفويض للمتابعة."
+      "mandateRequired": "يجب توقيع التفويض للمتابعة.",
+      "uploadNotPdf": "يُقبل فقط ملفات PDF.",
+      "uploadTooLarge": "يتجاوز الملف الحجم الأقصى المسموح به وهو 10 ميجابايت."
     },
     "actions": {
+      "source": "المصدر",
       "startNew": "← بدء تأسيس جديد",
       "download": "تنزيل"
     },
@@ -137,7 +166,8 @@
       "EI": "مؤسسة فردية.",
       "SNC": "شركة تضامن تضم شريكين على الأقل.",
       "SPA": "شركة مساهمة.",
-      "AE": "المقاول الذاتي — نظام مبسط، بدون رأس مال."
+      "AE": "المقاول الذاتي — نظام مبسط، بدون رأس مال.",
+      "Micro": "مؤسسة فردية تحت نظام المقاول الذاتي المصغّر (micro-entrepreneur)."
     },
     "stepNames": {
       "Projet": "المشروع",
@@ -169,6 +199,7 @@
       "Dossier CNRC": "ملف السجل التجاري",
       "Dossier ANAE": "ملف ANAE",
       "Formalités fiscales": "الإجراءات الضريبية",
+      "Éligibilité micro-entreprise": "أهلية المقاول الذاتي المصغّر",
       "Pack Algérie": "باقة الجزائر",
       "Associés & gérance": "الشركاء والتسيير",
       "Actionnaires": "المساهمون",
@@ -220,7 +251,9 @@
       "Statuts SPA": "النظام الأساسي لشركة SPA",
       "Documents de capital / souscription": "وثائق رأس المال / الاكتتاب",
       "Déclaration du bénéficiaire effectif": "إقرار المستفيد الفعلي",
-      "Déclaration d’activité ANAE": "إقرار النشاط لدى ANAE"
+      "Déclaration d’activité ANAE": "إقرار النشاط لدى ANAE",
+      "Copie du contrat CAPE": "نسخة من عقد CAPE",
+      "Déclaration notariée d’insaisissabilité": "إقرار موثق بعدم القابلية للحجز"
     },
     "docStatusText": {
       "Obligatoire": "إلزامي",
@@ -238,7 +271,20 @@
       "Selon situation": "حسب الوضع",
       "À fournir": "يجب توفيره",
       "Contrôle": "مراقبة",
-      "Selon montage": "حسب طريقة التمويل"
+      "Selon montage": "حسب طريقة التمويل",
+      "Obligatoire — Préparation par JurisWoo": "إلزامي — يُعدّه JurisWoo",
+      "Obligatoire — Obtention par JurisWoo": "إلزامي — يحصل عليه JurisWoo",
+      "Obligatoire — pour les dirigeants concernés": "إلزامي — للمسؤولين المعنيين",
+      "Obligatoire — pour le(s) gérant(s)": "إلزامي — للمسيّر(ين)",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "مشروط — فقط في حال وجود حصص نقدية",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "مشروط — فقط في حال وجود حصص عينية",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "مشروط — فقط إذا فوّضتم JurisWoo لإنجاز الإجراءات",
+      "Conditionnel — uniquement si l’activité est réglementée": "مشروط — فقط إذا كان النشاط منظمًا",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "مشروط — حسب المعلومات المصرح بها — يُعدّه JurisWoo",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "مشروط — فقط للشركاء المعنيين حسب الملف",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "مشروط — فقط في حال استخدام محل مهني منفصل عن السكن",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "مشروط — فقط إذا كان لدى صاحب المشروع عقد CAPE",
+      "Conditionnel — uniquement si une déclaration a été établie": "مشروط — فقط إذا تم تحرير إقرار بذلك"
     }
   },
   "enterpriseInquiry": {

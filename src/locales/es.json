@@ -1,5 +1,26 @@
 {
   "incorporation": {
+    "questions": {
+      "title": "Puntos a comprobar"
+    },
+    "sourceSteps": {
+      "franceTitle": "Etapas del expediente",
+      "algeriaTitle": "Proceso de constitución"
+    },
+    "conditions": {
+      "title": "Requisitos legales"
+    },
+    "sources": {
+      "title": "Fuentes oficiales",
+      "dgiLabel": "Fuentes de la DGI",
+      "commerce": "Ministerio de Comercio — elección de la forma jurídica",
+      "code": "Código de Comercio — Ministerio de Comercio",
+      "cnrc": "CNRC / Sidjilcom",
+      "docs": "Documentos y formularios del CNRC",
+      "dgiIBS": "DGI — IBS",
+      "dgiTVA": "DGI — IVA",
+      "dgiTLS": "DGI — TLS"
+    },
     "title": "Crear mi empresa",
     "subtitle": "Constituye tu empresa en Francia o Argelia, paso a paso.",
     "deletion": {
@@ -63,9 +84,14 @@
         "SNC": "Mínimo 2 socios. Sin capital mínimo legal. Responsabilidad solidaria e ilimitada de todos los socios.",
         "SPA": "Mínimo 7 accionistas. Capital mínimo: 1.000.000 DA (sin oferta pública) o 5.000.000 DA (con oferta pública). Consejo de administración: de 3 a 12 miembros.",
         "AE": "Sin capital social. Régimen regulado por la ley n.º 22-23 del 18 de diciembre de 2022. El límite de facturación y la tasa del IFU deben verificarse con la ANAE/DGI en el momento de la solicitud."
-      }
+      },
+      "microEligibility": "El régimen de micro-emprendedor está sujeto a límites de facturación que varían según la actividad y se revisan periódicamente — verifícalos con los umbrales oficiales vigentes antes de confirmar esta opción.",
+      "guichetUniqueDisclaimer": "El Guichet Unique determina los documentos exigidos según la información declarada. Esta lista es una ayuda para preparar tu expediente, no una garantía de exhaustividad.",
+      "uploadConstraints": "Formatos aceptados: solo PDF, 10 MB máximo por archivo."
     },
     "docStatus": {
+      "required": "Obligatorio",
+      "conditional": "Condicional",
       "client": "A subir",
       "created": "Preparado por JurisWoo",
       "obtained": "Obtenido por JurisWoo",
@@ -112,9 +138,12 @@
     },
     "errors": {
       "paymentRequired": "Se requiere el pago para continuar.",
-      "mandateRequired": "Se requiere firmar el mandato para continuar."
+      "mandateRequired": "Se requiere firmar el mandato para continuar.",
+      "uploadNotPdf": "Solo se aceptan archivos PDF.",
+      "uploadTooLarge": "El archivo supera el tamaño máximo permitido de 10 MB."
     },
     "actions": {
+      "source": "Fuente",
       "startNew": "← Iniciar una nueva constitución",
       "download": "Descargar"
     },
@@ -137,7 +166,8 @@
       "EI": "Empresa individual.",
       "SNC": "Sociedad de personas con al menos dos socios.",
       "SPA": "Sociedad por acciones.",
-      "AE": "Auto-emprendedor — régimen simplificado, sin capital social."
+      "AE": "Auto-emprendedor — régimen simplificado, sin capital social.",
+      "Micro": "Empresa individual bajo el régimen de micro-emprendedor."
     },
     "stepNames": {
       "Projet": "Proyecto",
@@ -169,6 +199,7 @@
       "Dossier CNRC": "Expediente CNRC",
       "Dossier ANAE": "Expediente ANAE",
       "Formalités fiscales": "Trámites fiscales",
+      "Éligibilité micro-entreprise": "Elegibilidad de micro-emprendedor",
       "Pack Algérie": "Pack Argelia",
       "Associés & gérance": "Socios y gerencia",
       "Actionnaires": "Accionistas",
@@ -220,7 +251,9 @@
       "Statuts SPA": "Estatutos de la SPA",
       "Documents de capital / souscription": "Documentos de capital / suscripción",
       "Déclaration du bénéficiaire effectif": "Declaración del beneficiario efectivo",
-      "Déclaration d’activité ANAE": "Declaración de actividad ANAE"
+      "Déclaration d’activité ANAE": "Declaración de actividad ANAE",
+      "Copie du contrat CAPE": "Copia del contrato CAPE",
+      "Déclaration notariée d’insaisissabilité": "Declaración notarial de inembargabilidad"
     },
     "docStatusText": {
       "Obligatoire": "Obligatorio",
@@ -238,7 +271,20 @@
       "Selon situation": "Según la situación",
       "À fournir": "A proporcionar",
       "Contrôle": "Verificación",
-      "Selon montage": "Según la estructura"
+      "Selon montage": "Según la estructura",
+      "Obligatoire — Préparation par JurisWoo": "Obligatorio — preparado por JurisWoo",
+      "Obligatoire — Obtention par JurisWoo": "Obligatorio — obtenido por JurisWoo",
+      "Obligatoire — pour les dirigeants concernés": "Obligatorio — para los directivos afectados",
+      "Obligatoire — pour le(s) gérant(s)": "Obligatorio — para el/los gerente(s)",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "Condicional — solo si se prevén aportaciones dinerarias",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "Condicional — solo si se prevén aportaciones en especie",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "Condicional — solo si designas a JurisWoo como mandatario para los trámites",
+      "Conditionnel — uniquement si l’activité est réglementée": "Condicional — solo si la actividad está regulada",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "Condicional — según la información declarada — preparado por JurisWoo",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "Condicional — solo para los socios afectados según el expediente",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Condicional — solo si se utiliza un local profesional distinto del domicilio",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Condicional — solo si el empresario cuenta con un contrato CAPE",
+      "Conditionnel — uniquement si une déclaration a été établie": "Condicional — solo si se estableció una declaración"
     }
   },
   "enterpriseInquiry": {

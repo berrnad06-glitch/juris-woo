@@ -1,5 +1,26 @@
 {
   "incorporation": {
+    "questions": {
+      "title": "Points to check"
+    },
+    "sourceSteps": {
+      "franceTitle": "Application steps",
+      "algeriaTitle": "Incorporation process"
+    },
+    "conditions": {
+      "title": "Legal requirements"
+    },
+    "sources": {
+      "title": "Official sources",
+      "dgiLabel": "DGI sources",
+      "commerce": "Ministry of Commerce — choosing a legal form",
+      "code": "Commercial Code — Ministry of Commerce",
+      "cnrc": "CNRC / Sidjilcom",
+      "docs": "CNRC documents and forms",
+      "dgiIBS": "DGI — IBS",
+      "dgiTVA": "DGI — VAT",
+      "dgiTLS": "DGI — TLS"
+    },
     "title": "Create My Company",
     "subtitle": "Incorporate your business in France or Algeria, step by step.",
     "deletion": {
@@ -63,9 +84,14 @@
         "SNC": "Minimum 2 associates. No legal minimum capital. Unlimited, joint liability for all associates.",
         "SPA": "Minimum 7 shareholders. Minimum capital: 1,000,000 DA (without public offering) or 5,000,000 DA (with public offering). Board of directors: 3 to 12 members.",
         "AE": "No share capital. Governed by Law No. 22-23 of 18 December 2022. The turnover cap and IFU tax rate must be verified with ANAE/DGI at the time of application."
-      }
+      },
+      "microEligibility": "The micro-entrepreneur regime is subject to turnover ceilings that vary by activity and are revised periodically — verify against the current official thresholds before confirming this choice.",
+      "guichetUniqueDisclaimer": "Guichet Unique determines the exact documents required based on your declared information. This checklist is preparatory guidance, not a guarantee of completeness.",
+      "uploadConstraints": "Accepted formats: PDF only, 10MB maximum per file."
     },
     "docStatus": {
+      "required": "Required",
+      "conditional": "Conditional",
       "client": "To upload",
       "created": "Prepared by JurisWoo",
       "obtained": "Obtained by JurisWoo",
@@ -112,9 +138,12 @@
     },
     "errors": {
       "paymentRequired": "Payment is required before continuing.",
-      "mandateRequired": "Signing the mandate is required before continuing."
+      "mandateRequired": "Signing the mandate is required before continuing.",
+      "uploadNotPdf": "Only PDF files are accepted.",
+      "uploadTooLarge": "The file exceeds the maximum allowed size of 10MB."
     },
     "actions": {
+      "source": "Source",
       "startNew": "← Start a new incorporation",
       "download": "Download"
     },
@@ -137,7 +166,8 @@
       "EI": "Sole proprietorship.",
       "SNC": "General partnership with at least two partners.",
       "SPA": "Joint-stock company.",
-      "AE": "Auto-entrepreneur — simplified regime, no share capital."
+      "AE": "Auto-entrepreneur — simplified regime, no share capital.",
+      "Micro": "Sole proprietorship under the micro-entrepreneur regime."
     },
     "stepNames": {
       "Projet": "Project",
@@ -169,6 +199,7 @@
       "Dossier CNRC": "CNRC filing",
       "Dossier ANAE": "ANAE filing",
       "Formalités fiscales": "Tax formalities",
+      "Éligibilité micro-entreprise": "Micro-entrepreneur eligibility",
       "Pack Algérie": "Algeria Pack",
       "Associés & gérance": "Partners & management",
       "Actionnaires": "Shareholders",
@@ -220,7 +251,9 @@
       "Statuts SPA": "SPA articles of association",
       "Documents de capital / souscription": "Capital / subscription documents",
       "Déclaration du bénéficiaire effectif": "Beneficial owner declaration",
-      "Déclaration d’activité ANAE": "ANAE activity declaration"
+      "Déclaration d’activité ANAE": "ANAE activity declaration",
+      "Copie du contrat CAPE": "CAPE contract copy",
+      "Déclaration notariée d’insaisissabilité": "Notarized unseizability declaration"
     },
     "docStatusText": {
       "Obligatoire": "Required",
@@ -238,7 +271,20 @@
       "Selon situation": "Depending on situation",
       "À fournir": "To be provided",
       "Contrôle": "Verification",
-      "Selon montage": "Depending on structure"
+      "Selon montage": "Depending on structure",
+      "Obligatoire — Préparation par JurisWoo": "Required — prepared by JurisWoo",
+      "Obligatoire — Obtention par JurisWoo": "Required — obtained by JurisWoo",
+      "Obligatoire — pour les dirigeants concernés": "Required — for the relevant officers",
+      "Obligatoire — pour le(s) gérant(s)": "Required — for the manager(s)",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "Conditional — only if cash contributions are involved",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "Conditional — only if in-kind contributions are involved",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "Conditional — only if you appoint JurisWoo as your mandataire for the filing",
+      "Conditionnel — uniquement si l’activité est réglementée": "Conditional — only if the activity is regulated",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "Conditional — per declared information — prepared by JurisWoo",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "Conditional — only for the relevant shareholders depending on the file",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Conditional — only if separate business premises distinct from the home address are used",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Conditional — only if the entrepreneur has a CAPE contract",
+      "Conditionnel — uniquement si une déclaration a été établie": "Conditional — only if one was established"
     }
   },
   "enterpriseInquiry": {

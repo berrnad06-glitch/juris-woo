@@ -1,5 +1,26 @@
 {
   "incorporation": {
+    "questions": {
+      "title": "Kontrol edilecek hususlar"
+    },
+    "sourceSteps": {
+      "franceTitle": "Başvuru aşamaları",
+      "algeriaTitle": "Kuruluş süreci"
+    },
+    "conditions": {
+      "title": "Yasal koşullar"
+    },
+    "sources": {
+      "title": "Resmî kaynaklar",
+      "dgiLabel": "DGI kaynakları",
+      "commerce": "Ticaret Bakanlığı — hukuki yapı seçimi",
+      "code": "Ticaret Kanunu — Ticaret Bakanlığı",
+      "cnrc": "CNRC / Sidjilcom",
+      "docs": "CNRC belgeleri ve formları",
+      "dgiIBS": "DGI — IBS",
+      "dgiTVA": "DGI — KDV",
+      "dgiTLS": "DGI — TLS"
+    },
     "title": "Şirketimi Kur",
     "subtitle": "İşletmenizi Fransa veya Cezayir'de adım adım kurun.",
     "deletion": {
@@ -63,9 +84,14 @@
         "SNC": "En az 2 ortak. Yasal asgari sermaye yoktur. Tüm ortaklar için müteselsil ve sınırsız sorumluluk.",
         "SPA": "En az 7 pay sahibi. Asgari sermaye: 1.000.000 DA (halka arz olmadan) veya 5.000.000 DA (halka arzla). Yönetim kurulu: 3 ila 12 üye.",
         "AE": "Sermaye yoktur. 18 Aralık 2022 tarihli ve 22-23 sayılı kanunla düzenlenir. Ciro tavanı ve IFU vergi oranı, başvuru anında ANAE/DGI nezdinde doğrulanmalıdır."
-      }
+      },
+      "microEligibility": "Mikro girişimci rejimi, faaliyete göre değişen ve düzenli olarak güncellenen ciro tavanlarına tabidir — bu seçimi onaylamadan önce yürürlükteki resmi eşikleri doğrulayın.",
+      "guichetUniqueDisclaimer": "Tek Durak Ofis (Guichet Unique), beyan edilen bilgilere göre gerekli belgeleri belirler. Bu liste dosyanızı hazırlamanıza yardımcı olmak içindir, eksiksizlik garantisi değildir.",
+      "uploadConstraints": "Kabul edilen formatlar: yalnızca PDF, dosya başına en fazla 10 MB."
     },
     "docStatus": {
+      "required": "Zorunlu",
+      "conditional": "Koşullu",
       "client": "Yüklenecek",
       "created": "JurisWoo tarafından hazırlandı",
       "obtained": "JurisWoo tarafından temin edildi",
@@ -112,9 +138,12 @@
     },
     "errors": {
       "paymentRequired": "Devam etmeden önce ödeme yapılması gerekiyor.",
-      "mandateRequired": "Devam etmeden önce vekaletnamenin imzalanması gerekiyor."
+      "mandateRequired": "Devam etmeden önce vekaletnamenin imzalanması gerekiyor.",
+      "uploadNotPdf": "Yalnızca PDF dosyaları kabul edilir.",
+      "uploadTooLarge": "Dosya, izin verilen azami boyut olan 10 MB'ı aşıyor."
     },
     "actions": {
+      "source": "Kaynak",
       "startNew": "← Yeni bir kuruluş başlat",
       "download": "İndir"
     },
@@ -137,7 +166,8 @@
       "EI": "Şahıs işletmesi.",
       "SNC": "En az iki ortaklı kolektif şirket.",
       "SPA": "Anonim şirket.",
-      "AE": "Serbest girişimci (Auto-entrepreneur) — basitleştirilmiş rejim, sermaye gerektirmez."
+      "AE": "Serbest girişimci (Auto-entrepreneur) — basitleştirilmiş rejim, sermaye gerektirmez.",
+      "Micro": "Mikro girişimci rejimine tabi şahıs işletmesi."
     },
     "stepNames": {
       "Projet": "Proje",
@@ -169,6 +199,7 @@
       "Dossier CNRC": "CNRC dosyası",
       "Dossier ANAE": "ANAE dosyası",
       "Formalités fiscales": "Vergi işlemleri",
+      "Éligibilité micro-entreprise": "Mikro girişimci uygunluğu",
       "Pack Algérie": "Cezayir Paketi",
       "Associés & gérance": "Ortaklar ve yönetim",
       "Actionnaires": "Pay sahipleri",
@@ -220,7 +251,9 @@
       "Statuts SPA": "SPA ana sözleşmesi",
       "Documents de capital / souscription": "Sermaye / taahhüt belgeleri",
       "Déclaration du bénéficiaire effectif": "Gerçek faydalanıcı beyanı",
-      "Déclaration d’activité ANAE": "ANAE faaliyet beyanı"
+      "Déclaration d’activité ANAE": "ANAE faaliyet beyanı",
+      "Copie du contrat CAPE": "CAPE sözleşmesi kopyası",
+      "Déclaration notariée d’insaisissabilité": "Noter onaylı haczedilmezlik beyanı"
     },
     "docStatusText": {
       "Obligatoire": "Zorunlu",
@@ -238,7 +271,20 @@
       "Selon situation": "Duruma göre",
       "À fournir": "Sağlanacak",
       "Contrôle": "Kontrol",
-      "Selon montage": "Yapıya göre"
+      "Selon montage": "Yapıya göre",
+      "Obligatoire — Préparation par JurisWoo": "Zorunlu — JurisWoo tarafından hazırlanır",
+      "Obligatoire — Obtention par JurisWoo": "Zorunlu — JurisWoo tarafından temin edilir",
+      "Obligatoire — pour les dirigeants concernés": "Zorunlu — ilgili yöneticiler için",
+      "Obligatoire — pour le(s) gérant(s)": "Zorunlu — müdür(ler) için",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "Koşullu — yalnızca nakdi sermaye katkısı öngörülüyorsa",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "Koşullu — yalnızca ayni sermaye katkısı öngörülüyorsa",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "Koşullu — yalnızca işlemler için JurisWoo'yu vekil tayin ederseniz",
+      "Conditionnel — uniquement si l’activité est réglementée": "Koşullu — yalnızca faaliyet düzenlemeye tabiyse",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "Koşullu — beyan edilen bilgilere göre — JurisWoo tarafından hazırlanır",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "Koşullu — yalnızca dosyaya göre ilgili ortaklar için",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Koşullu — yalnızca ikametgahtan ayrı bir işyeri kullanılıyorsa",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Koşullu — yalnızca girişimcinin bir CAPE sözleşmesi varsa",
+      "Conditionnel — uniquement si une déclaration a été établie": "Koşullu — yalnızca böyle bir beyan düzenlenmişse"
     }
   },
   "enterpriseInquiry": {

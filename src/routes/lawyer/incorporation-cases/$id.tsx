@@ -5,7 +5,8 @@ import { Eye, Check, RotateCcw } from 'lucide-react';
 import { supabase } from '../../../lib/supabaseClient';
 import {
   getWorkflow,
-  docCategory,
+  translateDocName,
+  translateDocDescription,
   type IncorporationCountry,
 } from '../../../shared/lib/companyIncorporation';
 import { getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../../shared/lib/incorporationUpload';
@@ -138,30 +139,26 @@ function IncorporationCaseDetail() {
         </div>
         <div className="clt-doc-checklist">
           {(workflow?.docs ?? []).map((doc, idx) => {
-            const cat = docCategory(doc);
             const meta = row.uploaded_docs[String(idx)];
-            const isClientDoc = cat.key === 'client';
             return (
               <div className="clt-doc-checklist__row" key={idx}>
                 <div className="clt-doc-checklist__info">
-                  <span className="clt-doc-checklist__name">{doc[0]}</span>
-                  <span className="clt-doc-checklist__desc">{doc[2]}</span>
+                  <span className="clt-doc-checklist__name">{translateDocName(doc.name, t)}</span>
+                  <span className="clt-doc-checklist__desc">{translateDocDescription(doc.description, t)}</span>
                 </div>
                 <div className="clt-doc-checklist__actions">
                   <span
                     className={`clt-status clt-status--incorp-${
-                      isClientDoc ? (meta?.path ? 'uploaded' : cat.key) : meta?.staffDone ? 'uploaded' : cat.key
+                      meta?.path ? 'uploaded' : meta?.staffDone ? 'uploaded' : 'included'
                     }`}
                   >
-                    {isClientDoc
-                      ? meta?.path
-                        ? t('incorporation.docStatus.uploaded')
-                        : t(cat.labelKey)
+                    {meta?.path
+                      ? t('incorporation.docStatus.uploaded')
                       : meta?.staffDone
                         ? t('lawyer.incorporation.done')
-                        : t(cat.labelKey)}
+                        : (doc.status === 'required' ? t('incorporation.docStatus.required') : t('incorporation.docStatus.conditional'))}
                   </span>
-                  {isClientDoc && meta?.path && (
+                  {meta?.path && (
                     <button
                       type="button"
                       className="upload-btn upload-btn--view"
@@ -171,25 +168,23 @@ function IncorporationCaseDetail() {
                       <span>{t('lawyer.incorporation.view')}</span>
                     </button>
                   )}
-                  {!isClientDoc && (
-                    <button
-                      type="button"
-                      className={`upload-btn ${meta?.staffDone ? 'upload-btn--undo' : 'upload-btn--done'}`}
-                      onClick={() => toggleStaffDone(idx)}
-                    >
-                      {meta?.staffDone ? (
-                        <>
-                          <RotateCcw size={13} className="upload-btn__icon" aria-hidden="true" />
-                          <span>{t('lawyer.incorporation.undo')}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Check size={13} className="upload-btn__icon" aria-hidden="true" />
-                          <span>{t('lawyer.incorporation.markDone')}</span>
-                        </>
-                      )}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className={`upload-btn ${meta?.staffDone ? 'upload-btn--undo' : 'upload-btn--done'}`}
+                    onClick={() => toggleStaffDone(idx)}
+                  >
+                    {meta?.staffDone ? (
+                      <>
+                        <RotateCcw size={13} className="upload-btn__icon" aria-hidden="true" />
+                        <span>{t('lawyer.incorporation.undo')}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Check size={13} className="upload-btn__icon" aria-hidden="true" />
+                        <span>{t('lawyer.incorporation.markDone')}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             );

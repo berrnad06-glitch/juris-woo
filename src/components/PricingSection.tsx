@@ -62,7 +62,7 @@ export function PricingSection() {
               <b>€{t("pricing.monitoring.price")}</b>
               <span>{t("pricing.monitoring.period")}</span>
             </div>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-muted)", marginTop: 2, marginBottom: 0 }}>
+            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-m uted)", marginTop: 2, marginBottom: 0 }}>
               {t("pricing.excludingVat")}
             </p>
             <p className="jwp-plan-desc">{t("pricing.monitoring.trialNote")}</p>

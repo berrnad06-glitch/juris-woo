@@ -1,5 +1,26 @@
 {
   "incorporation": {
+    "questions": {
+      "title": "Punti da verificare"
+    },
+    "sourceSteps": {
+      "franceTitle": "Fasi della pratica",
+      "algeriaTitle": "Procedura di costituzione"
+    },
+    "conditions": {
+      "title": "Requisiti legali"
+    },
+    "sources": {
+      "title": "Fonti ufficiali",
+      "dgiLabel": "Fonti DGI",
+      "commerce": "Ministero del Commercio — scelta della forma giuridica",
+      "code": "Codice di commercio — Ministero del Commercio",
+      "cnrc": "CNRC / Sidjilcom",
+      "docs": "Documenti e moduli CNRC",
+      "dgiIBS": "DGI — IBS",
+      "dgiTVA": "DGI — IVA",
+      "dgiTLS": "DGI — TLS"
+    },
     "title": "Costituisci la tua azienda",
     "subtitle": "Crea la tua azienda in Francia o in Algeria, passo dopo passo.",
     "deletion": {
@@ -63,9 +84,14 @@
         "SNC": "Minimo 2 soci. Nessun capitale minimo legale. Responsabilità solidale e illimitata di tutti i soci.",
         "SPA": "Minimo 7 azionisti. Capitale minimo: 1.000.000 DA (senza offerta pubblica) o 5.000.000 DA (con offerta pubblica). Consiglio di amministrazione: da 3 a 12 membri.",
         "AE": "Nessun capitale sociale. Regime disciplinato dalla legge n. 22-23 del 18 dicembre 2022. Il limite di fatturato e l'aliquota IFU devono essere verificati presso l'ANAE/DGI al momento della richiesta."
-      }
+      },
+      "microEligibility": "Il regime di micro-imprenditore è soggetto a soglie di fatturato che variano in base all'attività e vengono rivisti periodicamente — verificare le soglie ufficiali in vigore prima di confermare questa scelta.",
+      "guichetUniqueDisclaimer": "Lo Sportello Unico determina i documenti richiesti in base alle informazioni dichiarate. Questo elenco è un supporto alla preparazione della pratica, non una garanzia di completezza.",
+      "uploadConstraints": "Formati accettati: solo PDF, massimo 10 MB per file."
     },
     "docStatus": {
+      "required": "Obbligatorio",
+      "conditional": "Condizionale",
       "client": "Da caricare",
       "created": "Creato da JurisWoo",
       "obtained": "Ottenuto da JurisWoo",
@@ -112,9 +138,12 @@
     },
     "errors": {
       "paymentRequired": "Il pagamento è necessario per procedere.",
-      "mandateRequired": "La firma del mandato è necessaria per procedere."
+      "mandateRequired": "La firma del mandato è necessaria per procedere.",
+      "uploadNotPdf": "Sono accettati solo file PDF.",
+      "uploadTooLarge": "Il file supera la dimensione massima consentita di 10 MB."
     },
     "actions": {
+      "source": "Fonte",
       "startNew": "← Avvia una nuova costituzione",
       "download": "Scarica"
     },
@@ -137,7 +166,8 @@
       "EI": "Impresa individuale.",
       "SNC": "Società in nome collettivo con almeno due soci.",
       "SPA": "Società per azioni.",
-      "AE": "Auto-imprenditore — regime semplificato, senza capitale sociale."
+      "AE": "Auto-imprenditore — regime semplificato, senza capitale sociale.",
+      "Micro": "Impresa individuale in regime di micro-imprenditore."
     },
     "stepNames": {
       "Projet": "Progetto",
@@ -169,6 +199,7 @@
       "Dossier CNRC": "Pratica CNRC",
       "Dossier ANAE": "Pratica ANAE",
       "Formalités fiscales": "Adempimenti fiscali",
+      "Éligibilité micro-entreprise": "Idoneità al regime di micro-imprenditore",
       "Pack Algérie": "Pacchetto Algeria",
       "Associés & gérance": "Soci e amministrazione",
       "Actionnaires": "Azionisti",
@@ -222,7 +253,9 @@
       "Statuts SPA": "Statuto della SPA",
       "Documents de capital / souscription": "Documenti relativi al capitale e alla sottoscrizione",
       "Déclaration du bénéficiaire effectif": "Dichiarazione del titolare effettivo",
-      "Déclaration d’activité ANAE": "Dichiarazione di attività ANAE"
+      "Déclaration d’activité ANAE": "Dichiarazione di attività ANAE",
+      "Copie du contrat CAPE": "Copia del contratto CAPE",
+      "Déclaration notariée d’insaisissabilité": "Dichiarazione notarile di impignorabilità"
     },
     "docStatusText": {
       "Obligatoire": "Obbligatorio",
@@ -240,7 +273,20 @@
       "Selon situation": "A seconda della situazione",
       "À fournir": "Da fornire",
       "Contrôle": "Verifica",
-      "Selon montage": "A seconda della struttura"
+      "Selon montage": "A seconda della struttura",
+      "Obligatoire — Préparation par JurisWoo": "Obbligatorio — preparato da JurisWoo",
+      "Obligatoire — Obtention par JurisWoo": "Obbligatorio — ottenuto da JurisWoo",
+      "Obligatoire — pour les dirigeants concernés": "Obbligatorio — per i dirigenti interessati",
+      "Obligatoire — pour le(s) gérant(s)": "Obbligatorio — per il/i gerente/i",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "Condizionale — solo se sono previsti conferimenti in denaro",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "Condizionale — solo se sono previsti conferimenti in natura",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "Condizionale — solo se incarichi JurisWoo come mandatario per le formalità",
+      "Conditionnel — uniquement si l’activité est réglementée": "Condizionale — solo se l'attività è regolamentata",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "Condizionale — in base alle informazioni dichiarate — preparato da JurisWoo",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "Condizionale — solo per i soci interessati secondo il fascicolo",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Condizionale — solo se viene utilizzato un locale professionale distinto dal domicilio",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Condizionale — solo se l'imprenditore dispone di un contratto CAPE",
+      "Conditionnel — uniquement si une déclaration a été établie": "Condizionale — solo se è stata redatta una dichiarazione"
     },
     "stepDescriptions": {
       "Projet": "Definisci il nome del progetto, l'attività principale e la localizzazione geografica.",
