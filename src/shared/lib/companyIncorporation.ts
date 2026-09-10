@@ -11,7 +11,7 @@ import type { TFunction } from 'i18next';
 
 export type IncorporationCountry = 'France' | 'Algérie';
 
-export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA';
+export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE';
 
 // [name, providedBy, statusText] — same 3-tuple shape as the mockup's own
 // `docs` arrays, kept as a tuple (not an object) so the transcription below
@@ -106,7 +106,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
   Algérie: {
     EURL: {
       label: 'EURL',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associé unique & gérant', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Pack Algérie', 'Paiement', 'Finalisation'],
+      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associé unique & gérant', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
       docs: [
         ['Pièce d’identité du gérant', 'Client', 'À fournir'],
         ['Extrait d’acte de naissance du gérant', 'Client', 'À fournir'],
@@ -117,12 +117,13 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
         ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
         ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
         ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
+        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
         ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
       ],
     },
     SARL: {
       label: 'SARL',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associés & gérant(s)', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Pack Algérie', 'Paiement', 'Finalisation'],
+      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associés & gérant(s)', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
       docs: [
         ['Pièces d’identité des gérant(s)', 'Client', 'À fournir'],
         ['Pièces d’identité des associés concernés', 'Client', 'Selon dossier'],
@@ -134,12 +135,13 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
         ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
         ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
         ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
+        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
         ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
       ],
     },
     SNC: {
       label: 'SNC',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associés & gérance', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Pack Algérie', 'Paiement', 'Finalisation'],
+      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Associés & gérance', 'Capital', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
       docs: [
         ['Pièces d’identité de tous les associés', 'Client', 'À fournir'],
         ['Pièces des gérants', 'Client', 'Selon dossier'],
@@ -151,12 +153,13 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
         ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
         ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
         ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
+        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
         ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
       ],
     },
     SPA: {
       label: 'SPA',
-      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Actionnaires', 'Capital', 'Organes de gestion', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Pack Algérie', 'Paiement', 'Finalisation'],
+      steps: ['Projet', 'Forme juridique', 'Dénomination', 'Siège & local', 'Actionnaires', 'Capital', 'Organes de gestion', 'Statuts & notaire', 'Publication', 'Documents', 'Dossier CNRC', 'Formalités fiscales', 'Pack Algérie', 'Paiement', 'Finalisation'],
       docs: [
         ['Pièces d’identité des dirigeants concernés', 'Client', 'À fournir'],
         ['Pièces des actionnaires concernés', 'Client', 'Selon dossier'],
@@ -169,6 +172,21 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
         ['Preuve de publication BOAL + quotidien', 'JurisWoo', 'Obtention'],
         ['Quittance droits de timbre', 'JurisWoo', 'Contrôle'],
         ['Reçu droits d’immatriculation RC', 'JurisWoo', 'Contrôle'],
+        ['Déclaration du bénéficiaire effectif', 'JurisWoo', 'Préparation'],
+        ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
+      ],
+    },
+    // New 5th Algeria form (loi n°22-23 du 18 décembre 2022) — simplified
+    // individual regime, no share capital, no notarized statutes, no
+    // beneficial-owner declaration (sole trader, no associate structure to
+    // disclose). Registers with ANAE instead of CNRC.
+    AE: {
+      label: 'AE',
+      steps: ['Projet', 'Forme juridique', 'Identité & activité', 'Domiciliation', 'Documents', 'Dossier ANAE', 'Paiement', 'Finalisation'],
+      docs: [
+        ['Pièce d’identité de l’entrepreneur', 'Client', 'À fournir'],
+        ['Justificatif de domiciliation', 'Client', 'À fournir'],
+        ['Déclaration d’activité ANAE', 'JurisWoo', 'Préparation'],
         ['Agrément / autorisation', 'Client', 'Si activité réglementée'],
       ],
     },
@@ -180,11 +198,17 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
 // Algeria has no SASU/SAS/EI equivalent at all.
 export const LEGAL_FORMS_BY_COUNTRY: Record<IncorporationCountry, LegalForm[]> = {
   France: ['SASU', 'SAS', 'EURL', 'SARL', 'EI'],
-  Algérie: ['EURL', 'SARL', 'SNC', 'SPA'],
+  Algérie: ['EURL', 'SARL', 'SNC', 'SPA', 'AE'],
 };
 
 // Mirrors the mockup's own `desc` lookup in `choiceHtml()` — short
-// one-liner per legal form shown on its picker card.
+// one-liner per legal form shown on its picker card. Deliberately kept
+// generic/non-numeric here since this map is shared between France and
+// Algeria for EURL/SARL (same LegalForm code, different country-specific
+// capital rules) — putting Algeria's corrected DA figures here would wrongly
+// leak onto France's cards too. The real corrected figures (capital,
+// associate/shareholder counts, board size) live in ALGERIA_LEGAL_FACTS
+// below instead, which is only ever rendered for country === 'Algérie'.
 export const LEGAL_FORM_DESCRIPTIONS: Record<LegalForm, string> = {
   SASU: 'Un associé unique, structure souple.',
   SAS: 'Plusieurs associés, fonctionnement flexible.',
@@ -193,7 +217,38 @@ export const LEGAL_FORM_DESCRIPTIONS: Record<LegalForm, string> = {
   EI: 'Entreprise individuelle.',
   SNC: 'Société de personnes avec au moins deux associés.',
   SPA: 'Société par actions.',
+  AE: 'Auto-entrepreneur — régime simplifié, sans capital social.',
 };
+
+// ─── Algeria legal-fact corrections (client-confirmed final version) ────
+// Capital minimums, associate/shareholder counts, and board size — Algeria
+// only, never shown for France. AE has none of France's fiscal note (its
+// turnover cap / IFU rate need separate verification against current
+// ANAE/DGI rules, per the client's own caveat — deliberately not stated as
+// fact anywhere in this app).
+export const ALGERIA_LEGAL_FACTS: Partial<Record<LegalForm, string>> = {
+  EURL: 'Associé unique. Capital minimum légal : 100 000 DA (référence Ministère du Commerce).',
+  SARL: '2 à 50 associés. Aucun capital minimum légal — librement fixé dans les statuts. Un ou plusieurs gérants. Base légale : loi n°15-20.',
+  SNC: 'Minimum 2 associés. Aucun capital minimum légal. Responsabilité solidaire et indéfinie de tous les associés.',
+  SPA: 'Minimum 7 actionnaires. Capital minimum : 1 000 000 DA (sans appel public à l’épargne) ou 5 000 000 DA (avec appel public à l’épargne). Conseil d’administration : 3 à 12 membres.',
+  AE: 'Aucun capital social. Régime régi par la loi n°22-23 du 18 décembre 2022. Le plafond de chiffre d’affaires et le taux de l’IFU doivent être vérifiés auprès de l’ANAE/DGI au moment de la demande.',
+};
+
+export function translateAlgeriaLegalFact(form: string, t: TFunction): string | null {
+  const fallback = ALGERIA_LEGAL_FACTS[form as LegalForm];
+  if (!fallback) return null;
+  return t(`incorporation.notes.algeriaLegalFacts.${form}`, { defaultValue: fallback });
+}
+
+// IBS/TVA overview shown on every Algeria form's new "Formalités fiscales"
+// step except AE (its turnover cap / IFU rate need separate verification,
+// see ALGERIA_LEGAL_FACTS.AE above — no fiscal step exists for AE at all).
+const FISCAL_RATES_FALLBACK =
+  'IBS : 19 % (production de biens) / 23 % (BTPH, tourisme) / 26 % (autres activités). TVA : 19 % (taux normal) / 9 % (taux réduit) selon la nature de l’opération.';
+
+export function translateFiscalRatesNote(t: TFunction): string {
+  return t('incorporation.notes.fiscalRates', { defaultValue: FISCAL_RATES_FALLBACK });
+}
 
 export function getWorkflow(country: IncorporationCountry, legalForm: string | null | undefined): IncorporationWorkflow | null {
   if (!legalForm) return null;
@@ -280,6 +335,7 @@ export type StepKind =
   | 'domiciliation'
   | 'identityActivity'
   | 'registryOffice'
+  | 'fiscalFormalities'
   | 'mandate'
   | 'formule'
   | 'payment'
@@ -309,7 +365,8 @@ export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Documents') return 'documents';
   if (stepName === 'Domiciliation') return 'domiciliation';
   if (stepName === 'Identité & activité' || stepName === 'Activité réglementée') return 'identityActivity';
-  if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dépôt') return 'registryOffice';
+  if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt') return 'registryOffice';
+  if (stepName === 'Formalités fiscales') return 'fiscalFormalities';
   if (stepName === 'Mandat JurisWoo') return 'mandate';
   if (stepName === 'Formule' || stepName === 'Pack Algérie') return 'formule';
   if (stepName === 'Paiement') return 'payment';

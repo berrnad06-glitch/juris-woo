@@ -55,7 +55,15 @@
       "documentsIntro": "Dört belge durumu vardır: hizmete dahil, JurisWoo tarafından hazırlanan, JurisWoo tarafından temin edilen ve sizin yüklemeniz gereken belgeler.",
       "documentsFooter": "\"Yüklenecek\" olarak işaretlenen belgeleri siz sağlarsınız. \"JurisWoo tarafından hazırlanan\" belgeler sizin adınıza hazırlanır. \"JurisWoo tarafından temin edilen\" belgeler ilgili kurumlardan temin edilir. \"Hizmete dahil\" belgeler için sizden herhangi bir işlem gerekmez.",
       "registryOffice": "JurisWoo dosyayı inceler ve yetkili kurum nezdinde başvuruyu hazırlar.",
-      "mandate": "Bu vekaletname JurisWoo tarafından hazırlanır, ardından onay ve imzanız için size gönderilir."
+      "mandate": "Bu vekaletname JurisWoo tarafından hazırlanır, ardından onay ve imzanız için size gönderilir.",
+      "fiscalRates": "IBS (kurumlar vergisi): %19 (mal üretimi) / %23 (inşaat ve bayındırlık işleri, turizm) / %26 (diğer faaliyetler). KDV: %19 standart oran / %9 indirimli oran, işlemin niteliğine göre.",
+      "algeriaLegalFacts": {
+        "EURL": "Tek ortak. Yasal asgari sermaye: 100.000 DA (Ticaret Bakanlığı referans rakamı).",
+        "SARL": "2 ila 50 ortak. Yasal asgari sermaye yoktur — ana sözleşmede serbestçe belirlenir. Bir veya birden fazla müdür. Yasal dayanak: 15-20 sayılı kanun.",
+        "SNC": "En az 2 ortak. Yasal asgari sermaye yoktur. Tüm ortaklar için müteselsil ve sınırsız sorumluluk.",
+        "SPA": "En az 7 pay sahibi. Asgari sermaye: 1.000.000 DA (halka arz olmadan) veya 5.000.000 DA (halka arzla). Yönetim kurulu: 3 ila 12 üye.",
+        "AE": "Sermaye yoktur. 18 Aralık 2022 tarihli ve 22-23 sayılı kanunla düzenlenir. Ciro tavanı ve IFU vergi oranı, başvuru anında ANAE/DGI nezdinde doğrulanmalıdır."
+      }
     },
     "docStatus": {
       "client": "Yüklenecek",
@@ -128,7 +136,8 @@
       "SARL": "Birden fazla ortak için yapılandırılmış çerçeve.",
       "EI": "Şahıs işletmesi.",
       "SNC": "En az iki ortaklı kolektif şirket.",
-      "SPA": "Anonim şirket."
+      "SPA": "Anonim şirket.",
+      "AE": "Serbest girişimci (Auto-entrepreneur) — basitleştirilmiş rejim, sermaye gerektirmez."
     },
     "stepNames": {
       "Projet": "Proje",
@@ -158,6 +167,8 @@
       "Statuts & notaire": "Ana sözleşme ve noter",
       "Publication": "Yayın/İlan",
       "Dossier CNRC": "CNRC dosyası",
+      "Dossier ANAE": "ANAE dosyası",
+      "Formalités fiscales": "Vergi işlemleri",
       "Pack Algérie": "Cezayir Paketi",
       "Associés & gérance": "Ortaklar ve yönetim",
       "Actionnaires": "Pay sahipleri",
@@ -207,7 +218,9 @@
       "Extraits d’acte de naissance des dirigeants": "Yöneticilerin doğum belgeleri",
       "Casier judiciaire des dirigeants concernés": "İlgili yöneticilerin adli sicil kaydı",
       "Statuts SPA": "SPA ana sözleşmesi",
-      "Documents de capital / souscription": "Sermaye / taahhüt belgeleri"
+      "Documents de capital / souscription": "Sermaye / taahhüt belgeleri",
+      "Déclaration du bénéficiaire effectif": "Gerçek faydalanıcı beyanı",
+      "Déclaration d’activité ANAE": "ANAE faaliyet beyanı"
     },
     "docStatusText": {
       "Obligatoire": "Zorunlu",

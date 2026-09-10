@@ -55,7 +55,15 @@
       "documentsIntro": "Four document statuses: included in the service, prepared by JurisWoo, obtained by JurisWoo, and documents for you to upload.",
       "documentsFooter": "Documents marked “To upload” are yours to provide. “Prepared by JurisWoo” documents are drafted for you. “Obtained by JurisWoo” documents are retrieved from the relevant authorities. “Included in the service” documents require no action from you.",
       "registryOffice": "JurisWoo reviews the file and prepares the filing with the relevant authority.",
-      "mandate": "This mandate is drafted by JurisWoo, then sent to you for validation and signature."
+      "mandate": "This mandate is drafted by JurisWoo, then sent to you for validation and signature.",
+      "fiscalRates": "IBS (corporate tax): 19% (production of goods) / 23% (construction & public works, tourism) / 26% (other activities). VAT: 19% standard rate / 9% reduced rate depending on the transaction.",
+      "algeriaLegalFacts": {
+        "EURL": "Single associate. Minimum legal capital: 100,000 DA (Ministry of Commerce reference figure).",
+        "SARL": "2 to 50 associates. No legal minimum capital — freely set in the articles of association. One or more managers (gérants). Legal basis: Law No. 15-20.",
+        "SNC": "Minimum 2 associates. No legal minimum capital. Unlimited, joint liability for all associates.",
+        "SPA": "Minimum 7 shareholders. Minimum capital: 1,000,000 DA (without public offering) or 5,000,000 DA (with public offering). Board of directors: 3 to 12 members.",
+        "AE": "No share capital. Governed by Law No. 22-23 of 18 December 2022. The turnover cap and IFU tax rate must be verified with ANAE/DGI at the time of application."
+      }
     },
     "docStatus": {
       "client": "To upload",
@@ -128,7 +136,8 @@
       "SARL": "Structured framework for multiple partners.",
       "EI": "Sole proprietorship.",
       "SNC": "General partnership with at least two partners.",
-      "SPA": "Joint-stock company."
+      "SPA": "Joint-stock company.",
+      "AE": "Auto-entrepreneur — simplified regime, no share capital."
     },
     "stepNames": {
       "Projet": "Project",
@@ -158,6 +167,8 @@
       "Statuts & notaire": "Articles & notary",
       "Publication": "Publication",
       "Dossier CNRC": "CNRC filing",
+      "Dossier ANAE": "ANAE filing",
+      "Formalités fiscales": "Tax formalities",
       "Pack Algérie": "Algeria Pack",
       "Associés & gérance": "Partners & management",
       "Actionnaires": "Shareholders",
@@ -207,7 +218,9 @@
       "Extraits d’acte de naissance des dirigeants": "Birth certificates of the officers",
       "Casier judiciaire des dirigeants concernés": "Criminal record of the relevant officers",
       "Statuts SPA": "SPA articles of association",
-      "Documents de capital / souscription": "Capital / subscription documents"
+      "Documents de capital / souscription": "Capital / subscription documents",
+      "Déclaration du bénéficiaire effectif": "Beneficial owner declaration",
+      "Déclaration d’activité ANAE": "ANAE activity declaration"
     },
     "docStatusText": {
       "Obligatoire": "Required",

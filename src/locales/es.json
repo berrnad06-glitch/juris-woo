@@ -55,7 +55,15 @@
       "documentsIntro": "Cuatro estados de documento: incluido en el servicio, preparado por JurisWoo, obtenido por JurisWoo, y documentos a subir por el cliente.",
       "documentsFooter": "Los documentos marcados «A subir» corren por tu cuenta. Los «Preparados por JurisWoo» se redactan por ti. Los «Obtenidos por JurisWoo» se recuperan de los organismos correspondientes. Los «Incluidos en el servicio» no requieren ninguna gestión por tu parte.",
       "registryOffice": "JurisWoo revisa el expediente y prepara la presentación ante el organismo competente.",
-      "mandate": "El mandato lo redacta JurisWoo y se envía al cliente para su validación y firma."
+      "mandate": "El mandato lo redacta JurisWoo y se envía al cliente para su validación y firma.",
+      "fiscalRates": "IBS (impuesto de sociedades): 19 % (producción de bienes) / 23 % (construcción y obras públicas, turismo) / 26 % (otras actividades). IVA: 19 % tipo general / 9 % tipo reducido según la operación.",
+      "algeriaLegalFacts": {
+        "EURL": "Socio único. Capital mínimo legal: 100.000 DA (cifra de referencia del Ministerio de Comercio).",
+        "SARL": "De 2 a 50 socios. Sin capital mínimo legal — se fija libremente en los estatutos. Uno o varios gerentes. Base legal: ley n.º 15-20.",
+        "SNC": "Mínimo 2 socios. Sin capital mínimo legal. Responsabilidad solidaria e ilimitada de todos los socios.",
+        "SPA": "Mínimo 7 accionistas. Capital mínimo: 1.000.000 DA (sin oferta pública) o 5.000.000 DA (con oferta pública). Consejo de administración: de 3 a 12 miembros.",
+        "AE": "Sin capital social. Régimen regulado por la ley n.º 22-23 del 18 de diciembre de 2022. El límite de facturación y la tasa del IFU deben verificarse con la ANAE/DGI en el momento de la solicitud."
+      }
     },
     "docStatus": {
       "client": "A subir",
@@ -128,7 +136,8 @@
       "SARL": "Estructura regulada para varios socios.",
       "EI": "Empresa individual.",
       "SNC": "Sociedad de personas con al menos dos socios.",
-      "SPA": "Sociedad por acciones."
+      "SPA": "Sociedad por acciones.",
+      "AE": "Auto-emprendedor — régimen simplificado, sin capital social."
     },
     "stepNames": {
       "Projet": "Proyecto",
@@ -158,6 +167,8 @@
       "Statuts & notaire": "Estatutos y notario",
       "Publication": "Publicación",
       "Dossier CNRC": "Expediente CNRC",
+      "Dossier ANAE": "Expediente ANAE",
+      "Formalités fiscales": "Trámites fiscales",
       "Pack Algérie": "Pack Argelia",
       "Associés & gérance": "Socios y gerencia",
       "Actionnaires": "Accionistas",
@@ -207,7 +218,9 @@
       "Extraits d’acte de naissance des dirigeants": "Extractos de acta de nacimiento de los directivos",
       "Casier judiciaire des dirigeants concernés": "Antecedentes penales de los directivos afectados",
       "Statuts SPA": "Estatutos de la SPA",
-      "Documents de capital / souscription": "Documentos de capital / suscripción"
+      "Documents de capital / souscription": "Documentos de capital / suscripción",
+      "Déclaration du bénéficiaire effectif": "Declaración del beneficiario efectivo",
+      "Déclaration d’activité ANAE": "Declaración de actividad ANAE"
     },
     "docStatusText": {
       "Obligatoire": "Obligatorio",

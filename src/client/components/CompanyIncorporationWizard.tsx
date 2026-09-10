@@ -18,6 +18,8 @@ import {
   translateDocName,
   translateDocStatusText,
   translateLegalFormDescription,
+  translateAlgeriaLegalFact,
+  translateFiscalRatesNote,
   type IncorporationCountry,
   type StepKind,
 } from '../../shared/lib/companyIncorporation';
@@ -866,6 +868,9 @@ export function CompanyIncorporationWizard() {
           {currentKind === 'capital' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
+              {country === 'Algérie' && legalForm && translateAlgeriaLegalFact(legalForm, t) && (
+                <div className="jw-notice">{translateAlgeriaLegalFact(legalForm, t)}</div>
+              )}
               <div className="jw-form-grid">
                 <Field label={t('incorporation.fields.capital')} full type="number" value={answers['capital'] || ''} onChange={(v) => setAnswer('capital', v)} error={stepErrors['capital']} />
                 <Field label={t('incorporation.fields.cashContribution')} type="number" value={answers['cash'] || ''} onChange={(v) => setAnswer('cash', v)} />
@@ -967,6 +972,9 @@ export function CompanyIncorporationWizard() {
           {currentKind === 'identityActivity' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
+              {country === 'Algérie' && legalForm === 'AE' && translateAlgeriaLegalFact('AE', t) && (
+                <div className="jw-notice">{translateAlgeriaLegalFact('AE', t)}</div>
+              )}
               <div className="jw-form-grid">
                 <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
                 <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
@@ -979,6 +987,13 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-notice">{t('incorporation.notes.registryOffice')}</div>
+            </div>
+          )}
+
+          {currentKind === 'fiscalFormalities' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{translateFiscalRatesNote(t)}</div>
             </div>
           )}
 
