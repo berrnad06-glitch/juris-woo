@@ -6,6 +6,7 @@ import fr from "./locales/fr.json";
 import es from "./locales/es.json";
 import ar from "./locales/ar.json";
 import it from "./locales/it.json";
+import tr from "./locales/tr.json";
 
 export const SUPPORTED_LANGUAGES = [
   { code: "ar", label: "العربية", short: "AR" },
@@ -13,6 +14,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: "fr", label: "Français", short: "FR" },
   { code: "es", label: "Español", short: "ES" },
   { code: "it", label: "Italiano", short: "IT" },
+  { code: "tr", label: "Türkçe", short: "TR" },
 ] as const;
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
@@ -46,6 +48,7 @@ if (!i18n.isInitialized) {
       es: { translation: es },
       ar: { translation: ar },
       it: { translation: it },
+      tr: { translation: tr },
     },
     lng: initialLang,
     fallbackLng: DEFAULT_LANGUAGE,
@@ -66,6 +69,7 @@ if (!i18n.isInitialized) {
   i18n.addResourceBundle("es", "translation", es, true, true);
   i18n.addResourceBundle("ar", "translation", ar, true, true);
   i18n.addResourceBundle("it", "translation", it, true, true);
+  i18n.addResourceBundle("tr", "translation", tr, true, true);
 }
 
 export default i18n;

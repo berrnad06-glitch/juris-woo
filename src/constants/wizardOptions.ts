@@ -66,8 +66,11 @@ export const COUNTRY_FLAGS: Record<string, string> = {
 };
 
 // Client confirmed: French by default. Single-choice only — no combined
-// "X + Y" values (retired in favor of 5 standalone languages).
-export const LANGUAGES = ["French", "English", "Arabic", "Spanish", "Italian"];
+// "X + Y" values (retired in favor of standalone languages). Turkish added
+// alongside the Turkish platform locale (tr) — same 1:1 principle as
+// Italian before it: every supported platform language is also a
+// document-generation language option.
+export const LANGUAGES = ["French", "English", "Arabic", "Spanish", "Italian", "Turkish"];
 
 export const RELATIONSHIP_TYPES = ["B2B", "B2C", "Mixed partnership"];
 

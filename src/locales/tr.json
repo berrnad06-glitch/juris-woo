@@ -1,0 +1,2184 @@
+{
+  "incorporation": {
+    "title": "Şirketimi Kur",
+    "subtitle": "İşletmenizi Fransa veya Cezayir'de adım adım kurun.",
+    "deletion": {
+      "deleteCase": "Bu dosyayı sil",
+      "deleteConfirmTitle": "Bu dosya silinsin mi?",
+      "deleteConfirmDesc": "Bu dosya için henüz ödeme yapılmadığından doğrudan silinebilir. Kalıcı olarak kaldırılacaktır.",
+      "requestDeletion": "Silme talebi oluştur",
+      "requestConfirmTitle": "Bu dosyanın silinmesi talep edilsin mi?",
+      "requestConfirmDesc": "Bu dosya üzerinde zaten gerçek bir çalışma yapıldığından doğrudan silinemez. Bir yönetici talebinizi inceleyip dosyayı silecek veya reddedecektir.",
+      "pending": "Silme talep edildi — yönetici onayı bekleniyor"
+    },
+    "country": {
+      "title": "Nerede şirket kurmak istiyorsunuz?",
+      "subtitle": "JurisWoo, adımları, belgeleri ve fiyatlandırmayı seçtiğiniz ülkeye göre uyarlar."
+    },
+    "legalForm": {
+      "title": "Şirket türünüzü seçin",
+      "subtitle": "Adımlar, bilgiler ve belgeler seçiminize göre uyarlanacaktır."
+    },
+    "progress": {
+      "step": "Adım {{current}} / {{total}}"
+    },
+    "fields": {
+      "projectName": "Proje adı",
+      "mainActivity": "Ana faaliyet",
+      "activityDescription": "Detaylı faaliyet açıklaması",
+      "city": "Şehir",
+      "wilaya": "Vilayet",
+      "website": "Web sitesi (isteğe bağlı)",
+      "companyName": "Şirket adı",
+      "tradeName": "Ticari unvan (isteğe bağlı)",
+      "purpose": "Şirket konusu",
+      "address": "Adres",
+      "postalCode": "Posta kodu",
+      "localType": "İşyeri belgesi türü",
+      "directorName": "Ad soyad",
+      "role": "Görev",
+      "birthDate": "Doğum tarihi",
+      "nationality": "Uyruk",
+      "directorAddress": "Adres",
+      "ownership": "Sermaye dağılımı",
+      "capital": "Sermaye (€)",
+      "cashContribution": "Nakit sermaye katkısı (€, isteğe bağlı)",
+      "inKindContribution": "Ayni sermaye katkısı (€, isteğe bağlı)",
+      "capitalMode": "Ödeme koşulları (isteğe bağlı)",
+      "domiciliationMode": "Kayıtlı adres türü",
+      "qualification": "Yetki / niteleyici belge (varsa)"
+    },
+    "notes": {
+      "seatLocal": "İşyeri belgesi (tapu senedi veya şirket adına noter onaylı kira sözleşmesi) size aittir — Belgeler adımında yüklenecektir.",
+      "statutes": "JurisWoo, şirket türünüze uygun kuruluş sözleşmesini hazırlar. JurisWoo tarafından hazırlanan belgelerin yüklenmesine gerek yoktur.",
+      "announcement": "JurisWoo, gerekli yasal ilanı hazırlar ve takip eder.",
+      "documentsIntro": "Dört belge durumu vardır: hizmete dahil, JurisWoo tarafından hazırlanan, JurisWoo tarafından temin edilen ve sizin yüklemeniz gereken belgeler.",
+      "documentsFooter": "\"Yüklenecek\" olarak işaretlenen belgeleri siz sağlarsınız. \"JurisWoo tarafından hazırlanan\" belgeler sizin adınıza hazırlanır. \"JurisWoo tarafından temin edilen\" belgeler ilgili kurumlardan temin edilir. \"Hizmete dahil\" belgeler için sizden herhangi bir işlem gerekmez.",
+      "registryOffice": "JurisWoo dosyayı inceler ve yetkili kurum nezdinde başvuruyu hazırlar.",
+      "mandate": "Bu vekaletname JurisWoo tarafından hazırlanır, ardından onay ve imzanız için size gönderilir."
+    },
+    "docStatus": {
+      "client": "Yüklenecek",
+      "created": "JurisWoo tarafından hazırlandı",
+      "obtained": "JurisWoo tarafından temin edildi",
+      "included": "Hizmete dahil",
+      "uploaded": "Yüklendi ✓"
+    },
+    "upload": "Yükle",
+    "replace": "Değiştir",
+    "formule": {
+      "title": "Paketinizi seçin",
+      "subtitle": "Ücretlendirme, dosyanız hazırlandıktan sonra uygulanır.",
+      "essential": "Essentiel",
+      "essentialDesc": "Dosya ve belgelerin hazırlanması.",
+      "accompanied": "Accompagné",
+      "accompaniedDesc": "İnceleme ve destek.",
+      "premium": "Premium",
+      "premiumDesc": "Gelişmiş destek ve takip.",
+      "algeriaPackTitle": "Cezayir Paketi",
+      "algeriaPackDesc": "Kuruluş süreci boyunca JurisWoo desteği."
+    },
+    "payment": {
+      "title": "Ödeme",
+      "subtitle": "Ödeme, dosyanız hazır olduğunda gerçekleştirilir.",
+      "form": "Şirket türü",
+      "amount": "Tutar",
+      "company": "Şirket",
+      "toBeCompleted": "Tamamlanacak",
+      "payNow": "Öde ve devam et →",
+      "redirecting": "Ödemeye yönlendiriliyorsunuz…",
+      "country": "Ülke"
+    },
+    "finalization": {
+      "title": "Sonlandırma",
+      "subtitle": "Dosyanız son aşamasına ulaştı.",
+      "status": "Durum",
+      "statusPaid": "Ödeme kaydedildi — JurisWoo dosyanızı işleme alıyor.",
+      "statusPending": "Ödeme bekleniyor."
+    },
+    "status": {
+      "in_progress": "Devam ediyor",
+      "submitted": "Gönderildi",
+      "in_review": "İnceleniyor",
+      "delivered": "Teslim edildi"
+    },
+    "errors": {
+      "paymentRequired": "Devam etmeden önce ödeme yapılması gerekiyor.",
+      "mandateRequired": "Devam etmeden önce vekaletnamenin imzalanması gerekiyor."
+    },
+    "actions": {
+      "startNew": "← Yeni bir kuruluş başlat",
+      "download": "İndir"
+    },
+    "mandate": {
+      "startSigning": "Vekaletnameyi imzala",
+      "devBypass": "İmzayı atla (yalnızca geliştirme)",
+      "confirming": "İmza alındı — onaylanıyor…",
+      "confirmTimeout": "Onay beklenenden uzun sürüyor. Lütfen kısa süre sonra tekrar deneyin.",
+      "signedConfirmation": "Vekaletname başarıyla imzalandı."
+    },
+    "countries": {
+      "France": "Fransa",
+      "Algérie": "Cezayir"
+    },
+    "legalFormDescriptions": {
+      "SASU": "Tek ortaklı, esnek bir yapı.",
+      "SAS": "Birden fazla ortaklı, esnek işleyiş.",
+      "EURL": "Tek ortaklı limited şirket.",
+      "SARL": "Birden fazla ortak için yapılandırılmış çerçeve.",
+      "EI": "Şahıs işletmesi.",
+      "SNC": "En az iki ortaklı kolektif şirket.",
+      "SPA": "Anonim şirket."
+    },
+    "stepNames": {
+      "Projet": "Proje",
+      "Forme juridique": "Şirket türü",
+      "Dénomination & siège": "Şirket unvanı ve merkezi",
+      "Président": "Başkan",
+      "Capital & apports": "Sermaye ve katkılar",
+      "Statuts": "Ana sözleşme",
+      "Annonce légale": "Yasal ilan",
+      "Documents": "Belgeler",
+      "Mandat JurisWoo": "JurisWoo vekaletnamesi",
+      "Formule": "Paket",
+      "Paiement": "Ödeme",
+      "Dépôt": "Tescil başvurusu",
+      "Finalisation": "Sonlandırma",
+      "Associés & président": "Ortaklar ve başkan",
+      "Gérant": "Müdür",
+      "Associés & gérant(s)": "Ortaklar ve müdür(ler)",
+      "Identité & activité": "Kimlik ve faaliyet",
+      "Domiciliation": "Kayıtlı adres",
+      "Activité réglementée": "Düzenlemeye tabi faaliyet",
+      "Guichet unique": "Tek durak ofis",
+      "Dénomination": "Şirket unvanı",
+      "Siège & local": "Merkez ve işyeri",
+      "Associé unique & gérant": "Tek ortak ve müdür",
+      "Capital": "Sermaye",
+      "Statuts & notaire": "Ana sözleşme ve noter",
+      "Publication": "Yayın/İlan",
+      "Dossier CNRC": "CNRC dosyası",
+      "Pack Algérie": "Cezayir Paketi",
+      "Associés & gérance": "Ortaklar ve yönetim",
+      "Actionnaires": "Pay sahipleri",
+      "Organes de gestion": "Yönetim organları"
+    },
+    "docNames": {
+      "Pièce d’identité du président": "Başkanın kimlik belgesi",
+      "Justificatif du siège social": "Şirket merkezi belgesi",
+      "Déclaration de non-condamnation + filiation": "Sabıka kaydı olmadığına dair beyan + nüfus kaydı",
+      "Statuts SASU": "SASU ana sözleşmesi",
+      "Attestation de dépôt des fonds": "Sermaye yatırma belgesi",
+      "Attestation de parution": "Yayın belgesi",
+      "Mandat de formalités": "İşlem vekaletnamesi",
+      "Autorisation / qualification": "Yetki / niteleyici belge",
+      "Déclaration des bénéficiaires effectifs": "Gerçek faydalanıcı beyanı",
+      "Pièces d’identité des dirigeants": "Yöneticilerin kimlik belgeleri",
+      "Pièces d’identité des associés concernés": "İlgili ortakların kimlik belgeleri",
+      "Déclarations de non-condamnation + filiations": "Sabıka kaydı olmadığına dair beyanlar + nüfus kayıtları",
+      "Statuts SAS": "SAS ana sözleşmesi",
+      "Rapport du commissaire aux apports": "Sermaye katkısı denetçisi raporu",
+      "Bénéficiaires effectifs": "Gerçek faydalanıcılar",
+      "Pièce d’identité du gérant": "Müdürün kimlik belgesi",
+      "Statuts EURL": "EURL ana sözleşmesi",
+      "Pièces d’identité des gérant(s)": "Müdür(ler)in kimlik belgeleri",
+      "Statuts SARL": "SARL ana sözleşmesi",
+      "Pièce d’identité de l’entrepreneur": "Girişimcinin kimlik belgesi",
+      "Justificatif de domiciliation": "Kayıtlı adres belgesi",
+      "Justificatif du local / domiciliation": "İşyeri / kayıtlı adres belgesi",
+      "Autorisation / diplôme / qualification": "Yetki / diploma / niteleyici belge",
+      "Extrait d’acte de naissance du gérant": "Müdürün doğum belgesi",
+      "Extrait de casier judiciaire du gérant": "Müdürün adli sicil kaydı",
+      "Justificatif du local / contrat de location notarié": "İşyeri belgesi / noter onaylı kira sözleşmesi",
+      "Certificat / réservation de dénomination": "Şirket unvanı belgesi / rezervasyonu",
+      "Preuve de publication BOAL + quotidien": "BOAL + gazete yayın kanıtı",
+      "Quittance droits de timbre": "Damga vergisi makbuzu",
+      "Reçu droits d’immatriculation RC": "Ticaret sicili tescil ücreti makbuzu",
+      "Agrément / autorisation": "Onay / yetki belgesi",
+      "Extraits d’acte de naissance des gérant(s)": "Müdür(ler)in doğum belgeleri",
+      "Casier judiciaire des gérant(s)": "Müdür(ler)in adli sicil kaydı",
+      "Pièces d’identité de tous les associés": "Tüm ortakların kimlik belgeleri",
+      "Pièces des gérants": "Müdürlerin belgeleri",
+      "Extraits d’acte de naissance des gérants": "Müdürlerin doğum belgeleri",
+      "Casier judiciaire des gérants": "Müdürlerin adli sicil kaydı",
+      "Statuts SNC": "SNC ana sözleşmesi",
+      "Pièces d’identité des dirigeants concernés": "İlgili yöneticilerin kimlik belgeleri",
+      "Pièces des actionnaires concernés": "İlgili pay sahiplerinin belgeleri",
+      "Extraits d’acte de naissance des dirigeants": "Yöneticilerin doğum belgeleri",
+      "Casier judiciaire des dirigeants concernés": "İlgili yöneticilerin adli sicil kaydı",
+      "Statuts SPA": "SPA ana sözleşmesi",
+      "Documents de capital / souscription": "Sermaye / taahhüt belgeleri"
+    },
+    "docStatusText": {
+      "Obligatoire": "Zorunlu",
+      "Préparation": "Hazırlık",
+      "Selon le cas": "Duruma göre",
+      "Obtention": "Temin",
+      "Si JurisWoo dépose": "JurisWoo başvuruyu yaparsa",
+      "Si activité réglementée": "Düzenlemeye tabi faaliyet ise",
+      "Obligatoire selon dossier": "Dosyaya göre zorunlu",
+      "Selon dossier": "Dosyaya göre",
+      "Pour dirigeants concernés": "İlgili yöneticiler için",
+      "Si apports concernés": "Sermaye katkısı söz konusuysa",
+      "Si nécessaire": "Gerekirse",
+      "Pour gérant(s)": "Müdür(ler) için",
+      "Selon situation": "Duruma göre",
+      "À fournir": "Sağlanacak",
+      "Contrôle": "Kontrol",
+      "Selon montage": "Yapıya göre"
+    }
+  },
+  "enterpriseInquiry": {
+    "title": "Satış ile iletişime geçin — Kurumsal",
+    "close": "Kapat",
+    "sentMessage": "Teşekkürler — talebiniz gönderildi. Ekibimiz en kısa sürede sizinle iletişime geçecek.",
+    "nameLabel": "Ad",
+    "emailLabel": "E-posta",
+    "companyLabel": "Şirket",
+    "needLabel": "Neye ihtiyacınız var?",
+    "needPlaceholder": "Hacim, yargı bölgeleri, zaman çizelgesi…",
+    "sending": "Gönderiliyor…",
+    "send": "Talebi gönder",
+    "preferEmail": "E-postayı mı tercih edersiniz? Doğrudan global@juriswoo.com adresinden bize ulaşın.",
+    "requiredError": "Ad ve e-posta zorunludur.",
+    "submitError": "Talebiniz gönderilemedi — lütfen tekrar deneyin veya doğrudan global@juriswoo.com adresine e-posta gönderin."
+  },
+  "auth": {
+    "brand": "JurisWoo",
+    "panel": {
+      "heading": "İşletmeler için akıllı hukuk platformunuz.",
+      "sub": "Hukuki belgelerinizi oluşturun, inceleyin ve yönetin, mevzuat değişikliklerini takip edin ve şirketinizi kurun — hepsi tek bir platformda.",
+      "f1_title": "Hukuki belgeler",
+      "f1_desc": "Yürürlükteki mevzuata uygun sözleşmeler ve anlaşmalar oluşturun, özelleştirin ve yönetin.",
+      "f2_title": "Hukuki izleme",
+      "f2_desc": "İşletmenizi etkileyen mevzuat ve hukuki gelişmeleri gerçek zamanlı takip edin.",
+      "f3_title": "Şirket kuruluşu",
+      "f3_desc": "Uzmanlarımızla birlikte şirketinizi Fransa veya Cezayir'de adım adım kurun.",
+      "f4_title": "Hukuki inceleme",
+      "f4_desc": "Daha fazla gönül rahatlığı için belgelerinizin sertifikalı hukuk uzmanları tarafından incelenmesini sağlayın.",
+      "f5_title": "Uluslararası",
+      "f5_desc": "Fransa, Cezayir, Avrupa ve MENA — sınır ötesi hukuki destek, sınır tanımadan.",
+      "badge": "Yapay Zeka Destekli Hukuki Otomasyon",
+      "protectionTitle": "SERTİFİKALI KORUMA",
+      "protectionDesc": "GDPR Uyumlu • Baro Sertifikalı Ağ • Kurumsal Düzeyde Güvenlik",
+      "rating": "4,9/5 Puan",
+      "trust": "Avrupa ve MENA genelinde 500'den fazla işletmenin güvendiği platform"
+    },
+    "login": {
+      "title": "Tekrar hoş geldiniz",
+      "subtitle": "Hesabınıza giriş yapın",
+      "submit": "Giriş yap",
+      "loading": "Giriş yapılıyor…",
+      "forgot": "Şifrenizi mi unuttunuz?",
+      "or": "veya",
+      "createAccount": "Hesap oluştur",
+      "applyAsLawyer": "Avukat olarak başvurun →",
+      "successTitle": "Giriş başarılı!",
+      "successSubtitle": "Yönlendiriliyorsunuz…"
+    },
+    "signup": {
+      "title": "Hesabınızı oluşturun",
+      "subtitle": "Hukuki belgeler oluşturmaya başlayın",
+      "submit": "Hesap oluştur",
+      "loading": "Hesap oluşturuluyor…",
+      "haveAccount": "Zaten bir hesabınız var mı?",
+      "signIn": "Giriş yap",
+      "successTitle": "Hesap oluşturuldu!",
+      "successSubtitle": "Onaylamak için e-postanızı kontrol edin."
+    },
+    "applyLawyer": {
+      "title": "Avukat Olarak Başvurun",
+      "subtitle": "JurisWoo'nun sertifikalı avukat ağına katılın — bilgilerinizi incelenmek üzere gönderin.",
+      "submit": "Şimdi başvur",
+      "successTitle": "Başvuru başlatıldı!",
+      "successSubtitle": "Adresinizi onaylamak için e-postanızı kontrol edin, ardından belgelerinizi ve bilgilerinizi incelenmek üzere göndermek için giriş yapın."
+    },
+    "fields": {
+      "email": "E-posta adresi",
+      "password": "Şifre",
+      "confirmPassword": "Şifreyi onaylayın",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "emailPlaceholder": "you@example.com",
+      "passwordPlaceholder": "Şifrenizi girin",
+      "confirmPasswordPlaceholder": "Şifrenizi tekrar girin",
+      "firstNamePlaceholder": "Selin",
+      "lastNamePlaceholder": "Yılmaz"
+    },
+    "errors": {
+      "invalidCredentials": "Geçersiz e-posta veya şifre.",
+      "email": "Lütfen geçerli bir e-posta adresi girin.",
+      "password": "Şifre en az 8 karakter olmalıdır.",
+      "confirmPassword": "Şifreler eşleşmiyor.",
+      "required": "Bu alan zorunludur.",
+      "emailTaken": "Bu e-posta adresine sahip bir hesap zaten mevcut.",
+      "signupFailed": "Hesabınız oluşturulurken bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "password": {
+      "min8": "En az 8 karakter",
+      "min12": "En az 12 karakter (daha güçlü)",
+      "mixedCase": "Büyük ve küçük harf",
+      "numberSymbol": "Rakam ve özel karakter"
+    },
+    "forgotPassword": {
+      "title": "Şifrenizi sıfırlayın",
+      "subtitle": "E-postanızı girin, şifrenizi sıfırlamanız için size bir bağlantı gönderelim.",
+      "submit": "Sıfırlama bağlantısı gönder",
+      "loading": "Gönderiliyor…",
+      "successTitle": "E-postanızı kontrol edin",
+      "successSubtitle": "Bu e-postaya ait bir hesap varsa, şifrenizi sıfırlamanız için bir bağlantı gönderdik.",
+      "failed": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "backToLogin": "Girişe dön"
+    },
+    "resetPassword": {
+      "title": "Yeni bir şifre belirleyin",
+      "subtitle": "Hesabınız için yeni bir şifre seçin.",
+      "submit": "Şifreyi sıfırla",
+      "loading": "Sıfırlanıyor…",
+      "successTitle": "Şifre sıfırlandı",
+      "successSubtitle": "Şifreniz güncellendi. Yeni şifrenizle giriş yapın.",
+      "goToLogin": "Girişe git",
+      "failed": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "invalidTitle": "Bu bağlantının süresi dolmuş",
+      "invalidSubtitle": "Bu şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş. Lütfen yeni bir bağlantı talep edin.",
+      "requestNew": "Yeni bağlantı talep et"
+    }
+  },
+  "nav": {
+    "documents": "Belgeler",
+    "why": "Neden JurisWoo",
+    "how": "Nasıl çalışır",
+    "aiForm": "AI Form",
+    "pricing": "Fiyatlandırma",
+    "international": "Uluslararası",
+    "signIn": "Giriş yap",
+    "createDocument": "Belge oluştur"
+  },
+  "home": {
+    "meta": {
+      "title": "JurisWoo — KOBİ'ler için yapay zeka destekli hukuki belgeler",
+      "description": "Yargı bölgelerinize ve dillerinize uygun, birkaç yönlendirmeli adımda sözleşmeler ve günlük hukuki belgeler oluşturun; isteğe bağlı olarak yerel uzman incelemesinden geçirin."
+    },
+    "hero": {
+      "badge": "Avrupa genelinde KOBİ'lerin güvendiği platform",
+      "title": "Hukuki belgelerinizi sadece birkaç adımda oluşturun",
+      "subtitle": "JurisWoo, KOBİ'lerin işletmelerine, yargı bölgelerine ve çalışma dillerine uyarlanmış yönlendirmeli bir akışla sözleşmeler ve günlük hukuki belgeler oluşturmasına yardımcı olur; isteğe bağlı olarak yerel bir uzman incelemesi de sunar.",
+      "createDocument": "Belge oluştur",
+      "exploreTemplates": "Şablonları keşfet",
+      "card": {
+        "assistant": "Yapay zeka belge asistanı",
+        "step": "Adım 2 / 4",
+        "title": "Ortaklık sözleşmesi",
+        "subtitle": "Oluşturmadan önce temel bilgileri girin.",
+        "jurisdiction": "Ana yargı bölgesi",
+        "language": "Belge dili",
+        "partyA": "Taraf A",
+        "partyB": "Taraf B",
+        "clauses": "Eklenecek maddeler",
+        "context": "İş bağlamı",
+        "outputs": "Çıktılar: DOCX • PDF • risk özeti",
+        "generate": "Oluştur"
+      }
+    },
+    "documents": {
+      "title": "KOBİ'ler için en yararlı belgeler",
+      "subtitle": "Küçük ve orta ölçekli işletmelerin sınır ötesi ticaret, işe alım ve iş ortaklığı şeklini gerçekten yansıtan bir şablondan başlayın.",
+      "useTemplate": "Bu şablonu kullan",
+      "cards": [
+        {
+          "title": "Satış sözleşmesi",
+          "desc": "Mal satışı koşulları, teslimat, ödeme ve sorumluluk esasları."
+        },
+        {
+          "title": "Hizmet sözleşmesi",
+          "desc": "Hizmet işleri için kapsam, teslimatlar, ücretler ve süre."
+        },
+        {
+          "title": "Ortaklık sözleşmesi",
+          "desc": "Ortaklar arasında gelir paylaşımı, yönetişim ve çıkış koşulları."
+        },
+        {
+          "title": "Gizlilik Sözleşmesi (NDA)",
+          "desc": "Görüşmelerden önce ve sırasında hassas bilgileri koruyun."
+        },
+        {
+          "title": "Kullanım Koşulları",
+          "desc": "Pazarınıza uyarlanmış web sitesi veya platform koşulları."
+        },
+        {
+          "title": "Serbest çalışan sözleşmesi",
+          "desc": "Bağımsız yüklenici koşulları, fikri mülkiyet ve ödeme takvimi."
+        },
+        {
+          "title": "Distribütörlük sözleşmesi",
+          "desc": "Bayiler için bölge, münhasırlık ve hedefler."
+        },
+        {
+          "title": "İhtarname",
+          "desc": "Hukuki çerçeve ve süreler içeren yapılandırılmış ihtar mektubu."
+        }
+      ]
+    },
+    "why": {
+      "title": "Neden JurisWoo",
+      "subtitle": "Yönlendirmeli belge hazırlama, sınır ötesi farkındalık ve riskler yükseldiğinde devreye giren insan desteği.",
+      "panels": [
+        {
+          "title": "Akıllı anket",
+          "body": "Alanlar; belge türü, dil, B2B/B2C ilişkisi ve hedef yargı bölgesine göre uyarlanır."
+        },
+        {
+          "title": "Sınır ötesi mantık",
+          "body": "Birden fazla pazar, birden fazla dil ve birden fazla günlük hukuki ihtiyaç için tek bir deneyim."
+        },
+        {
+          "title": "Uzmana yönlendirme",
+          "body": "Bir dosya kendi kendine hizmetin ötesine geçtiğinde, müşteri insan incelemesi veya yerel uyarlama talep edebilir."
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Basit 4 adımlı süreç",
+      "subtitle": "Dört adım, hiç dolambaç yok: seçin, doldurun, gözden geçirin, oluşturun.",
+      "steps": [
+        {
+          "title": "Seçin",
+          "body": "İş ihtiyacınıza uygun belge türünü seçin."
+        },
+        {
+          "title": "Doldurun",
+          "body": "Faaliyetinize ve yargı bölgenize göre önemli bilgileri tamamlayın."
+        },
+        {
+          "title": "Gözden geçirin",
+          "body": "Hassas noktaları, önerilen maddeleri ve varsa uyarıları kontrol edin."
+        },
+        {
+          "title": "Oluşturun",
+          "body": "Belgenizi indirin ve gerekirse uzman incelemesi talep edin."
+        }
+      ]
+    },
+    "international": {
+      "title": "Sınır ötesi operasyonlar için tasarlandı",
+      "body": "JurisWoo, kendi kendine belge oluşturma ile yerel uzman ağı arasında gerçek bir operasyonel katman haline gelerek işletmeniz için kalıcı bir fark yaratabilir."
+    },
+    "cta": {
+      "title": "Yerel hukuki inceleme mi gerekiyor?",
+      "body": "Daha hassas konularda müşteri, ilgili yargı bölgesine uygun bir hukuk ortağı tarafından yapılacak insan incelemesine geçebilir.",
+      "talkToExpert": "Bir uzmanla görüşün"
+    },
+    "footer": {
+      "tagline": "Hukuk Teknolojisi • Belgeler • Uluslararası • Uzmanlar",
+      "contact": "İletişim: global@juriswoo.com",
+      "rights": "© JurisWoo. Tüm hakları saklıdır."
+    }
+  },
+  "wizard": {
+    "sectionTitle": "Belgenizi oluşturmak için formu doldurun",
+    "sectionSubtitle": "Bu sihirbaz gerekli tüm bilgileri toplar. Son \"Oluştur\" adımına kadar hesap kontrolü yapılmaz — özgürce keşfedebilirsiniz.",
+    "aside": {
+      "title": "Belge oluştur",
+      "subtitle": "KOBİ'ler için kısa, anlaşılır ve güven veren bir akış."
+    },
+    "steps": {
+      "jurisdiction": "1. Yargı bölgesi",
+      "need": "2. İhtiyaç",
+      "parties": "3. Taraflar",
+      "context": "4. Bağlam",
+      "validation": "5. Onay"
+    },
+    "errors": {
+      "required": "Bu alan zorunludur."
+    },
+    "card": {
+      "title": "JurisWoo Belge Oluşturucu",
+      "subtitle": "Belgeyi oluşturmadan önce temel bilgileri tamamlayın."
+    },
+    "select": "Seçin…",
+    "categories": {
+      "Creation": {
+        "label": "Şirket Kuruluşu",
+        "heading": "Şirket Kuruluşu ve Yönetişim"
+      },
+      "Commercial": {
+        "label": "Ticari",
+        "heading": "Ticari Sözleşmeler"
+      },
+      "Employment": {
+        "label": "İstihdam",
+        "heading": "İstihdam ve İnsan Kaynakları"
+      },
+      "Compliance": {
+        "label": "GDPR ve Uyumluluk",
+        "heading": "GDPR ve Uyumluluk"
+      },
+      "International": {
+        "label": "Uluslararası",
+        "heading": "Uluslararası"
+      }
+    },
+    "countries": {
+      "France": "Fransa",
+      "Spain": "İspanya",
+      "Italy": "İtalya",
+      "UAE": "BAE",
+      "United Kingdom": "Birleşik Krallık",
+      "United States": "Amerika Birleşik Devletleri",
+      "Algeria": "Cezayir"
+    },
+    "relationshipTypes": {
+      "B2B": "B2B",
+      "B2C": "B2C",
+      "Mixed partnership": "Karma ortaklık"
+    },
+    "clauses": {
+      "Confidentiality": "Gizlilik",
+      "Termination": "Fesih",
+      "GDPR": "GDPR",
+      "Intellectual property": "Fikri mülkiyet",
+      "Arbitration": "Tahkim",
+      "Exclusivity": "Münhasırlık"
+    },
+    "jurisdiction": {
+      "title": "Bu belge hangi yargı bölgesi için?",
+      "subtitle": "Belgenizin uyması gereken yargı bölgesini seçin.",
+      "selectCta": "Seç →",
+      "otherLabel": "Diğer yargı bölgesi",
+      "otherCta": "Bize ulaşın →"
+    },
+    "step1": {
+      "title": "İhtiyacınız",
+      "subtitle": "Şimdi ihtiyacınız olan belgeyi belirleyin.",
+      "documentType": "Belge türü",
+      "jurisdiction": "Ana yargı bölgesi",
+      "objective": "Belgenin amacı",
+      "objectivePlaceholder": "Güvence altına almak veya resmileştirmek istediğinizi kısaca açıklayın.",
+      "quotaWarningTitle": "Kalan {{tier}} belge yok",
+      "quotaWarningBody": "Bu ay planınıza dahil olan {{quota}} {{tier}} belgenin tamamını kullandınız. Bu formu doldurmaya devam edebilirsiniz, ancak planınızı yükseltmeden veya ek belge eklemeden gönderim yapamazsınız.",
+      "searchPlaceholder": "Bir belge arayın…",
+      "allCategories": "Tüm kategoriler",
+      "selected": "Seçili:",
+      "noResults": "Aramanızla eşleşen belge bulunamadı.",
+      "notSureTitle": "Hangi belgeye ihtiyacınız olduğundan emin değil misiniz?",
+      "notSureBody": "Aşağıdaki amaç alanına durumunuzu kısaca anlatmanız yeterli — ekibimiz, belgenin tam adını bilmenizi beklemeden size doğru belgeyi önerebilir."
+    },
+    "step2": {
+      "title": "İlgili taraflar",
+      "subtitle": "İmzalayan tarafların temel bilgilerini girin.",
+      "hasSecondParty": "Bu belgede ikinci bir taraf yer alıyor mu?",
+      "partyAName": "Taraf A adı",
+      "partyBName": "Taraf B adı",
+      "partyACountry": "Taraf A ülkesi",
+      "partyBCountry": "Taraf B ülkesi",
+      "effectiveDate": "Yürürlük tarihi",
+      "duration": "Süre",
+      "durationPlaceholder": "örn. 12 ay"
+    },
+    "step3": {
+      "title": "Belge bağlamı",
+      "subtitle": "Uygulanacak süreci belirlemeye yardımcı olacak soruları yanıtlayın.",
+      "language": "Belge dili",
+      "relationshipType": "İlişki türü",
+      "businessContext": "İş bağlamı",
+      "businessContextPlaceholder": "Örnek: danışmanlık görevi, mal satışı, ticari ortaklık, distribütörlük vb.",
+      "amount": "Tutar / değer",
+      "amountPlaceholder": "örn. 12.000 EUR",
+      "paymentTerms": "Ödeme koşulları",
+      "paymentTermsPlaceholder": "örn. ay sonu 30 gün vade",
+      "clauses": "Eklenecek maddeler",
+      "notes": "Özel notlar",
+      "notesPlaceholder": "Buraya varsa özel kısıtlamaları, kapsam detaylarını, bölgeyi veya yararlı bağlam bilgilerini ekleyin.",
+      "whyNoticeTitle": "Bu sorular neden soruluyor?",
+      "whyNoticeBody": "JurisWoo, sağlanan bilgileri belgeyi yapılandırmak ve uygulanacak süreci belirlemek için kullanır. Sorular belgeye ve ülkeye göre değişebilir."
+    },
+    "yes": "Evet",
+    "no": "Hayır",
+    "partyLabels": {
+      "employer": "İşveren",
+      "employee": "Çalışan",
+      "transferor": "Devreden",
+      "transferee": "Devralan",
+      "controller": "Veri sorumlusu",
+      "processor": "Veri işleyen",
+      "supplier": "Tedarikçi",
+      "distributor": "Distribütör"
+    },
+    "dynamicFields": {
+      "sectionTitle": "Belgeye özel detaylar",
+      "sectionSubtitle": "Bu sorular, seçtiğiniz belge türüne özgüdür.",
+      "pv_assemblee": {
+        "meetingType": { "label": "Toplantı türü", "options": { "ordinary": "Olağan genel kurul toplantısı", "extraordinary": "Olağanüstü genel kurul toplantısı" } },
+        "meetingDateTime": { "label": "Toplantı tarihi ve saati" },
+        "meetingPlace": { "label": "Toplantı yeri" },
+        "attendees": { "label": "Katılımcılar", "placeholder": "Her katılımcıyı ve temsil ettiği pay/oy sayısını listeleyin" },
+        "quorum": { "label": "Ulaşılan yeter sayı (nisap)", "placeholder": "örn. temsil edilen 12/15 pay" },
+        "agendaItems": { "label": "Gündem maddeleri", "placeholder": "Gündemdeki her maddeyi listeleyin" },
+        "resolutions": { "label": "Kararlar ve oylama sonuçları", "placeholder": "Her karar için metni ve oylama sonucunu (kabul / ret / çekimser) belirtin" },
+        "chairName": { "label": "Toplantı başkanı" },
+        "secretaryName": { "label": "Toplantı sekreteri" }
+      },
+      "reglement_interieur": {
+        "companyName": { "label": "Şirket adı" },
+        "scope": { "label": "Uygulama kapsamı", "placeholder": "Hangi çalışanlar ve/veya lokasyonlar için geçerli" },
+        "disciplinaryScale": { "label": "Disiplin cezaları ölçeği", "placeholder": "örn. sözlü uyarı, yazılı uyarı, işten uzaklaştırma, işten çıkarma" },
+        "harassmentPolicyIncluded": { "label": "Zorunlu taciz ve ayrımcılığı önleme hükümlerini dahil et" },
+        "itUsageRules": { "label": "Bilgi teknolojileri / ekipman kullanım kuralları" },
+        "alcoholDrugsPolicy": { "label": "Alkol ve madde kullanım politikası ekle" }
+      },
+      "politique_confidentialite": {
+        "controllerIdentity": { "label": "Veri sorumlusunun kimliği", "placeholder": "Şirket adı ve iletişim bilgileri" },
+        "dataCategories": { "label": "Toplanan kişisel veri kategorileri" },
+        "processingPurposes": { "label": "İşleme amaçları" },
+        "legalBasis": { "label": "Hukuki dayanak", "options": { "consent": "Açık rıza", "contract": "Sözleşmenin ifası", "legitimate_interest": "Meşru menfaat" } },
+        "retentionPeriods": { "label": "Saklama süreleri" },
+        "rightsContact": { "label": "Veri sahibi hakları talepleri için iletişim" },
+        "internationalTransfers": { "label": "Bu, uluslararası veri aktarımı içeriyor mu?" },
+        "transferDestination": { "label": "Aktarım hedef ülke(ler)i" }
+      },
+      "politique_cookies": {
+        "siteIdentity": { "label": "Web sitesi / uygulama kimliği" },
+        "cookieCategories": { "label": "Kullanılan çerez kategorileri", "options": { "essential": "Zorunlu", "analytics": "Analitik", "marketing": "Pazarlama" } },
+        "thirdPartyProviders": { "label": "Belirtilen üçüncü taraf sağlayıcılar", "placeholder": "örn. Google Analytics, Meta Pixel" },
+        "consentMechanism": { "label": "Rıza mekanizması", "placeholder": "Rızanın nasıl alındığı ve nasıl geri çekilebileceği" }
+      },
+      "terms_and_conditions": {
+        "serviceDescription": { "label": "Hizmet / platform açıklaması" },
+        "eligibilityRequirements": { "label": "Kullanıcı uygunluk koşulları" },
+        "acceptableUse": { "label": "Kabul edilebilir kullanım kısıtlamaları" },
+        "ipOwnership": { "label": "Platform içeriğinin fikri mülkiyet sahipliği" },
+        "ugcLicense": { "label": "Kullanıcı içeriği lisans koşulları", "placeholder": "Geçerli değilse boş bırakın" }
+      },
+      "mentions_legales": {
+        "companyLegalName": { "label": "Şirketin yasal unvanı" },
+        "legalForm": { "label": "Şirket türü" },
+        "shareCapital": { "label": "Sermaye" },
+        "registeredAddress": { "label": "Kayıtlı adres" },
+        "registrationNumber": { "label": "Sicil numarası (RCS/SIRET veya eşdeğeri)" },
+        "publicationDirector": { "label": "Yayın direktörünün adı" },
+        "hostingProvider": { "label": "Barındırma sağlayıcısının kimliği ve adresi" }
+      },
+      "cgv": {
+        "sellerIdentity": { "label": "Satıcının yasal kimliği ve tescil bilgileri" },
+        "productCategories": { "label": "Satılan ürün / hizmet kategorileri" },
+        "customerType": { "label": "Müşteri türü", "options": { "B2C": "Tüketiciler (B2C)", "B2B": "İşletmeler (B2B)" } },
+        "deliveryTerms": { "label": "Teslimat koşulları" },
+        "withdrawalRightApplies": { "label": "Zorunlu 14 günlük cayma hakkı geçerlidir" }
+      },
+      "milestoneList": {
+        "namePlaceholder": "Aşama adı",
+        "deliverablePlaceholder": "Teslim edilecek ürün/hizmet",
+        "add": "+ Aşama ekle",
+        "remove": "Kaldır"
+      },
+      "service_agreement": {
+        "scopeOfWork": { "label": "İş kapsamı / teslimatlar", "placeholder": "Bu işin somut teslimatlarını ve aşamalarını açıklayın" },
+        "liabilityCap": { "label": "Sorumluluk üst sınırı", "placeholder": "örn. son 12 ayda ödenen toplam ücret" },
+        "terminationNotice": { "label": "Fesih bildirim süresi", "placeholder": "örn. 30 günlük yazılı bildirim" }
+      },
+      "sales_agreement": {
+        "scopeOfWork": { "label": "İş kapsamı / teslimatlar", "placeholder": "Bu işin somut teslimatlarını ve aşamalarını açıklayın" },
+        "liabilityCap": { "label": "Sorumluluk üst sınırı", "placeholder": "örn. son 12 ayda ödenen toplam ücret" },
+        "terminationNotice": { "label": "Fesih bildirim süresi", "placeholder": "örn. 30 günlük yazılı bildirim" },
+        "goodsDescription": { "label": "Mal / ürün açıklaması", "placeholder": "Satılan malları, teknik özellikleri de dahil olmak üzere açıklayın" },
+        "quantity": { "label": "Miktar" },
+        "deliveryIncoterm": {
+          "label": "Teslimat koşulları (Incoterm)",
+          "options": {
+            "EXW": "EXW – Ex Works (Fabrikada Teslim)",
+            "FCA": "FCA – Free Carrier (Taşıyıcıya Teslim)",
+            "CPT": "CPT – Carriage Paid To (Taşıma Ödenmiş Olarak Teslim)",
+            "CIP": "CIP – Carriage and Insurance Paid To (Taşıma ve Sigorta Ödenmiş Olarak Teslim)",
+            "DAP": "DAP – Delivered at Place (Belirlenen Yerde Teslim)",
+            "DPU": "DPU – Delivered at Place Unloaded (Belirlenen Yerde Boşaltılmış Teslim)",
+            "DDP": "DDP – Delivered Duty Paid (Gümrük Vergisi Ödenmiş Teslim)",
+            "FAS": "FAS – Free Alongside Ship (Gemi Doğrultusunda Teslim)",
+            "FOB": "FOB – Free on Board (Gemide Teslim)",
+            "CFR": "CFR – Cost and Freight (Mal Bedeli ve Navlun)",
+            "CIF": "CIF – Cost, Insurance and Freight (Mal Bedeli, Sigorta ve Navlun)"
+          }
+        }
+      },
+      "contrat_fournisseur": {
+        "scopeOfWork": { "label": "İş kapsamı / teslimatlar", "placeholder": "Bu işin somut teslimatlarını ve aşamalarını açıklayın" },
+        "liabilityCap": { "label": "Sorumluluk üst sınırı", "placeholder": "örn. son 12 ayda ödenen toplam ücret" },
+        "terminationNotice": { "label": "Fesih bildirim süresi", "placeholder": "örn. 30 günlük yazılı bildirim" },
+        "goodsDescription": { "label": "Mal / ürün açıklaması", "placeholder": "Satılan malları, teknik özellikleri de dahil olmak üzere açıklayın" },
+        "quantity": { "label": "Miktar" },
+        "deliveryIncoterm": {
+          "label": "Teslimat koşulları (Incoterm)",
+          "options": {
+            "EXW": "EXW – Ex Works (Fabrikada Teslim)",
+            "FCA": "FCA – Free Carrier (Taşıyıcıya Teslim)",
+            "CPT": "CPT – Carriage Paid To (Taşıma Ödenmiş Olarak Teslim)",
+            "CIP": "CIP – Carriage and Insurance Paid To (Taşıma ve Sigorta Ödenmiş Olarak Teslim)",
+            "DAP": "DAP – Delivered at Place (Belirlenen Yerde Teslim)",
+            "DPU": "DPU – Delivered at Place Unloaded (Belirlenen Yerde Boşaltılmış Teslim)",
+            "DDP": "DDP – Delivered Duty Paid (Gümrük Vergisi Ödenmiş Teslim)",
+            "FAS": "FAS – Free Alongside Ship (Gemi Doğrultusunda Teslim)",
+            "FOB": "FOB – Free on Board (Gemide Teslim)",
+            "CFR": "CFR – Cost and Freight (Mal Bedeli ve Navlun)",
+            "CIF": "CIF – Cost, Insurance and Freight (Mal Bedeli, Sigorta ve Navlun)"
+          }
+        },
+        "volumeCommitments": { "label": "Hacim taahhütleri", "placeholder": "örn. dönem başına asgari sipariş miktarları" }
+      },
+      "freelance_agreement": {
+        "scopeOfWork": { "label": "İş kapsamı / teslimatlar", "placeholder": "Bu işin somut teslimatlarını ve aşamalarını açıklayın" },
+        "liabilityCap": { "label": "Sorumluluk üst sınırı", "placeholder": "örn. son 12 ayda ödenen toplam ücret" },
+        "terminationNotice": { "label": "Fesih bildirim süresi", "placeholder": "örn. 30 günlük yazılı bildirim" },
+        "independentContractorAck": { "label": "Bunun gerçek bir bağımsız yüklenici ilişkisi olduğunu, gizli bir istihdam ilişkisi olmadığını onaylıyorum" }
+      },
+      "it_development_agreement": {
+        "scopeOfWork": { "label": "İş kapsamı / teslimatlar", "placeholder": "Bu işin somut teslimatlarını ve aşamalarını açıklayın" },
+        "liabilityCap": { "label": "Sorumluluk üst sınırı", "placeholder": "örn. son 12 ayda ödenen toplam ücret" },
+        "terminationNotice": { "label": "Fesih bildirim süresi", "placeholder": "örn. 30 günlük yazılı bildirim" },
+        "milestones": { "label": "Teknik şartname ve aşamalar" },
+        "ipOwnership": { "label": "Kod / fikri mülkiyet sahipliği", "options": { "full_assignment": "Müşteriye tam devir", "license": "Müşteriye lisanslama" } },
+        "acceptanceTestingCriteria": { "label": "Kabul testi kriterleri", "placeholder": "Teslimatların nasıl test edilip kabul edileceği" },
+        "sourceCodeEscrow": { "label": "Kaynak kodu emanet (escrow) düzenlemesi ekle" }
+      },
+      "nda_confidentiality": {
+        "ndaType": { "label": "Gizlilik sözleşmesi türü", "options": { "unilateral": "Tek taraflı", "mutual": "Karşılıklı" } },
+        "disclosurePurpose": { "label": "İfşa amacı", "placeholder": "örn. olası bir ortaklığın değerlendirilmesi" },
+        "survivalPeriod": { "label": "Gizliliğin devam edeceği süre", "placeholder": "örn. fesihten sonra 5 yıl" },
+        "permittedExceptions": { "label": "İzin verilen ifşa istisnaları", "placeholder": "örn. zaten kamuya açık bilgi, kanunen zorunlu olan, bağımsız olarak geliştirilen" }
+      },
+      "nda_international": {
+        "ndaType": { "label": "Gizlilik sözleşmesi türü", "options": { "unilateral": "Tek taraflı", "mutual": "Karşılıklı" } },
+        "disclosurePurpose": { "label": "İfşa amacı", "placeholder": "örn. olası bir ortaklığın değerlendirilmesi" },
+        "survivalPeriod": { "label": "Gizliliğin devam edeceği süre", "placeholder": "örn. fesihten sonra 5 yıl" },
+        "permittedExceptions": { "label": "İzin verilen ifşa istisnaları", "placeholder": "örn. zaten kamuya açık bilgi, kanunen zorunlu olan, bağımsız olarak geliştirilen" },
+        "governingLaw": { "label": "Uygulanacak hukuk" },
+        "disputeForum": { "label": "Uyuşmazlık çözüm mercii", "placeholder": "örn. Paris'te ICC tahkimi veya ... mahkemeleri" }
+      },
+      "partyList": {
+        "namePlaceholder": "Ad soyad",
+        "nationalityAddressPlaceholder": "Uyruk / adres",
+        "sharesPlaceholder": "Pay sayısı",
+        "percentagePlaceholder": "Sahiplik %",
+        "add": "+ Ekle",
+        "contributionTypes": {
+          "cash": "Nakit",
+          "in_kind": "Ayni",
+          "industry": "Emek (beceri/hizmet)"
+        }
+      },
+      "statuts_de_societe": {
+        "companyName": { "label": "Şirket adı" },
+        "legalForm": { "label": "Şirket türü", "options": { "SARL": "SARL", "SAS": "SAS", "SA": "SA", "EURL": "EURL", "SASU": "SASU" } },
+        "shareCapital": { "label": "Sermaye tutarı" },
+        "founders": { "label": "Kurucular" },
+        "registeredOfficeAddress": { "label": "Kayıtlı merkez adresi" },
+        "corporatePurpose": { "label": "Şirket konusu", "placeholder": "Şirketin faaliyet konusunu açıklayın (objet social)" },
+        "duration": { "label": "Süre" },
+        "managementStructure": { "label": "Yönetim yapısı", "placeholder": "Müdür/başkanın adı ve yetkileri" },
+        "fiscalYearEnd": { "label": "Mali yıl sonu" },
+        "decisionMajorityRules": { "label": "Karar ve çoğunluk kuralları", "placeholder": "Olağan ve olağanüstü kararlar için gerekli çoğunluk" }
+      },
+      "pacte_associes": {
+        "companyIdentification": { "label": "Şirket kimliği", "placeholder": "Şirket adı ve sicil numarası" },
+        "shareholders": { "label": "Pay sahipleri" },
+        "governanceRights": { "label": "Yönetişim hakları", "placeholder": "Yönetim kurulu koltukları, veto konuları" },
+        "shareTransferRestrictions": { "label": "Pay devir kısıtlamaları", "placeholder": "Ön alım hakları, onay (agrément) şartları" },
+        "exitMechanisms": { "label": "Çıkış mekanizmaları", "options": { "drag_along": "Sürükleme hakkı (drag-along)", "tag_along": "İştirak hakkı (tag-along)", "put_option": "Satma opsiyonu", "call_option": "Alma opsiyonu" } },
+        "nonCompete": { "label": "Rekabet yasağı maddesi ekle" },
+        "nonCompeteDuration": { "label": "Rekabet yasağı süresi" },
+        "deadlockResolution": { "label": "Anlaşmazlık çözüm mekanizması" },
+        "term": { "label": "Süre" }
+      },
+      "cession_parts_actions": {
+        "companyName": { "label": "Devredilen şirket" },
+        "companyRegistrationNumber": { "label": "Şirket sicil numarası" },
+        "shareClassQuantity": { "label": "Pay sınıfı / miktarı" },
+        "pricePerShare": { "label": "Pay başına fiyat" },
+        "totalPrice": { "label": "Toplam fiyat" },
+        "paymentSchedule": { "label": "Ödeme takvimi" },
+        "warrantyClause": { "label": "Garanti maddesi", "placeholder": "Aktif ve pasif garantisi (Garantie d'actif et de passif)" },
+        "conditionsPrecedent": { "label": "Ön koşullar uygulanır", "placeholder": "örn. diğer pay sahiplerinin onayı, ön alım hakkından feragat" },
+        "conditionsPrecedentDetail": { "label": "Ön koşulların detayı" }
+      },
+      "partnership_agreement": {
+        "jointVentureObjective": { "label": "Ortaklığın / ortak girişimin amacı" },
+        "partyAContribution": { "label": "Taraf A'nın katkısı", "placeholder": "Sermaye, kaynaklar, uzmanlık" },
+        "partyBContribution": { "label": "Taraf B'nin katkısı", "placeholder": "Sermaye, kaynaklar, uzmanlık" },
+        "profitLossSharing": { "label": "Kâr / zarar paylaşım formülü" },
+        "governanceDecisionMaking": { "label": "Yönetişim / karar alma" },
+        "exitTerminationConditions": { "label": "Çıkış / fesih koşulları" },
+        "nonCompete": { "label": "Rekabet yasağı maddesi ekle" },
+        "jointIpOwnership": { "label": "Ortak fikri mülkiyet paylaşımı", "options": { "party_a": "Taraf A", "party_b": "Taraf B", "shared": "Ortak", "other": "Diğer" } }
+      },
+      "contrat_travail": {
+        "jobTitle": { "label": "Görev unvanı / sınıflandırması" },
+        "contractType": { "label": "Sözleşme türü", "options": { "cdi": "Belirsiz süreli (CDI)", "cdd": "Belirli süreli (CDD)" } },
+        "trialPeriodDuration": { "label": "Deneme süresi" },
+        "paymentFrequency": { "label": "Ödeme sıklığı", "options": { "monthly": "Aylık", "biweekly": "İki haftada bir", "weekly": "Haftalık" } },
+        "workingHoursSchedule": { "label": "Çalışma saatleri / programı" },
+        "workplaceLocation": { "label": "Çalışma yeri" },
+        "startDate": { "label": "Başlangıç tarihi" },
+        "collectiveBargainingAgreement": { "label": "Uygulanacak toplu iş sözleşmesi", "placeholder": "İsteğe bağlı — referans numarası/adı" },
+        "noticePeriod": { "label": "İhbar süresi" },
+        "nonCompete": { "label": "Rekabet yasağı maddesi ekle (not: Fransız hukukunda uygulanırsa tazminat gerektirir)" }
+      },
+      "accord_teletravail": {
+        "employmentContractReference": { "label": "İlgili iş sözleşmesi referansı", "placeholder": "Bu normalde bağımsız bir sözleşme değil, bir ektir" },
+        "remoteWorkSchedule": { "label": "Uzaktan çalışma programı", "placeholder": "örn. haftada 2 gün" },
+        "equipmentProvided": { "label": "Sağlanan ekipman" },
+        "expenseReimbursement": { "label": "Masraf geri ödeme koşulları" },
+        "rightToDisconnect": { "label": "Bağlantıyı kesme hakkı maddesi" },
+        "reversibilityClause": { "label": "Geri dönüş maddesi", "placeholder": "İşyerinde çalışmaya geri dönme koşulları" }
+      },
+      "accord_sous_traitance_donnees": {
+        "processingSubjectPurpose": { "label": "İşlemenin konusu ve amacı" },
+        "dataSubjectsAndTypes": { "label": "Veri sahibi kategorileri ve veri türleri" },
+        "securityMeasures": { "label": "Güvenlik önlemleri (Madde 32)", "options": { "encryption": "Şifreleme", "access_control": "Erişim kontrolü", "pseudonymization": "Takma ad kullanımı (pseudonymization)", "backup": "Yedekleme ve kurtarma", "incident_response": "Olay müdahale planı" } },
+        "securityMeasuresOther": { "label": "Diğer güvenlik önlemleri", "placeholder": "İsteğe bağlı serbest metin" },
+        "subProcessorAuthorized": { "label": "Alt işleyicilere izin verilir" },
+        "subProcessorDetail": { "label": "Alt işleyici yetkilendirme kuralları" },
+        "breachNotificationTimeline": { "label": "İhlal bildirim süresi", "placeholder": "örn. 72 saat" },
+        "dataDeletionOrReturn": { "label": "Sözleşme sonunda veri silme / iade", "options": { "delete": "Sil", "return": "İade et" } },
+        "auditRights": { "label": "Denetim haklarını dahil et" }
+      },
+      "contrat_commercial_international": {
+        "governingLaw": { "label": "Uygulanacak hukuk" },
+        "disputeResolution": { "label": "Uyuşmazlık çözüm mekanizması", "placeholder": "Tahkim kurumu veya dava + mahkeme" },
+        "paymentCurrency": { "label": "Ödeme para birimi" },
+        "incoterms": {
+          "label": "Incoterms",
+          "options": {
+            "EXW": "EXW – Ex Works (Fabrikada Teslim)",
+            "FCA": "FCA – Free Carrier (Taşıyıcıya Teslim)",
+            "CPT": "CPT – Carriage Paid To (Taşıma Ödenmiş Olarak Teslim)",
+            "CIP": "CIP – Carriage and Insurance Paid To (Taşıma ve Sigorta Ödenmiş Olarak Teslim)",
+            "DAP": "DAP – Delivered at Place (Belirlenen Yerde Teslim)",
+            "DPU": "DPU – Delivered at Place Unloaded (Belirlenen Yerde Boşaltılmış Teslim)",
+            "DDP": "DDP – Delivered Duty Paid (Gümrük Vergisi Ödenmiş Teslim)",
+            "FAS": "FAS – Free Alongside Ship (Gemi Doğrultusunda Teslim)",
+            "FOB": "FOB – Free on Board (Gemide Teslim)",
+            "CFR": "CFR – Cost and Freight (Mal Bedeli ve Navlun)",
+            "CIF": "CIF – Cost, Insurance and Freight (Mal Bedeli, Sigorta ve Navlun)"
+          }
+        },
+        "forceMajeure": { "label": "Standart mücbir sebep maddesi ekle" }
+      },
+      "contrat_distribution": {
+        "territoryOfDistribution": { "label": "Distribütörlük bölgesi" },
+        "exclusive": { "label": "Münhasır distribütörlük (işaretlenmezse münhasır olmayan)" },
+        "minimumPurchaseCommitments": { "label": "Asgari alım taahhütleri" },
+        "terminationNoticeCompensation": { "label": "Fesih bildirimi ve tazminat", "placeholder": "Birçok yargı bölgesi yasal tazminat öngörür — geçerli koşulları belirtin" },
+        "postTerminationNonCompete": { "label": "Fesih sonrası rekabet yasağı ekle" },
+        "postTerminationNonCompeteDuration": { "label": "Fesih sonrası rekabet yasağı süresi" },
+        "trademarkLicenseTerms": { "label": "Marka lisansı koşulları" }
+      }
+    },
+    "verification": {
+      "title": "Yerel doğrulama",
+      "subtitle": "Bu süreç için istediğiniz müdahale düzeyini belirtin.",
+      "included": {
+        "title": "Planınıza yerel doğrulama dahil",
+        "body": "Belgeniz, planınızın öngördüğü yerel profesyonel inceleme dahil olmak üzere süreci takip eder."
+      },
+      "extraRequested": {
+        "title": "Ek yerel inceleme gerekip gerekmediğini öğrenmek istiyorum",
+        "body": "JurisWoo, geçerli süreci ve varsa ayrı ücretleri size bildirebilir."
+      },
+      "none": {
+        "title": "Yerel doğrulama talep edilmedi",
+        "body": "Seçilen plana göre yalnızca teknik oluşturma/hazırlık."
+      },
+      "transparencyTitle": "Şeffaflık — iki ilişki, iki fatura.",
+      "transparencyBody": "JurisWoo ücretleri, destek ve koordinasyon hizmetini kapsar. Yerel uzmanın ücretleri, planınıza dahil değilse ayrıca faturalandırılır."
+    },
+    "step5": {
+      "submittedTitle": "Talebiniz başarıyla gönderildi",
+      "submittedBody": "Belgeniz işleniyor. Yerel doğrulama talep etmemeyi seçmediyseniz, hukuk ekibimiz teslimden önce bunu kontrol edecek.",
+      "startNew": "← Yeni bir belge başlat",
+      "reviewTitle": "Özet ve onay",
+      "reviewSubtitle": "Aşağıdaki özet bilgileri kontrol edin, ardından bir taslak önizlemesi oluşturun.",
+      "previewTitle": "Taslak önizlemesi",
+      "previewSubtitle": "Bu, yapay zeka tarafından oluşturulmuş bir taslaktır. İnceleyip gönderin — hukuk ekibimiz nihai belgeyi size teslim etmeden önce kontrol edecektir.",
+      "draftGenerated": "Taslak oluşturuldu — sürecinizi başlatmak için aşağıdan gönderin.",
+      "editRegenerate": "← Düzenle ve yeniden oluştur",
+      "priceLabel": "İlk uygun belge",
+      "priceSub": "Keşif teklifi",
+      "priceValue": "ÜCRETSİZ",
+      "confirmLabel": "Bu bilgileri doğruladım ve bu süreci başlatmak istiyorum."
+    },
+    "summary": {
+      "documentType": "Belge türü",
+      "jurisdiction": "Yargı bölgesi",
+      "objective": "Amaç",
+      "language": "Dil",
+      "relationshipType": "İlişki türü",
+      "parties": "Taraflar",
+      "durationAndDate": "Süre ve yürürlük tarihi",
+      "amount": "Tutar",
+      "paymentTerms": "Ödeme koşulları",
+      "clauses": "Seçilen maddeler",
+      "context": "Bağlam",
+      "notes": "Özel notlar",
+      "reviewType": "Yerel doğrulama"
+    },
+    "gate": {
+      "loginTitle": "Giriş yapmanız gerekiyor.",
+      "loginBody": "Bu belgeyi oluşturmak için JurisWoo hesabınıza giriş yapın.",
+      "loginCta": "JurisWoo'ya giriş yap",
+      "noPlanTitle": "Aktif planınız yok.",
+      "noPlanBody": "Belge oluşturma, JurisWoo'nun ücretli paketlerine dahildir. Devam etmek için bir plan seçin.",
+      "noPlanCta": "Paketleri görüntüle",
+      "quotaTitle": "Aylık kotaya ulaşıldı.",
+      "quotaBody": "Bu ay {{quota}} belgeden {{used}} tanesini kullandınız. Devam etmek için ek bir belge ekleyin.",
+      "quotaCta": "Ek belge satın al"
+    },
+    "actions": {
+      "stepsNote": "Adımlar: yargı bölgesi • ihtiyaç • taraflar • bağlam • onay",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "checking": "Kontrol ediliyor…",
+      "building": "Taslağınız oluşturuluyor…",
+      "previewDraft": "Taslağı önizle",
+      "submitForReview": "Belgemi başlat",
+      "proceedToPayment": "Ödemeye geç",
+      "submitError": "Belgeniz gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.",
+      "generatingDraft": "Taslağınız oluşturuluyor…",
+      "redirectingToPayment": "Güvenli ödemeye yönlendiriliyorsunuz…",
+      "retryPayment": "Ödemeyi tekrar dene"
+    },
+    "preview": {
+      "document": "Belge",
+      "between": "Taraflar arasında:",
+      "mainJurisdiction": "Ana yargı bölgesi",
+      "documentLanguage": "Belge dili",
+      "relationshipType": "İlişki türü",
+      "context": "Bağlam:",
+      "mainParameters": "Ana parametreler:",
+      "effectiveDate": "Yürürlük tarihi",
+      "duration": "Süre",
+      "amount": "Tutar / değer",
+      "paymentTerms": "Ödeme koşulları",
+      "plannedClauses": "Planlanan maddeler:",
+      "draftHeader": "JurisWoo taslağı (yapay zeka tarafından oluşturuldu):",
+      "draftFooter": "Bu taslak, yukarıda sağlanan bilgilerden hazırlanmıştır. Teslimden önce JurisWoo'nun hukuk ekibi tarafından incelenecektir — hiçbir yapay zeka taslağı kontrol edilmeden size ulaşmaz."
+    }
+  },
+  "clientTimeline": {
+    "questionnaire": {
+      "title": "Anket alındı",
+      "subtitle": "Sağladığınız bilgiler kaydedildi."
+    },
+    "generation": {
+      "title": "Teknik oluşturma",
+      "subtitle": "Dosya, seçilen sürece göre hazırlanıyor."
+    },
+    "verification": {
+      "title": "Yerel doğrulama",
+      "subtitle": "Planınızda öngörülüyorsa yerel profesyonel inceleme.",
+      "titleExtra": "Doğrulama değerlendirmesi",
+      "subtitleExtra": "Yönetici, ek yerel inceleme gerekip gerekmediğini değerlendiriyor."
+    },
+    "validation": {
+      "title": "Nihai onay",
+      "subtitle": "Nihai belge hesabınıza yerleştirilecektir."
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Basit, şeffaf fiyatlandırma",
+      "title": "Yalnızca gerçekten ihtiyaç duyduğunuz için ödeyin",
+      "subtitle": "Çözülmesi gereken bir abonelik yok, gizli kota yok. Her biri gerçek kullanım şekline göre fiyatlandırılmış üç basit ürün."
+    },
+    "viewFullPricing": "Tüm fiyatlandırmayı görüntüle →",
+    "excludingVat": "KDV hariç",
+    "recommended": "★ ÖNERİLEN",
+    "groups": {
+      "monitoring": "İZLEME VE DANIŞMANLIK",
+      "ai": "YAPAY ZEKA BELGE OLUŞTURMA"
+    },
+    "plans": {
+      "essential": {
+        "badge": "Başlangıç",
+        "name": "Essentiel",
+        "price": "49",
+        "period": "/ay",
+        "desc": "Basit ve nadiren ortaya çıkan hukuki ihtiyaçlar için.",
+        "g1": [
+          "Teslimat: 72 iş saati içinde",
+          "Ayda 2 kişiselleştirilmiş uyarı",
+          "Denetim: 0 dahil",
+          "Üç ayda 1 × 20 dakikalık görüşme",
+          "Dil: Fransızca",
+          "Ülke: Fransa"
+        ],
+        "g1x": [
+          "Dahil değil: işlem takibi, temsil, karmaşık sözleşme hazırlama, düzenlemeye tabi formaliteler"
+        ],
+        "g2ai": [
+          "Yapay Zeka Belgeleri: ayda 2 standart belge"
+        ],
+        "g2": [
+          "0 premium belge",
+          "Önizleme, düzenleme ve indirme"
+        ],
+        "cta": "Seç"
+      },
+      "business": {
+        "badge": "En dengeli",
+        "name": "Business",
+        "price": "149",
+        "period": "/ay",
+        "desc": "Birden fazla ülkede düzenli hukuki ihtiyaçları olan KOBİ'ler için.",
+        "g1": [
+          "Teslimat: 48 iş saati içinde",
+          "Ayda 6 kişiselleştirilmiş uyarı",
+          "Ayda 1 denetim belgesi",
+          "Ayda 1 × 30 dakikalık görüşme",
+          "Diller: Fransızca, İngilizce",
+          "Fransa + seçtiğiniz 2 yargı bölgesi"
+        ],
+        "g1x": [
+          "Dahil değil: dava, dilekçe hazırlama, saklı formaliteler"
+        ],
+        "g2ai": [
+          "Yapay Zeka Belgeleri: ayda 6 standart belge",
+          "Premium Yapay Zeka Belgeleri: ayda 2"
+        ],
+        "g2": [
+          "Risk özeti + versiyon geçmişi",
+          "DOCX ve PDF olarak dışa aktarma"
+        ],
+        "cta": "Business'ı seç"
+      },
+      "premium": {
+        "badge": "Sınır ötesi",
+        "name": "Premium",
+        "price": "349",
+        "period": "/ay",
+        "desc": "Birden fazla pazarda ve yargı bölgesinde faaliyet gösteren şirketler için.",
+        "g1": [
+          "Teslimat: 24 iş saati içinde",
+          "Ayda 12 kişiselleştirilmiş uyarı",
+          "Ayda 3 belge denetimi",
+          "Ayda 2 × 45 dakikalık görüşme",
+          "Diller: Fransızca, İngilizce, Arapça",
+          "Fransa, İspanya, İtalya, Cezayir, BAE, Birleşik Krallık, ABD"
+        ],
+        "g1x": [
+          "Dahil değil: temsil, dava, yetkili bir ortak olmadan yerel işlemler"
+        ],
+        "g2ai": [
+          "Yapay Zeka Belgeleri: ayda 12 standart belge",
+          "Premium Yapay Zeka Belgeleri: ayda 6"
+        ],
+        "g2": [
+          "3 dile kadar + iki dilli dışa aktarma",
+          "Ayda 1 uzman incelemesi dahil"
+        ],
+        "cta": "Premium'u seç"
+      },
+      "enterprise": {
+        "badge": "Özel",
+        "name": "Enterprise",
+        "price": "Özel fiyatlandırma",
+        "period": "",
+        "desc": "Yüksek hacim ve özel bir operasyonel çerçeveye ihtiyaç duyan ekipler için.",
+        "g1": [
+          "Süre: Öncelikli / sözleşmeye bağlı SLA",
+          "Uyarılar: sözleşmede belirlenen hacim",
+          "Denetimler: sözleşmede belirlenen hacim",
+          "Aylık inceleme + özel koordinasyon",
+          "Diller: Fransızca, İngilizce, Arapça",
+          "Ülke: özel kapsam"
+        ],
+        "g1x": [
+          "Dahil değil: yetkilendirilmiş bir ortak olmadan düzenlemeye tabi müdahale"
+        ],
+        "g2ai": [
+          "Özel belge kotası"
+        ],
+        "g2": [
+          "Birden fazla kullanıcı",
+          "Dahili iş akışı ve onay",
+          "Raporlama + SLA",
+          "Beyaz etiket (white-label) seçeneği mevcut"
+        ],
+        "cta": "Teklif isteyin"
+      }
+    },
+    "teaser": {
+      "title": "Basit, şeffaf fiyatlandırma",
+      "subtitle": "Belgeler, şirket kuruluşu ve hukuki izleme — gerçekte nasıl kullandığınıza göre ayrı ayrı fiyatlandırılır."
+    },
+    "subnav": {
+      "label": "Fiyatlandırma sayfası gezinmesi",
+      "documents": "Belgeler",
+      "incorporation": "Şirket Kuruluşu",
+      "monitoring": "Hukuki İzleme",
+      "faq": "SSS"
+    },
+    "documents": {
+      "eyebrow": "BELGE BAŞINA ÖDEME",
+      "title": "Belge oluşturma",
+      "subtitle": "Sözleşmeler, gizlilik sözleşmeleri ve kataloğumuzdaki diğer tüm belgeler — tek bir sabit fiyat, abonelik yok.",
+      "price": "89",
+      "period": "belge başına",
+      "desc": "Her belge türü için tek ve net bir fiyat — kademeli sistem değil.",
+      "features": [
+        "Her belgede uzman incelemesi dahildir",
+        "Hazır olduğunda doğrudan panonuza teslim edilir",
+        "5 kategoride 23 belge türü: Kuruluş, Ticari, İstihdam, Uyumluluk, Uluslararası"
+      ],
+      "cta": "Belge oluştur"
+    },
+    "incorporation": {
+      "eyebrow": "ŞİRKET KURULUŞU",
+      "title": "Şirket kuruluşu",
+      "subtitle": "İki ülke, iki fiyatlandırma modeli — her ülkenin sürecinin gerçekte nasıl işlediğine göre fiyatlandırılmıştır.",
+      "france": {
+        "title": "Fransa",
+        "cta": "Kuruluşumu başlat"
+      },
+      "algeria": {
+        "title": "Cezayir",
+        "badge": "SABİT PAKET",
+        "price": "2.490",
+        "period": "tek seferlik",
+        "cta": "Kuruluşumu başlat"
+      }
+    },
+    "monitoring": {
+      "eyebrow": "HUKUKİ İZLEME",
+      "title": "Hukuki izleme",
+      "subtitle": "İşletmenizi etkileyen mevzuat değişikliklerinin önünde kalın.",
+      "price": "79",
+      "period": "/ay",
+      "trialNote": "14 gün ücretsiz deneme, taahhüt gerekmez.",
+      "features": [
+        "Mevzuat değişiklikleri hakkında haftalık uyarılar",
+        "Takip etmek istediğiniz konuları seçin",
+        "İstediğiniz zaman iptal edin"
+      ],
+      "cta": "Ücretsiz denemeyi başlat"
+    },
+    "faq": {
+      "title": "Sıkça sorulan sorular",
+      "items": [
+        [
+          "Belge oluşturma için abonelik var mı?",
+          "Hayır. Belgeler, sabit 89€ üzerinden belge başına fiyatlandırılır — kota veya aylık taahhüt yoktur."
+        ],
+        [
+          "89€'ya neler dahil?",
+          "Her belge, panonuza teslim edilmeden önce bir uzman incelemesini içerir."
+        ],
+        [
+          "Cezayir kuruluş paketinde Fransa'daki gibi kademeler var mı?",
+          "Hayır — Cezayir, 2.490€'luk tek bir sabit pakettir. Üç kademe (Essentiel, Accompagné, Premium) yalnızca Fransa için geçerlidir."
+        ],
+        [
+          "Hukuki İzleme aylık mı faturalandırılıyor?",
+          "Evet — 14 gün ücretsiz denemeli, aylık 79€'luk tekrarlayan bir abonelik olup istediğiniz zaman iptal edebilirsiniz."
+        ],
+        [
+          "Üç ürünün de tamamına ihtiyacım var mı?",
+          "Hayır. Belgeler, Şirket Kuruluşu ve Hukuki İzleme birbirinden bağımsızdır — diğerleri olmadan yalnızca birine abone olabilirsiniz."
+        ]
+      ]
+    },
+    "bottom": {
+      "title": "Başlamaya hazır mısınız?",
+      "text": "Hesabınızı oluşturun ve tam olarak neye ihtiyacınız olduğunu seçin.",
+      "primary": "Hesap oluştur",
+      "ghost": "Ekiple görüşün"
+    },
+    "meta": {
+      "title": "Fiyatlandırma — JurisWoo",
+      "description": "Gerçek, güncel JurisWoo fiyatlandırması: belge başına 89€, Fransa'da 79€'dan başlayan veya Cezayir'de 2.490€ sabit paket şirket kuruluşu ve 14 gün ücretsiz deneme ile aylık 79€'luk Hukuki İzleme."
+    }
+  },
+  "admin": {
+    "brand": {
+      "title": "Yönetici"
+    },
+    "nav": {
+      "dashboard": "Panel",
+      "queue": "İnceleme Kuyruğu",
+      "incorporation": "Şirket Kuruluşu",
+      "clients": "Müşteriler",
+      "lawyers": "Avukatlar",
+      "lawyerApplications": "Avukat Başvuruları",
+      "deletionRequests": "Silme Talepleri",
+      "escalations": "Yönlendirmeler",
+      "enterpriseInquiries": "Kurumsal Talepler",
+      "legalMonitoring": "Hukuki İzleme",
+      "settings": "Ayarlar",
+      "back": "Siteye dön",
+      "signOut": "Çıkış yap",
+      "tag": "Yönetici Portalı",
+      "sectionLabel": "Gezinme",
+      "documentReview": "Belge İncelemesi",
+      "collapse": "Kenar çubuğunu daralt",
+      "expand": "Kenar çubuğunu genişlet"
+    },
+    "notifications": {
+      "title": "Bildirimler",
+      "empty": "Her şey güncel."
+    },
+    "status": {
+      "pending_review": "İnceleme bekliyor",
+      "in_review": "İnceleniyor",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "escalated": "Yönlendirildi",
+      "delivered": "Teslim edildi"
+    },
+    "actions": {
+      "approve": "Belgeyi onayla",
+      "reject": "Reddet",
+      "escalate": "Ortağa yönlendir",
+      "deliver": "Müşteriye teslim et",
+      "start_review": "İncelemeyi başlat",
+      "assign": "Ata"
+    },
+    "reviewType": {
+      "none": "İnceleme talep edilmedi",
+      "extraRequested": "Müşteri ek doğrulama hakkında bilgi istedi"
+    },
+    "clientInfo": {
+      "noPlan": "Plan yok"
+    },
+    "monitoring": {
+      "pageTitle": "Hukuki İzleme İşlemleri",
+      "pageSubtitle": "Hedefli mevzuat güncellemeleri yayınlayın ve abone olan müşteri hesaplarını izleyin.",
+      "publishTitle": "Bir Hukuki İzleme uyarısı yayınlayın",
+      "stats": {
+        "activeSubscribers": "Aktif Aboneler",
+        "trialingAccounts": "Deneme Hesapları",
+        "alertsPublished": "Yayınlanan Uyarılar",
+        "topTopic": "En Çok İzlenen Alan"
+      },
+      "tabs": {
+        "compose": "Oluştur ve Gönder",
+        "subscribers": "Abone Dizini",
+        "history": "Gönderim Geçmişi"
+      },
+      "targeting": {
+        "title": "Akıllı Alıcı Seçimi",
+        "targetByTopic": "Konu İlgisine Göre Filtrele",
+        "allTopics": "Tüm Konular",
+        "selectAll": "Görünenlerin Tümünü Seç",
+        "deselectAll": "Tümünün Seçimini Kaldır",
+        "selectedCount": "{{total}} abondan {{count}} tanesi seçildi",
+        "quickSelectTopic": "\"{{topic}}\" konusunu izleyen herkesi seç",
+        "selectedRecipients": "Hedeflenen Alıcılar ({{count}})",
+        "clearSelection": "Seçimi temizle",
+        "noRecipientsSelected": "Bu uyarıyı göndermek için lütfen en az bir alıcı seçin."
+      },
+      "severitySelect": {
+        "label": "Uyarı Önceliği ve Ciddiyeti",
+        "highTitle": "Yüksek Öncelik",
+        "highDesc": "Acil uyumluluk riskleri, yaklaşan son tarihler veya kritik yasal değişiklikler.",
+        "monitorTitle": "Gözlem",
+        "monitorDesc": "Gelişmekte olan hukuki gelişmeler, mevzuat taslakları ve pazar değişimleri.",
+        "infoTitle": "Bilgi",
+        "infoDesc": "Genel yasal duyurular, rutin rehberlik ve standart mevzuat güncellemeleri."
+      },
+      "preview": {
+        "title": "Canlı Müşteri Akışı Önizlemesi",
+        "hint": "Bu kart, uyarının müşterinin izleme akışında tam olarak nasıl görüneceğini yansıtır.",
+        "badge": "Müşteri Panosu Görünümü",
+        "impactLabel": "Doğrudan İş Etkisi",
+        "actionLabel": "Önerilen Eylemler ve Sonraki Adımlar"
+      },
+      "subscribersTable": {
+        "title": "İzleme Aboneleri",
+        "subtitle": "Aktif veya deneme aşamasında Hukuki İzleme aboneliği olan tüm müşteriler.",
+        "searchPlaceholder": "Aboneleri ad, e-posta veya şirkete göre arayın…",
+        "filterAll": "Tüm Durumlar",
+        "filterActive": "Yalnızca Aktif",
+        "filterTrialing": "Yalnızca Deneme",
+        "clientCol": "Müşteri ve Hesap",
+        "companyCol": "Şirket Profili",
+        "statusCol": "Abonelik Durumu",
+        "topicsCol": "İzlenen Konular",
+        "actionsCol": "İşlemler",
+        "targetAction": "Uyarı Gönder",
+        "noSearchResults": "Kriterlerinize uyan abone bulunamadı."
+      },
+      "historyTable": {
+        "title": "Gönderim Geçmişi Kaydı",
+        "subtitle": "Gönderilen hukuki uyarıların ve alıcı kayıtlarının tam arşivi.",
+        "searchPlaceholder": "Uyarı başlığına veya alıcıya göre arayın…",
+        "filterAll": "Tüm Önem Dereceleri",
+        "dateCol": "Gönderim Tarihi",
+        "clientCol": "Alıcı",
+        "severityCol": "Önem Derecesi",
+        "titleCol": "Uyarı Başlığı",
+        "actionsCol": "İşlemler",
+        "viewDetail": "Uyarının Tamamını Görüntüle",
+        "noHistoryFound": "Gönderilmiş uyarı bulunamadı."
+      },
+      "alertDetailModal": {
+        "title": "Uyarı Gönderim Detayları",
+        "dispatchedTo": "Alıcı Müşteri",
+        "dispatchedOn": "Gönderim Tarihi",
+        "severityLabel": "Önem Derecesi",
+        "contentTitle": "Uyarı İçeriği",
+        "impactTitle": "İş Etkisi",
+        "actionTitle": "Önerilen Eylem",
+        "close": "Kapat"
+      },
+      "clientDetail": {
+        "targetThisClient": "Bu Müşteri için Uyarı Taslağı Oluştur",
+        "subscriptionInfo": "Abonelik Genel Bakışı",
+        "allCategories": "İzlenen Hukuki Kategoriler"
+      },
+      "recipients": "Alıcılar",
+      "recipientsHint": "Yalnızca aktif veya deneme aşamasında Hukuki İzleme aboneliği olan müşteriler gösterilir.",
+      "searchSubscribers": "Abone ara…",
+      "noSubscribers": "Aktif veya deneme aşamasında Hukuki İzleme abonesi bulunamadı.",
+      "trialDaysLeft": "Deneme — {{count}} gün kaldı",
+      "activeSince": "{{date}} tarihinden beri aktif",
+      "add": "Ekle",
+      "remove": "Kaldır",
+      "viewDetail": "Detayı görüntüle",
+      "detailModalTitle": "Müşteri detayı",
+      "recipientDetails": "Alıcı detayları",
+      "companyProfile": "Şirket profili",
+      "companyProfileComingSoon": "Henüz kullanılamıyor — şirket profilleri sonraki bir aşamada gelecek.",
+      "noCompanyProfile": "Şirket profili yok",
+      "noCompanyProfileHint": "Genel bir uyarı düşünün veya bu müşteriden profilini tamamlamasını isteyin.",
+      "trackedTopics": "İzlenen konular",
+      "noTrackedTopics": "Seçili konu yok",
+      "severity": "Önem derecesi",
+      "alertTitle": "Başlık",
+      "description": "Açıklama",
+      "impact": "Etki",
+      "recommendedAction": "Önerilen eylem",
+      "publish": "Uyarıyı yayınla",
+      "publishSuccess": "Uyarı {{count}} müşteriye yayınlandı.",
+      "historyTitle": "Son yayınlanan uyarılar",
+      "historyEmpty": "Henüz uyarı yayınlanmadı."
+    },
+    "history": {
+      "title": "Durum geçmişi"
+    },
+    "dashboard": {
+      "recentRequests": "Son talepler",
+      "viewAll": "Tümünü görüntüle →",
+      "legalTeam": "Hukuk ekibi",
+      "manageLawyers": "Avukatları yönet →",
+      "activeSuffix": "aktif"
+    },
+    "queue": {
+      "allFilter": "Tümü",
+      "searchPlaceholder": "Müşteri, belge, yargı bölgesi veya dile göre arayın…",
+      "searchLabel": "İnceleme kuyruğunda ara",
+      "clearSearch": "Aramayı temizle",
+      "sortLabel": "Sırala",
+      "sortNewest": "Önce en yeni",
+      "sortOldest": "Önce en eski",
+      "statusFilterLabel": "Belge durumuna göre filtrele",
+      "reviewLevel": "İnceleme düzeyi",
+      "includedReview": "Dahil edilen inceleme",
+      "emptySearchTitle": "Eşleşen belge yok",
+      "emptySearchBody": "Farklı bir müşteri, belge, yargı bölgesi veya dil deneyin.",
+      "openDocumentLabel": "{{client}} için {{document}} belgesini aç",
+      "open": "Aç →",
+      "emptyTitle": "Bu kategoride belge yok",
+      "notFound": "Belge bulunamadı.",
+      "backToQueue": "← Kuyruğa dön",
+      "backShort": "← Kuyruk",
+      "assignmentTitle": "Atama",
+      "unassigned": "Atanmadı",
+      "selectLawyer": "Avukat seçin…",
+      "activeSuffix": "aktif",
+      "reassign": "Yeniden ata",
+      "assign": "Ata",
+      "noDraft": "Taslak oluşturulmadı.",
+      "draftReadOnlyLabel": "Yapay zeka tarafından oluşturulan taslak (salt okunur — avukat bunu düzenler)",
+      "reviewerNotesLabel": "İnceleyen notları"
+    },
+    "clients": {
+      "searchPlaceholder": "Müşteri ara…",
+      "searchLabel": "Müşteri ara",
+      "clearSearch": "Aramayı temizle",
+      "statusFilter": "Müşterileri hesap durumuna göre filtrele",
+      "allStatuses": "Tüm hesap durumları",
+      "sortLabel": "Müşterileri sırala",
+      "sortNewest": "Önce en yeni",
+      "sortOldest": "Önce en eski",
+      "editClientLabel": "{{client}} müşterisini düzenle",
+      "standardLabel": "Standart",
+      "premiumLabel": "Premium",
+      "table": {
+        "name": "Ad",
+        "company": "Şirket",
+        "country": "Ülke",
+        "docsUsed": "Kullanılan belge",
+        "subscription": "Abonelik",
+        "status": "Durum"
+      },
+      "docsTotal": "toplam",
+      "subscriptionNone": "yok",
+      "active": "Aktif",
+      "deactivated": "Devre dışı",
+      "deactivate": "Devre dışı bırak",
+      "reactivate": "Yeniden etkinleştir",
+      "emptyTitle": "Müşteri bulunamadı",
+      "emptyBody": "Aramanızı ayarlamayı deneyin.",
+      "modalTitle": "Müşteriyi düzenle",
+      "fields": {
+        "name": "Ad",
+        "email": "E-posta",
+        "company": "Şirket",
+        "companyProfile": "Şirket profili",
+        "country": "Ülke"
+      },
+      "viewProfile": "Tam profili görüntüle →",
+      "noCompanyProfile": "Kayıtlı şirket profili yok.",
+      "invoicesLabel": "Faturalar",
+      "viewInvoices": "Faturaları görüntüle",
+      "noInvoicesYet": "Henüz fatura yok.",
+      "invoiceTable": {
+        "invoice": "Fatura",
+        "date": "Tarih",
+        "plan": "Plan",
+        "amount": "Tutar",
+        "status": "Durum"
+      },
+      "deactivateConfirmTitle": "Bu müşteri devre dışı bırakılsın mı?",
+      "deactivateConfirmBody": "Artık hiç giriş yapamayacaklar — bu, yalnızca bir durum bayrağı değil, hesaplarını kimlik doğrulama katmanında engeller. Belgeleri ve geçmişleri olduğu gibi korunur ve avukatlar/yöneticiler tarafından hâlâ görülebilir.",
+      "reactivateConfirmTitle": "Bu müşteri yeniden etkinleştirilsin mi?",
+      "reactivateConfirmBody": "Tekrar giriş yapabilecekler.",
+      "stdAbbr": "std",
+      "premAbbr": "prem"
+    },
+    "lawyersPage": {
+      "title": "Avukatlar",
+      "addLawyer": "+ Avukat ekle",
+      "searchPlaceholder": "Avukat ara…",
+      "searchLabel": "Avukat ara",
+      "clearSearch": "Aramayı temizle",
+      "statusFilter": "Avukatları duruma göre filtrele",
+      "allStatuses": "Tüm durumlar",
+      "accountFilter": "Avukatları hesap erişimine göre filtrele",
+      "allAccounts": "Tüm hesap durumları",
+      "sortLabel": "Avukatları sırala",
+      "sortNewest": "Önce en yeni",
+      "sortOldest": "Önce en eski",
+      "emptyTitle": "Eşleşen avukat yok",
+      "emptyBody": "Aramanızı veya filtrelerinizi değiştirmeyi deneyin.",
+      "editLawyerLabel": "{{lawyer}} avukatını düzenle",
+      "moreTags": "+{{count}} daha",
+      "casesShort": "dosya",
+      "table": {
+        "lawyer": "Avukat",
+        "specialization": "Uzmanlık alanı",
+        "jurisdictions": "Yargı bölgeleri",
+        "languages": "Diller",
+        "activeCases": "Aktif dosyalar",
+        "account": "Hesap",
+        "status": "Durum"
+      },
+      "provisioned": "Hesap oluşturuldu",
+      "noLoginYet": "Henüz giriş yok",
+      "active": "Aktif",
+      "inactive": "Pasif",
+      "provisionLogin": "Giriş bilgisi oluştur",
+      "addLawyerModalTitle": "Avukat ekle",
+      "editLawyerModalTitle": "Avukatı düzenle",
+      "fields": {
+        "name": "Ad",
+        "email": "E-posta",
+        "emailLockedSuffix": " (kilitli — hesap zaten oluşturuldu)",
+        "emailLockedTitle": "Hesabı zaten oluşturulmuş bir avukatın e-postasını değiştirmek henüz desteklenmiyor — bu, kimlik doğrulama hesabının da güncellenmesini gerektirir.",
+        "specializations": "Uzmanlık alanları (virgülle ayırın)",
+        "jurisdictions": "Yargı bölgeleri (virgülle ayırın)",
+        "languages": "Diller (virgülle ayırın)"
+      },
+      "tempPasswordTitle": "{{name}} için geçici şifre",
+      "shareInstructions": "Bunu {{email}} ile güvenli bir kanal üzerinden paylaşın. Bir daha gösterilmeyecek — ilk girişte gerçek bir şifre belirlemek zorunda kalacaklar.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "doneSaved": "Tamam — kaydettim",
+      "deactivateConfirmTitle": "Bu avukat devre dışı bırakılsın mı?",
+      "deactivateConfirmBody": "Artık inceleyen portalına hiç giriş yapamayacak — bu, yalnızca bir durum bayrağı değil, hesabını kimlik doğrulama katmanında engeller. Mevcut atama geçmişi korunur.",
+      "reactivateConfirmTitle": "Bu avukat yeniden etkinleştirilsin mi?",
+      "reactivateConfirmBody": "İnceleyen portalına tekrar giriş yapabilecek."
+    },
+    "escalationsPage": {
+      "countSuffix_one": "dosya ortak incelemesini bekliyor",
+      "countSuffix_other": "dosya ortak incelemesini bekliyor",
+      "table": {
+        "assignedTo": "Atanan kişi",
+        "note": "Not"
+      },
+      "emptyTitle": "Yönlendirilmiş belge yok",
+      "emptyBody": "Tüm dosyalar standart inceleme akışı içinde ele alınıyor."
+    },
+    "incorporation": {
+      "title": "Şirket Kuruluşu",
+      "emptyTitle": "Henüz kuruluş talebi yok",
+      "searchPlaceholder": "Müşteri, ülke, şirket türü veya plana göre arayın…",
+      "searchLabel": "Kuruluş taleplerinde ara",
+      "clearSearch": "Aramayı temizle",
+      "statusFilter": "Kuruluş durumuna göre filtrele",
+      "paymentFilter": "Ödeme durumuna göre filtrele",
+      "assignmentFilter": "Atamaya göre filtrele",
+      "allStatuses": "Tüm durumlar",
+      "allPayments": "Tüm ödemeler",
+      "allAssignments": "Tüm atamalar",
+      "assigned": "Atandı",
+      "unassignedOnly": "Atanmadı",
+      "sortLabel": "Kuruluş taleplerini sırala",
+      "sortNewest": "Önce en yeni",
+      "sortOldest": "Önce en eski",
+      "submitted": "Gönderildi",
+      "saved": "Atama kaydedildi",
+      "noResultsTitle": "Eşleşen kuruluş talebi yok",
+      "noResultsBody": "Aramanızı veya filtrelerinizi değiştirmeyi deneyin.",
+      "openCaseLabel": "{{client}} için kuruluş dosyasını aç",
+      "country": "Ülke",
+      "legalForm": "Şirket türü",
+      "payment": "Ödeme",
+      "paid": "Ödendi",
+      "unpaid": "Ödenmedi",
+      "assignedTo": "Atanan kişi",
+      "manage": "Yönet →",
+      "back": "← Geri"
+    },
+    "lawyerApplications": {
+      "searchPlaceholder": "Ad, baro numarası veya uzmanlık alanına göre arayın…",
+      "statusFilter": "Başvuru durumuna göre filtrele",
+      "status": {
+        "pending": "Beklemede",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi"
+      },
+      "emptyTitle": "Henüz avukat başvurusu yok",
+      "table": {
+        "applicant": "Başvuran",
+        "barNumber": "Baro numarası",
+        "specializations": "Uzmanlık alanları",
+        "jurisdictions": "Yargı bölge(ler)i"
+      },
+      "review": "İncele →",
+      "back": "← Geri",
+      "notFound": "Başvuru bulunamadı.",
+      "documentsTitle": "Gönderilen belgeler",
+      "noDocuments": "Yüklenmiş belge yok.",
+      "notUploaded": "Yüklenmedi",
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "rejectConfirmTitle": "Bu başvuru reddedilsin mi?",
+      "rejectConfirmBody": "Başvurana çalışma alanı erişimi verilmeyecek. Hesabının kendisine dokunulmaz — bu yalnızca başvuruyu reddedilmiş olarak işaretler.",
+      "reviewedAt": "İnceleme tarihi",
+      "documentPreview": {
+        "unsupported": "Bu dosya türü için önizleme kullanılamıyor. Kaydetmek için İndir'i kullanın."
+      }
+    },
+    "deletionRequests": {
+      "emptyTitle": "Bekleyen talep yok",
+      "emptyBody": "Müşteriler ve avukatlar tarafından yapılan silme ve kuyruktan çıkarma talepleri burada görünecek.",
+      "table": {
+        "type": "Tür",
+        "requester": "Talep eden",
+        "detail": "Detay",
+        "requestedAt": "Talep tarihi"
+      },
+      "kind": {
+        "documentDeletion": "Belge silme",
+        "incorporationDeletion": "Kuruluş silme",
+        "queueRemoval": "Kuyruktan çıkarma"
+      },
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "approveConfirmTitle": "Bu silme işlemi onaylansın mı?",
+      "approveConfirmBody": "\"{{detail}}\" kalıcı olarak silinecektir. Bu işlem geri alınamaz."
+    },
+    "enterpriseInquiries": {
+      "title": "Kurumsal Talepler",
+      "table": {
+        "name": "Ad",
+        "email": "E-posta",
+        "company": "Şirket",
+        "message": "Mesaj",
+        "date": "Tarih",
+        "status": "Durum"
+      },
+      "statusNew": "Yeni",
+      "statusContacted": "İletişime geçildi",
+      "statusClosed": "Kapatıldı",
+      "emptyTitle": "Henüz talep yok",
+      "emptyBody": "Kurumsal 'Bize ulaşın' formundan gelen gönderimler burada görünecek."
+    },
+    "settingsPage": {
+      "adminProfile": "Yönetici profili",
+      "password": "Şifre",
+      "currentPassword": "Mevcut şifre",
+      "newPassword": "Yeni şifre",
+      "confirmPassword": "Yeni şifreyi onaylayın",
+      "updatePassword": "Şifreyi güncelle",
+      "errorEnterCurrent": "Mevcut şifrenizi girin.",
+      "errorWeakPassword": "Daha güçlü bir yeni şifre seçin.",
+      "errorMismatch": "Yeni şifreler eşleşmiyor.",
+      "errorIncorrectCurrent": "Mevcut şifre yanlış.",
+      "success": "Şifreniz güncellendi.",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle"
+    }
+  },
+  "lawyer": {
+    "brand": {
+      "title": "İnceleyen Portalı",
+      "subtitle": "Hukuk ekibi — yalnızca yetkili inceleyenler"
+    },
+    "login": {
+      "emailLabel": "İnceleyen e-postası",
+      "emailPlaceholder": "your.name@juriswoo.com",
+      "passwordLabel": "Şifre",
+      "passwordPlaceholder": "İnceleyen şifresini girin",
+      "submit": "İnceleyen Portalına giriş yap",
+      "error": "Geçersiz e-posta veya şifre.",
+      "back": "← JurisWoo'ya dön"
+    },
+    "nav": {
+      "overview": "Genel bakış",
+      "myCases": "Dosyalarım",
+      "completed": "Tamamlanan",
+      "incorporationCases": "Şirket Kuruluşu",
+      "queue": "Kuyruk",
+      "myProfile": "Profilim",
+      "back": "Siteye dön",
+      "signOut": "Çıkış yap",
+      "collapse": "Kenar çubuğunu daralt",
+      "expand": "Kenar çubuğunu genişlet"
+    },
+    "overview": {
+      "activeCases": "Aktif atanmış dosyalar",
+      "completedThisWeek": "Bu hafta tamamlanan",
+      "totalCompleted": "Toplam tamamlanan",
+      "specialization": "Uzmanlık alanı",
+      "myAssignedCases": "Bana atanan dosyalar",
+      "emptyTitle": "Aktif dosya yok",
+      "emptyBody": "Belgeler, Yönetici tarafından size atandığında burada görünür."
+    },
+    "myCases": {
+      "title": "Dosyalarım",
+      "emptyTitle": "Aktif dosya yok",
+      "emptyBody": "Belgeler, Yönetici tarafından size atandığında burada görünür.",
+      "awaitingDelivery": "Teslim bekleniyor",
+      "requestRemoval": "Dosyalarımdan çıkarılmayı talep et",
+      "requestRemovalConfirmTitle": "Dosyalarınızdan çıkarılmanız talep edilsin mi?",
+      "requestRemovalConfirmBody": "Bu, yalnızca bir yönetici onayladığında dosyayı kişisel kuyruğunuzdan kaldırır — belgenin kendisi silinmez veya başka şekilde etkilenmez.",
+      "removalPending": "Çıkarma talep edildi — yönetici onayı bekleniyor"
+    },
+    "completed": {
+      "title": "Tamamlanan",
+      "emptyTitle": "Henüz tamamlanmış dosya yok"
+    },
+    "incorporation": {
+      "title": "Şirket Kuruluşu Dosyaları",
+      "emptyTitle": "Size henüz atanmış kuruluş dosyası yok",
+      "notFound": "Dosya bulunamadı.",
+      "advanceStatus": "Durumu ilerlet →",
+      "markDone": "Tamamlandı olarak işaretle",
+      "undo": "Geri al",
+      "done": "Tamamlandı",
+      "view": "Görüntüle"
+    },
+    "table": {
+      "client": "Müşteri",
+      "documentType": "Belge türü",
+      "jurisdiction": "Yargı bölgesi",
+      "status": "Durum",
+      "submitted": "Gönderildi",
+      "reviewed": "İncelendi",
+      "review": "İncele →",
+      "view": "Görüntüle →"
+    },
+    "review": {
+      "pageTitle": "Belge İncelemesi",
+      "back": "← Geri",
+      "notAssignedTitle": "Size atanmadı.",
+      "revisionBadge": "Küçük revizyon talep edildi",
+      "revisionNoteLabel": "Müşterinin talep ettiği değişiklik",
+      "clientLabel": "Müşteri",
+      "partiesLabel": "Taraflar",
+      "termsLabel": "Koşullar",
+      "clausesLabel": "Talep edilen maddeler",
+      "contextLabel": "İş bağlamı",
+      "notesLabel": "Müşteri notları",
+      "draftLabel": "Yapay zeka tarafından oluşturulan taslak",
+      "draftEditable": "(düzenlenebilir)",
+      "draftClosed": "(kapalı — salt okunur)",
+      "draftPlaceholder": "Taslak mevcut değil.",
+      "reviewNotesLabel": "İnceleme notları",
+      "reviewNotesPlaceholder": "Dahili notlarınız…",
+      "vigilanceNoteLabel": "Dikkat notu",
+      "vigilanceNoteHint": "Teslim edildiğinde müşteriye gösterilir — bir risk uyarısıdır, sözleşme metninin parçası değildir.",
+      "vigilanceNotePlaceholder": "örn. Madde 6'ya güvenmeden önce her iki tarafa da imzalattırın…",
+      "actionsLabel": "İşlemler",
+      "approve": "✓ Belgeyi onayla",
+      "escalate": "⚠ Yönlendir (Yönetici'ye gönderir)",
+      "reject": "✕ Reddet",
+      "submittedLabel": "Gönderildi",
+      "reviewedLabel": "İncelendi",
+      "deliveredLabel": "Teslim edildi",
+      "approveModalTitle": "Bu belge onaylansın mı?",
+      "approveModalBody": "Onaylandıktan sonra müşteriye teslim edilebilir.",
+      "approveConfirm": "Onayla",
+      "rejectModalTitle": "Belgeyi reddet",
+      "rejectModalBody": "Müşteri için bir gerekçe belirtin.",
+      "rejectPlaceholder": "Ret gerekçesi…",
+      "rejectConfirm": "Reddet",
+      "escalateModalTitle": "Yönetici'ye yönlendir",
+      "escalateModalBody": "Uzman incelemesine neden ihtiyaç duyulduğunu açıklayan bir not ekleyin. Yönetici bu dosyayı yeniden atayacaktır — dosyayı doğrudan başka bir avukata devredemezsiniz.",
+      "escalatePlaceholder": "Yönlendirme notu…",
+      "escalateConfirm": "Yönlendir",
+      "cancel": "İptal",
+      "effectiveLabel": "Yürürlük",
+      "durationLabel": "Süre",
+      "amountLabel": "Tutar",
+      "paymentLabel": "Ödeme",
+      "deliver": "Müşteriye teslim et",
+      "deliverModalTitle": "Bu belge müşteriye teslim edilsin mi?",
+      "deliverModalBody": "Müşteri bu belgeyi teslim edilmiş olarak görecektir. Bu işlem geri alınamaz.",
+      "deliverConfirm": "Teslim et"
+    },
+    "setPassword": {
+      "title": "Şifrenizi belirleyin",
+      "subtitle": "Bu ilk girişiniz. Devam etmeden önce gerçek bir şifre seçin — bu işlem tamamlanana kadar inceleyen portalına erişemezsiniz.",
+      "temporaryPasswordLabel": "Geçici şifre",
+      "newPasswordLabel": "Yeni şifre",
+      "confirmPasswordLabel": "Yeni şifreyi onaylayın",
+      "errorEnterTemp": "Size verilen geçici şifreyi girin.",
+      "errorWeak": "Daha güçlü bir yeni şifre seçin.",
+      "errorMismatch": "Yeni şifreler eşleşmiyor.",
+      "errorIncorrectTemp": "Geçici şifreniz yanlıştı.",
+      "submitting": "Şifre belirleniyor…",
+      "submit": "Şifreyi belirle ve devam et"
+    },
+    "application": {
+      "pendingTitle": "Başvurunuz inceleniyor",
+      "pendingBody": "Başvurduğunuz için teşekkürler — ekibimiz bilgilerinizi ve belgelerinizi inceliyor. Bir yönetici başvurunuzu onayladığında çalışma alanınıza giriş yapabileceksiniz.",
+      "rejectedTitle": "Başvurunuz onaylanmadı",
+      "rejectedBody": "Maalesef JurisWoo avukat ağına katılma başvurunuz bu sefer onaylanmadı. Bunun bir hata olduğunu düşünüyorsanız bizimle iletişime geçin.",
+      "approvedTitle": "Başvurunuz onaylandı",
+      "approvedBody": "Çalışma alanınız etkinleştiriliyor — bir süre sonra tekrar giriş yapmayı deneyin.",
+      "signOut": "Çıkış yap",
+      "formTitle": "Başvurunuzu tamamlayın",
+      "formSubtitle": "Çalışma alanınız etkinleştirilmeden önce bilgilerinizi ve belgelerinizi yönetici incelemesi için gönderin.",
+      "fields": {
+        "fullName": "Ad soyad",
+        "barRegistrationNumber": "Baro sicil numarası",
+        "specializations": "Uzmanlık alanları",
+        "specializationsPlaceholder": "örn. Ticaret hukuku, Fikri mülkiyet, İş hukuku",
+        "jurisdictions": "Uygulama yapmaya yetkili olduğunuz yargı bölge(ler)i",
+        "documents": "Belgeler"
+      },
+      "docTypes": {
+        "bar_certificate": "Baro belgesi",
+        "id_document": "Kimlik belgesi",
+        "qualifications": "Yeterlilikler"
+      },
+      "noFileChosen": "Dosya seçilmedi",
+      "errorNameRequired": "Ad soyadınızı girin.",
+      "submitting": "Gönderiliyor…",
+      "submit": "Başvuruyu gönder"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "Müşteri Portalı",
+      "dashboard": "Hizmetler",
+      "overview": "Panel",
+      "myDocuments": "Belgelerim",
+      "newDocument": "Belge oluştur",
+      "verification": "Yerel doğrulama",
+      "billing": "Faturalama",
+      "account": "Hesabım",
+      "backToSite": "← Siteye dön",
+      "signOut": "Çıkış yap",
+      "collapse": "Kenar çubuğunu daralt",
+      "expand": "Kenar çubuğunu genişlet",
+      "companyIncorporation": "Şirketimi kur",
+      "myCompany": "Şirketim",
+      "legalMonitoring": "Hukuki izleme",
+      "comingSoon": "Yakında"
+    },
+    "topbar": {
+      "greeting": "Merhaba"
+    },
+    "hub": {
+      "title": "JurisWoo hizmetleriniz",
+      "subtitle": "Kendi alanına girmek için bir hizmet seçin.",
+      "enter": "Gir →",
+      "comingSoon": "Yakında",
+      "documents": {
+        "title": "Belgeler",
+        "desc": "Hukuki sözleşmelerinizi ve belgelerinizi oluşturun, inceleyin ve yönetin."
+      },
+      "company": {
+        "title": "Şirketimi Kur",
+        "desc": "İşletmenizi Fransa veya Cezayir'de adım adım kurun."
+      },
+      "monitoring": {
+        "title": "Hukuki İzleme",
+        "desc": "İşletmenizi etkileyen mevzuat değişikliklerinin önünde kalın."
+      }
+    },
+    "monitoring": {
+      "title": "Hukuki İzleme",
+      "subscribeTitle": "Hukuki ve mevzuat değişikliklerinin önünde kalın.",
+      "subscribeSub": "14 günlük ücretsiz denemenizi başlatın. Sonrasında ayda 79€ — istediğiniz zaman iptal edin.",
+      "startTrial": "Ücretsiz denemeyi başlat",
+      "checkoutCancelled": "Ödeme iptal edildi — herhangi bir abonelik başlatılmadı.",
+      "plan": "Plan",
+      "planName": "Hukuki İzleme — ayda 79€",
+      "statusLabel": "Durum",
+      "status": {
+        "trialing": "Ücretsiz deneme",
+        "active": "Aktif",
+        "cancelled": "İptal edildi",
+        "past_due": "Ödeme gecikmiş"
+      },
+      "trialEnds": "Deneme sona eriyor",
+      "trialDaysLeft": "Deneme — {{count}} gün kaldı",
+      "activeNote": "Aboneliğiniz aktif.",
+      "manage": "Aboneliği yönet",
+      "preferences": "Tercihler",
+      "preferencesSectionTitle": "İzlediğiniz konular",
+      "preferencesPanelTitle": "İzlenen Hukuki Alanlarınız",
+      "preferencesPanelSubtitle": "Faaliyetlerinizle ilgili hukuki alanları seçin. Uyarılar bu konulara göre özelleştirilecektir.",
+      "preferencesActiveCount": "{{total}} konudan {{count}} tanesi aktif",
+      "preferencesCustomize": "Konuları Özelleştir",
+      "preferencesEmpty": "Henüz konu seçilmedi.",
+      "preferencesEmptyDesc": "Hukukçularımızın uyarıları işletmenizin ihtiyaçlarına göre özelleştirebilmesi için izlediğiniz konuları yapılandırın.",
+      "preferencesModalTitle": "İzlenen Konuları Özelleştir",
+      "preferencesModalSub": "Takip etmek istediğiniz hukuki ve mevzuat alanlarını seçin. Bunu istediğiniz zaman güncelleyebilirsiniz.",
+      "preferencesSearchPlaceholder": "Konu arayın (örn. Vergi, Yapay Zeka, GDPR, Sözleşmeler...)",
+      "preferencesFilterAll": "Tüm Konular",
+      "preferencesSelectAll": "Tümünü Seç",
+      "preferencesClearAll": "Tümünü Temizle",
+      "preferencesSelectedCount": "{{total}} konudan {{count}} tanesi seçildi",
+      "preferencesCancel": "İptal",
+      "preferencesSave": "Tercihleri Kaydet",
+      "preferencesSaved": "Tercihler başarıyla güncellendi.",
+      "preferencesError": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "preferencesClose": "Kapat",
+      "preferencesNoSearchResults": "Arama sorgunuzla eşleşen konu yok.",
+      "preferencesResetSearch": "Arama filtresini temizle",
+      "preferencesTip": "Uzmanlarımız tarafından yayınlanan hukuki uyarılar, aktif tercihlerinize ve şirket profilinize göre hedeflenir.",
+      "categories": {
+        "corporate_tax": "Şirketler Hukuku ve Vergi",
+        "tech_privacy": "Teknoloji, Yapay Zeka ve Gizlilik",
+        "regulation_esg": "Mevzuat ve ESG",
+        "trade_disputes": "Ticaret ve Uyuşmazlıklar"
+      },
+      "topics": {
+        "company_law": "Şirketler hukuku",
+        "labor_law": "İş hukuku",
+        "taxation": "Vergilendirme",
+        "contracts": "Sözleşmeler",
+        "gdpr": "GDPR / Veri koruma",
+        "ai": "Yapay zeka",
+        "cybersecurity": "Siber güvenlik",
+        "environment": "Çevre",
+        "urbanism_construction": "Şehircilik / İnşaat",
+        "financial_regulation": "Finansal düzenleme",
+        "health_regulation": "Sağlık düzenlemesi",
+        "consumer_law": "Tüketici hukuku",
+        "international_trade": "Uluslararası ticaret",
+        "customs": "Gümrük",
+        "e_invoicing": "Elektronik faturalama",
+        "litigation": "Dava / İçtihat",
+        "eu_law": "Avrupa hukuku"
+      },
+      "topicDescriptions": {
+        "company_law": "Kurumsal yönetişim, pay sahipleri sözleşmeleri ve şirket yapılandırması",
+        "labor_law": "İş sözleşmeleri, işyeri düzenlemeleri ve sosyal uyum",
+        "taxation": "Kurumlar vergisi, KDV, sınır ötesi mali kurallar ve teşvikler",
+        "contracts": "Ticari sözleşmeler, hizmet seviyesi anlaşmaları, sorumluluk koşulları ve tedarik",
+        "gdpr": "GDPR uyumluluğu, veri sahibi hakları ve sınır ötesi aktarımlar",
+        "ai": "AB Yapay Zeka Yasası, algoritmik şeffaflık ve sorumluluk yönetişimi",
+        "cybersecurity": "NIS2 direktifi, siber dayanıklılık standartları ve olay bildirimi",
+        "environment": "CSRD, ESG sürdürülebilirliği, karbon raporlama ve yükümlülükler",
+        "urbanism_construction": "İmar izinleri, ticari kiralamalar ve gayrimenkul düzenlemeleri",
+        "financial_regulation": "Bankacılık uyumluluğu, kara para aklamayla mücadele (AML/CFT) ve ödeme hizmeti kuralları",
+        "health_regulation": "Tıbbi cihazlar, ilaç uyumluluğu ve sağlık standartları",
+        "consumer_law": "Tüketici koruması, garantiler, mesafeli satış ve e-ticaret",
+        "international_trade": "Sınır ötesi ticaret, ticaret anlaşmaları ve pazara erişim",
+        "customs": "Gümrükleme, GTİP sınıflandırmaları ve vergi optimizasyonu",
+        "e_invoicing": "Zorunlu B2B e-fatura formatları ve elektronik raporlama",
+        "litigation": "Ticari uyuşmazlıklar, tahkim ve mahkeme içtihatları",
+        "eu_law": "AB direktifleri, tek pazar kuralları ve Avrupa mahkemesi kararları"
+      },
+      "severity": {
+        "high": "Yüksek Etki",
+        "monitor": "İzlenecek",
+        "info": "Bilgi"
+      },
+      "whyTitle": "Bu neden sizi ilgilendiriyor",
+      "whyNote": "Uyarılar mevcut planınıza ve aboneliğinize göre eşleştirilir. Şirket profiliniz oluşturulduğunda daha detaylı, profile dayalı bir görünüm sunulacak.",
+      "completeProfileTitle": "Kişiselleştirilmiş izleme için şirket profilinizi tamamlayın",
+      "completeProfileSub": "Uyarıları işletmenize ve yargı bölgenize göre özelleştirebilmemiz için şirket profilinizi ekleyin.",
+      "completeProfileCta": "Şirketinizi ekleyin →",
+      "why": {
+        "profileNode": "Şirket profili",
+        "jurisdictionNode": "İzlenen yargı bölgesi",
+        "jurisdictionUnset": "Belirlenmedi",
+        "connectionNode": "Nasıl bağlantılı",
+        "connectionBody": "{{country}} ülkesinde {{activity}} faaliyet gösteren şirketleri etkileyen hukuki ve mevzuat değişikliklerini izliyoruz, böylece buradaki uyarılar gerçek işletmenizle eşleşir.",
+        "yourActivity": "sizin",
+        "yourJurisdiction": "yargı bölgeniz"
+      },
+      "feedTitle": "Mevzuat Bültenleri ve Uyarıları",
+      "feedSubtitle": "İşletmeniz ve aktif alan tercihleriniz için özenle hazırlanmış gerçek zamanlı hukuki izleme istihbaratı.",
+      "filterAll": "Tüm Uyarılar",
+      "searchPlaceholder": "Uyarıları anahtar kelime, konu veya başlığa göre arayın…",
+      "noSearchResults": "Arama kriterlerinizle eşleşen uyarı bulunamadı.",
+      "clearSearch": "Arama filtresini temizle",
+      "allSeverities": "Tüm Önem Dereceleri",
+      "feedEmptyTitle": "Henüz uyarı yok",
+      "feedEmptySub": "Hukuk ekibimiz tarafından izlediğiniz alanlar için yayınlanan yeni mevzuat bültenleri burada görünecek.",
+      "impact": "Doğrudan İş Etkisi",
+      "recommendedAction": "Önerilen Eylemler ve Sonraki Adımlar",
+      "features": {
+        "title": "İşletmenize Özel Sürekli Mevzuat İstihbaratı",
+        "subtitle": "Mevzuat uyumluluk riskleri, hukuki değişiklikler ve sınır ötesi yükümlülüklerin önünde kalın.",
+        "f1Title": "Özel Alan Takibi",
+        "f1Desc": "GDPR ve Yapay Zekadan Kurumlar Vergisine kadar faaliyetlerinizle ilgili tam olarak hangi hukuki alanları izleyeceğinizi seçin.",
+        "f2Title": "Baro Sertifikalı Hukukçu Analizi",
+        "f2Desc": "Nitelikli hukuk uzmanları tarafından hazırlanan net etki değerlendirmeleri ve somut eylem adımları.",
+        "f3Title": "Anlık Kritik Uyarılar",
+        "f3Desc": "Şirketinizin hiçbir yasal son tarihi kaçırmaması için doğrudan iletilen yüksek öncelikli bildirimler."
+      },
+      "trialPill": "14 Gün Ücretsiz Deneme • İstediğiniz Zaman İptal Edin",
+      "activeSubscriptionBadge": "Aktif İzleme Planı",
+      "trialSubscriptionBadge": "Aktif Deneme Süresi"
+    },
+    "overview": {
+      "title": "Merhaba, JurisWoo'ya hoş geldiniz.",
+      "subtitle": "Uluslararası hukuki belgelerinizi hazırlamanız, oluşturmanız ve takip etmeniz için alanınız.",
+      "card1Label": "Devam eden belgeler",
+      "card1BodyOne": "Bir belge onayınızı bekliyor.",
+      "card1BodyMany": "{{count}} belge onayınızı bekliyor.",
+      "card2Label": "Tamamlanan belgeler",
+      "card2Body": "Alanınızda kullanılabilir.",
+      "card3Label": "Yerel doğrulamalar",
+      "card3BodyOne": "Bir inceleme devam ediyor.",
+      "card3BodyMany": "{{count}} inceleme devam ediyor.",
+      "createTitle": "Belge oluştur",
+      "createBody": "Anketi yanıtlayın. Platform, seçilen sürece göre dosyayı hazırlar. Planınıza bağlı olarak bir yerel inceleme de dahil olabilir.",
+      "createCta": "Belgemi oluştur →",
+      "heroBadge": "Yapay Zeka Destekli ve Sertifikalı Avukatlar",
+      "popularTemplates": "Popüler Hukuki Şablonlar",
+      "exploreAll": "Tüm belgeleri keşfet",
+      "startDrafting": "Hazırlamaya başla",
+      "viewAll": "Tümünü görüntüle ({{count}})",
+      "templates": {
+        "nda": {
+          "title": "Gizlilik Sözleşmesi (NDA)",
+          "desc": "Görüşmelerden ve ortaklıklardan önce özel bilgileri koruyun."
+        },
+        "service": {
+          "title": "Hizmet Sözleşmesi",
+          "desc": "Teslimatları, ödeme koşullarını ve müşteri sorumluluklarını tanımlayın."
+        },
+        "partnership": {
+          "title": "Ortaklık Sözleşmesi",
+          "desc": "Kurucu ortak paylarını, kâr paylaşımını ve karar almayı düzenleyin."
+        },
+        "freelance": {
+          "title": "Serbest Çalışan ve Yüklenici",
+          "desc": "Bağımsız yüklenici kapsamlarını, fikri mülkiyet haklarını ve son tarihleri resmileştirin."
+        }
+      }
+    },
+    "verification": {
+      "pageTitle": "Yerel doğrulama",
+      "pageSubtitle": "Sürecinizde planlanan müdahaleyi takip edin.",
+      "emptyTitle": "Devam eden doğrulama yok.",
+      "emptySubtitle": "Yerel doğrulamadan geçen belgeler burada görünecek.",
+      "backToList": "← Geri",
+      "notFound": "Belge bulunamadı.",
+      "timeline": {
+        "stage1Title": "Sipariş alındı ve ödeme onaylandı",
+        "stage1Amount": "{{amount}} ödendi",
+        "stage1Reference": "Ödeme referansı: {{reference}}",
+        "stage1EmailSent": "Onay e-postası gönderildi",
+        "stage2Title": "Belge oluşturuldu",
+        "stage3Title": "İnceleyen avukatınıza atandı",
+        "stage3Jurisdictions": "Baro / yargı bölge(ler)i: {{list}}",
+        "stage3Pending": "Henüz atanmadı",
+        "stage3VerifyingCaption": "Hukuki doğrulama devam ediyor",
+        "stage4Title": "Onaylandı — nihai teslimat hazırlanıyor",
+        "stage4Estimate": "Tahmini teslimat: {{date}}",
+        "stage4EstimateCaption": "Yalnızca tahmindir — garanti edilen bir teslimat tarihi değildir.",
+        "stage4Rejected": "Bu belge onaylanamadı",
+        "stage5Title": "Nihai belgenin teslimi",
+        "stage5Pending": "Nihai teslimat bekleniyor.",
+        "stage5Formats": "Mevcut formatlar",
+        "vigilanceNoteTitle": "İnceleyen avukatınızdan dikkat notu",
+        "minorRevisionCta": "Küçük bir revizyon talep et",
+        "minorRevisionModalTitle": "Küçük bir revizyon talep et",
+        "minorRevisionModalBody": "Neyin değişmesi gerektiğini açıklayın. Belgeniz inceleyen avukatınıza geri gönderilecek.",
+        "minorRevisionNoteLabel": "Neyin değişmesini istersiniz?",
+        "minorRevisionPlaceholder": "örn. Madde 4'teki ödeme koşullarını düzeltin…",
+        "minorRevisionConfirm": "Talebi gönder",
+        "minorRevisionCancel": "İptal",
+        "minorRevisionSuccess": "Revizyon talep edildi — avukatınız kısa süre içinde inceleyecek.",
+        "minorRevisionClosedUsed": "Bu belge için tek seferlik küçük revizyon hakkınızı zaten kullandınız.",
+        "minorRevisionClosedExpired": "Küçük revizyon talep etmek için 7 günlük süre doldu."
+      }
+    },
+    "quota": {
+      "title": "Aylık kota",
+      "standard": "Standart belgeler",
+      "premium": "Premium belgeler",
+      "of": "/"
+    },
+    "stats": {
+      "total": "Toplam talepler",
+      "underReview": "İnceleniyor",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi"
+    },
+    "documents": {
+      "title": "Belgelerim",
+      "newRequest": "Yeni talep",
+      "type": "Belge türü",
+      "jurisdiction": "Yargı bölgesi",
+      "language": "Dil",
+      "submitted": "Gönderildi",
+      "status": "Durum",
+      "actions": "İşlemler",
+      "download": "PDF indir",
+      "openTrack": "Aç ve Takip Et",
+      "open": "Aç",
+      "track": "Takip et",
+      "close": "Kapat",
+      "noDraft": "Taslak mevcut değil.",
+      "empty": "Henüz belge yok",
+      "emptySubtitle": "Başlamak için ilk hukuki belgenizi oluşturun.",
+      "resumePayment": "Ödemeye devam et",
+      "deletePending": "Sil",
+      "deleteConfirmTitle": "Bu bekleyen belge silinsin mi?",
+      "deleteConfirmDesc": "Bu belge talebi için henüz ödeme yapılmadı. Listenizden kalıcı olarak kaldırılacaktır.",
+      "deleteConfirmBtn": "Kalıcı olarak sil",
+      "cancel": "İptal",
+      "deleting": "Siliniyor…",
+      "deleteSuccess": "Belge başarıyla silindi.",
+      "deleteError": "Bu belge silinemedi. Lütfen tekrar deneyin.",
+      "requestDeletion": "Silme talebi oluştur",
+      "requestDeletionConfirmTitle": "Bu belgenin silinmesi talep edilsin mi?",
+      "requestDeletionConfirmDesc": "Bu belge üzerinde zaten gerçek bir çalışma yapıldığından doğrudan silinemez. Bir yönetici talebinizi inceleyip belgeyi silecek veya reddedecektir.",
+      "requestDeletionConfirmBtn": "Silme talep et",
+      "requesting": "Talep gönderiliyor…",
+      "deletionPending": "Silme talep edildi — yönetici onayı bekleniyor",
+      "checkoutCancelled": "Ödeme iptal edildi — sizden herhangi bir ücret alınmadı. Tekrar denemek için bu belgedeki \"Ödemeye devam et\" düğmesini kullanın.",
+      "requestReview": "Profesyonel inceleme talep et",
+      "generatingTitle": "Belgeniz oluşturuluyor…",
+      "generatingBody": "Ödeme onaylandı — belgenizi şu anda hazırlıyoruz. Bu genellikle bir dakikadan az sürer.",
+      "generatingErrorTitle": "Hâlâ üzerinde çalışıyoruz",
+      "generatingErrorBody": "Bu beklenenden uzun sürüyor, ancak ödemeniz onaylandı. Beklemeye devam edebilir veya Belgelerim'e giderek kısa süre sonra tekrar kontrol edebilirsiniz.",
+      "generatingRetry": "Tekrar kontrol et",
+      "generatingContinue": "Belgelerim'e devam et"
+    },
+    "status": {
+      "submitted": "Gönderildi",
+      "received": "Alındı",
+      "generating": "Oluşturuluyor",
+      "generated": "Oluşturuldu",
+      "pending_review": "İnceleme bekliyor",
+      "in_review": "İnceleniyor",
+      "escalated": "Yönlendirildi",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "delivered": "Teslim edildi",
+      "pending_payment": "Ödeme gerekli",
+      "paid": "Ödeme onaylandı",
+      "review_requested": "İnceleme talep edildi"
+    },
+    "track": {
+      "close": "Kapat",
+      "rejectedTitle": "Ret gerekçesi:",
+      "escalatedNote": "Bu belge daha ileri bir inceleme için bir uzmana yönlendirildi."
+    },
+    "billing": {
+      "title": "Faturalama ve Abonelik",
+      "currentPlan": "Mevcut plan",
+      "usageThisCycle": "Bu dönemdeki kullanım",
+      "changePlan": "Planı değiştir",
+      "addons": "Eklentiler",
+      "invoices": "Fatura geçmişi"
+    },
+    "account": {
+      "title": "Profil ve Şifre",
+      "profileTitle": "Profil",
+      "companyLabel": "Şirket",
+      "emailLabel": "E-posta",
+      "countryLabel": "Ana ülke",
+      "saveButton": "Kaydet",
+      "profileSaved": "Profil kaydedildi.",
+      "currentPlanLabel": "Mevcut plan",
+      "detailsTitle": "Hesap detayları",
+      "manageBilling": "Faturalamayı yönet",
+      "upgradePlan": "Planı yükselt",
+      "passwordTitle": "Şifre",
+      "passwordSub": "Başka hiçbir yerde kullanmadığınız güçlü bir şifre seçin.",
+      "currentPassword": "Mevcut şifre",
+      "newPassword": "Yeni şifre",
+      "confirmPassword": "Yeni şifreyi onaylayın",
+      "updateButton": "Şifreyi güncelle",
+      "successMessage": "Şifreniz güncellendi.",
+      "errorRequired": "Mevcut şifrenizi girin.",
+      "errorWeak": "Daha güçlü bir yeni şifre seçin.",
+      "errorMismatch": "Yeni şifreler eşleşmiyor.",
+      "errorWrongCurrent": "Mevcut şifre yanlış."
+    },
+    "new": {
+      "title": "Yeni belge"
+    },
+    "myCompany": {
+      "title": "Şirketim",
+      "subtitle": "Şirketinizin kayıtlı profili — kurulduktan sonra JurisWoo genelinde kullanılır.",
+      "saveButton": "Kaydet",
+      "saved": "Şirket profili kaydedildi.",
+      "editLink": "Detayları düzenle →",
+      "addLink": "Şirketinizi ekleyin →",
+      "noneYet": "Henüz şirket profili yok.",
+      "noCompanyNote": "Henüz kayıtlı bir şirketiniz yok mu?",
+      "noCompanyLink": "Şirket Kuruluşu üzerinden bir tane oluşturun →",
+      "fields": {
+        "companyName": "Unvan",
+        "legalForm": "Şirket türü",
+        "registrationNumber": "SIREN / Kimlik numarası",
+        "country": "Ülke",
+        "directorName": "Müdür / temsilci",
+        "activity": "Faaliyet",
+        "address": "Adres / merkez",
+        "description": "Faaliyet açıklaması",
+        "selectPlaceholder": "Seçin…"
+      }
+    }
+  },
+  "common": {
+    "confirm": "Onayla",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "edit": "Düzenle",
+    "loading": "Yükleniyor…",
+    "close": "Kapat",
+    "pagination": {
+      "previous": "← Önceki",
+      "next": "Sonraki →",
+      "pageOf": "Sayfa {{page}} / {{total}}",
+      "summary": "{{total}} içinden {{from}}–{{to}}"
+    }
+  }
+}
