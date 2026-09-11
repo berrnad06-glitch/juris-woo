@@ -31,6 +31,10 @@ import {
   ALLOWED_UPLOAD_MIME_TYPE,
   MANDATE_ROLE_KEYS,
   translateMandateRole,
+  YES_NO_OPTION_KEYS,
+  YES_NO_UNKNOWN_OPTION_KEYS,
+  YES_NO_TBD_OPTION_KEYS,
+  translateCommonOption,
   type IncorporationCountry,
   type StepKind,
 } from '../../shared/lib/companyIncorporation';
@@ -90,6 +94,7 @@ interface IncorpRow {
 const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
   { country: 'France', flag: '🇫🇷' },
   { country: 'Algérie', flag: '🇩🇿' },
+  { country: 'Turquie', flag: '🇹🇷' },
 ];
 
 // Required/optional split — B3 says "use judgment, flag uncertain calls".
@@ -143,7 +148,10 @@ function getStepErrors(
       if (country === 'France' && !plan) e['plan'] = required;
       break;
     case 'payment':
-      if (paymentStatus !== 'paid') e['payment'] = t('incorporation.errors.paymentRequired');
+      // Turkey: pricing is deferred (no Stripe product yet) — the step
+      // shows "pricing to be confirmed" instead of a real charge, so it
+      // must never block progress to Finalisation.
+      if (country !== 'Turquie' && paymentStatus !== 'paid') e['payment'] = t('incorporation.errors.paymentRequired');
       break;
     case 'mandate':
       if (mandateStatus !== 'signed') e['mandate'] = t('incorporation.errors.mandateRequired');
@@ -228,6 +236,36 @@ function MandatePersonFields({
   );
 }
 
+// Yes/No(/Unknown/TBD) select — Turkey's Résidence & nationalité,
+// Investissement étranger and Mandat/procuration steps each ask one of
+// these three-ish-state questions. Same canonical-key/translated-label
+// pattern as the role select above (translateCommonOption).
+function CommonOptionSelect({
+  label,
+  value,
+  onChange,
+  options,
+  t,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: readonly string[];
+  t: TFunction;
+}) {
+  return (
+    <div className="jw-field">
+      <label className="jw-label">{label}</label>
+      <select className="jw-select" value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{t('wizard.select')}</option>
+        {options.map((key) => (
+          <option key={key} value={key}>{translateCommonOption(key, t)}</option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export function CompanyIncorporationWizard() {
   const { t, i18n } = useTranslation();
   const { user } = useClientAuth();
@@ -302,8 +340,9 @@ export function CompanyIncorporationWizard() {
   // form (steps 0-1, Projet/Forme juridique, are identically named and
   // positioned across every form in a country), while `legalForm` itself
   // stays genuinely null until chosen, so the picker/required-check below
-  // still correctly treat it as unset.
-  const effectiveLegalForm = legalForm || (country === 'France' ? 'SASU' : 'EURL');
+  // still correctly treat it as unset. Turkey has no 'EURL' form, so it
+  // needs its own fallback (its first LEGAL_FORMS_BY_COUNTRY entry).
+  const effectiveLegalForm = legalForm || (country === 'France' ? 'SASU' : country === 'Turquie' ? 'LtdSti' : 'EURL');
   const steps = getSteps(country, effectiveLegalForm);
   const workflow = getWorkflow(country, effectiveLegalForm);
   const lastStep = Math.max(steps.length - 1, 0);
@@ -1075,6 +1114,10 @@ export function CompanyIncorporationWizard() {
               </div>
               <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.notes.documentsFooter')}</div>
 
+              {country === 'Turquie' && (
+                <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.notes.turkeyDocuments')}</div>
+              )}
+
               {country === 'Algérie' && (
                 <div style={{ marginTop: 20 }}>
                   <label className="jw-label">{t('incorporation.sources.title')}</label>
@@ -1113,6 +1156,84 @@ export function CompanyIncorporationWizard() {
                 <Field label={t('incorporation.fields.qualification')} value={answers['qualification'] || ''} onChange={(v) => setAnswer('qualification', v)} />
                 <MandatePersonFields answers={answers} setAnswer={setAnswer} errors={stepErrors} t={t} />
               </div>
+            </div>
+          )}
+
+          {currentKind === 'residenceNationality' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.investorNationality')} value={answers['investorNationality'] || ''} onChange={(v) => setAnswer('investorNationality', v)} />
+                <Field label={t('incorporation.fields.investorResidenceCountry')} value={answers['investorResidenceCountry'] || ''} onChange={(v) => setAnswer('investorResidenceCountry', v)} />
+                <CommonOptionSelect
+                  label={t('incorporation.fields.isResidentOfCreationCountry')}
+                  value={answers['isResidentOfCreationCountry'] || ''}
+                  onChange={(v) => setAnswer('isResidentOfCreationCountry', v)}
+                  options={YES_NO_OPTION_KEYS}
+                  t={t}
+                />
+                <Field label={t('incorporation.fields.passportRef')} value={answers['passportRef'] || ''} onChange={(v) => setAnswer('passportRef', v)} />
+              </div>
+              <div className="jw-notice">{t('incorporation.notes.foreignDocuments')}</div>
+            </div>
+          )}
+
+          {currentKind === 'businessActivity' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} />
+                <Field label={t('incorporation.fields.sector')} value={answers['sector'] || ''} onChange={(v) => setAnswer('sector', v)} />
+                <Field label={t('incorporation.fields.activitySecondary')} full value={answers['activitySecondary'] || ''} onChange={(v) => setAnswer('activitySecondary', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'foreignInvestment' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.fundOrigin')} value={answers['fundOrigin'] || ''} onChange={(v) => setAnswer('fundOrigin', v)} />
+                <Field label={t('incorporation.fields.investmentAmount')} type="number" value={answers['investmentAmount'] || ''} onChange={(v) => setAnswer('investmentAmount', v)} />
+                <CommonOptionSelect
+                  label={t('incorporation.fields.isNonResidentInvestor')}
+                  value={answers['isNonResidentInvestor'] || ''}
+                  onChange={(v) => setAnswer('isNonResidentInvestor', v)}
+                  options={YES_NO_OPTION_KEYS}
+                  t={t}
+                />
+                <CommonOptionSelect
+                  label={t('incorporation.fields.isRegulatedSector')}
+                  value={answers['isRegulatedSector'] || ''}
+                  onChange={(v) => setAnswer('isRegulatedSector', v)}
+                  options={YES_NO_UNKNOWN_OPTION_KEYS}
+                  t={t}
+                />
+              </div>
+              <div className="jw-notice">{t('incorporation.notes.regulatedSectorReview')}</div>
+            </div>
+          )}
+
+          {currentKind === 'localRepresentative' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <CommonOptionSelect
+                  label={t('incorporation.fields.wantsLocalRepresentative')}
+                  value={answers['wantsLocalRepresentative'] || ''}
+                  onChange={(v) => setAnswer('wantsLocalRepresentative', v)}
+                  options={YES_NO_TBD_OPTION_KEYS}
+                  t={t}
+                />
+              </div>
+              <div className="jw-notice">{t('incorporation.notes.localRepresentative')}</div>
+            </div>
+          )}
+
+          {currentKind === 'filingFormalities' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.turkeyFormalities')}</div>
             </div>
           )}
 
@@ -1269,7 +1390,25 @@ export function CompanyIncorporationWizard() {
             </div>
           )}
 
-          {currentKind === 'payment' && (
+          {currentKind === 'formule' && country === 'Turquie' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.formule.title')}</h4>
+              <div className="jw-notice">{t('incorporation.payment.turkeyPricingPending')}</div>
+            </div>
+          )}
+
+          {currentKind === 'payment' && country === 'Turquie' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.payment.title')}</h4>
+              <div className="jw-notice">
+                <b>{t('incorporation.payment.form')}:</b> {legalFormDisplayName(legalForm)}<br />
+                <b>{t('incorporation.payment.company')}:</b> {answers['company'] || answers['project'] || t('incorporation.payment.toBeCompleted')}<br />
+                <b>{t('incorporation.payment.amount')}:</b> {t('incorporation.payment.turkeyPricingPending')}
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'payment' && country !== 'Turquie' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{t('incorporation.payment.title')}</h4>
               <p className="jw-subcopy">{t('incorporation.payment.subtitle')}</p>
@@ -1315,7 +1454,7 @@ export function CompanyIncorporationWizard() {
             </div>
           )}
 
-          {currentKind !== 'payment' && (
+          {(currentKind !== 'payment' || country === 'Turquie') && (
             <div className="jw-actions">
               <span className="jw-note" />
               <div className="jw-actions-group">

@@ -73,6 +73,18 @@
       "Responsabilité des associés limitée à leurs apports.": "Members' liability limited to their contributions.",
       "Acte constitutif authentique et formalités de publicité/immatriculation.": "Authentic instrument of incorporation and publication/registration formalities.",
       "Choisir et vérifier la dénomination": "Choose and check the company name",
+      "Définir les associés, le capital et la gérance": "Determine the partners, capital and management",
+      "Réunir les documents des associés (identité, résidence, traductions/légalisation si nécessaire)": "Gather the partners' documents (identity, residence, translations/legalization if required)",
+      "Déposer le dossier auprès du registre de commerce turc (Ticaret Sicili)": "Submit the file to the Turkish trade registry (Ticaret Sicili)",
+      "Effectuer les formalités fiscales et d'enregistrement post-création": "Complete the post-incorporation tax and registration formalities",
+      "Réunir les actionnaires et définir le capital": "Bring together the shareholders and determine the capital",
+      "Pièce d'identité / passeport": "Identity document / passport",
+      "Associé(s) et dirigeant(s)": "Partner(s) and officer(s)",
+      "Justificatif de résidence": "Proof of residence",
+      "Documents de la personne morale (si applicable)": "Corporate entity documents (if applicable)",
+      "Si un associé est une personne morale": "If a partner is a corporate entity",
+      "Actionnaire(s) et dirigeant(s)": "Shareholder(s) and officer(s)",
+      "Si un actionnaire est une personne morale": "If a shareholder is a corporate entity",
       "Définir associés, répartition des parts, capital et gérance": "Determine the members, allocation of shares, capital and management",
       "Préparer et signer les statuts avec le notaire": "Prepare and sign the articles of association with the notary",
       "Réaliser les formalités de constitution et de publicité": "Complete the incorporation and publication formalities",
@@ -201,7 +213,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Create My Company",
-    "subtitle": "Incorporate your business in France or Algeria, step by step.",
+    "subtitle": "Incorporate your business in France, Algeria or Turkey, step by step.",
     "deletion": {
       "deleteCase": "Delete this case",
       "deleteConfirmTitle": "Delete this case?",
@@ -248,7 +260,24 @@
       "inKindContribution": "In-kind contribution (€, optional)",
       "capitalMode": "Payment terms (optional)",
       "domiciliationMode": "Registered address type",
-      "qualification": "Authorization / qualification (if applicable)"
+      "qualification": "Authorization / qualification (if applicable)",
+      "investorNationality": "Investor's nationality",
+      "investorResidenceCountry": "Country of residence",
+      "isResidentOfCreationCountry": "Resident of the incorporation country?",
+      "passportRef": "Passport / ID document",
+      "sector": "Sector",
+      "activitySecondary": "Secondary activities",
+      "fundOrigin": "Origin of funds",
+      "investmentAmount": "Planned amount",
+      "isNonResidentInvestor": "Non-resident investor?",
+      "isRegulatedSector": "Regulated sector?",
+      "wantsLocalRepresentative": "Would you like to be supported by a local representative when required?"
+    },
+    "commonOptions": {
+      "yes": "Yes",
+      "no": "No",
+      "unknown": "I don't know",
+      "tbd": "To be determined"
     },
     "mandateRoles": {
       "founder_partner": "Partner / Founder",
@@ -276,7 +305,12 @@
       },
       "microEligibility": "The micro-entrepreneur regime is subject to turnover ceilings that vary by activity and are revised periodically — verify against the current official thresholds before confirming this choice.",
       "guichetUniqueDisclaimer": "Guichet Unique determines the exact documents required based on your declared information. This checklist is preparatory guidance, not a guarantee of completeness.",
-      "uploadConstraints": "Accepted formats: PDF only, 10MB maximum per file."
+      "uploadConstraints": "Accepted formats: PDF only, 10MB maximum per file.",
+      "turkeyDocuments": "Depending on the file, official translations and legalization/apostille formalities required by the relevant authorities may need to be arranged.",
+      "foreignDocuments": "For a non-resident, the process may include specific steps regarding foreign documents, their translation, legalization and/or a power of attorney where necessary.",
+      "regulatedSectorReview": "Note: certain activities or situations may require regulatory review or the involvement of a local professional before filing.",
+      "localRepresentative": "The power of attorney, where required, must meet the form and signature requirements applicable in the relevant country.",
+      "turkeyFormalities": "This step reflects the client's own indicative content for Turkey — provisional formalities, pending a confirmed version."
     },
     "docStatus": {
       "required": "Required",
@@ -310,7 +344,8 @@
       "toBeCompleted": "To be completed",
       "payNow": "Pay and continue →",
       "redirecting": "Redirecting to payment…",
-      "country": "Country"
+      "country": "Country",
+      "turkeyPricingPending": "Pricing to be confirmed — payment will be enabled once Turkey pricing is finalized. You can continue your file in the meantime."
     },
     "finalization": {
       "title": "Finalization",
@@ -348,7 +383,8 @@
     },
     "countries": {
       "France": "France",
-      "Algérie": "Algeria"
+      "Algérie": "Algeria",
+      "Turquie": "Turkey"
     },
     "legalFormDescriptions": {
       "SASU": "A single shareholder, flexible structure.",
@@ -359,7 +395,9 @@
       "SNC": "General partnership with at least two partners.",
       "SPA": "Joint-stock company.",
       "AE": "Auto-entrepreneur — simplified regime, no share capital.",
-      "Micro": "Sole proprietorship under the micro-entrepreneur regime."
+      "Micro": "Sole proprietorship under the micro-entrepreneur regime.",
+      "LtdSti": "Structured framework for one or more partners.",
+      "AS": "Joint-stock company, suited to larger investment projects."
     },
     "stepNames": {
       "Projet": "Project",
@@ -395,7 +433,16 @@
       "Pack Algérie": "Algeria Pack",
       "Associés & gérance": "Partners & management",
       "Actionnaires": "Shareholders",
-      "Organes de gestion": "Governing bodies"
+      "Organes de gestion": "Governing bodies",
+      "Siège & adresse": "Registered office & address",
+      "Associé(s) & dirigeant(s)": "Partner(s) & officer(s)",
+      "Résidence & nationalité": "Residence & nationality",
+      "Activité": "Activity",
+      "Investissement étranger": "Foreign investment",
+      "Documents des associés": "Partners' documents",
+      "Mandat / procuration": "Power of attorney",
+      "Vérification du dossier": "File review",
+      "Formalités": "Formalities"
     },
     "docNames": {
       "Pièce d’identité du président": "Chairman's ID document",

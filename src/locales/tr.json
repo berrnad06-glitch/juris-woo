@@ -201,7 +201,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Şirketimi Kur",
-    "subtitle": "İşletmenizi Fransa veya Cezayir'de adım adım kurun.",
+    "subtitle": "İşletmenizi Fransa, Cezayir veya Türkiye'de adım adım kurun.",
     "deletion": {
       "deleteCase": "Bu dosyayı sil",
       "deleteConfirmTitle": "Bu dosya silinsin mi?",
@@ -248,7 +248,24 @@
       "inKindContribution": "Ayni sermaye katkısı (€, isteğe bağlı)",
       "capitalMode": "Ödeme koşulları (isteğe bağlı)",
       "domiciliationMode": "Kayıtlı adres türü",
-      "qualification": "Yetki / niteleyici belge (varsa)"
+      "qualification": "Yetki / niteleyici belge (varsa)",
+      "investorNationality": "Yatırımcının uyruğu",
+      "investorResidenceCountry": "İkamet ülkesi",
+      "isResidentOfCreationCountry": "Kuruluş ülkesinde ikamet ediyor musunuz?",
+      "passportRef": "Pasaport / kimlik belgesi",
+      "sector": "Sektör",
+      "activitySecondary": "İkincil faaliyetler",
+      "fundOrigin": "Fon kaynağı",
+      "investmentAmount": "Planlanan tutar",
+      "isNonResidentInvestor": "Yatırımcı Türkiye'de ikamet etmiyor mu?",
+      "isRegulatedSector": "Düzenlemeye tabi bir sektör mü?",
+      "wantsLocalRepresentative": "Gerektiğinde yerel bir temsilci tarafından desteklenmek ister misiniz?"
+    },
+    "commonOptions": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "unknown": "Bilmiyorum",
+      "tbd": "Belirlenecek"
     },
     "mandateRoles": {
       "founder_partner": "Ortak / Kurucu",
@@ -276,7 +293,12 @@
       },
       "microEligibility": "Mikro girişimci rejimi, faaliyete göre değişen ve düzenli olarak güncellenen ciro tavanlarına tabidir — bu seçimi onaylamadan önce yürürlükteki resmi eşikleri doğrulayın.",
       "guichetUniqueDisclaimer": "Guichet Unique, beyan edilen bilgilere göre gerekli belgeleri belirler. Bu liste dosyanızı hazırlamanıza yardımcı olmak içindir, eksiksizlik garantisi değildir.",
-      "uploadConstraints": "Kabul edilen formatlar: yalnızca PDF, dosya başına en fazla 10 MB."
+      "uploadConstraints": "Kabul edilen formatlar: yalnızca PDF, dosya başına en fazla 10 MB.",
+      "turkeyDocuments": "Dosyanıza bağlı olarak, yetkili makamların talep ettiği resmi tercüme ve tasdik/apostil işlemlerini öngörün.",
+      "foreignDocuments": "Türkiye'de ikamet etmeyenler için süreç, yabancı belgeler, bunların tercümesi, tasdiki ve/veya gerektiğinde bir vekaletnameyle ilgili özel adımlar içerebilir.",
+      "regulatedSectorReview": "Uyarı: bazı faaliyetler veya durumlar, başvurudan önce mevzuat incelemesi veya yerel bir uzmanın devreye girmesini gerektirebilir.",
+      "localRepresentative": "Gerekli olduğunda vekaletname, ilgili ülkede geçerli şekil ve imza koşullarına uygun olmalıdır.",
+      "turkeyFormalities": "Bu adım, müşterinin Türkiye için ilettiği gösterge niteliğindeki içeriği yansıtmaktadır — onaylanmış bir sürüm beklenirken geçici işlemler."
     },
     "docStatus": {
       "required": "Zorunlu",
@@ -310,7 +332,8 @@
       "toBeCompleted": "Tamamlanacak",
       "payNow": "Öde ve devam et →",
       "redirecting": "Ödemeye yönlendiriliyorsunuz…",
-      "country": "Ülke"
+      "country": "Ülke",
+      "turkeyPricingPending": "Fiyatlandırma onay bekliyor — Türkiye fiyatları kesinleştiğinde ödeme etkinleştirilecektir. Bu sırada dosyanıza devam edebilirsiniz."
     },
     "finalization": {
       "title": "Sonlandırma",
@@ -348,7 +371,8 @@
     },
     "countries": {
       "France": "Fransa",
-      "Algérie": "Cezayir"
+      "Algérie": "Cezayir",
+      "Turquie": "Türkiye"
     },
     "legalFormDescriptions": {
       "SASU": "Tek ortaklı, esnek bir yapı.",
@@ -359,7 +383,9 @@
       "SNC": "En az iki ortaklı kolektif şirket.",
       "SPA": "Anonim şirket.",
       "AE": "Serbest girişimci (Auto-entrepreneur) — basitleştirilmiş rejim, sermaye gerektirmez.",
-      "Micro": "Mikro girişimci rejimine tabi şahıs işletmesi."
+      "Micro": "Mikro girişimci rejimine tabi şahıs işletmesi.",
+      "LtdSti": "Bir veya birden fazla ortak için yapılandırılmış çerçeve.",
+      "AS": "Daha büyük yatırım projelerine uygun, paylara bölünmüş şirket."
     },
     "stepNames": {
       "Projet": "Proje",
@@ -395,7 +421,16 @@
       "Pack Algérie": "Cezayir Paketi",
       "Associés & gérance": "Ortaklar ve yönetim",
       "Actionnaires": "Pay sahipleri",
-      "Organes de gestion": "Yönetim organları"
+      "Organes de gestion": "Yönetim organları",
+      "Siège & adresse": "Merkez ve adres",
+      "Associé(s) & dirigeant(s)": "Ortak(lar) ve yönetici(ler)",
+      "Résidence & nationalité": "İkamet ve uyruk",
+      "Activité": "Faaliyet",
+      "Investissement étranger": "Yabancı yatırım",
+      "Documents des associés": "Ortakların belgeleri",
+      "Mandat / procuration": "Vekaletname",
+      "Vérification du dossier": "Dosya kontrolü",
+      "Formalités": "İşlemler"
     },
     "docNames": {
       "Pièce d’identité du président": "Başkanın kimlik belgesi",

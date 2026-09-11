@@ -10,9 +10,13 @@
 
 import type { TFunction } from 'i18next';
 
-export type IncorporationCountry = 'France' | 'Algérie';
+export type IncorporationCountry = 'France' | 'Algérie' | 'Turquie';
 
-export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE' | 'Micro';
+// LtdSti/AS: Turkey's two standard company types (Ltd. Şti. — Limited
+// Şirket / A.Ş. — Anonim Şirket), per the client's source file
+// (juriswoo_creation_entreprise_international.html). Internal codes only
+// — see legalFormDisplayName for the actual "Ltd. Şti."/"A.Ş." labels.
+export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE' | 'Micro' | 'LtdSti' | 'AS';
 
 // One checklist document. `status` (required/conditional) is the France
 // source's own 2nd tuple field — Algeria's source has no such field, so it
@@ -519,11 +523,56 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
       fiscal: "Ne pas présenter un taux ou un plafond comme universel sans validation ANAE/DGI à la date de la demande. La TAP a été supprimée ; la TLS a un champ d'application spécifique.",
     },
   },
+  // Turkey (2026-09-11): built from the client's own source file
+  // (juriswoo_creation_entreprise_international.html), which explicitly
+  // marks its fiscalité/documents/formalités content as "indicative" —
+  // same provisional situation Algeria was in before a corrected "final"
+  // version arrived. Pricing is deferred entirely (see Formule/Paiement
+  // steps in CompanyIncorporationWizard.tsx) — no Stripe product/price
+  // exists for Turkey yet. `docs`/`steps` below are this session's own
+  // reasonable placeholder content pending that correction, not a
+  // verified-final transcription — flagged as such in the phase report.
+  Turquie: {
+    LtdSti: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
+      label: 'Ltd. Şti.',
+      // Indicative — no source `conditions[]`/`law` yet for Turkey.
+      steps: [
+        "Choisir et vérifier la dénomination",
+        "Définir les associés, le capital et la gérance",
+        "Réunir les documents des associés (identité, résidence, traductions/légalisation si nécessaire)",
+        "Déposer le dossier auprès du registre de commerce turc (Ticaret Sicili)",
+        "Effectuer les formalités fiscales et d'enregistrement post-création",
+      ],
+      docs: [
+        { name: "Pièce d'identité / passeport", status: 'required', description: 'Associé(s) et dirigeant(s)' },
+        { name: 'Justificatif de résidence', status: 'required', description: 'Associé(s) et dirigeant(s)' },
+        { name: 'Documents de la personne morale (si applicable)', status: 'conditional', description: 'Si un associé est une personne morale' },
+      ],
+    },
+    AS: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
+      label: 'A.Ş.',
+      steps: [
+        "Choisir et vérifier la dénomination",
+        "Réunir les actionnaires et définir le capital",
+        "Réunir les documents des associés (identité, résidence, traductions/légalisation si nécessaire)",
+        "Déposer le dossier auprès du registre de commerce turc (Ticaret Sicili)",
+        "Effectuer les formalités fiscales et d'enregistrement post-création",
+      ],
+      docs: [
+        { name: "Pièce d'identité / passeport", status: 'required', description: 'Actionnaire(s) et dirigeant(s)' },
+        { name: 'Justificatif de résidence', status: 'required', description: 'Actionnaire(s) et dirigeant(s)' },
+        { name: 'Documents de la personne morale (si applicable)', status: 'conditional', description: 'Si un actionnaire est une personne morale' },
+      ],
+    },
+  },
 };
 
 export const LEGAL_FORMS_BY_COUNTRY: Record<IncorporationCountry, LegalForm[]> = {
   France: ['SASU', 'SAS', 'EURL', 'SARL', 'EI', 'Micro'],
   Algérie: ['EURL', 'SARL', 'SNC', 'SPA', 'AE'],
+  Turquie: ['LtdSti', 'AS'],
 };
 
 // Short one-liner per legal form shown on its picker card. Deliberately
@@ -541,6 +590,8 @@ export const LEGAL_FORM_DESCRIPTIONS: Record<LegalForm, string> = {
   SPA: 'Société par actions.',
   AE: 'Auto-entrepreneur — régime simplifié, sans capital social.',
   Micro: 'Entreprise individuelle sous régime micro-entrepreneur.',
+  LtdSti: 'Structure encadrée pour un ou plusieurs associés.',
+  AS: "Société par actions, adaptée aux projets d'investissement plus importants.",
 };
 
 // ─── Algeria official sources (literal transcription of `SOURCES` and
@@ -657,8 +708,15 @@ export function getWorkflow(country: IncorporationCountry, legalForm: string | n
   return FORM_WORKFLOWS[country]?.[legalForm as LegalForm] ?? null;
 }
 
+const LEGAL_FORM_DISPLAY_NAMES: Partial<Record<LegalForm, string>> = {
+  Micro: 'Micro-entreprise',
+  LtdSti: 'Ltd. Şti.',
+  AS: 'A.Ş.',
+};
+
 export function legalFormDisplayName(form: string | null | undefined): string {
-  return form === 'Micro' ? 'Micro-entreprise' : form ?? '—';
+  if (!form) return '—';
+  return LEGAL_FORM_DISPLAY_NAMES[form as LegalForm] ?? form;
 }
 
 export function getSteps(country: IncorporationCountry, legalForm: string | null | undefined): string[] {
@@ -731,6 +789,28 @@ export function translateMandateRole(key: string, t: TFunction): string {
   return t(`incorporation.mandateRoles.${key}`, { defaultValue: fallback });
 }
 
+// ─── Shared yes/no-style options (Turkey's Résidence & nationalité /
+// Investissement étranger / Mandat-procuration steps) ───────────────────
+// Same canonical-key/display-label split as MANDATE_ROLE_KEYS above —
+// 'unknown'/'tbd' are only ever offered by fields whose source wording
+// includes "Je ne sais pas" / "À déterminer".
+export const YES_NO_OPTION_KEYS = ['yes', 'no'] as const;
+export const YES_NO_UNKNOWN_OPTION_KEYS = ['yes', 'no', 'unknown'] as const;
+export const YES_NO_TBD_OPTION_KEYS = ['yes', 'no', 'tbd'] as const;
+export type CommonOptionKey = 'yes' | 'no' | 'unknown' | 'tbd';
+
+const COMMON_OPTION_LABELS_FR: Record<CommonOptionKey, string> = {
+  yes: 'Oui',
+  no: 'Non',
+  unknown: 'Je ne sais pas',
+  tbd: 'À déterminer',
+};
+
+export function translateCommonOption(key: string, t: TFunction): string {
+  const fallback = COMMON_OPTION_LABELS_FR[key as CommonOptionKey] ?? key;
+  return t(`incorporation.commonOptions.${key}`, { defaultValue: fallback });
+}
+
 // ─── Step-content classification ───────────────────────────────────────
 // Classifies a step by name into which generic content block it needs.
 // Kept name-driven (not index-driven) since several different per-form
@@ -756,6 +836,13 @@ export type StepKind =
   | 'formule'
   | 'payment'
   | 'finalization'
+  // Turkey-only kinds (2026-09-11) — see the Turquie FORM_WORKFLOWS entry
+  // and its "indicative" note above.
+  | 'residenceNationality'
+  | 'businessActivity'
+  | 'foreignInvestment'
+  | 'localRepresentative'
+  | 'filingFormalities'
   | 'generic';
 
 const DIRECTOR_STEP_NAMES = new Set([
@@ -767,27 +854,33 @@ const DIRECTOR_STEP_NAMES = new Set([
   'Associés & gérance',
   'Actionnaires',
   'Organes de gestion',
+  'Associé(s) & dirigeant(s)',
 ]);
 
 export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Projet') return 'project';
   if (stepName === 'Forme juridique') return 'legalForm';
   if (stepName === 'Dénomination & siège' || stepName === 'Dénomination') return 'companyName';
-  if (stepName === 'Siège & local') return 'seatLocal';
+  if (stepName === 'Siège & local' || stepName === 'Siège & adresse') return 'seatLocal';
   if (DIRECTOR_STEP_NAMES.has(stepName)) return 'directors';
   if (stepName === 'Capital' || stepName === 'Capital & apports') return 'capital';
   if (stepName === 'Statuts' || stepName === 'Statuts & notaire') return 'statutes';
   if (stepName === 'Annonce légale' || stepName === 'Publication') return 'announcement';
-  if (stepName === 'Documents') return 'documents';
+  if (stepName === 'Documents' || stepName === 'Documents des associés') return 'documents';
   if (stepName === 'Domiciliation') return 'domiciliation';
   if (stepName === 'Identité & activité' || stepName === 'Activité réglementée') return 'identityActivity';
-  if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt') return 'registryOffice';
+  if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt' || stepName === 'Vérification du dossier') return 'registryOffice';
   if (stepName === 'Formalités fiscales') return 'fiscalFormalities';
   if (stepName === 'Éligibilité micro-entreprise') return 'microEligibility';
   if (stepName === 'Mandat JurisWoo') return 'mandate';
   if (stepName === 'Formule' || stepName === 'Pack Algérie') return 'formule';
   if (stepName === 'Paiement') return 'payment';
   if (stepName === 'Finalisation') return 'finalization';
+  if (stepName === 'Résidence & nationalité') return 'residenceNationality';
+  if (stepName === 'Activité') return 'businessActivity';
+  if (stepName === 'Investissement étranger') return 'foreignInvestment';
+  if (stepName === 'Mandat / procuration') return 'localRepresentative';
+  if (stepName === 'Formalités') return 'filingFormalities';
   return 'generic';
 }
 

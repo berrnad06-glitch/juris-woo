@@ -998,6 +998,7 @@ p.jw-sub {
 .jw-aside h3 {
   font-size: 20px;
   color: var(--jw-primary);
+  margin-bottom: 16px;
 }
 .jw-aside p {
   font-size: 14px;

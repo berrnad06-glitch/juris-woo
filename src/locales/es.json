@@ -201,7 +201,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Crear mi empresa",
-    "subtitle": "Constituye tu empresa en Francia o Argelia, paso a paso.",
+    "subtitle": "Constituye tu empresa en Francia, Argelia o Turquía, paso a paso.",
     "deletion": {
       "deleteCase": "Eliminar este caso",
       "deleteConfirmTitle": "¿Eliminar este caso?",
@@ -248,7 +248,24 @@
       "inKindContribution": "Aportación en especie (€, opcional)",
       "capitalMode": "Condiciones de desembolso (opcional)",
       "domiciliationMode": "Tipo de domicilio social",
-      "qualification": "Autorización / titulación (si aplica)"
+      "qualification": "Autorización / titulación (si aplica)",
+      "investorNationality": "Nacionalidad del inversor",
+      "investorResidenceCountry": "País de residencia",
+      "isResidentOfCreationCountry": "¿Residente del país de constitución?",
+      "passportRef": "Pasaporte / documento de identidad",
+      "sector": "Sector",
+      "activitySecondary": "Actividades secundarias",
+      "fundOrigin": "Origen de los fondos",
+      "investmentAmount": "Importe previsto",
+      "isNonResidentInvestor": "¿Inversor no residente?",
+      "isRegulatedSector": "¿Sector regulado?",
+      "wantsLocalRepresentative": "¿Desea contar con un representante local cuando sea necesario?"
+    },
+    "commonOptions": {
+      "yes": "Sí",
+      "no": "No",
+      "unknown": "No lo sé",
+      "tbd": "Por determinar"
     },
     "mandateRoles": {
       "founder_partner": "Socio(a) / Fundador(a)",
@@ -276,7 +293,12 @@
       },
       "microEligibility": "El régimen de micro-emprendedor está sujeto a límites de facturación que varían según la actividad y se revisan periódicamente — verifícalos con los umbrales oficiales vigentes antes de confirmar esta opción.",
       "guichetUniqueDisclaimer": "El Guichet Unique determina los documentos exigidos según la información declarada. Esta lista es una ayuda para preparar tu expediente, no una garantía de exhaustividad.",
-      "uploadConstraints": "Formatos aceptados: solo PDF, 10 MB máximo por archivo."
+      "uploadConstraints": "Formatos aceptados: solo PDF, 10 MB máximo por archivo.",
+      "turkeyDocuments": "Según el expediente, prever las traducciones oficiales y los trámites de legalización/apostilla exigidos por las autoridades competentes.",
+      "foreignDocuments": "Para un no residente, el proceso puede incluir pasos específicos relativos a documentos extranjeros, su traducción, legalización y/o un poder cuando sea necesario.",
+      "regulatedSectorReview": "Aviso: ciertas actividades o situaciones pueden requerir un análisis regulatorio o la intervención de un profesional local antes de la presentación.",
+      "localRepresentative": "El poder, cuando sea necesario, debe cumplir los requisitos de forma y firma aplicables en el país correspondiente.",
+      "turkeyFormalities": "Esta etapa recoge el contenido indicativo transmitido por el cliente para Turquía — trámites provisionales, a la espera de una versión confirmada."
     },
     "docStatus": {
       "required": "Obligatorio",
@@ -310,7 +332,8 @@
       "toBeCompleted": "Por completar",
       "payNow": "Pagar y continuar →",
       "redirecting": "Redirigiendo al pago…",
-      "country": "País"
+      "country": "País",
+      "turkeyPricingPending": "Tarificación por confirmar — el pago se activará una vez validadas las tarifas de Turquía. Mientras tanto, puedes continuar con tu expediente."
     },
     "finalization": {
       "title": "Finalización",
@@ -348,7 +371,8 @@
     },
     "countries": {
       "France": "Francia",
-      "Algérie": "Argelia"
+      "Algérie": "Argelia",
+      "Turquie": "Turquía"
     },
     "legalFormDescriptions": {
       "SASU": "Un único socio, estructura flexible.",
@@ -359,7 +383,9 @@
       "SNC": "Sociedad de personas con al menos dos socios.",
       "SPA": "Sociedad por acciones.",
       "AE": "Auto-emprendedor — régimen simplificado, sin capital social.",
-      "Micro": "Empresa individual bajo el régimen de micro-emprendedor."
+      "Micro": "Empresa individual bajo el régimen de micro-emprendedor.",
+      "LtdSti": "Estructura regulada para uno o varios socios.",
+      "AS": "Sociedad por acciones, adaptada a proyectos de inversión de mayor envergadura."
     },
     "stepNames": {
       "Projet": "Proyecto",
@@ -395,7 +421,16 @@
       "Pack Algérie": "Pack Argelia",
       "Associés & gérance": "Socios y gerencia",
       "Actionnaires": "Accionistas",
-      "Organes de gestion": "Órganos de gestión"
+      "Organes de gestion": "Órganos de gestión",
+      "Siège & adresse": "Domicilio social y dirección",
+      "Associé(s) & dirigeant(s)": "Socio(s) y directivo(s)",
+      "Résidence & nationalité": "Residencia y nacionalidad",
+      "Activité": "Actividad",
+      "Investissement étranger": "Inversión extranjera",
+      "Documents des associés": "Documentos de los socios",
+      "Mandat / procuration": "Mandato / poder",
+      "Vérification du dossier": "Revisión del expediente",
+      "Formalités": "Trámites"
     },
     "docNames": {
       "Pièce d’identité du président": "Documento de identidad del presidente",

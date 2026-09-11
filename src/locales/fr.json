@@ -201,7 +201,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Créer mon entreprise",
-    "subtitle": "Créez votre entreprise en France ou en Algérie, étape par étape.",
+    "subtitle": "Créez votre entreprise en France, en Algérie ou en Turquie, étape par étape.",
     "deletion": {
       "deleteCase": "Supprimer ce dossier",
       "deleteConfirmTitle": "Supprimer ce dossier ?",
@@ -248,7 +248,24 @@
       "inKindContribution": "Apports en nature (€, facultatif)",
       "capitalMode": "Modalités de libération (facultatif)",
       "domiciliationMode": "Mode de domiciliation",
-      "qualification": "Autorisation / qualification (si applicable)"
+      "qualification": "Autorisation / qualification (si applicable)",
+      "investorNationality": "Nationalité de l'investisseur",
+      "investorResidenceCountry": "Pays de résidence",
+      "isResidentOfCreationCountry": "Résident du pays de création ?",
+      "passportRef": "Passeport / document d'identité",
+      "sector": "Secteur",
+      "activitySecondary": "Activités secondaires",
+      "fundOrigin": "Origine des fonds",
+      "investmentAmount": "Montant envisagé",
+      "isNonResidentInvestor": "Investisseur non-résident ?",
+      "isRegulatedSector": "Secteur réglementé ?",
+      "wantsLocalRepresentative": "Souhaitez-vous être accompagné par un représentant local lorsque cela est nécessaire ?"
+    },
+    "commonOptions": {
+      "yes": "Oui",
+      "no": "Non",
+      "unknown": "Je ne sais pas",
+      "tbd": "À déterminer"
     },
     "mandateRoles": {
       "founder_partner": "Associé(e) / Fondateur(trice)",
@@ -276,7 +293,12 @@
       },
       "microEligibility": "Le régime micro-entrepreneur est soumis à des plafonds de chiffre d'affaires qui varient selon l'activité et sont révisés périodiquement — à vérifier auprès des seuils officiels en vigueur avant de valider ce choix.",
       "guichetUniqueDisclaimer": "Le Guichet Unique détermine les pièces exigées en fonction des informations déclarées. Cette liste est une aide à la préparation de votre dossier, non une garantie d'exhaustivité.",
-      "uploadConstraints": "Formats acceptés : PDF uniquement, 10 Mo maximum par fichier."
+      "uploadConstraints": "Formats acceptés : PDF uniquement, 10 Mo maximum par fichier.",
+      "turkeyDocuments": "Prévoir, selon le dossier, les traductions officielles et formalités de légalisation/apostille requises par les autorités compétentes.",
+      "foreignDocuments": "Pour un non-résident, le parcours peut inclure des étapes spécifiques concernant les documents étrangers, leur traduction, leur légalisation et/ou une procuration lorsque nécessaire.",
+      "regulatedSectorReview": "Vérification : certaines activités ou situations peuvent nécessiter une analyse réglementaire ou l'intervention d'un professionnel local avant dépôt.",
+      "localRepresentative": "La procuration, lorsqu'elle est nécessaire, doit respecter les exigences de forme et de signature applicables au pays concerné.",
+      "turkeyFormalities": "Cette étape reprend le contenu indicatif transmis par le client pour la Turquie — formalités provisoires, en attente d'une version confirmée."
     },
     "docStatus": {
       "required": "Obligatoire",
@@ -310,7 +332,8 @@
       "toBeCompleted": "À renseigner",
       "payNow": "Payer et continuer →",
       "redirecting": "Redirection vers le paiement…",
-      "country": "Pays"
+      "country": "Pays",
+      "turkeyPricingPending": "Tarification à confirmer — le paiement sera activé une fois les tarifs Turquie validés. Vous pouvez continuer votre dossier."
     },
     "finalization": {
       "title": "Finalisation",
@@ -348,7 +371,8 @@
     },
     "countries": {
       "France": "France",
-      "Algérie": "Algérie"
+      "Algérie": "Algérie",
+      "Turquie": "Turquie"
     },
     "legalFormDescriptions": {
       "SASU": "Un associé unique, structure souple.",
@@ -359,7 +383,9 @@
       "SNC": "Société de personnes avec au moins deux associés.",
       "SPA": "Société par actions.",
       "AE": "Auto-entrepreneur — régime simplifié, sans capital social.",
-      "Micro": "Entreprise individuelle sous régime micro-entrepreneur."
+      "Micro": "Entreprise individuelle sous régime micro-entrepreneur.",
+      "LtdSti": "Structure encadrée pour un ou plusieurs associés.",
+      "AS": "Société par actions, adaptée aux projets d'investissement plus importants."
     },
     "stepNames": {
       "Projet": "Projet",

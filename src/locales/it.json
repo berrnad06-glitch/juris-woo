@@ -201,7 +201,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Costituisci la tua azienda",
-    "subtitle": "Crea la tua azienda in Francia o in Algeria, passo dopo passo.",
+    "subtitle": "Crea la tua azienda in Francia, Algeria o Turchia, passo dopo passo.",
     "deletion": {
       "deleteCase": "Elimina questo caso",
       "deleteConfirmTitle": "Eliminare questo caso?",
@@ -248,7 +248,24 @@
       "inKindContribution": "Conferimenti in natura (€, facoltativo)",
       "capitalMode": "Modalità di versamento (facoltativo)",
       "domiciliationMode": "Modalità di domiciliazione",
-      "qualification": "Autorizzazione / Qualifica (se applicabile)"
+      "qualification": "Autorizzazione / Qualifica (se applicabile)",
+      "investorNationality": "Nazionalità dell'investitore",
+      "investorResidenceCountry": "Paese di residenza",
+      "isResidentOfCreationCountry": "Residente nel paese di costituzione?",
+      "passportRef": "Passaporto / documento d'identità",
+      "sector": "Settore",
+      "activitySecondary": "Attività secondarie",
+      "fundOrigin": "Origine dei fondi",
+      "investmentAmount": "Importo previsto",
+      "isNonResidentInvestor": "Investitore non residente?",
+      "isRegulatedSector": "Settore regolamentato?",
+      "wantsLocalRepresentative": "Desideri essere assistito da un rappresentante locale quando necessario?"
+    },
+    "commonOptions": {
+      "yes": "Sì",
+      "no": "No",
+      "unknown": "Non lo so",
+      "tbd": "Da determinare"
     },
     "mandateRoles": {
       "founder_partner": "Socio/a / Fondatore/trice",
@@ -276,7 +293,12 @@
       },
       "microEligibility": "Il regime di micro-imprenditore è soggetto a soglie di fatturato che variano in base all'attività e vengono rivisti periodicamente — verificare le soglie ufficiali in vigore prima di confermare questa scelta.",
       "guichetUniqueDisclaimer": "Guichet Unique determina i documenti richiesti in base alle informazioni dichiarate. Questo elenco è un supporto alla preparazione della pratica, non una garanzia di completezza.",
-      "uploadConstraints": "Formati accettati: solo PDF, massimo 10 MB per file."
+      "uploadConstraints": "Formati accettati: solo PDF, massimo 10 MB per file.",
+      "turkeyDocuments": "Prevedere, a seconda della pratica, le traduzioni ufficiali e le formalità di legalizzazione/apostille richieste dalle autorità competenti.",
+      "foreignDocuments": "Per un non residente, il percorso può includere fasi specifiche relative a documenti esteri, alla loro traduzione, legalizzazione e/o a una procura, quando necessario.",
+      "regulatedSectorReview": "Attenzione: alcune attività o situazioni possono richiedere un'analisi normativa o l'intervento di un professionista locale prima del deposito.",
+      "localRepresentative": "La procura, quando necessaria, deve rispettare i requisiti di forma e firma applicabili nel paese interessato.",
+      "turkeyFormalities": "Questa fase riprende il contenuto indicativo trasmesso dal cliente per la Turchia — formalità provvisorie, in attesa di una versione confermata."
     },
     "docStatus": {
       "required": "Obbligatorio",
@@ -310,7 +332,8 @@
       "toBeCompleted": "Da compilare",
       "payNow": "Paga e continua →",
       "redirecting": "Reindirizzamento al pagamento in corso…",
-      "country": "Paese"
+      "country": "Paese",
+      "turkeyPricingPending": "Tariffe da confermare — il pagamento sarà attivato una volta finalizzate le tariffe per la Turchia. Nel frattempo puoi continuare la tua pratica."
     },
     "finalization": {
       "title": "Finalizzazione",
@@ -348,7 +371,8 @@
     },
     "countries": {
       "France": "Francia",
-      "Algérie": "Algeria"
+      "Algérie": "Algeria",
+      "Turquie": "Turchia"
     },
     "legalFormDescriptions": {
       "SASU": "Socio unico, struttura societaria flessibile.",
@@ -359,7 +383,9 @@
       "SNC": "Società in nome collettivo con almeno due soci.",
       "SPA": "Società per azioni.",
       "AE": "Auto-imprenditore — regime semplificato, senza capitale sociale.",
-      "Micro": "Impresa individuale in regime di micro-imprenditore."
+      "Micro": "Impresa individuale in regime di micro-imprenditore.",
+      "LtdSti": "Struttura regolata per uno o più soci.",
+      "AS": "Società per azioni, adatta a progetti di investimento di maggiore entità."
     },
     "stepNames": {
       "Projet": "Progetto",
@@ -397,7 +423,16 @@
       "Actionnaires": "Azionisti",
       "Organes de gestion": "Organi di gestione",
       "Mandat": "Mandato",
-      "Pack France": "Pacchetto Francia"
+      "Pack France": "Pacchetto Francia",
+      "Siège & adresse": "Sede e indirizzo",
+      "Associé(s) & dirigeant(s)": "Socio/i e amministratore/i",
+      "Résidence & nationalité": "Residenza e nazionalità",
+      "Activité": "Attività",
+      "Investissement étranger": "Investimento estero",
+      "Documents des associés": "Documenti dei soci",
+      "Mandat / procuration": "Mandato / procura",
+      "Vérification du dossier": "Verifica della pratica",
+      "Formalités": "Adempimenti"
     },
     "docNames": {
       "Pièce d’identité du président": "Documento d'identità del presidente",
