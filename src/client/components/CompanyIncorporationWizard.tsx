@@ -13,7 +13,7 @@ import {
   getSteps,
   getWorkflow,
   legalFormDisplayName,
-  classifyStep,
+  resolveStepKind,
   translateCountryName,
   translateStepName,
   translateIncorporationText,
@@ -155,6 +155,15 @@ function getStepErrors(
       break;
     case 'mandate':
       if (mandateStatus !== 'signed') e['mandate'] = t('incorporation.errors.mandateRequired');
+      break;
+    case 'turkeyCompanyName':
+      if (!(answers['company'] || '').trim()) e['company'] = required;
+      break;
+    case 'turkeyCapital':
+      if (!(answers['capital'] || '').trim()) e['capital'] = required;
+      break;
+    case 'turkeyPartnersOfficers':
+      if (!(answers['director'] || '').trim()) e['director'] = required;
       break;
     default:
       break;
@@ -347,8 +356,13 @@ export function CompanyIncorporationWizard() {
   const workflow = getWorkflow(country, effectiveLegalForm);
   const lastStep = Math.max(steps.length - 1, 0);
   const currentStepName = steps[stepIndex] ?? steps[0] ?? '';
-  const currentKind = classifyStep(currentStepName);
+  const currentKind = resolveStepKind(currentStepName, country);
   const stepTitle = translateStepName(currentStepName, t);
+  // 'turkeyGenericStep' is now only "Formalités" (2026-09-12: "Vérification
+  // du dossier" got its own real review screen, see 'turkeyReview' below) —
+  // kept as its own prefixed answer key for consistency with that step's
+  // existing persisted data.
+  const genericStepKeyPrefix = 'formalities';
 
   // Creates the DB row on first save if it doesn't exist yet (mirrors the
   // document wizard's "explore freely, insert on first real action"
@@ -415,7 +429,7 @@ export function CompanyIncorporationWizard() {
       return;
     }
     for (let s = stepIndex; s < target; s++) {
-      const kindAtS = classifyStep(steps[s] ?? '');
+      const kindAtS = resolveStepKind(steps[s] ?? '', country);
       const errs = getStepErrors(kindAtS, answers, legalForm, country, plan, paymentStatus, mandateStatus, t);
       if (Object.keys(errs).length > 0) {
         setStepErrors(errs);
@@ -934,6 +948,13 @@ export function CompanyIncorporationWizard() {
               </div>
               {stepErrors['legalForm'] && <div className="jw-field-error">{stepErrors['legalForm']}</div>}
 
+              {country === 'Turquie' && (
+                <div className="jw-notice" style={{ marginTop: 16 }}>
+                  <span className="jw-badge">{t('incorporation.legalForm.aideJuriswooBadge')}</span>{' '}
+                  {t('incorporation.legalForm.aideJuriswooText')}
+                </div>
+              )}
+
               {country === 'Algérie' && legalForm && translateAlgeriaLaw(legalForm, t) && (
                 <div className="jw-notice" style={{ marginTop: 16 }}>{translateAlgeriaLaw(legalForm, t)}</div>
               )}
@@ -974,11 +995,39 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <Field label={t('incorporation.fields.projectName')} full value={answers['project'] || ''} onChange={(v) => setAnswer('project', v)} error={stepErrors['project']} />
-                <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
-                <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
-                <Field label={country === 'France' ? t('incorporation.fields.city') : t('incorporation.fields.wilaya')} value={answers['city'] || ''} onChange={(v) => setAnswer('city', v)} />
-                <Field label={t('incorporation.fields.website')} value={answers['website'] || ''} onChange={(v) => setAnswer('website', v)} />
+                {country === 'Turquie' ? (
+                  // Turkey's own field order/fullness/placeholders, per the
+                  // client-confirmed source file — France/Algeria keep their
+                  // existing branch below untouched.
+                  <>
+                    <Field label={t('incorporation.fields.projectName')} placeholder={t('incorporation.placeholders.projectName')} value={answers['project'] || ''} onChange={(v) => setAnswer('project', v)} error={stepErrors['project']} />
+                    <Field label={t('incorporation.fields.website')} placeholder={t('incorporation.placeholders.website')} value={answers['website'] || ''} onChange={(v) => setAnswer('website', v)} />
+                    <Field label={t('incorporation.fields.mainActivity')} placeholder={t('incorporation.placeholders.mainActivityTurkey')} value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
+                    <Field label={t('incorporation.fields.wilayaVille')} placeholder={t('incorporation.placeholders.wilayaVille')} value={answers['city'] || ''} onChange={(v) => setAnswer('city', v)} />
+                    <Field label={t('incorporation.fields.activityDescription')} full placeholder={t('incorporation.placeholders.activityDescriptionTurkey')} value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
+                  </>
+                ) : (
+                  <>
+                    <Field label={t('incorporation.fields.projectName')} full value={answers['project'] || ''} onChange={(v) => setAnswer('project', v)} error={stepErrors['project']} />
+                    <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} error={stepErrors['activity']} />
+                    <Field label={t('incorporation.fields.activityDescription')} full value={answers['activityDesc'] || ''} onChange={(v) => setAnswer('activityDesc', v)} />
+                    <Field label={country === 'France' ? t('incorporation.fields.city') : t('incorporation.fields.wilaya')} value={answers['city'] || ''} onChange={(v) => setAnswer('city', v)} />
+                    <Field label={t('incorporation.fields.website')} value={answers['website'] || ''} onChange={(v) => setAnswer('website', v)} />
+                  </>
+                )}
+              </div>
+              {country === 'Turquie' && (
+                <div className="jw-notice">{t('incorporation.notes.turkeyNonFranceProject', { country: translateCountryName(country, t) })}</div>
+              )}
+            </div>
+          )}
+
+          {currentKind === 'turkeyCompanyName' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.companyNameTurkey')} full placeholder={t('incorporation.placeholders.companyNameTurkey')} value={answers['company'] || ''} onChange={(v) => setAnswer('company', v)} error={stepErrors['company']} />
+                <Field label={t('incorporation.fields.companyNameAlt')} full placeholder={t('incorporation.placeholders.companyNameAlt')} value={answers['companyNameAlt'] || ''} onChange={(v) => setAnswer('companyNameAlt', v)} />
               </div>
             </div>
           )}
@@ -1001,12 +1050,24 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
-                <Field label={t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
-                <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
-                <Field label={t('incorporation.fields.localType')} value={answers['localType'] || ''} onChange={(v) => setAnswer('localType', v)} />
+                <Field label={t('incorporation.fields.address')} full placeholder={country === 'Turquie' ? t('incorporation.placeholders.seatAddress') : ''} value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
+                {country === 'Turquie' ? (
+                  // Source order for Turkey is Ville then Province/İl —
+                  // Algeria's own branch below (Wilaya then Ville) is
+                  // untouched.
+                  <>
+                    <Field label={t('incorporation.fields.city')} placeholder={t('incorporation.placeholders.cityGeneric')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                    <Field label={t('incorporation.fields.turkeyProvince')} placeholder={t('incorporation.placeholders.selectGeneric')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                  </>
+                ) : (
+                  <>
+                    <Field label={t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                    <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                  </>
+                )}
+                <Field label={country === 'Turquie' ? t('incorporation.fields.addressSolution') : t('incorporation.fields.localType')} placeholder={country === 'Turquie' ? t('incorporation.placeholders.addressSolution') : ''} value={answers['localType'] || ''} onChange={(v) => setAnswer('localType', v)} />
               </div>
-              <div className="jw-notice">{t('incorporation.notes.seatLocal')}</div>
+              <div className="jw-notice">{country === 'Turquie' ? t('incorporation.notes.turkeySeatAddress') : t('incorporation.notes.seatLocal')}</div>
             </div>
           )}
 
@@ -1020,6 +1081,18 @@ export function CompanyIncorporationWizard() {
             </div>
           )}
 
+          {currentKind === 'turkeyPartnersOfficers' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.associateCount')} type="number" placeholder={t('incorporation.placeholders.associateCount')} value={answers['associateCount'] || ''} onChange={(v) => setAnswer('associateCount', v)} />
+                <Field label={t('incorporation.fields.directorRoleLabel')} placeholder={t('incorporation.placeholders.fullName')} value={answers['director'] || ''} onChange={(v) => setAnswer('director', v)} error={stepErrors['director']} />
+                <Field label={t('incorporation.fields.mainNationality')} placeholder={t('incorporation.placeholders.nationalityGeneric')} value={answers['nationality'] || ''} onChange={(v) => setAnswer('nationality', v)} />
+                <Field label={t('incorporation.fields.investorResidenceCountry')} placeholder={t('incorporation.placeholders.countryGeneric')} value={answers['directorResidenceCountry'] || ''} onChange={(v) => setAnswer('directorResidenceCountry', v)} />
+              </div>
+            </div>
+          )}
+
           {currentKind === 'capital' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
@@ -1029,6 +1102,17 @@ export function CompanyIncorporationWizard() {
                 <Field label={t('incorporation.fields.inKindContribution')} type="number" value={answers['nature'] || ''} onChange={(v) => setAnswer('nature', v)} />
                 <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
                 <Field label={t('incorporation.fields.capitalMode')} value={answers['capitalMode'] || ''} onChange={(v) => setAnswer('capitalMode', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'turkeyCapital' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.capitalAmountTurkey')} full type="number" placeholder={t('incorporation.placeholders.capitalAmountTurkey')} value={answers['capital'] || ''} onChange={(v) => setAnswer('capital', v)} error={stepErrors['capital']} />
+                <Field label={t('incorporation.fields.currency')} placeholder={t('incorporation.placeholders.currencyOptions')} value={answers['currency'] || ''} onChange={(v) => setAnswer('currency', v)} />
+                <Field label={t('incorporation.fields.ownership')} full placeholder={t('incorporation.placeholders.ownershipSplit')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
               </div>
             </div>
           )}
@@ -1163,8 +1247,8 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <Field label={t('incorporation.fields.investorNationality')} value={answers['investorNationality'] || ''} onChange={(v) => setAnswer('investorNationality', v)} />
-                <Field label={t('incorporation.fields.investorResidenceCountry')} value={answers['investorResidenceCountry'] || ''} onChange={(v) => setAnswer('investorResidenceCountry', v)} />
+                <Field label={t('incorporation.fields.investorNationality')} placeholder={t('incorporation.placeholders.exFrenchNationality')} value={answers['investorNationality'] || ''} onChange={(v) => setAnswer('investorNationality', v)} />
+                <Field label={t('incorporation.fields.investorResidenceCountry')} placeholder={t('incorporation.placeholders.exFranceCountry')} value={answers['investorResidenceCountry'] || ''} onChange={(v) => setAnswer('investorResidenceCountry', v)} />
                 <CommonOptionSelect
                   label={t('incorporation.fields.isResidentOfCreationCountry')}
                   value={answers['isResidentOfCreationCountry'] || ''}
@@ -1172,7 +1256,7 @@ export function CompanyIncorporationWizard() {
                   options={YES_NO_OPTION_KEYS}
                   t={t}
                 />
-                <Field label={t('incorporation.fields.passportRef')} value={answers['passportRef'] || ''} onChange={(v) => setAnswer('passportRef', v)} />
+                <Field label={t('incorporation.fields.passportRef')} placeholder={t('incorporation.placeholders.documentReference')} value={answers['passportRef'] || ''} onChange={(v) => setAnswer('passportRef', v)} />
               </div>
               <div className="jw-notice">{t('incorporation.notes.foreignDocuments')}</div>
             </div>
@@ -1182,10 +1266,11 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} />
-                <Field label={t('incorporation.fields.sector')} value={answers['sector'] || ''} onChange={(v) => setAnswer('sector', v)} />
-                <Field label={t('incorporation.fields.activitySecondary')} full value={answers['activitySecondary'] || ''} onChange={(v) => setAnswer('activitySecondary', v)} />
+                <Field label={t('incorporation.fields.mainActivity')} full placeholder={t('incorporation.placeholders.describeActivity')} value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} />
+                <Field label={t('incorporation.fields.sector')} placeholder={t('incorporation.placeholders.sectorOptions')} value={answers['sector'] || ''} onChange={(v) => setAnswer('sector', v)} />
+                <Field label={t('incorporation.fields.activitySecondary')} full placeholder={t('incorporation.placeholders.optional')} value={answers['activitySecondary'] || ''} onChange={(v) => setAnswer('activitySecondary', v)} />
               </div>
+              <div className="jw-notice">{t('incorporation.notes.activityAuthorization')}</div>
             </div>
           )}
 
@@ -1193,8 +1278,8 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <Field label={t('incorporation.fields.fundOrigin')} value={answers['fundOrigin'] || ''} onChange={(v) => setAnswer('fundOrigin', v)} />
-                <Field label={t('incorporation.fields.investmentAmount')} type="number" value={answers['investmentAmount'] || ''} onChange={(v) => setAnswer('investmentAmount', v)} />
+                <Field label={t('incorporation.fields.fundOrigin')} placeholder={t('incorporation.placeholders.fundOrigin')} value={answers['fundOrigin'] || ''} onChange={(v) => setAnswer('fundOrigin', v)} />
+                <Field label={t('incorporation.fields.investmentAmount')} type="number" placeholder={t('incorporation.placeholders.amountGeneric')} value={answers['investmentAmount'] || ''} onChange={(v) => setAnswer('investmentAmount', v)} />
                 <CommonOptionSelect
                   label={t('incorporation.fields.isNonResidentInvestor')}
                   value={answers['isNonResidentInvestor'] || ''}
@@ -1230,10 +1315,116 @@ export function CompanyIncorporationWizard() {
             </div>
           )}
 
-          {currentKind === 'filingFormalities' && (
+          {currentKind === 'turkeyGenericStep' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
-              <div className="jw-notice">{t('incorporation.notes.turkeyFormalities')}</div>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.additionalInfo')} full placeholder={t('incorporation.placeholders.fillRequestedInfo')} value={answers[`${genericStepKeyPrefix}Info`] || ''} onChange={(v) => setAnswer(`${genericStepKeyPrefix}Info`, v)} />
+                <Field label={t('incorporation.fields.documentReferenceField')} full placeholder={t('incorporation.placeholders.optional')} value={answers[`${genericStepKeyPrefix}DocRef`] || ''} onChange={(v) => setAnswer(`${genericStepKeyPrefix}DocRef`, v)} />
+              </div>
+              <div className="jw-notice">{t('incorporation.notes.turkeyGenericStep')}</div>
+            </div>
+          )}
+
+          {currentKind === 'turkeyReview' && (() => {
+            // Real review/checklist screen for "Vérification du dossier"
+            // (Turkey only) — no free-text inputs; it only summarizes data
+            // already collected on earlier steps and in Documents des
+            // associés' uploads. "Required" here mirrors the same three
+            // fields getStepErrors already enforces on their own steps
+            // (company/capital/director), so this doesn't invent new rules.
+            const docs = workflow?.docs ?? [];
+            const missingDocs = docs.filter((doc, idx) => doc.status === 'required' && !uploadedDocs[String(idx)]);
+            const missingFields: string[] = [];
+            if (!(answers['company'] || '').trim()) missingFields.push(t('incorporation.fields.companyNameTurkey'));
+            if (!(answers['capital'] || '').trim()) missingFields.push(t('incorporation.fields.capitalAmountTurkey'));
+            if (!(answers['director'] || '').trim()) missingFields.push(t('incorporation.fields.directorRoleLabel'));
+            const isComplete = missingFields.length === 0 && missingDocs.length === 0;
+            return (
+              <div className="jw-pane">
+                <h4 className="jw-h4">{stepTitle}</h4>
+
+                <div className={`jw-completeness ${isComplete ? 'jw-completeness--ok' : 'jw-completeness--missing'}`}>
+                  {isComplete ? (
+                    <span>{t('incorporation.review.complete')}</span>
+                  ) : (
+                    <>
+                      <span>{t('incorporation.review.incomplete')}</span>
+                      <ul>
+                        {missingFields.map((label) => (
+                          <li key={label}>{label}</li>
+                        ))}
+                        {missingDocs.map((doc, idx) => (
+                          <li key={`doc-${idx}`}>{translateDocName(doc.name, t)}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+
+                <label className="jw-label" style={{ marginTop: 20 }}>{t('incorporation.review.infoTitle')}</label>
+                <div className="jw-summary">
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.payment.form')}</span>
+                    <div>{legalFormDisplayName(legalForm)}</div>
+                  </div>
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.fields.companyNameTurkey')}</span>
+                    <div>{answers['company'] || t('incorporation.payment.toBeCompleted')}</div>
+                  </div>
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.fields.capitalAmountTurkey')}</span>
+                    <div>{[answers['capital'], answers['currency']].filter(Boolean).join(' ') || t('incorporation.payment.toBeCompleted')}</div>
+                  </div>
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.fields.associateCount')}</span>
+                    <div>{answers['associateCount'] || t('incorporation.payment.toBeCompleted')}</div>
+                  </div>
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.fields.directorRoleLabel')}</span>
+                    <div>{answers['director'] || t('incorporation.payment.toBeCompleted')}</div>
+                  </div>
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.fields.address')}</span>
+                    <div>{answers['address'] || t('incorporation.payment.toBeCompleted')}</div>
+                  </div>
+                  <div className="jw-summary-row">
+                    <span>{t('incorporation.fields.mainActivity')}</span>
+                    <div>{answers['activity'] || t('incorporation.payment.toBeCompleted')}</div>
+                  </div>
+                </div>
+
+                <label className="jw-label" style={{ marginTop: 20 }}>{t('incorporation.review.documentsTitle')}</label>
+                <div className="clt-doc-checklist">
+                  {docs.map((doc, idx) => {
+                    const uploaded = uploadedDocs[String(idx)];
+                    return (
+                      <div className="clt-doc-checklist__row" key={idx}>
+                        <div className="clt-doc-checklist__info">
+                          <span className="clt-doc-checklist__name">{translateDocName(doc.name, t)}</span>
+                          <span className="clt-doc-checklist__desc">{translateDocDescription(doc.description, t)}</span>
+                        </div>
+                        <div className="clt-doc-checklist__actions">
+                          {uploaded ? (
+                            <span className="clt-status clt-status--incorp-uploaded">{t('incorporation.docStatus.uploaded')}</span>
+                          ) : (
+                            <span className={`clt-status clt-status--incorp-${doc.status === 'required' ? 'client' : 'included'}`}>
+                              {doc.status === 'required' ? t('incorporation.docStatus.required') : t('incorporation.docStatus.conditional')}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
+
+          {currentKind === 'turkeyFinalization' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.turkeyFinalization')}</div>
             </div>
           )}
 

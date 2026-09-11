@@ -217,7 +217,9 @@
     },
     "legalForm": {
       "title": "Şirket türünüzü seçin",
-      "subtitle": "Adımlar, bilgiler ve belgeler seçiminize göre uyarlanacaktır."
+      "subtitle": "Adımlar, bilgiler ve belgeler seçiminize göre uyarlanacaktır.",
+      "aideJuriswooBadge": "Juriswoo Yardımı",
+      "aideJuriswooText": "Platform, faaliyetinize, ortak sayınıza, ikametinize ve yatırım projenize göre size yol gösterebilir."
     },
     "progress": {
       "step": "Adım {{current}} / {{total}}"
@@ -259,7 +261,48 @@
       "investmentAmount": "Planlanan tutar",
       "isNonResidentInvestor": "Yatırımcı Türkiye'de ikamet etmiyor mu?",
       "isRegulatedSector": "Düzenlemeye tabi bir sektör mü?",
-      "wantsLocalRepresentative": "Gerektiğinde yerel bir temsilci tarafından desteklenmek ister misiniz?"
+      "wantsLocalRepresentative": "Gerektiğinde yerel bir temsilci tarafından desteklenmek ister misiniz?",
+      "companyNameTurkey": "İstenen ad",
+      "companyNameAlt": "İkinci tercih (isteğe bağlı)",
+      "turkeyProvince": "İl",
+      "wilayaVille": "Vilayet / şehir",
+      "associateCount": "Ortak sayısı",
+      "directorRoleLabel": "Müdür / yönetici / başkan",
+      "mainNationality": "Ana uyruk",
+      "capitalAmountTurkey": "Sermaye tutarı",
+      "currency": "Para birimi",
+      "additionalInfo": "Ek bilgiler",
+      "documentReferenceField": "Belge / referans",
+      "addressSolution": "Adres çözümü"
+    },
+    "placeholders": {
+      "projectName": "Örn. Uluslararası danışmanlık şirketi",
+      "website": "https://",
+      "mainActivityTurkey": "Örn. Danışmanlık, ticaret, bilişim",
+      "wilayaVille": "Şehir veya bölge",
+      "activityDescriptionTurkey": "Faaliyetinizi açıklayın...",
+      "companyNameTurkey": "Örn. ABC Consulting",
+      "companyNameAlt": "Örn. ABC Group",
+      "seatAddress": "Merkez adresi",
+      "cityGeneric": "Şehir",
+      "selectGeneric": "Seçiniz",
+      "addressSolution": "Kendi işyeri / sanal ofis / belirlenecek",
+      "associateCount": "Örn. 1",
+      "fullName": "Ad soyad",
+      "nationalityGeneric": "Uyruk",
+      "countryGeneric": "Ülke",
+      "capitalAmountTurkey": "Örn. 10000",
+      "currencyOptions": "EUR / DZD / TRY",
+      "ownershipSplit": "Örn. Ortak A %100",
+      "exFrenchNationality": "Örn. Fransız",
+      "exFranceCountry": "Örn. Fransa",
+      "documentReference": "Belge referansı",
+      "describeActivity": "Faaliyeti tam olarak açıklayın",
+      "sectorOptions": "Ticaret / hizmet / sanayi / diğer",
+      "optional": "İsteğe bağlı",
+      "fundOrigin": "Ülke / bölge",
+      "amountGeneric": "Tutar",
+      "fillRequestedInfo": "İstenen bilgileri girin"
     },
     "commonOptions": {
       "yes": "Evet",
@@ -298,7 +341,11 @@
       "foreignDocuments": "Türkiye'de ikamet etmeyenler için süreç, yabancı belgeler, bunların tercümesi, tasdiki ve/veya gerektiğinde bir vekaletnameyle ilgili özel adımlar içerebilir.",
       "regulatedSectorReview": "Uyarı: bazı faaliyetler veya durumlar, başvurudan önce mevzuat incelemesi veya yerel bir uzmanın devreye girmesini gerektirebilir.",
       "localRepresentative": "Gerekli olduğunda vekaletname, ilgili ülkede geçerli şekil ve imza koşullarına uygun olmalıdır.",
-      "turkeyFormalities": "Bu adım, müşterinin Türkiye için ilettiği gösterge niteliğindeki içeriği yansıtmaktadır — onaylanmış bir sürüm beklenirken geçici işlemler."
+      "turkeyNonFranceProject": "{{country}} ülkesinde bir şirket kuruyorsunuz. Aşağıdaki sorular, yabancı yatırımcılara uygulanan kurallara ve yerel gerekliliklere göre uyarlanacaktır.",
+      "turkeySeatAddress": "Henüz bir işyeri adresiniz yoksa, Juriswoo ülkeye göre mevcut sanal ofis/adres seçeneklerini sunabilir.",
+      "activityAuthorization": "Seçilen faaliyet, geçerli izinleri, yükümlülükleri veya koşulları değiştirebilir.",
+      "turkeyGenericStep": "Bu adım bu prototipte gösterge niteliğindedir. Nihai içerik, kuruluş motoruna ve seçilen ülkenin mevzuat gerekliliklerine bağlanmalıdır.",
+      "turkeyFinalization": "Dosyanız son inceleme için hazır. Bilgiler, ülkeye ve dosyanın niteliğine bağlı olarak iletim veya bir uzmanın müdahalesinden önce kontrol edilecektir."
     },
     "docStatus": {
       "required": "Zorunlu",
@@ -308,6 +355,12 @@
       "obtained": "JurisWoo tarafından temin edildi",
       "included": "Hizmete dahil",
       "uploaded": "Yüklendi ✓"
+    },
+    "review": {
+      "complete": "Dosyanız tamamlandı: gerekli tüm belgeler yüklendi ve temel bilgiler girildi.",
+      "incomplete": "Devam edebilmeniz için aşağıdaki eksiklerin tamamlanması gerekiyor:",
+      "infoTitle": "Bilgi özeti",
+      "documentsTitle": "Belge durumu"
     },
     "upload": "Yükle",
     "replace": "Değiştir",
@@ -384,8 +437,9 @@
       "SPA": "Anonim şirket.",
       "AE": "Serbest girişimci (Auto-entrepreneur) — basitleştirilmiş rejim, sermaye gerektirmez.",
       "Micro": "Mikro girişimci rejimine tabi şahıs işletmesi.",
-      "LtdSti": "Bir veya birden fazla ortak için yapılandırılmış çerçeve.",
-      "AS": "Daha büyük yatırım projelerine uygun, paylara bölünmüş şirket."
+      "LtdSti": "Limited Şirket",
+      "AS": "Anonim Şirket",
+      "Autre": ""
     },
     "stepNames": {
       "Projet": "Proje",

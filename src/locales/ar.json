@@ -217,7 +217,9 @@
     },
     "legalForm": {
       "title": "اختر الشكل القانوني",
-      "subtitle": "سيتم تكييف الخطوات والمعلومات والمستندات وفق اختيارك."
+      "subtitle": "سيتم تكييف الخطوات والمعلومات والمستندات وفق اختيارك.",
+      "aideJuriswooBadge": "مساعدة Juriswoo",
+      "aideJuriswooText": "يمكن للمنصة أن توجهك حسب نشاطك وعدد الشركاء والإقامة ومشروع الاستثمار."
     },
     "progress": {
       "step": "الخطوة {{current}} من {{total}}"
@@ -259,7 +261,48 @@
       "investmentAmount": "المبلغ المزمع استثماره",
       "isNonResidentInvestor": "هل المستثمر غير مقيم؟",
       "isRegulatedSector": "هل القطاع منظّم؟",
-      "wantsLocalRepresentative": "هل ترغب في أن يرافقك ممثل محلي عند الحاجة؟"
+      "wantsLocalRepresentative": "هل ترغب في أن يرافقك ممثل محلي عند الحاجة؟",
+      "companyNameTurkey": "الاسم المرغوب",
+      "companyNameAlt": "الخيار الثاني (اختياري)",
+      "turkeyProvince": "المحافظة / İl",
+      "wilayaVille": "الولاية / المدينة",
+      "associateCount": "عدد الشركاء",
+      "directorRoleLabel": "المدير / المسير / الرئيس",
+      "mainNationality": "الجنسية الرئيسية",
+      "capitalAmountTurkey": "مبلغ رأس المال",
+      "currency": "العملة",
+      "additionalInfo": "معلومات إضافية",
+      "documentReferenceField": "المستند / المرجع",
+      "addressSolution": "حل العنوان"
+    },
+    "placeholders": {
+      "projectName": "مثال: شركة استشارات دولية",
+      "website": "https://",
+      "mainActivityTurkey": "مثال: استشارات، تجارة، معلوماتية",
+      "wilayaVille": "المدينة أو المنطقة",
+      "activityDescriptionTurkey": "صف نشاطك...",
+      "companyNameTurkey": "مثال: ABC Consulting",
+      "companyNameAlt": "مثال: ABC Group",
+      "seatAddress": "عنوان المقر",
+      "cityGeneric": "المدينة",
+      "selectGeneric": "اختر",
+      "addressSolution": "محل خاص / توطين / سيُحدَّد لاحقًا",
+      "associateCount": "مثال: 1",
+      "fullName": "الاسم الكامل",
+      "nationalityGeneric": "الجنسية",
+      "countryGeneric": "البلد",
+      "capitalAmountTurkey": "مثال: 10000",
+      "currencyOptions": "EUR / DZD / TRY",
+      "ownershipSplit": "مثال: الشريك أ 100%",
+      "exFrenchNationality": "مثال: فرنسية",
+      "exFranceCountry": "مثال: فرنسا",
+      "documentReference": "مرجع المستند",
+      "describeActivity": "صف النشاط بدقة",
+      "sectorOptions": "تجارة / خدمات / صناعة / أخرى",
+      "optional": "اختياري",
+      "fundOrigin": "البلد / المنطقة",
+      "amountGeneric": "المبلغ",
+      "fillRequestedInfo": "أدخل المعلومات المطلوبة"
     },
     "commonOptions": {
       "yes": "نعم",
@@ -298,7 +341,11 @@
       "foreignDocuments": "بالنسبة لغير المقيم، قد يتضمن المسار خطوات خاصة بالمستندات الأجنبية وترجمتها وتصديقها و/أو توكيل عند الحاجة.",
       "regulatedSectorReview": "تنبيه: قد تتطلب بعض الأنشطة أو الحالات مراجعة تنظيمية أو تدخل مختص محلي قبل الإيداع.",
       "localRepresentative": "يجب أن يستوفي التوكيل، عند الحاجة إليه، متطلبات الشكل والتوقيع المعمول بها في البلد المعني.",
-      "turkeyFormalities": "تعكس هذه الخطوة المحتوى الاسترشادي الذي قدّمه العميل بخصوص تركيا — إجراءات مؤقتة، في انتظار نسخة مؤكدة."
+      "turkeyNonFranceProject": "أنت بصدد تأسيس شركة في {{country}}. سيتم تكييف الأسئلة التالية وفق القواعد المطبقة على المستثمرين الأجانب والمتطلبات المحلية.",
+      "turkeySeatAddress": "إذا لم يكن لديك بعد عنوان مهني، يمكن لـ Juriswoo أن يعرض عليك خيارات التوطين المتاحة حسب البلد.",
+      "activityAuthorization": "قد يؤدي النشاط المختار إلى تغيير التراخيص أو الالتزامات أو الشروط المعمول بها.",
+      "turkeyGenericStep": "هذه الخطوة استرشادية في هذا النموذج الأولي. يجب ربط المحتوى النهائي بمحرك التأسيس والمتطلبات التنظيمية للبلد المختار.",
+      "turkeyFinalization": "ملفك جاهز للمراجعة الأخيرة. سيتم التحقق من المعلومات قبل الإرسال أو تدخل أحد المختصين، حسب البلد وطبيعة الملف."
     },
     "docStatus": {
       "required": "إلزامي",
@@ -308,6 +355,12 @@
       "obtained": "حصل عليه JurisWoo",
       "included": "مشمول في الخدمة",
       "uploaded": "تم التحميل ✓"
+    },
+    "review": {
+      "complete": "ملفك مكتمل: جميع المستندات المطلوبة تم تحميلها والمعلومات الأساسية مُدخلة.",
+      "incomplete": "لا تزال العناصر التالية ناقصة قبل أن تتمكن من المتابعة:",
+      "infoTitle": "ملخص المعلومات",
+      "documentsTitle": "حالة المستندات"
     },
     "upload": "تحميل",
     "replace": "استبدال",
@@ -384,8 +437,9 @@
       "SPA": "شركة مساهمة.",
       "AE": "المقاول الذاتي — نظام مبسط، بدون رأس مال.",
       "Micro": "مؤسسة فردية تحت نظام المقاول الذاتي المصغّر (micro-entrepreneur).",
-      "LtdSti": "هيكل منظم لشريك واحد أو أكثر.",
-      "AS": "شركة مساهمة، مناسبة لمشاريع الاستثمار الأكبر حجمًا."
+      "LtdSti": "Limited Şirket",
+      "AS": "Anonim Şirket",
+      "Autre": ""
     },
     "stepNames": {
       "Projet": "المشروع",

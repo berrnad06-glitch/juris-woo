@@ -14,9 +14,11 @@ export type IncorporationCountry = 'France' | 'Algérie' | 'Turquie';
 
 // LtdSti/AS: Turkey's two standard company types (Ltd. Şti. — Limited
 // Şirket / A.Ş. — Anonim Şirket), per the client's source file
-// (juriswoo_creation_entreprise_international.html). Internal codes only
-// — see legalFormDisplayName for the actual "Ltd. Şti."/"A.Ş." labels.
-export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE' | 'Micro' | 'LtdSti' | 'AS';
+// (juriswoo_creation_entreprise_international.html). 'Autre' is that same
+// source's third legal-form radio option ("Autre forme à déterminer").
+// Internal codes only — see legalFormDisplayName for the actual
+// "Ltd. Şti."/"A.Ş."/"Autre forme à déterminer" labels.
+export type LegalForm = 'SASU' | 'SAS' | 'EURL' | 'SARL' | 'EI' | 'SNC' | 'SPA' | 'AE' | 'Micro' | 'LtdSti' | 'AS' | 'Autre';
 
 // One checklist document. `status` (required/conditional) is the France
 // source's own 2nd tuple field — Algeria's source has no such field, so it
@@ -566,13 +568,34 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
         { name: 'Documents de la personne morale (si applicable)', status: 'conditional', description: 'Si un actionnaire est une personne morale' },
       ],
     },
+    // The source file's legal-form radio list includes a third catch-all
+    // option ("Autre forme à déterminer") alongside Ltd. Şti./A.Ş. — kept
+    // as a real, selectable third option (not dropped) for literal
+    // fidelity; reuses Ltd. Şti.'s steps/docs since the source gives this
+    // catch-all no content of its own.
+    Autre: {
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
+      label: 'Autre forme à déterminer',
+      steps: [
+        "Choisir et vérifier la dénomination",
+        "Définir les associés, le capital et la gérance",
+        "Réunir les documents des associés (identité, résidence, traductions/légalisation si nécessaire)",
+        "Déposer le dossier auprès du registre de commerce turc (Ticaret Sicili)",
+        "Effectuer les formalités fiscales et d'enregistrement post-création",
+      ],
+      docs: [
+        { name: "Pièce d'identité / passeport", status: 'required', description: 'Associé(s) et dirigeant(s)' },
+        { name: 'Justificatif de résidence', status: 'required', description: 'Associé(s) et dirigeant(s)' },
+        { name: 'Documents de la personne morale (si applicable)', status: 'conditional', description: 'Si un associé est une personne morale' },
+      ],
+    },
   },
 };
 
 export const LEGAL_FORMS_BY_COUNTRY: Record<IncorporationCountry, LegalForm[]> = {
   France: ['SASU', 'SAS', 'EURL', 'SARL', 'EI', 'Micro'],
   Algérie: ['EURL', 'SARL', 'SNC', 'SPA', 'AE'],
-  Turquie: ['LtdSti', 'AS'],
+  Turquie: ['LtdSti', 'AS', 'Autre'],
 };
 
 // Short one-liner per legal form shown on its picker card. Deliberately
@@ -590,8 +613,13 @@ export const LEGAL_FORM_DESCRIPTIONS: Record<LegalForm, string> = {
   SPA: 'Société par actions.',
   AE: 'Auto-entrepreneur — régime simplifié, sans capital social.',
   Micro: 'Entreprise individuelle sous régime micro-entrepreneur.',
-  LtdSti: 'Structure encadrée pour un ou plusieurs associés.',
-  AS: "Société par actions, adaptée aux projets d'investissement plus importants.",
+  // Literal source option text is "Ltd. Şti. — Limited Şirket" / "A.Ş. —
+  // Anonim Şirket" — reconstructed here as name (legalFormDisplayName) +
+  // description, since the picker card renders those as two lines rather
+  // than one combined string.
+  LtdSti: 'Limited Şirket',
+  AS: 'Anonim Şirket',
+  Autre: '',
 };
 
 // ─── Algeria official sources (literal transcription of `SOURCES` and
@@ -712,6 +740,7 @@ const LEGAL_FORM_DISPLAY_NAMES: Partial<Record<LegalForm, string>> = {
   Micro: 'Micro-entreprise',
   LtdSti: 'Ltd. Şti.',
   AS: 'A.Ş.',
+  Autre: 'Autre forme à déterminer',
 };
 
 export function legalFormDisplayName(form: string | null | undefined): string {
@@ -795,7 +824,9 @@ export function translateMandateRole(key: string, t: TFunction): string {
 // 'unknown'/'tbd' are only ever offered by fields whose source wording
 // includes "Je ne sais pas" / "À déterminer".
 export const YES_NO_OPTION_KEYS = ['yes', 'no'] as const;
-export const YES_NO_UNKNOWN_OPTION_KEYS = ['yes', 'no', 'unknown'] as const;
+// Order matches the source file's own literal listing for this field
+// ("Je ne sais pas / Oui / Non") — unknown first, not last.
+export const YES_NO_UNKNOWN_OPTION_KEYS = ['unknown', 'yes', 'no'] as const;
 export const YES_NO_TBD_OPTION_KEYS = ['yes', 'no', 'tbd'] as const;
 export type CommonOptionKey = 'yes' | 'no' | 'unknown' | 'tbd';
 
@@ -842,7 +873,21 @@ export type StepKind =
   | 'businessActivity'
   | 'foreignInvestment'
   | 'localRepresentative'
-  | 'filingFormalities'
+  // Turkey-only kinds added during the fidelity-fix pass (2026-09-12) —
+  // "Dénomination"/"Capital"/"Finalisation" are shared step NAMES with
+  // Algeria (and Finalisation with every country), so those three can't
+  // be repointed here without changing Algeria/France's own rendering —
+  // see resolveStepKind in CompanyIncorporationWizard.tsx, which
+  // overrides classifyStep's result to these kinds only when
+  // country === 'Turquie'. "Vérification du dossier"/"Associé(s) &
+  // dirigeant(s)" are Turkey-exclusive strings, so those ARE classified
+  // here directly, same as every other kind.
+  | 'turkeyCompanyName'
+  | 'turkeyCapital'
+  | 'turkeyPartnersOfficers'
+  | 'turkeyGenericStep'
+  | 'turkeyReview'
+  | 'turkeyFinalization'
   | 'generic';
 
 const DIRECTOR_STEP_NAMES = new Set([
@@ -854,7 +899,6 @@ const DIRECTOR_STEP_NAMES = new Set([
   'Associés & gérance',
   'Actionnaires',
   'Organes de gestion',
-  'Associé(s) & dirigeant(s)',
 ]);
 
 export function classifyStep(stepName: string): StepKind {
@@ -869,7 +913,7 @@ export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Documents' || stepName === 'Documents des associés') return 'documents';
   if (stepName === 'Domiciliation') return 'domiciliation';
   if (stepName === 'Identité & activité' || stepName === 'Activité réglementée') return 'identityActivity';
-  if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt' || stepName === 'Vérification du dossier') return 'registryOffice';
+  if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt') return 'registryOffice';
   if (stepName === 'Formalités fiscales') return 'fiscalFormalities';
   if (stepName === 'Éligibilité micro-entreprise') return 'microEligibility';
   if (stepName === 'Mandat JurisWoo') return 'mandate';
@@ -880,8 +924,28 @@ export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Activité') return 'businessActivity';
   if (stepName === 'Investissement étranger') return 'foreignInvestment';
   if (stepName === 'Mandat / procuration') return 'localRepresentative';
-  if (stepName === 'Formalités') return 'filingFormalities';
+  if (stepName === 'Associé(s) & dirigeant(s)') return 'turkeyPartnersOfficers';
+  // "Vérification du dossier" gets its own real review/checklist kind —
+  // "Formalités" keeps the generic 2-field fallback, unchanged (2026-09-12
+  // fix: the two were previously conflated under 'turkeyGenericStep').
+  if (stepName === 'Vérification du dossier') return 'turkeyReview';
+  if (stepName === 'Formalités') return 'turkeyGenericStep';
   return 'generic';
+}
+
+// Turkey's "Dénomination"/"Capital"/"Finalisation" steps share their NAME
+// with Algeria (Finalisation with every country) but need genuinely
+// different field content per the client-confirmed source file
+// (juriswoo_creation_entreprise_international.html) — this overrides
+// classifyStep's result for those three step names, but only when
+// country is Turquie, so Algeria/France's own rendering is untouched.
+export function resolveStepKind(stepName: string, country: IncorporationCountry): StepKind {
+  const base = classifyStep(stepName);
+  if (country !== 'Turquie') return base;
+  if (stepName === 'Dénomination') return 'turkeyCompanyName';
+  if (stepName === 'Capital') return 'turkeyCapital';
+  if (stepName === 'Finalisation') return 'turkeyFinalization';
+  return base;
 }
 
 // ─── Pricing ────────────────────────────────────────────────────────────

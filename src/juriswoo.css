@@ -1165,6 +1165,33 @@ p.jw-sub {
   color: var(--jw-primary);
   margin-bottom: 4px;
 }
+/* Completeness banner for the Turkey "Vérification du dossier" review
+   screen — same shape as .jw-notice, colored by whether required fields
+   and documents are all in place. */
+.jw-completeness {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.jw-completeness--ok {
+  background: rgba(34, 179, 136, 0.08);
+  border-left: 4px solid var(--jw-accent);
+  color: var(--jw-text);
+}
+.jw-completeness--missing {
+  background: rgba(239, 68, 68, 0.06);
+  border-left: 4px solid #ef4444;
+  color: var(--jw-text);
+}
+.jw-completeness ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.jw-completeness li {
+  margin-bottom: 4px;
+}
 .jw-choice {
   display: flex;
   align-items: flex-start;

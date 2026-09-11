@@ -229,7 +229,9 @@
     },
     "legalForm": {
       "title": "Choose your legal form",
-      "subtitle": "The steps, information, and documents will be adapted to your choice."
+      "subtitle": "The steps, information, and documents will be adapted to your choice.",
+      "aideJuriswooBadge": "Juriswoo Assistance",
+      "aideJuriswooText": "The platform can guide you based on your activity, number of partners, residency, and investment plan."
     },
     "progress": {
       "step": "Step {{current}} of {{total}}"
@@ -271,7 +273,48 @@
       "investmentAmount": "Planned amount",
       "isNonResidentInvestor": "Non-resident investor?",
       "isRegulatedSector": "Regulated sector?",
-      "wantsLocalRepresentative": "Would you like to be supported by a local representative when required?"
+      "wantsLocalRepresentative": "Would you like to be supported by a local representative when required?",
+      "companyNameTurkey": "Desired name",
+      "companyNameAlt": "Second choice (optional)",
+      "turkeyProvince": "Province / İl",
+      "wilayaVille": "Wilaya / city",
+      "associateCount": "Number of partners",
+      "directorRoleLabel": "Director / manager / president",
+      "mainNationality": "Main nationality",
+      "capitalAmountTurkey": "Capital amount",
+      "currency": "Currency",
+      "additionalInfo": "Additional information",
+      "documentReferenceField": "Document / reference",
+      "addressSolution": "Address solution"
+    },
+    "placeholders": {
+      "projectName": "E.g. International consulting company",
+      "website": "https://",
+      "mainActivityTurkey": "E.g. Consulting, trade, IT",
+      "wilayaVille": "City or region",
+      "activityDescriptionTurkey": "Describe your activity...",
+      "companyNameTurkey": "E.g. ABC Consulting",
+      "companyNameAlt": "E.g. ABC Group",
+      "seatAddress": "Registered office address",
+      "cityGeneric": "City",
+      "selectGeneric": "Select",
+      "addressSolution": "Own premises / registered agent / to be determined",
+      "associateCount": "E.g. 1",
+      "fullName": "Full name",
+      "nationalityGeneric": "Nationality",
+      "countryGeneric": "Country",
+      "capitalAmountTurkey": "E.g. 10000",
+      "currencyOptions": "EUR / DZD / TRY",
+      "ownershipSplit": "E.g. Partner A 100%",
+      "exFrenchNationality": "E.g. French",
+      "exFranceCountry": "E.g. France",
+      "documentReference": "Document reference",
+      "describeActivity": "Describe the activity precisely",
+      "sectorOptions": "Trade / services / industry / other",
+      "optional": "Optional",
+      "fundOrigin": "Country / region",
+      "amountGeneric": "Amount",
+      "fillRequestedInfo": "Enter the requested information"
     },
     "commonOptions": {
       "yes": "Yes",
@@ -310,7 +353,11 @@
       "foreignDocuments": "For a non-resident, the process may include specific steps regarding foreign documents, their translation, legalization and/or a power of attorney where necessary.",
       "regulatedSectorReview": "Note: certain activities or situations may require regulatory review or the involvement of a local professional before filing.",
       "localRepresentative": "The power of attorney, where required, must meet the form and signature requirements applicable in the relevant country.",
-      "turkeyFormalities": "This step reflects the client's own indicative content for Turkey — provisional formalities, pending a confirmed version."
+      "turkeyNonFranceProject": "You are incorporating a company in {{country}}. The following questions will be adapted to the rules applicable to foreign investors and local requirements.",
+      "turkeySeatAddress": "If you don't yet have a business address, Juriswoo can present the registered-agent options available depending on the country.",
+      "activityAuthorization": "The selected activity may change the applicable authorizations, obligations, or conditions.",
+      "turkeyGenericStep": "This step is indicative in this prototype. The final content must be connected to the incorporation engine and the regulatory requirements of the selected country.",
+      "turkeyFinalization": "Your file is ready for final review. The information will be checked before submission or intervention by a professional, depending on the country and the nature of the file."
     },
     "docStatus": {
       "required": "Required",
@@ -320,6 +367,12 @@
       "obtained": "Obtained by JurisWoo",
       "included": "Included in the service",
       "uploaded": "Uploaded ✓"
+    },
+    "review": {
+      "complete": "Your file is complete: all required documents are uploaded and the essential information is filled in.",
+      "incomplete": "The following are still missing before you can proceed:",
+      "infoTitle": "Information summary",
+      "documentsTitle": "Document status"
     },
     "upload": "Upload",
     "replace": "Replace",
@@ -396,8 +449,9 @@
       "SPA": "Joint-stock company.",
       "AE": "Auto-entrepreneur — simplified regime, no share capital.",
       "Micro": "Sole proprietorship under the micro-entrepreneur regime.",
-      "LtdSti": "Structured framework for one or more partners.",
-      "AS": "Joint-stock company, suited to larger investment projects."
+      "LtdSti": "Limited Şirket",
+      "AS": "Anonim Şirket",
+      "Autre": ""
     },
     "stepNames": {
       "Projet": "Project",
