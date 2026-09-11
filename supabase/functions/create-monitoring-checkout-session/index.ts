@@ -12,7 +12,7 @@ const corsHeaders = {
 };
 
 // Real Legal Monitoring Stripe Price/Product ids (client-provided).
-const MONITORING_PRICE_ID = "price_1UBI7fR9zg2xXfrLOYqZ3Jgs";
+const MONITORING_PRICE_ID = "price_1U694C3p35nLtrvweAjLK5zV";
 const MONITORING_TRIAL_DAYS = 14;
 
 function json(body: unknown, status = 200): Response {

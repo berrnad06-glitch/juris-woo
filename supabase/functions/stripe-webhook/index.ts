@@ -27,7 +27,7 @@ import Stripe from "npm:stripe@17";
 // (and skip) its own subscription.created events here, since Legal
 // Monitoring subscriptions are set up by checkout.session.completed below,
 // not by the manual-Enterprise-onboarding path further down.
-const MONITORING_PRICE_ID = "price_1UBI7fR9zg2xXfrLOYqZ3Jgs";
+const MONITORING_PRICE_ID = "price_1U694C3p35nLtrvweAjLK5zV";
 
 function mapMonitoringStatus(stripeStatus: Stripe.Subscription.Status): "trialing" | "active" | "past_due" | "cancelled" {
   if (stripeStatus === "trialing") return "trialing";

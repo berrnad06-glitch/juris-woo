@@ -808,16 +808,16 @@ export interface IncorporationPlanOption {
 // mark one either. Recommending "Accompagné" as featured would be
 // inventing a business decision never stated for this specific service.
 export const FRANCE_PLANS: Record<FrancePlanKey, IncorporationPlanOption> = {
-  '79': { key: '79', priceCents: 7900, stripePriceId: 'price_1UBCuYR9zg2xXfrLKB4SOhBe', stripeProductId: 'prod_VBa4CednTpTEjO' },
-  '149': { key: '149', priceCents: 14900, stripePriceId: 'price_1UBCwCR9zg2xXfrLT8agHSYO', stripeProductId: 'prod_VBa6PkMC7CEC8w' },
-  '229': { key: '229', priceCents: 22900, stripePriceId: 'price_1UBCxIR9zg2xXfrLUHjLcVks', stripeProductId: 'prod_VBa7lq7DVhGWOx' },
+  '79': { key: '79', priceCents: 7900, stripePriceId: 'price_1UEBAo3p35nLtrvw9QuFtvKX', stripeProductId: 'prod_VEeT00ZGWqukpe' },
+  '149': { key: '149', priceCents: 14900, stripePriceId: 'price_1UBFxj3p35nLtrvwUDzCZv9Y', stripeProductId: 'prod_VBdEFZ6Qw20QCM' },
+  '229': { key: '229', priceCents: 22900, stripePriceId: 'price_1UBG023p35nLtrvwTzLmt3Ii', stripeProductId: 'prod_VBdGMzYDnGncEJ' },
 };
 
 export const ALGERIA_PACK: IncorporationPlanOption = {
   key: 'algeria_pack',
   priceCents: 249000,
-  stripePriceId: 'price_1UBCyLR9zg2xXfrL38FQsEH6',
-  stripeProductId: 'prod_VBa8oHdWpLyG95',
+  stripePriceId: 'price_1UAXu23p35nLtrvwlZvQNrrM',
+  stripeProductId: 'prod_VAthXJPewhMPV2',
 };
 
 export function planOptionFor(country: IncorporationCountry, plan: string | null | undefined): IncorporationPlanOption | null {

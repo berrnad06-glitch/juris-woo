@@ -33,11 +33,11 @@ interface IncorporationRow {
 // ALGERIA_PACK) — duplicated here since edge functions can't import from
 // src/. Keep both in sync if pricing ever changes.
 const FRANCE_PLANS: Record<string, { priceCents: number; stripePriceId: string }> = {
-  "79": { priceCents: 7900, stripePriceId: "price_1UBCuYR9zg2xXfrLKB4SOhBe" },
-  "149": { priceCents: 14900, stripePriceId: "price_1UBCwCR9zg2xXfrLT8agHSYO" },
-  "229": { priceCents: 22900, stripePriceId: "price_1UBCxIR9zg2xXfrLUHjLcVks" },
+  "79": { priceCents: 7900, stripePriceId: "price_1UEBAo3p35nLtrvw9QuFtvKX" },
+  "149": { priceCents: 14900, stripePriceId: "price_1UBFxj3p35nLtrvwUDzCZv9Y" },
+  "229": { priceCents: 22900, stripePriceId: "price_1UBG023p35nLtrvwTzLmt3Ii" },
 };
-const ALGERIA_PACK = { priceCents: 249000, stripePriceId: "price_1UBCyLR9zg2xXfrL38FQsEH6" };
+const ALGERIA_PACK = { priceCents: 249000, stripePriceId: "price_1UAXu23p35nLtrvwlZvQNrrM" };
 
 function resolvePrice(country: string, plan: string | null): { priceCents: number; stripePriceId: string } | null {
   if (country === "Algérie") return ALGERIA_PACK;
