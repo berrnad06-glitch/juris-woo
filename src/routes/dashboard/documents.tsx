@@ -524,7 +524,7 @@ function InvoiceHistory() {
   if (loading) {
     return (
       <section className="clt-section" style={{ marginTop: 40 }}>
-        <h2 className="clt-section-title" style={{ marginBottom: 16 }}>{t('dashboard.billing.invoicesTitle')}</h2>
+        <h2 className="clt-section-title" style={{ marginBottom: 16 }}>{t('dashboard.billing.invoices')}</h2>
         <TableSkeleton columns={['text', 'text', 'text', 'badge', 'buttons']} />
       </section>
     );
@@ -534,7 +534,7 @@ function InvoiceHistory() {
 
   return (
     <section className="clt-section" style={{ marginTop: 40 }}>
-      <h2 className="clt-section-title" style={{ marginBottom: 16 }}>{t('dashboard.billing.invoicesTitle')}</h2>
+      <h2 className="clt-section-title" style={{ marginBottom: 16 }}>{t('dashboard.billing.invoices')}</h2>
       <div className="clt-table-wrap">
         <table className="clt-table clt-table--cards">
           <thead>
