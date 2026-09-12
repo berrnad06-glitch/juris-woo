@@ -1,0 +1,2537 @@
+{
+  "incorporation": {
+    "legalContent": {
+      "Un ou plusieurs associés": "Один или несколько участников",
+      "Président désigné": "Президент назначен",
+      "Siège social en France": "Юридический адрес во Франции",
+      "Capital social défini": "Уставный капитал определён",
+      "Choisir la dénomination et vérifier sa disponibilité": "Выбрать наименование компании и проверить его доступность",
+      "Rédiger et signer les statuts": "Составить и подписать устав",
+      "Définir le capital et effectuer les apports": "Определить капитал и внести вклады",
+      "Publier l'avis de constitution dans un support d'annonces légales": "Опубликовать уведомление о создании в издании, уполномоченном публиковать юридические объявления",
+      "Préparer les informations et justificatifs des dirigeants/associés": "Подготовить сведения и подтверждающие документы руководителей/участников",
+      "Déclarer la création via le Guichet unique": "Заявить о создании компании через Guichet Unique",
+      "Statuts de la société datés et signés": "Датированный и подписанный устав компании",
+      "Statuts constitutifs": "Учредительный устав",
+      "Justificatif de domiciliation du siège social": "Документ, подтверждающий адрес юридического лица",
+      "Adresse clairement identifiable": "Чётко идентифицируемый адрес",
+      "Attestation de parution de l'avis de constitution": "Свидетельство о публикации уведомления о создании",
+      "Support d'annonces légales": "Издание, уполномоченное публиковать юридические объявления",
+      "Pièce d'identité du président / représentant": "Документ, удостоверяющий личность президента / представителя",
+      "Dirigeant": "Руководитель",
+      "Déclaration de non-condamnation et attestation de filiation": "Декларация об отсутствии судимости и справка о происхождении",
+      "Dirigeant concerné": "Соответствующий руководитель",
+      "Justificatif de dépôt des fonds": "Документ, подтверждающий внесение денежных средств",
+      "À fournir lorsque des apports en numéraire sont concernés": "Предоставляется при внесении денежных вкладов",
+      "Déclaration des bénéficiaires effectifs": "Декларация о бенефициарных владельцах",
+      "Selon les informations déclarées": "В зависимости от заявленных сведений",
+      "Mandat": "Доверенность",
+      "Uniquement si un mandataire réalise la formalité": "Только если формальности выполняет представитель по доверенности",
+      "Autorisation, diplôme ou titre professionnel": "Разрешение, диплом или профессиональная квалификация",
+      "Uniquement si l'activité est réglementée": "Только если деятельность подлежит регулированию",
+      "Un associé unique": "Единственный участник",
+      "Choisir la dénomination": "Выбрать наименование компании",
+      "Publier l'avis de constitution": "Опубликовать уведомление о создании",
+      "Préparer les justificatifs": "Подготовить подтверждающие документы",
+      "Pièce d'identité du président": "Документ, удостоверяющий личность президента",
+      "Selon la nature des apports": "В зависимости от характера вкладов",
+      "Si un mandataire intervient": "Если в процессе участвует представитель по доверенности",
+      "Si activité réglementée": "Если деятельность регулируемая",
+      "2 à 100 associés": "От 2 до 100 участников",
+      "Un ou plusieurs gérants": "Один или несколько управляющих",
+      "Préparer les justificatifs des dirigeants": "Подготовить подтверждающие документы руководителей",
+      "Pièce d'identité du ou des gérants": "Документ, удостоверяющий личность управляющего (управляющих)",
+      "Dirigeant(s)": "Руководитель(и)",
+      "Gérant(s) concerné(s)": "Соответствующий управляющий (управляющие)",
+      "Gérant désigné": "Управляющий назначен",
+      "Pièce d'identité du gérant": "Документ, удостоверяющий личность управляющего",
+      "Gérant concerné": "Соответствующий управляющий",
+      "Les apports en numéraire suivent les règles applicables": "Денежные вклады вносятся по применимым правилам",
+      "Activité définie": "Деятельность определена",
+      "Adresse de l'entreprise": "Адрес предприятия",
+      "Entrepreneur identifié": "Личность предпринимателя установлена",
+      "Régime fiscal/social à déterminer": "Налоговый и социальный режим подлежит определению",
+      "Définir l'activité": "Определить вид деятельности",
+      "Vérifier les conditions d'accès à l'activité": "Проверить условия допуска к деятельности",
+      "Définir l'adresse de l'entreprise": "Определить адрес предприятия",
+      "Justificatif de domiciliation de l'entreprise": "Документ, подтверждающий адрес предприятия",
+      "Pièce d'identité de l'entrepreneur": "Документ, удостоверяющий личность предпринимателя",
+      "Entrepreneur": "Предприниматель",
+      "Datée et signée": "Датировано и подписано",
+      "Copie du contrat CAPE": "Копия договора CAPE",
+      "Uniquement si l'entrepreneur bénéficie d'un CAPE": "Только если предприниматель пользуется договором CAPE",
+      "Déclaration notariée d'insaisissabilité": "Нотариально удостоверенная декларация о неприкосновенности имущества",
+      "Si elle a été établie": "Если такая декларация была составлена",
+      "Éligibilité au régime vérifiée": "Право на применение режима проверено",
+      "Vérifier l'éligibilité au régime micro": "Проверить право на применение микрорежима",
+      "Définir l'adresse": "Определить адрес",
+      "Uniquement si un CAPE a été conclu": "Только если был заключён договор CAPE",
+      "Minimum 2 associés.": "Минимум 2 участника.",
+      "Maximum 50 associés ; au-delà, transformation en société par actions dans le délai légal.": "Максимум 50 участников; при превышении этого числа — преобразование в акционерное общество в установленный законом срок.",
+      "Capital social : montant fixé dans les statuts ; ne pas afficher 650 € ni 100 000 DA comme minimum légal dans ce parcours.": "Уставный капитал: сумма определяется уставом; в этом процессе не следует указывать 650 € или 100 000 DA как обязательный законодательный минимум.",
+      "Un ou plusieurs gérants, associés ou non.": "Один или несколько управляющих, являющихся или не являющихся участниками.",
+      "Responsabilité des associés limitée à leurs apports.": "Ответственность участников ограничена размером их вкладов.",
+      "Acte constitutif authentique et formalités de publicité/immatriculation.": "Нотариально удостоверенный учредительный акт и процедуры публикации/регистрации.",
+      "Choisir et vérifier la dénomination": "Выбрать и проверить наименование компании",
+      "Définir les associés, le capital et la gérance": "Определить участников, капитал и руководство",
+      "Réunir les documents des associés (identité, résidence, traductions/légalisation si nécessaire)": "Собрать документы участников (удостоверение личности, подтверждение места жительства, при необходимости — перевод/легализация)",
+      "Déposer le dossier auprès du registre de commerce turc (Ticaret Sicili)": "Подать документы в турецкий торговый реестр (Ticaret Sicili)",
+      "Effectuer les formalités fiscales et d'enregistrement post-création": "Выполнить налоговые и регистрационные формальности после создания компании",
+      "Réunir les actionnaires et définir le capital": "Собрать акционеров и определить капитал",
+      "Pièce d'identité / passeport": "Удостоверение личности / паспорт",
+      "Associé(s) et dirigeant(s)": "Участник(и) и руководитель(и)",
+      "Justificatif de résidence": "Подтверждение места жительства",
+      "Documents de la personne morale (si applicable)": "Документы юридического лица (если применимо)",
+      "Si un associé est une personne morale": "Если участником является юридическое лицо",
+      "Actionnaire(s) et dirigeant(s)": "Акционер(ы) и руководитель(и)",
+      "Si un actionnaire est une personne morale": "Если акционером является юридическое лицо",
+      "Définir associés, répartition des parts, capital et gérance": "Определить участников, распределение долей, капитал и руководство",
+      "Préparer et signer les statuts avec le notaire": "Подготовить и подписать устав у нотариуса",
+      "Réaliser les formalités de constitution et de publicité": "Выполнить формальности по созданию компании и публикации",
+      "Déposer le dossier d'immatriculation au CNRC": "Подать регистрационное дело в CNRC",
+      "Effectuer les formalités fiscales et déclaratives post-création": "Выполнить налоговые и отчётные формальности после создания компании",
+      "Déclarer le bénéficiaire effectif lorsque l'obligation s'applique": "Заявить о бенефициарном владельце, когда это требуется",
+      "Pièce d'identité des associés/gérant(s)": "Документы, удостоверяющие личность участников/управляющего (управляющих)",
+      "À confirmer selon la composition du dossier": "Подлежит подтверждению в зависимости от состава дела",
+      "Statuts de la société": "Устав компании",
+      "Acte constitutif à établir dans la forme requise": "Учредительный акт, составляемый в требуемой форме",
+      "Justificatif du siège/local": "Документ, подтверждающий юридический адрес/помещение",
+      "Document correspondant au local déclaré": "Документ, соответствующий заявленному помещению",
+      "Preuve de publication de l'avis légal / BOAL": "Подтверждение публикации юридического объявления / BOAL",
+      "Selon les formalités applicables": "В зависимости от применимых формальностей",
+      "Formulaire d'immatriculation personne morale": "Форма регистрации юридического лица",
+      "Formulaire CNRC officiel": "Официальная форма CNRC",
+      "Justificatifs de paiement des droits d'immatriculation": "Документы об уплате регистрационных сборов",
+      "Selon le dossier CNRC": "В зависимости от дела CNRC",
+      "Autorisation ou agrément": "Разрешение или согласование",
+      "Déclaration du bénéficiaire effectif": "Декларация о бенефициарном владельце",
+      "Obligation à prendre en compte pour les personnes morales concernées": "Обязательство, подлежащее учёту для соответствующих юридических лиц",
+      "La loi n°15-20 a modifié le régime de la SARL. Pour cette version, JurisWoo retient 2 à 50 associés et un capital librement fixé dans les statuts, sous réserve de la version applicable du Code de commerce.": "Закон № 15-20 изменил режим SARL. В этой версии JurisWoo исходит из 2–50 участников и капитала, свободно определяемого уставом, с учётом применимой редакции Торгового кодекса (Code de commerce).",
+      "IBS : 19 % production de biens ; 23 % BTPH, tourisme et thermal (hors agences de voyages) ; 26 % autres activités. TVA : 19 % normal / 9 % réduit selon l'opération. La TAP a été supprimée ; la TLS a un champ d'application spécifique.": "IBS: 19 % для производства товаров; 23 % для строительства, общественных работ, туризма и термальной деятельности (кроме туристических агентств); 26 % для прочих видов деятельности. НДС: 19 % стандартная ставка / 9 % пониженная ставка в зависимости от операции. Налог TAP отменён; налог TLS имеет особую сферу применения.",
+      "Un associé unique.": "Единственный участник.",
+      "Capital social minimum indiqué par le Ministère du Commerce : 100 000 DA.": "Минимальный уставный капитал, указанный Министерством торговли: 100 000 DA.",
+      "Gérant : l'associé unique ou un tiers selon les statuts.": "Управляющий: единственный участник или третье лицо согласно уставу.",
+      "Patrimoine personnel distinct de celui de l'entreprise, responsabilité à concurrence des apports.": "Личное имущество отделено от имущества предприятия, ответственность ограничена размером вкладов.",
+      "Siège/local à justifier pour l'immatriculation.": "Для регистрации необходимо подтвердить юридический адрес/помещение.",
+      "Formalités d'immatriculation et de publicité.": "Формальности регистрации и публикации.",
+      "Définir l'associé unique, le capital et la gérance": "Определить единственного участника, капитал и руководство",
+      "Établir les statuts avec le notaire": "Составить устав у нотариуса",
+      "Réaliser publicité et formalités de constitution": "Выполнить публикацию и формальности по созданию компании",
+      "Déposer le dossier au CNRC": "Подать дело в CNRC",
+      "Effectuer les formalités fiscales post-création": "Выполнить налоговые формальности после создания компании",
+      "Pièce d'identité de l'associé unique/gérant": "Документ, удостоверяющий личность единственного участника/управляющего",
+      "À confirmer selon le dossier": "Подлежит подтверждению в зависимости от дела",
+      "Statuts de l'EURL": "Устав EURL",
+      "Acte constitutif": "Учредительный акт",
+      "Justificatifs de paiement des droits": "Документы об уплате сборов",
+      "À intégrer au parcours de conformité": "Включается в процедуру соответствия требованиям",
+      "Le Ministère du Commerce indique un associé unique et un capital minimum de 100 000 DA sur sa page de choix de forme juridique. JurisWoo doit conserver cette référence officielle dans son parcours, tout en affichant la date de vérification.": "На странице выбора организационно-правовой формы Министерство торговли указывает единственного участника и минимальный капитал в размере 100 000 DA. JurisWoo должна сохранять эту официальную ссылку в своём процессе, указывая при этом дату проверки.",
+      "IBS/TVA selon l'activité et le régime fiscal applicable. Les taux IBS de référence DGI sont 19 %, 23 % et 26 % selon l'activité ; TVA 19 % ou 9 % selon l'opération. La TAP a été supprimée ; la TLS a un champ d'application spécifique.": "IBS/НДС зависят от вида деятельности и применимого налогового режима. Референсные ставки IBS от DGI составляют 19 %, 23 % и 26 % в зависимости от деятельности; НДС — 19 % или 9 % в зависимости от операции. Налог TAP отменён; налог TLS имеет особую сферу применения.",
+      "Minimum 7 actionnaires, sauf régime particulier prévu par la loi.": "Минимум 7 акционеров, за исключением особого режима, предусмотренного законом.",
+      "Capital minimum : 1 000 000 DA sans appel public à l'épargne.": "Минимальный капитал: 1 000 000 DA без публичного размещения.",
+      "Capital minimum : 5 000 000 DA en cas d'appel public à l'épargne.": "Минимальный капитал: 5 000 000 DA при публичном размещении.",
+      "Conseil d'administration : 3 à 12 administrateurs, ou structure directoire/conseil de surveillance prévue par le Code.": "Совет директоров: от 3 до 12 членов, либо структура правление/наблюдательный совет, предусмотренная Кодексом.",
+      "Responsabilité des actionnaires limitée aux apports.": "Ответственность акционеров ограничена размером вкладов.",
+      "Gouvernance et obligations plus lourdes qu'une SARL/EURL.": "Более строгие требования к корпоративному управлению и обязательствам по сравнению с SARL/EURL.",
+      "Réunir les actionnaires et définir le capital": "Собрать акционеров и определить капитал",
+      "Établir les statuts et organiser la gouvernance": "Составить устав и организовать корпоративное управление",
+      "Effectuer les formalités de constitution/publicité": "Выполнить формальности по созданию компании/публикации",
+      "Immatriculer la société au CNRC": "Зарегистрировать компанию в CNRC",
+      "Mettre en place les organes sociaux et obligations comptables": "Создать органы управления компании и наладить бухгалтерский учёт",
+      "Pièces d'identité des actionnaires/dirigeants": "Документы, удостоверяющие личность акционеров/руководителей",
+      "À adapter à la structure retenue": "Подлежит адаптации к выбранной структуре",
+      "Statuts de la SPA": "Устав SPA",
+      "Document correspondant au siège": "Документ, соответствующий юридическому адресу",
+      "Procès-verbal de l'assemblée constitutive": "Протокол учредительного собрания",
+      "Selon le mode de constitution": "В зависимости от способа создания",
+      "Documents relatifs aux organes de gouvernance": "Документы, относящиеся к органам управления",
+      "CA ou directoire/conseil de surveillance": "Совет директоров или правление/наблюдательный совет",
+      "CNRC": "CNRC",
+      "Preuve de publication et droits": "Подтверждение публикации и уплаты сборов",
+      "Selon le dossier": "В зависимости от дела",
+      "À intégrer au dossier": "Включается в дело",
+      "Le Ministère du Commerce indique au minimum 7 actionnaires et un capital de 1 000 000 DA hors appel public à l'épargne, ou 5 000 000 DA en cas d'appel public à l'épargne.": "Министерство торговли указывает минимум 7 акционеров и капитал в размере 1 000 000 DA без публичного размещения либо 5 000 000 DA при публичном размещении.",
+      "IBS : 19 %, 23 % ou 26 % selon l'activité. TVA : 19 % ou 9 % selon l'opération. Obligations comptables et de gouvernance plus lourdes. La TAP a été supprimée ; la TLS a un champ d'application spécifique.": "IBS: 19 %, 23 % или 26 % в зависимости от деятельности. НДС: 19 % или 9 % в зависимости от операции. Более строгие требования к бухгалтерскому учёту и корпоративному управлению. Налог TAP отменён; налог TLS имеет особую сферу применения.",
+      "Pas de minimum légal de capital social indiqué par le Ministère du Commerce.": "Министерство торговли не указывает обязательного минимального уставного капитала.",
+      "Tous les associés répondent indéfiniment et solidairement des dettes.": "Все участники несут неограниченную солидарную ответственность по долгам.",
+      "Les associés ont la qualité de commerçant après immatriculation.": "После регистрации участники приобретают статус коммерсанта.",
+      "Gérance par un ou plusieurs gérants selon les statuts.": "Руководство осуществляется одним или несколькими управляющими согласно уставу.",
+      "Forme généralement adaptée à une structure fondée sur la confiance entre associés.": "Форма, как правило, подходящая для структуры, основанной на доверии между участниками.",
+      "Définir les associés, apports et gérance": "Определить участников, вклады и руководство",
+      "Établir les statuts": "Составить устав",
+      "Réaliser les formalités de publicité": "Выполнить формальности по публикации",
+      "Déclarer le bénéficiaire effectif si applicable": "Заявить о бенефициарном владельце, если применимо",
+      "Pièces d'identité des associés/gérant(s)": "Документы, удостоверяющие личность участников/управляющего (управляющих)",
+      "À adapter au dossier": "Подлежит адаптации к делу",
+      "Statuts de la SNC": "Устав SNC",
+      "Preuve de publication légale / BOAL": "Подтверждение юридической публикации / BOAL",
+      "Selon les formalités": "В зависимости от формальностей",
+      "À vérifier selon le dossier": "Подлежит проверке в зависимости от дела",
+      "Le Ministère du Commerce indique au minimum 2 associés, sans minimum légal de capital social, et une responsabilité indéfinie et solidaire des associés.": "Министерство торговли указывает минимум 2 участников, отсутствие обязательного минимального уставного капитала и неограниченную солидарную ответственность участников.",
+      "Le régime fiscal dépend de l'activité et de la situation fiscale. Ne pas déduire le taux d'imposition de la seule forme SNC. La TAP a été supprimée ; la TLS a un champ d'application spécifique.": "Налоговый режим зависит от вида деятельности и налогового статуса. Не следует определять налоговую ставку исходя лишь из формы SNC. Налог TAP отменён; налог TLS имеет особую сферу применения.",
+      "Activité individuelle éligible au statut d'auto-entrepreneur.": "Индивидуальная деятельность, дающая право на статус auto-entrepreneur.",
+      "Pas de capital social à constituer.": "Формирование уставного капитала не требуется.",
+      "Dispense d'inscription au registre du commerce dans les conditions prévues par la loi.": "Освобождение от регистрации в торговом реестре на условиях, предусмотренных законом.",
+      "Le régime fiscal applicable doit être vérifié selon l'activité et la réglementation en vigueur.": "Применимый налоговый режим следует проверять исходя из вида деятельности и действующего законодательства.",
+      "Le parcours JurisWoo doit vérifier l'activité avant de confirmer l'éligibilité.": "Процесс JurisWoo должен проверить вид деятельности, прежде чем подтвердить право на статус.",
+      "Ne pas afficher un plafond de 32 000 € ou un taux IFU de 0,5 % comme règle universelle sans validation de la version réglementaire applicable.": "Не следует указывать порог в 32 000 € или ставку IFU в размере 0,5 % как универсальное правило без проверки применимой редакции нормативных актов.",
+      "Vérifier l'activité dans la nomenclature ANAE": "Проверить вид деятельности в номенклатуре ANAE",
+      "Créer/déposer la demande ANAE": "Сформировать/подать заявку в ANAE",
+      "Fournir les justificatifs demandés": "Предоставить запрошенные подтверждающие документы",
+      "Obtenir l'inscription au registre national": "Получить регистрацию в национальном реестре",
+      "Effectuer les obligations fiscales et déclaratives applicables": "Выполнить применимые налоговые и отчётные обязательства",
+      "Pièce d'identité": "Документ, удостоверяющий личность",
+      "Selon les exigences ANAE": "В зависимости от требований ANAE",
+      "Informations sur l'activité": "Сведения о деятельности",
+      "Activité et code correspondant": "Вид деятельности и соответствующий код",
+      "Justificatifs spécifiques à l'activité": "Документы, специфичные для данного вида деятельности",
+      "Uniquement lorsqu'ils sont exigés": "Только когда они требуются",
+      "Justificatif d'adresse": "Подтверждение адреса",
+      "Selon le dossier ANAE": "В зависимости от дела ANAE",
+      "Le statut de l'auto-entrepreneur est régi par la loi n°22-23 du 18 décembre 2022. Les seuils, activités éligibles et obligations doivent être récupérés depuis les sources ANAE et les textes à jour avant affichage contractuel.": "Статус auto-entrepreneur регулируется Законом № 22-23 от 18 декабря 2022 года. Пороговые значения, виды деятельности, дающие право на статус, и обязательства должны браться из источников ANAE и актуальных нормативных текстов до отображения в договорных целях.",
+      "Ne pas présenter un taux ou un plafond comme universel sans validation ANAE/DGI à la date de la demande. La TAP a été supprimée ; la TLS a un champ d'application spécifique.": "Не следует представлять ставку или порог как универсальные без проверки в ANAE/DGI на дату подачи заявки. Налог TAP отменён; налог TLS имеет особую сферу применения."
+    },
+    "questions": {
+      "title": "Пункты для проверки"
+    },
+    "sourceSteps": {
+      "franceTitle": "Этапы обращения",
+      "algeriaTitle": "Процесс создания компании"
+    },
+    "conditions": {
+      "title": "Юридические требования"
+    },
+    "sources": {
+      "title": "Официальные источники",
+      "dgiLabel": "Источники DGI",
+      "commerce": "Ministère du Commerce — выбор организационно-правовой формы",
+      "code": "Code de commerce — Ministère du Commerce",
+      "cnrc": "CNRC / Sidjilcom",
+      "docs": "Документы и формы CNRC",
+      "dgiIBS": "DGI — IBS",
+      "dgiTVA": "DGI — НДС",
+      "dgiTLS": "DGI — TLS"
+    },
+    "title": "Создать мою компанию",
+    "subtitle": "Зарегистрируйте свой бизнес во Франции, Алжире или Турции — шаг за шагом.",
+    "deletion": {
+      "deleteCase": "Удалить это дело",
+      "deleteConfirmTitle": "Удалить это дело?",
+      "deleteConfirmDesc": "Оплата по этому делу ещё не поступала, поэтому его можно удалить напрямую. Оно будет удалено безвозвратно.",
+      "requestDeletion": "Запросить удаление",
+      "requestConfirmTitle": "Запросить удаление этого дела?",
+      "requestConfirmDesc": "По этому делу уже проведена реальная работа, поэтому удалить его напрямую нельзя. Администратор рассмотрит ваш запрос и либо удалит дело, либо отклонит запрос.",
+      "pending": "Удаление запрошено — ожидает одобрения администратора"
+    },
+    "country": {
+      "title": "Где вы хотите зарегистрировать компанию?",
+      "subtitle": "JurisWoo адаптирует этапы, документы и стоимость под выбранную вами страну."
+    },
+    "legalForm": {
+      "title": "Выберите организационно-правовую форму",
+      "subtitle": "Этапы, сведения и документы будут адаптированы под ваш выбор.",
+      "aideJuriswooBadge": "Помощь Juriswoo",
+      "aideJuriswooText": "Платформа может направлять вас с учётом вашей деятельности, числа участников, места проживания и инвестиционных планов."
+    },
+    "progress": {
+      "step": "Шаг {{current}} из {{total}}"
+    },
+    "fields": {
+      "projectName": "Название проекта",
+      "mainActivity": "Основной вид деятельности",
+      "activityDescription": "Подробное описание деятельности",
+      "city": "Город",
+      "wilaya": "Вилайет",
+      "website": "Веб-сайт (необязательно)",
+      "companyName": "Название компании",
+      "tradeName": "Коммерческое наименование (необязательно)",
+      "purpose": "Предмет деятельности компании",
+      "address": "Адрес",
+      "postalCode": "Почтовый индекс",
+      "localType": "Тип документа, подтверждающего помещение",
+      "directorName": "Полное имя",
+      "role": "Действует в качестве",
+      "roleOther": "Уточните",
+      "birthDate": "Дата рождения",
+      "birthPlace": "Место рождения",
+      "nationality": "Гражданство",
+      "directorAddress": "Адрес",
+      "ownership": "Распределение капитала",
+      "capital": "Уставный капитал (€)",
+      "cashContribution": "Денежный вклад (€, необязательно)",
+      "inKindContribution": "Вклад в натуральной форме (€, необязательно)",
+      "capitalMode": "Условия оплаты (необязательно)",
+      "domiciliationMode": "Тип юридического адреса",
+      "qualification": "Разрешение / квалификация (если применимо)",
+      "investorNationality": "Гражданство инвестора",
+      "investorResidenceCountry": "Страна проживания",
+      "isResidentOfCreationCountry": "Проживаете ли вы в стране регистрации?",
+      "passportRef": "Паспорт / документ, удостоверяющий личность",
+      "sector": "Сектор",
+      "activitySecondary": "Дополнительные виды деятельности",
+      "fundOrigin": "Происхождение средств",
+      "investmentAmount": "Планируемая сумма",
+      "isNonResidentInvestor": "Инвестор-нерезидент?",
+      "isRegulatedSector": "Регулируемый сектор?",
+      "wantsLocalRepresentative": "Хотели бы вы, чтобы вам помогал местный представитель, если это потребуется?",
+      "companyNameTurkey": "Желаемое название",
+      "companyNameAlt": "Второй вариант (необязательно)",
+      "turkeyProvince": "Провинция / İl",
+      "wilayaVille": "Вилайет / город",
+      "associateCount": "Число участников",
+      "directorRoleLabel": "Директор / управляющий / президент",
+      "mainNationality": "Основное гражданство",
+      "capitalAmountTurkey": "Размер капитала",
+      "currency": "Валюта",
+      "additionalInfo": "Дополнительная информация",
+      "documentReferenceField": "Документ / номер",
+      "addressSolution": "Вариант адреса"
+    },
+    "placeholders": {
+      "projectName": "Например: Международная консалтинговая компания",
+      "website": "https://",
+      "mainActivityTurkey": "Например: консалтинг, торговля, ИТ",
+      "wilayaVille": "Город или регион",
+      "activityDescriptionTurkey": "Опишите вашу деятельность...",
+      "companyNameTurkey": "Например: ABC Consulting",
+      "companyNameAlt": "Например: ABC Group",
+      "seatAddress": "Адрес юридического лица",
+      "cityGeneric": "Город",
+      "selectGeneric": "Выберите",
+      "addressSolution": "Собственное помещение / зарегистрированный агент / будет определено",
+      "associateCount": "Например: 1",
+      "fullName": "Полное имя",
+      "nationalityGeneric": "Гражданство",
+      "countryGeneric": "Страна",
+      "capitalAmountTurkey": "Например: 10000",
+      "currencyOptions": "EUR / DZD / TRY",
+      "ownershipSplit": "Например: Участник A 100%",
+      "exFrenchNationality": "Например: французское",
+      "exFranceCountry": "Например: Франция",
+      "documentReference": "Номер документа",
+      "describeActivity": "Точно опишите деятельность",
+      "sectorOptions": "Торговля / услуги / промышленность / другое",
+      "optional": "Необязательно",
+      "fundOrigin": "Страна / регион",
+      "amountGeneric": "Сумма",
+      "fillRequestedInfo": "Введите запрошенные сведения"
+    },
+    "commonOptions": {
+      "yes": "Да",
+      "no": "Нет",
+      "unknown": "Не знаю",
+      "tbd": "Будет определено"
+    },
+    "mandateRoles": {
+      "founder_partner": "Участник / Учредитель",
+      "president": "Президент",
+      "manager": "Управляющий",
+      "legal_representative": "Законный представитель",
+      "sole_trader": "Индивидуальный предприниматель",
+      "other": "Другое"
+    },
+    "notes": {
+      "seatLocal": "Документ, подтверждающий помещение (свидетельство о праве собственности или нотариально заверенный договор аренды на имя компании), предоставляете вы сами — он будет загружен на этапе «Документы».",
+      "statutes": "JurisWoo подготавливает учредительный акт для вашей организационно-правовой формы. Документы, подготовленные JurisWoo, загружать не нужно.",
+      "announcement": "JurisWoo подготавливает и контролирует публикацию обязательного юридического объявления.",
+      "documentsIntro": "Существует четыре статуса документов: включён в услугу, подготовлен JurisWoo, получен JurisWoo и документы, которые загружаете вы сами.",
+      "documentsFooter": "Документы со статусом «Загрузить» предоставляете вы сами. Документы «Подготовлено JurisWoo» составляются для вас. Документы «Получено JurisWoo» запрашиваются в соответствующих органах. Документы «Включено в услугу» не требуют от вас никаких действий.",
+      "registryOffice": "JurisWoo проверяет дело и готовит подачу заявки в соответствующий орган.",
+      "mandate": "Эта доверенность составляется JurisWoo, после чего направляется вам на согласование и подпись.",
+      "fiscalRates": "IBS (налог на прибыль организаций): 19% (производство товаров) / 23% (строительство и общественные работы, туризм) / 26% (прочие виды деятельности). НДС: 19% стандартная ставка / 9% пониженная ставка в зависимости от операции.",
+      "algeriaLegalFacts": {
+        "EURL": "Единственный участник. Минимальный уставный капитал по закону: 100 000 DA (справочная величина Ministère du Commerce).",
+        "SARL": "От 2 до 50 участников. Обязательного минимального капитала не установлено — определяется свободно уставом. Один или несколько управляющих (gérants). Правовая основа: Закон № 15-20.",
+        "SNC": "Минимум 2 участника. Обязательного минимального капитала не установлено. Неограниченная солидарная ответственность всех участников.",
+        "SPA": "Минимум 7 акционеров. Минимальный капитал: 1 000 000 DA (без публичного размещения) или 5 000 000 DA (с публичным размещением). Совет директоров: от 3 до 12 членов.",
+        "AE": "Уставный капитал не требуется. Регулируется Законом № 22-23 от 18 декабря 2022 года. Порог оборота и ставку налога IFU необходимо проверять в ANAE/DGI на момент подачи заявки."
+      },
+      "microEligibility": "Режим микропредпринимателя предполагает пороги оборота, которые различаются в зависимости от деятельности и периодически пересматриваются — перед подтверждением этого выбора проверьте действующие официальные пороги.",
+      "guichetUniqueDisclaimer": "Guichet Unique определяет точный перечень необходимых документов на основании заявленных вами сведений. Этот чек-лист носит предварительный, ориентировочный характер и не является гарантией полноты.",
+      "uploadConstraints": "Принимаемые форматы: только PDF, не более 10 МБ на файл.",
+      "turkeyDocuments": "В зависимости от дела может потребоваться организовать официальный перевод и легализацию/апостилирование документов, требуемые соответствующими органами.",
+      "foreignDocuments": "Для нерезидента процесс может включать особые этапы, связанные с иностранными документами, их переводом, легализацией и/или доверенностью, если это необходимо.",
+      "regulatedSectorReview": "Обратите внимание: некоторые виды деятельности или ситуации могут потребовать проверки на соответствие нормативным требованиям или участия местного специалиста до подачи документов.",
+      "localRepresentative": "Доверенность, если она требуется, должна соответствовать требованиям к форме и подписи, применимым в соответствующей стране.",
+      "turkeyNonFranceProject": "Вы регистрируете компанию в {{country}}. Следующие вопросы будут адаптированы под правила, применимые к иностранным инвесторам, и местные требования.",
+      "turkeySeatAddress": "Если у вас пока нет адреса для ведения деятельности, Juriswoo может предложить варианты юридического адреса, доступные в зависимости от страны.",
+      "activityAuthorization": "Выбранный вид деятельности может изменить применимые разрешения, обязательства или условия.",
+      "turkeyGenericStep": "Этот этап носит ориентировочный характер в данном прототипе. Итоговое содержание должно быть связано с движком регистрации компаний и нормативными требованиями выбранной страны.",
+      "turkeyFinalization": "Ваше дело готово к финальной проверке. Информация будет проверена перед подачей или вмешательством специалиста — в зависимости от страны и характера дела."
+    },
+    "docStatus": {
+      "required": "Обязательно",
+      "conditional": "Условно",
+      "client": "Загрузить",
+      "created": "Подготовлено JurisWoo",
+      "obtained": "Получено JurisWoo",
+      "included": "Включено в услугу",
+      "uploaded": "Загружено ✓"
+    },
+    "review": {
+      "complete": "Ваше дело укомплектовано полностью: все необходимые документы загружены, а основные сведения заполнены.",
+      "incomplete": "Прежде чем продолжить, необходимо восполнить следующее:",
+      "infoTitle": "Сводка сведений",
+      "documentsTitle": "Статус документов"
+    },
+    "upload": "Загрузить",
+    "replace": "Заменить",
+    "formule": {
+      "title": "Выберите свой тариф",
+      "subtitle": "Оплата производится после подготовки вашего дела.",
+      "essential": "Essentiel",
+      "essentialDesc": "Подготовка дела и документов.",
+      "accompanied": "Accompagné",
+      "accompaniedDesc": "Проверка и сопровождение.",
+      "premium": "Premium",
+      "premiumDesc": "Расширенная поддержка и сопровождение.",
+      "algeriaPackTitle": "Пакет «Алжир»",
+      "algeriaPackDesc": "Поддержка JurisWoo на всём протяжении процесса регистрации компании."
+    },
+    "payment": {
+      "title": "Оплата",
+      "subtitle": "Оплата производится после того, как ваше дело будет готово.",
+      "form": "Организационно-правовая форма",
+      "amount": "Сумма",
+      "company": "Компания",
+      "toBeCompleted": "Будет заполнено",
+      "payNow": "Оплатить и продолжить →",
+      "redirecting": "Перенаправление на страницу оплаты…",
+      "country": "Страна",
+      "turkeyPricingPending": "Стоимость уточняется — оплата будет доступна после окончательного утверждения цен для Турции. Пока вы можете продолжать заполнение своего дела."
+    },
+    "finalization": {
+      "title": "Завершение",
+      "subtitle": "Ваше дело достигло финального этапа.",
+      "status": "Статус",
+      "statusPaid": "Оплата зафиксирована — JurisWoo обрабатывает ваше дело.",
+      "statusPending": "Ожидается оплата."
+    },
+    "status": {
+      "in_progress": "В процессе",
+      "submitted": "Подано",
+      "in_review": "На рассмотрении",
+      "delivered": "Передано"
+    },
+    "errors": {
+      "paymentRequired": "Для продолжения необходимо произвести оплату.",
+      "mandateRequired": "Для продолжения необходимо подписать доверенность.",
+      "uploadNotPdf": "Принимаются только файлы формата PDF.",
+      "uploadTooLarge": "Размер файла превышает максимально допустимый — 10 МБ."
+    },
+    "actions": {
+      "source": "Источник",
+      "startNew": "← Начать новую регистрацию",
+      "download": "Скачать"
+    },
+    "mandate": {
+      "startSigning": "Подписать доверенность",
+      "devBypass": "Пропустить подпись (только для разработки)",
+      "confirming": "Подпись получена — подтверждение…",
+      "confirmTimeout": "Подтверждение занимает больше времени, чем ожидалось. Пожалуйста, повторите попытку немного позже.",
+      "signedConfirmation": "Доверенность успешно подписана.",
+      "downloadFrench": "Скачать на французском языке (подписано)",
+      "downloadEnglish": "Скачать на английском языке (перевод)",
+      "englishTranslationNote": "Английская версия является информационным переводом, предоставленным для удобства. Юридическую силу имеет только подписанная версия на французском языке."
+    },
+    "countries": {
+      "France": "Франция",
+      "Algérie": "Алжир",
+      "Turquie": "Турция"
+    },
+    "legalFormDescriptions": {
+      "SASU": "Единственный акционер, гибкая структура.",
+      "SAS": "Несколько акционеров, гибкое управление.",
+      "EURL": "Общество с ограниченной ответственностью с единственным участником.",
+      "SARL": "Структурированная форма для нескольких участников.",
+      "EI": "Индивидуальное предприятие.",
+      "SNC": "Полное товарищество с минимум двумя участниками.",
+      "SPA": "Акционерное общество.",
+      "AE": "Auto-entrepreneur — упрощённый режим, без уставного капитала.",
+      "Micro": "Индивидуальное предприятие в режиме микропредпринимателя.",
+      "LtdSti": "Limited Şirket",
+      "AS": "Anonim Şirket",
+      "Autre": ""
+    },
+    "stepNames": {
+      "Projet": "Проект",
+      "Forme juridique": "Организационно-правовая форма",
+      "Dénomination & siège": "Название компании и юридический адрес",
+      "Président": "Президент",
+      "Capital & apports": "Капитал и вклады",
+      "Statuts": "Устав",
+      "Annonce légale": "Юридическое объявление",
+      "Documents": "Документы",
+      "Mandat JurisWoo": "Доверенность JurisWoo",
+      "Formule": "Тариф",
+      "Paiement": "Оплата",
+      "Dépôt": "Подача документов",
+      "Finalisation": "Завершение",
+      "Associés & président": "Участники и президент",
+      "Gérant": "Управляющий",
+      "Associés & gérant(s)": "Участники и управляющий(е)",
+      "Identité & activité": "Личность и деятельность",
+      "Domiciliation": "Юридический адрес",
+      "Activité réglementée": "Регулируемая деятельность",
+      "Guichet unique": "Guichet Unique",
+      "Dénomination": "Название компании",
+      "Siège & local": "Юридический адрес и помещение",
+      "Associé unique & gérant": "Единственный участник и управляющий",
+      "Capital": "Капитал",
+      "Statuts & notaire": "Устав и нотариус",
+      "Publication": "Публикация",
+      "Dossier CNRC": "Дело в CNRC",
+      "Dossier ANAE": "Дело в ANAE",
+      "Formalités fiscales": "Налоговые формальности",
+      "Éligibilité micro-entreprise": "Право на статус микропредприятия",
+      "Pack Algérie": "Пакет «Алжир»",
+      "Associés & gérance": "Участники и руководство",
+      "Actionnaires": "Акционеры",
+      "Organes de gestion": "Органы управления",
+      "Siège & adresse": "Юридический адрес",
+      "Associé(s) & dirigeant(s)": "Участник(и) и руководитель(и)",
+      "Résidence & nationalité": "Место жительства и гражданство",
+      "Activité": "Деятельность",
+      "Investissement étranger": "Иностранные инвестиции",
+      "Documents des associés": "Документы участников",
+      "Mandat / procuration": "Доверенность",
+      "Vérification du dossier": "Проверка дела",
+      "Formalités": "Формальности"
+    },
+    "docNames": {
+      "Pièce d’identité du président": "Документ, удостоверяющий личность президента",
+      "Justificatif du siège social": "Документ, подтверждающий юридический адрес",
+      "Déclaration de non-condamnation + filiation": "Декларация об отсутствии судимости + справка о происхождении",
+      "Statuts SASU": "Устав SASU",
+      "Attestation de dépôt des fonds": "Свидетельство о внесении денежных средств",
+      "Attestation de parution": "Свидетельство о публикации",
+      "Mandat de formalités": "Доверенность на выполнение формальностей",
+      "Autorisation / qualification": "Разрешение / квалификация",
+      "Déclaration des bénéficiaires effectifs": "Декларация о бенефициарных владельцах",
+      "Pièces d’identité des dirigeants": "Документы, удостоверяющие личность руководителей",
+      "Pièces d’identité des associés concernés": "Документы, удостоверяющие личность соответствующих участников",
+      "Déclarations de non-condamnation + filiations": "Декларации об отсутствии судимости + справки о происхождении",
+      "Statuts SAS": "Устав SAS",
+      "Rapport du commissaire aux apports": "Заключение аудитора по вкладам",
+      "Bénéficiaires effectifs": "Бенефициарные владельцы",
+      "Pièce d’identité du gérant": "Документ, удостоверяющий личность управляющего",
+      "Statuts EURL": "Устав EURL",
+      "Pièces d’identité des gérant(s)": "Документы, удостоверяющие личность управляющего(их)",
+      "Statuts SARL": "Устав SARL",
+      "Pièce d’identité de l’entrepreneur": "Документ, удостоверяющий личность предпринимателя",
+      "Justificatif de domiciliation": "Документ, подтверждающий юридический адрес",
+      "Justificatif du local / domiciliation": "Документ, подтверждающий помещение / юридический адрес",
+      "Autorisation / diplôme / qualification": "Разрешение / диплом / квалификация",
+      "Extrait d’acte de naissance du gérant": "Свидетельство о рождении управляющего",
+      "Extrait de casier judiciaire du gérant": "Справка об отсутствии судимости управляющего",
+      "Justificatif du local / contrat de location notarié": "Документ, подтверждающий помещение / нотариально заверенный договор аренды",
+      "Certificat / réservation de dénomination": "Свидетельство / резервирование названия компании",
+      "Preuve de publication BOAL + quotidien": "Подтверждение публикации в BOAL + газете",
+      "Quittance droits de timbre": "Квитанция об уплате гербового сбора",
+      "Reçu droits d’immatriculation RC": "Квитанция об уплате регистрационного сбора торгового реестра",
+      "Agrément / autorisation": "Согласование / разрешение",
+      "Extraits d’acte de naissance des gérant(s)": "Свидетельства о рождении управляющего(их)",
+      "Casier judiciaire des gérant(s)": "Справка об отсутствии судимости управляющего(их)",
+      "Pièces d’identité de tous les associés": "Документы, удостоверяющие личность всех участников",
+      "Pièces des gérants": "Документы управляющих",
+      "Extraits d’acte de naissance des gérants": "Свидетельства о рождении управляющих",
+      "Casier judiciaire des gérants": "Справка об отсутствии судимости управляющих",
+      "Statuts SNC": "Устав SNC",
+      "Pièces d’identité des dirigeants concernés": "Документы, удостоверяющие личность соответствующих руководителей",
+      "Pièces des actionnaires concernés": "Документы соответствующих акционеров",
+      "Extraits d’acte de naissance des dirigeants": "Свидетельства о рождении руководителей",
+      "Casier judiciaire des dirigeants concernés": "Справка об отсутствии судимости соответствующих руководителей",
+      "Statuts SPA": "Устав SPA",
+      "Documents de capital / souscription": "Документы по капиталу / подписке",
+      "Déclaration du bénéficiaire effectif": "Декларация о бенефициарном владельце",
+      "Déclaration d’activité ANAE": "Декларация о деятельности ANAE",
+      "Copie du contrat CAPE": "Копия договора CAPE",
+      "Déclaration notariée d’insaisissabilité": "Нотариально удостоверенная декларация о неприкосновенности имущества"
+    },
+    "docStatusText": {
+      "Obligatoire": "Обязательно",
+      "Préparation": "Подготовка",
+      "Selon le cas": "В зависимости от случая",
+      "Obtention": "Получение",
+      "Si JurisWoo dépose": "Если JurisWoo подаёт документы от вашего имени",
+      "Si activité réglementée": "Если деятельность регулируемая",
+      "Obligatoire selon dossier": "Обязательно в зависимости от дела",
+      "Selon dossier": "В зависимости от дела",
+      "Pour dirigeants concernés": "Для соответствующих руководителей",
+      "Si apports concernés": "Если это касается вкладов",
+      "Si nécessaire": "При необходимости",
+      "Pour gérant(s)": "Для управляющего(их)",
+      "Selon situation": "В зависимости от ситуации",
+      "À fournir": "Предоставляется",
+      "Contrôle": "Проверка",
+      "Selon montage": "В зависимости от структуры сделки",
+      "Obligatoire — Préparation par JurisWoo": "Обязательно — подготавливается JurisWoo",
+      "Obligatoire — Obtention par JurisWoo": "Обязательно — получается JurisWoo",
+      "Obligatoire — pour les dirigeants concernés": "Обязательно — для соответствующих руководителей",
+      "Obligatoire — pour le(s) gérant(s)": "Обязательно — для управляющего(их)",
+      "Conditionnel — uniquement si des apports en numéraire sont prévus": "Условно — только если предусмотрены денежные вклады",
+      "Conditionnel — uniquement si des apports en nature sont prévus": "Условно — только если предусмотрены вклады в натуральной форме",
+      "Conditionnel — uniquement si vous mandatez JurisWoo pour les formalités": "Условно — только если вы поручаете формальности JurisWoo по доверенности",
+      "Conditionnel — uniquement si l’activité est réglementée": "Условно — только если деятельность регулируемая",
+      "Conditionnel — selon les informations déclarées — Préparation par JurisWoo": "Условно — в зависимости от заявленных сведений — подготавливается JurisWoo",
+      "Conditionnel — uniquement pour les associés concernés selon le dossier": "Условно — только для соответствующих участников в зависимости от дела",
+      "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Условно — только если используется рабочее помещение, отдельное от места жительства",
+      "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Условно — только если у предпринимателя есть договор CAPE",
+      "Conditionnel — uniquement si une déclaration a été établie": "Условно — только если такая декларация была составлена"
+    }
+  },
+  "enterpriseInquiry": {
+    "title": "Связаться с отделом продаж — Корпоративные клиенты",
+    "close": "Закрыть",
+    "sentMessage": "Спасибо — ваш запрос отправлен. Наша команда свяжется с вами в ближайшее время.",
+    "nameLabel": "Имя",
+    "emailLabel": "Электронная почта",
+    "companyLabel": "Компания",
+    "needLabel": "Что вам нужно?",
+    "needPlaceholder": "Объём, юрисдикции, сроки…",
+    "sending": "Отправка…",
+    "send": "Отправить запрос",
+    "preferEmail": "Предпочитаете электронную почту? Напишите нам напрямую на global@juriswoo.com.",
+    "requiredError": "Имя и адрес электронной почты обязательны.",
+    "submitError": "Не удалось отправить ваш запрос — попробуйте ещё раз или напишите напрямую на global@juriswoo.com."
+  },
+  "auth": {
+    "brand": "JurisWoo",
+    "panel": {
+      "heading": "Ваша умная юридическая платформа для бизнеса.",
+      "sub": "Создавайте, проверяйте и управляйте своими юридическими документами, отслеживайте изменения законодательства и регистрируйте компанию — всё на одной платформе.",
+      "f1_title": "Юридические документы",
+      "f1_desc": "Создавайте, настраивайте и управляйте договорами и соглашениями, соответствующими действующему законодательству.",
+      "f2_title": "Юридический мониторинг",
+      "f2_desc": "Отслеживайте в реальном времени изменения законодательства и нормативных актов, влияющие на ваш бизнес.",
+      "f3_title": "Регистрация компании",
+      "f3_desc": "Зарегистрируйте компанию во Франции или Алжире шаг за шагом вместе с нашими экспертами.",
+      "f4_title": "Юридическая экспертиза",
+      "f4_desc": "Доверьте проверку ваших документов сертифицированным юристам для большей уверенности.",
+      "f5_title": "Международная деятельность",
+      "f5_desc": "Франция, Алжир, Европа и MENA — трансграничная юридическая поддержка без границ.",
+      "badge": "Юридическая автоматизация на основе ИИ",
+      "protectionTitle": "СЕРТИФИЦИРОВАННАЯ ЗАЩИТА",
+      "protectionDesc": "Соответствие GDPR • Сеть, сертифицированная коллегией адвокатов • Безопасность корпоративного уровня",
+      "rating": "Оценка 4,9/5",
+      "trust": "Нам доверяют более 500 компаний по всей Европе и региону MENA"
+    },
+    "login": {
+      "title": "С возвращением",
+      "subtitle": "Войдите в свою учётную запись",
+      "submit": "Войти",
+      "loading": "Вход в систему…",
+      "forgot": "Забыли пароль?",
+      "or": "или",
+      "createAccount": "Создать учётную запись",
+      "applyAsLawyer": "Подать заявку в качестве юриста →",
+      "successTitle": "Вы вошли в систему!",
+      "successSubtitle": "Перенаправление…"
+    },
+    "signup": {
+      "title": "Создайте учётную запись",
+      "subtitle": "Начните создавать юридические документы",
+      "submit": "Создать учётную запись",
+      "loading": "Создание учётной записи…",
+      "haveAccount": "Уже есть учётная запись?",
+      "signIn": "Войти",
+      "successTitle": "Учётная запись создана!",
+      "successSubtitle": "Проверьте почту, чтобы подтвердить адрес."
+    },
+    "applyLawyer": {
+      "title": "Подать заявку в качестве юриста",
+      "subtitle": "Присоединяйтесь к сети сертифицированных юристов JurisWoo — отправьте свои документы на рассмотрение.",
+      "submit": "Подать заявку",
+      "successTitle": "Заявка подана!",
+      "successSubtitle": "Проверьте почту, чтобы подтвердить адрес, затем войдите в систему, чтобы отправить документы и сведения на рассмотрение."
+    },
+    "fields": {
+      "email": "Адрес электронной почты",
+      "password": "Пароль",
+      "confirmPassword": "Подтвердите пароль",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль",
+      "emailPlaceholder": "you@example.com",
+      "passwordPlaceholder": "Введите пароль",
+      "confirmPasswordPlaceholder": "Введите пароль ещё раз",
+      "firstNamePlaceholder": "Софья",
+      "lastNamePlaceholder": "Мартен"
+    },
+    "errors": {
+      "invalidCredentials": "Неверный адрес электронной почты или пароль.",
+      "email": "Введите корректный адрес электронной почты.",
+      "password": "Пароль должен содержать не менее 8 символов.",
+      "confirmPassword": "Пароли не совпадают.",
+      "required": "Это поле обязательно для заполнения.",
+      "emailTaken": "Учётная запись с таким адресом электронной почты уже существует.",
+      "signupFailed": "Не удалось создать учётную запись. Пожалуйста, попробуйте ещё раз."
+    },
+    "password": {
+      "min8": "Не менее 8 символов",
+      "min12": "Не менее 12 символов (более надёжно)",
+      "mixedCase": "Заглавные и строчные буквы",
+      "numberSymbol": "Цифра и специальный символ"
+    },
+    "forgotPassword": {
+      "title": "Сброс пароля",
+      "subtitle": "Введите свою электронную почту, и мы отправим вам ссылку для сброса пароля.",
+      "submit": "Отправить ссылку для сброса",
+      "loading": "Отправка…",
+      "successTitle": "Проверьте почту",
+      "successSubtitle": "Если учётная запись с таким адресом существует, мы отправили на неё ссылку для сброса пароля.",
+      "failed": "Произошла ошибка. Пожалуйста, попробуйте ещё раз.",
+      "backToLogin": "Вернуться к входу"
+    },
+    "resetPassword": {
+      "title": "Установите новый пароль",
+      "subtitle": "Выберите новый пароль для своей учётной записи.",
+      "submit": "Сбросить пароль",
+      "loading": "Сброс…",
+      "successTitle": "Пароль сброшен",
+      "successSubtitle": "Ваш пароль обновлён. Войдите в систему с новым паролем.",
+      "goToLogin": "Перейти к входу",
+      "failed": "Произошла ошибка. Пожалуйста, попробуйте ещё раз.",
+      "invalidTitle": "Срок действия ссылки истёк",
+      "invalidSubtitle": "Эта ссылка для сброса пароля недействительна или срок её действия истёк. Запросите новую ссылку.",
+      "requestNew": "Запросить новую ссылку"
+    }
+  },
+  "nav": {
+    "documents": "Документы",
+    "why": "Почему JurisWoo",
+    "how": "Как это работает",
+    "aiForm": "AI-форма",
+    "pricing": "Тарифы",
+    "international": "Международная деятельность",
+    "signIn": "Войти",
+    "createDocument": "Создать документ"
+  },
+  "home": {
+    "meta": {
+      "title": "JurisWoo — юридические документы на основе ИИ для малого и среднего бизнеса",
+      "description": "Создавайте договоры и повседневные юридические документы за несколько простых шагов, адаптированных под ваши юрисдикции и языки, с возможностью проверки местным экспертом."
+    },
+    "hero": {
+      "badge": "Нам доверяют компании малого и среднего бизнеса по всей Европе",
+      "title": "Создайте свои юридические документы всего за несколько шагов",
+      "subtitle": "JurisWoo помогает малому и среднему бизнесу создавать договоры и повседневные юридические документы с помощью пошагового процесса, адаптированного под их бизнес, юрисдикции и рабочие языки, с возможностью проверки местным экспертом.",
+      "createDocument": "Создать документ",
+      "exploreTemplates": "Посмотреть шаблоны",
+      "card": {
+        "assistant": "ИИ-помощник по документам",
+        "step": "Шаг 2 из 4",
+        "title": "Договор о партнёрстве",
+        "subtitle": "Заполните основные сведения перед созданием документа.",
+        "jurisdiction": "Основная юрисдикция",
+        "language": "Язык документа",
+        "partyA": "Сторона A",
+        "partyB": "Сторона B",
+        "clauses": "Пункты для включения",
+        "context": "Контекст деятельности",
+        "outputs": "Форматы: DOCX • PDF • сводка рисков",
+        "generate": "Создать"
+      }
+    },
+    "documents": {
+      "title": "Самые востребованные документы для малого и среднего бизнеса",
+      "subtitle": "Начните с шаблона, который уже отражает то, как малый и средний бизнес реально торгует, нанимает сотрудников и заключает партнёрства через границы.",
+      "useTemplate": "Использовать этот шаблон",
+      "cards": [
+        {
+          "title": "Договор купли-продажи",
+          "desc": "Условия продажи товаров, поставка, оплата и основные положения об ответственности."
+        },
+        {
+          "title": "Договор оказания услуг",
+          "desc": "Объём, результаты, оплата и сроки для оказания услуг."
+        },
+        {
+          "title": "Договор о партнёрстве",
+          "desc": "Распределение доходов, управление и выход из партнёрства."
+        },
+        {
+          "title": "NDA — соглашение о конфиденциальности",
+          "desc": "Защитите конфиденциальную информацию до и во время переговоров."
+        },
+        {
+          "title": "Условия использования",
+          "desc": "Условия использования сайта или платформы, адаптированные под ваш рынок."
+        },
+        {
+          "title": "Договор с фрилансером",
+          "desc": "Условия сотрудничества с независимым подрядчиком, права на интеллектуальную собственность и график оплаты."
+        },
+        {
+          "title": "Дистрибьюторский договор",
+          "desc": "Территория, эксклюзивность и целевые показатели для дистрибьюторов."
+        },
+        {
+          "title": "Официальная претензия",
+          "desc": "Структурированная досудебная претензия с правовым обоснованием и сроками."
+        }
+      ]
+    },
+    "why": {
+      "title": "Почему JurisWoo",
+      "subtitle": "Пошаговое составление документов, учёт трансграничной специфики и поддержка юриста, когда ставки растут.",
+      "panels": [
+        {
+          "title": "Умная анкета",
+          "body": "Поля адаптируются в зависимости от типа документа, языка, формата отношений B2B/B2C и целевой юрисдикции."
+        },
+        {
+          "title": "Трансграничная логика",
+          "body": "Единый процесс для нескольких рынков, нескольких языков и множества повседневных юридических потребностей."
+        },
+        {
+          "title": "Передача эксперту",
+          "body": "Если случай выходит за рамки самостоятельного обслуживания, клиент может запросить проверку юристом или адаптацию под местное законодательство."
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Простой процесс из 4 шагов",
+      "subtitle": "Четыре шага без лишних сложностей: выбрать, заполнить, проверить, создать.",
+      "steps": [
+        {
+          "title": "Выбрать",
+          "body": "Выберите тип документа, соответствующий вашей задаче."
+        },
+        {
+          "title": "Заполнить",
+          "body": "Укажите ключевые сведения в зависимости от вашей деятельности и юрисдикции."
+        },
+        {
+          "title": "Проверить",
+          "body": "Проверьте чувствительные моменты, предложенные пункты и любые предупреждения."
+        },
+        {
+          "title": "Создать",
+          "body": "Скачайте документ и при необходимости запросите проверку экспертом."
+        }
+      ]
+    },
+    "international": {
+      "title": "Создано для трансграничной деятельности",
+      "body": "JurisWoo может стать настоящим операционным звеном между самостоятельным созданием документов и сетью местных экспертов — устойчивым конкурентным преимуществом для вашего бизнеса."
+    },
+    "cta": {
+      "title": "Нужна проверка местным юристом?",
+      "body": "Для более сложных вопросов клиент может перейти к проверке юристом-партнёром, специализирующимся на соответствующей юрисдикции.",
+      "talkToExpert": "Связаться с экспертом"
+    },
+    "footer": {
+      "tagline": "Легалтех • Документы • Международная деятельность • Эксперты",
+      "contact": "Контакты: global@juriswoo.com",
+      "rights": "© JurisWoo. Все права защищены."
+    }
+  },
+  "wizard": {
+    "sectionTitle": "Заполните форму, чтобы создать документ",
+    "sectionSubtitle": "Этот конструктор собирает всю необходимую информацию. Проверка учётной записи не выполняется до финального шага «Создать» — вы можете свободно всё изучить.",
+    "aside": {
+      "title": "Создать документ",
+      "subtitle": "Короткий, понятный и удобный процесс для малого и среднего бизнеса."
+    },
+    "steps": {
+      "jurisdiction": "1. Юрисдикция",
+      "need": "2. Потребность",
+      "parties": "3. Стороны",
+      "context": "4. Контекст",
+      "validation": "5. Подтверждение"
+    },
+    "errors": {
+      "required": "Это поле обязательно для заполнения."
+    },
+    "card": {
+      "title": "Генератор JurisWoo",
+      "subtitle": "Заполните основные сведения перед созданием документа."
+    },
+    "select": "Выберите…",
+    "categories": {
+      "Creation": {
+        "label": "Регистрация компании",
+        "heading": "Регистрация компании и корпоративное управление"
+      },
+      "Commercial": {
+        "label": "Коммерческие договоры",
+        "heading": "Коммерческие договоры"
+      },
+      "Employment": {
+        "label": "Трудовые отношения",
+        "heading": "Трудовые отношения и HR"
+      },
+      "Compliance": {
+        "label": "GDPR и соответствие требованиям",
+        "heading": "GDPR и соответствие требованиям"
+      },
+      "International": {
+        "label": "Международная деятельность",
+        "heading": "Международная деятельность"
+      }
+    },
+    "countries": {
+      "France": "Франция",
+      "Spain": "Испания",
+      "Italy": "Италия",
+      "UAE": "ОАЭ",
+      "United Kingdom": "Великобритания",
+      "United States": "США",
+      "Algeria": "Алжир",
+      "Turkey": "Турция"
+    },
+    "relationshipTypes": {
+      "B2B": "B2B",
+      "B2C": "B2C",
+      "Mixed partnership": "Смешанное партнёрство"
+    },
+    "clauses": {
+      "Confidentiality": "Конфиденциальность",
+      "Termination": "Расторжение",
+      "GDPR": "GDPR",
+      "Intellectual property": "Интеллектуальная собственность",
+      "Arbitration": "Арбитраж",
+      "Exclusivity": "Эксклюзивность"
+    },
+    "jurisdiction": {
+      "title": "Для какой страны это нужно?",
+      "subtitle": "Выберите юрисдикцию, требованиям которой должен соответствовать документ.",
+      "selectCta": "Выбрать →",
+      "otherLabel": "Другая юрисдикция",
+      "otherCta": "Связаться с нами →"
+    },
+    "step1": {
+      "title": "Ваша потребность",
+      "subtitle": "Теперь определите, какой документ вам нужен.",
+      "documentType": "Тип документа",
+      "jurisdiction": "Основная юрисдикция",
+      "objective": "Цель документа",
+      "objectivePlaceholder": "Просто опишите, что вы хотите обеспечить или оформить.",
+      "quotaWarningTitle": "Документы уровня {{tier}} закончились",
+      "quotaWarningBody": "Вы использовали все {{quota}} документов уровня {{tier}}, включённых в ваш тариф в этом месяце. Вы можете продолжать заполнять эту форму, но не сможете отправить её, пока не перейдёте на более высокий тариф или не добавите дополнительный документ.",
+      "searchPlaceholder": "Найти документ…",
+      "allCategories": "Все категории",
+      "selected": "Выбрано:",
+      "noResults": "По вашему запросу документов не найдено.",
+      "notSureTitle": "Не уверены, какой документ вам нужен?",
+      "notSureBody": "Просто опишите вашу ситуацию в поле «Цель» ниже — наша команда поможет подобрать нужный документ, вам не обязательно знать его точное название."
+    },
+    "step2": {
+      "title": "Участвующие стороны",
+      "subtitle": "Укажите основные сведения о сторонах, подписывающих документ.",
+      "hasSecondParty": "Участвует ли в этом документе вторая сторона?",
+      "partyAName": "Название/имя стороны A",
+      "partyBName": "Название/имя стороны B",
+      "partyACountry": "Страна стороны A",
+      "partyBCountry": "Страна стороны B",
+      "effectiveDate": "Дата вступления в силу",
+      "duration": "Срок действия",
+      "durationPlaceholder": "например, 12 месяцев"
+    },
+    "step3": {
+      "title": "Контекст документа",
+      "subtitle": "Ответьте на вопросы, которые помогут определить применимый процесс.",
+      "language": "Язык документа",
+      "relationshipType": "Тип отношений",
+      "businessContext": "Контекст деятельности",
+      "businessContextPlaceholder": "Например: консалтинговый проект, продажа товаров, коммерческое партнёрство, дистрибуция и т. д.",
+      "amount": "Сумма / стоимость",
+      "amountPlaceholder": "например, 12 000 евро",
+      "paymentTerms": "Условия оплаты",
+      "paymentTermsPlaceholder": "например, 30 дней с конца месяца",
+      "clauses": "Пункты для включения",
+      "notes": "Особые примечания",
+      "notesPlaceholder": "Укажите здесь любые особые ограничения, детали объёма работ, территорию или иную полезную информацию.",
+      "whyNoticeTitle": "Почему эти вопросы?",
+      "whyNoticeBody": "JurisWoo использует предоставленные сведения, чтобы структурировать документ и определить применимый процесс. Вопросы могут отличаться в зависимости от документа и страны."
+    },
+    "yes": "Да",
+    "no": "Нет",
+    "partyLabels": {
+      "employer": "Работодатель",
+      "employee": "Работник",
+      "transferor": "Передающая сторона",
+      "transferee": "Принимающая сторона",
+      "controller": "Оператор данных",
+      "processor": "Обработчик данных",
+      "supplier": "Поставщик",
+      "distributor": "Дистрибьютор"
+    },
+    "dynamicFields": {
+      "sectionTitle": "Особенности, специфичные для документа",
+      "sectionSubtitle": "Эти вопросы относятся именно к выбранному вами типу документа.",
+      "pv_assemblee": {
+        "meetingType": { "label": "Тип собрания", "options": { "ordinary": "Очередное общее собрание", "extraordinary": "Внеочередное общее собрание" } },
+        "meetingDateTime": { "label": "Дата и время собрания" },
+        "meetingPlace": { "label": "Место проведения собрания" },
+        "attendees": { "label": "Участники", "placeholder": "Перечислите каждого участника и количество представляемых им долей/голосов" },
+        "quorum": { "label": "Достигнутый кворум", "placeholder": "например, представлено 12 из 15 долей" },
+        "agendaItems": { "label": "Вопросы повестки дня", "placeholder": "Перечислите каждый пункт повестки дня" },
+        "resolutions": { "label": "Решения и результаты голосования", "placeholder": "По каждому решению укажите текст и результат голосования (за / против / воздержался)" },
+        "chairName": { "label": "Председатель собрания" },
+        "secretaryName": { "label": "Секретарь собрания" }
+      },
+      "reglement_interieur": {
+        "companyName": { "label": "Название компании" },
+        "scope": { "label": "Сфера применения", "placeholder": "К каким сотрудникам и/или объектам это применяется" },
+        "disciplinaryScale": { "label": "Шкала дисциплинарных взысканий", "placeholder": "например, устное замечание, письменный выговор, отстранение, увольнение" },
+        "harassmentPolicyIncluded": { "label": "Включить обязательные положения о предотвращении домогательств и дискриминации" },
+        "itUsageRules": { "label": "Правила использования ИТ / оборудования" },
+        "alcoholDrugsPolicy": { "label": "Включить политику в отношении алкоголя и наркотиков" }
+      },
+      "politique_confidentialite": {
+        "controllerIdentity": { "label": "Данные оператора персональных данных", "placeholder": "Название компании и контактные данные" },
+        "dataCategories": { "label": "Категории собираемых персональных данных" },
+        "processingPurposes": { "label": "Цели обработки" },
+        "legalBasis": { "label": "Правовое основание", "options": { "consent": "Согласие", "contract": "Исполнение договора", "legitimate_interest": "Законный интерес" } },
+        "retentionPeriods": { "label": "Сроки хранения" },
+        "rightsContact": { "label": "Контакт для обращений по правам субъектов данных" },
+        "internationalTransfers": { "label": "Предполагает ли это международную передачу данных?" },
+        "transferDestination": { "label": "Страна(ы) назначения передачи данных" }
+      },
+      "politique_cookies": {
+        "siteIdentity": { "label": "Название сайта / приложения" },
+        "cookieCategories": { "label": "Используемые категории файлов cookie", "options": { "essential": "Обязательные", "analytics": "Аналитические", "marketing": "Маркетинговые" } },
+        "thirdPartyProviders": { "label": "Указанные сторонние поставщики", "placeholder": "например, Google Analytics, Meta Pixel" },
+        "consentMechanism": { "label": "Механизм получения согласия", "placeholder": "Как собирается и может быть отозвано согласие" }
+      },
+      "terms_and_conditions": {
+        "serviceDescription": { "label": "Описание сервиса / платформы" },
+        "eligibilityRequirements": { "label": "Требования к пользователям" },
+        "acceptableUse": { "label": "Ограничения допустимого использования" },
+        "ipOwnership": { "label": "Права на интеллектуальную собственность на контент платформы" },
+        "ugcLicense": { "label": "Условия лицензии на пользовательский контент", "placeholder": "Оставьте пустым, если не применимо" }
+      },
+      "mentions_legales": {
+        "companyLegalName": { "label": "Полное юридическое наименование компании" },
+        "legalForm": { "label": "Организационно-правовая форма" },
+        "shareCapital": { "label": "Уставный капитал" },
+        "registeredAddress": { "label": "Юридический адрес" },
+        "registrationNumber": { "label": "Регистрационный номер (RCS/SIRET или аналог)" },
+        "publicationDirector": { "label": "Имя директора публикации" },
+        "hostingProvider": { "label": "Данные и адрес хостинг-провайдера" }
+      },
+      "cgv": {
+        "sellerIdentity": { "label": "Юридические данные и регистрационные сведения продавца" },
+        "productCategories": { "label": "Категории продаваемых товаров / услуг" },
+        "customerType": { "label": "Тип клиентов", "options": { "B2C": "Потребители (B2C)", "B2B": "Компании (B2B)" } },
+        "deliveryTerms": { "label": "Условия доставки" },
+        "withdrawalRightApplies": { "label": "Применяется обязательное право на отказ от договора в течение 14 дней" }
+      },
+      "milestoneList": {
+        "namePlaceholder": "Название этапа",
+        "deliverablePlaceholder": "Результат",
+        "add": "+ Добавить этап",
+        "remove": "Удалить"
+      },
+      "service_agreement": {
+        "scopeOfWork": { "label": "Объём работ / результаты", "placeholder": "Опишите конкретные результаты и этапы данного проекта" },
+        "liabilityCap": { "label": "Предел ответственности", "placeholder": "например, общая сумма вознаграждения за последние 12 месяцев" },
+        "terminationNotice": { "label": "Срок уведомления о расторжении", "placeholder": "например, письменное уведомление за 30 дней" }
+      },
+      "sales_agreement": {
+        "scopeOfWork": { "label": "Объём работ / результаты", "placeholder": "Опишите конкретные результаты и этапы данного проекта" },
+        "liabilityCap": { "label": "Предел ответственности", "placeholder": "например, общая сумма вознаграждения за последние 12 месяцев" },
+        "terminationNotice": { "label": "Срок уведомления о расторжении", "placeholder": "например, письменное уведомление за 30 дней" },
+        "goodsDescription": { "label": "Описание товаров / продукции", "placeholder": "Опишите продаваемые товары, включая характеристики" },
+        "quantity": { "label": "Количество" },
+        "deliveryIncoterm": {
+          "label": "Условия поставки (Инкотермс)",
+          "options": {
+            "EXW": "EXW – Франко склад",
+            "FCA": "FCA – Франко перевозчик",
+            "CPT": "CPT – Перевозка оплачена до",
+            "CIP": "CIP – Перевозка и страхование оплачены до",
+            "DAP": "DAP – Поставка в месте назначения",
+            "DPU": "DPU – Поставка в месте назначения с разгрузкой",
+            "DDP": "DDP – Поставка с оплатой пошлины",
+            "FAS": "FAS – Свободно вдоль борта судна",
+            "FOB": "FOB – Франко борт",
+            "CFR": "CFR – Стоимость и фрахт",
+            "CIF": "CIF – Стоимость, страхование и фрахт"
+          }
+        }
+      },
+      "contrat_fournisseur": {
+        "scopeOfWork": { "label": "Объём работ / результаты", "placeholder": "Опишите конкретные результаты и этапы данного проекта" },
+        "liabilityCap": { "label": "Предел ответственности", "placeholder": "например, общая сумма вознаграждения за последние 12 месяцев" },
+        "terminationNotice": { "label": "Срок уведомления о расторжении", "placeholder": "например, письменное уведомление за 30 дней" },
+        "goodsDescription": { "label": "Описание товаров / продукции", "placeholder": "Опишите продаваемые товары, включая характеристики" },
+        "quantity": { "label": "Количество" },
+        "deliveryIncoterm": {
+          "label": "Условия поставки (Инкотермс)",
+          "options": {
+            "EXW": "EXW – Франко склад",
+            "FCA": "FCA – Франко перевозчик",
+            "CPT": "CPT – Перевозка оплачена до",
+            "CIP": "CIP – Перевозка и страхование оплачены до",
+            "DAP": "DAP – Поставка в месте назначения",
+            "DPU": "DPU – Поставка в месте назначения с разгрузкой",
+            "DDP": "DDP – Поставка с оплатой пошлины",
+            "FAS": "FAS – Свободно вдоль борта судна",
+            "FOB": "FOB – Франко борт",
+            "CFR": "CFR – Стоимость и фрахт",
+            "CIF": "CIF – Стоимость, страхование и фрахт"
+          }
+        },
+        "volumeCommitments": { "label": "Обязательства по объёму", "placeholder": "например, минимальные объёмы заказа за период" }
+      },
+      "freelance_agreement": {
+        "scopeOfWork": { "label": "Объём работ / результаты", "placeholder": "Опишите конкретные результаты и этапы данного проекта" },
+        "liabilityCap": { "label": "Предел ответственности", "placeholder": "например, общая сумма вознаграждения за последние 12 месяцев" },
+        "terminationNotice": { "label": "Срок уведомления о расторжении", "placeholder": "например, письменное уведомление за 30 дней" },
+        "independentContractorAck": { "label": "Подтверждаю, что это действительно сотрудничество с независимым подрядчиком, а не скрытые трудовые отношения" }
+      },
+      "it_development_agreement": {
+        "scopeOfWork": { "label": "Объём работ / результаты", "placeholder": "Опишите конкретные результаты и этапы данного проекта" },
+        "liabilityCap": { "label": "Предел ответственности", "placeholder": "например, общая сумма вознаграждения за последние 12 месяцев" },
+        "terminationNotice": { "label": "Срок уведомления о расторжении", "placeholder": "например, письменное уведомление за 30 дней" },
+        "milestones": { "label": "Техническое задание и этапы" },
+        "ipOwnership": { "label": "Права на код / интеллектуальную собственность", "options": { "full_assignment": "Полная передача клиенту", "license": "Лицензия клиенту" } },
+        "acceptanceTestingCriteria": { "label": "Критерии приёмочного тестирования", "placeholder": "Как будут тестироваться и приниматься результаты" },
+        "sourceCodeEscrow": { "label": "Включить условие о депонировании исходного кода (эскроу)" }
+      },
+      "nda_confidentiality": {
+        "ndaType": { "label": "Тип NDA", "options": { "unilateral": "Односторонний", "mutual": "Взаимный" } },
+        "disclosurePurpose": { "label": "Цель раскрытия информации", "placeholder": "например, оценка потенциального партнёрства" },
+        "survivalPeriod": { "label": "Срок сохранения конфиденциальности", "placeholder": "например, 5 лет после прекращения действия" },
+        "permittedExceptions": { "label": "Допустимые исключения из режима раскрытия", "placeholder": "например, информация уже является общедоступной, требуется по закону, разработана независимо" }
+      },
+      "nda_international": {
+        "ndaType": { "label": "Тип NDA", "options": { "unilateral": "Односторонний", "mutual": "Взаимный" } },
+        "disclosurePurpose": { "label": "Цель раскрытия информации", "placeholder": "например, оценка потенциального партнёрства" },
+        "survivalPeriod": { "label": "Срок сохранения конфиденциальности", "placeholder": "например, 5 лет после прекращения действия" },
+        "permittedExceptions": { "label": "Допустимые исключения из режима раскрытия", "placeholder": "например, информация уже является общедоступной, требуется по закону, разработана независимо" },
+        "governingLaw": { "label": "Применимое право" },
+        "disputeForum": { "label": "Форум разрешения споров", "placeholder": "например, арбитраж МТП в Париже или суды..." }
+      },
+      "partyList": {
+        "namePlaceholder": "Полное имя",
+        "nationalityAddressPlaceholder": "Гражданство / адрес",
+        "sharesPlaceholder": "Доли",
+        "percentagePlaceholder": "% владения",
+        "add": "+ Добавить",
+        "contributionTypes": {
+          "cash": "Денежный",
+          "in_kind": "В натуральной форме",
+          "industry": "Трудовой (навыки/услуги)"
+        }
+      },
+      "statuts_de_societe": {
+        "companyName": { "label": "Название компании" },
+        "legalForm": { "label": "Организационно-правовая форма", "options": { "SARL": "SARL", "SAS": "SAS", "SA": "SA", "EURL": "EURL", "SASU": "SASU" } },
+        "shareCapital": { "label": "Размер уставного капитала" },
+        "founders": { "label": "Учредители" },
+        "registeredOfficeAddress": { "label": "Юридический адрес" },
+        "corporatePurpose": { "label": "Предмет деятельности компании", "placeholder": "Опишите вид деятельности компании (objet social)" },
+        "duration": { "label": "Срок действия" },
+        "managementStructure": { "label": "Структура управления", "placeholder": "Имя управляющего/президента и его полномочия" },
+        "fiscalYearEnd": { "label": "Дата окончания финансового года" },
+        "decisionMajorityRules": { "label": "Порядок принятия решений и большинство голосов", "placeholder": "Требуемое большинство для обычных и внеочередных решений" }
+      },
+      "pacte_associes": {
+        "companyIdentification": { "label": "Идентификация компании", "placeholder": "Название компании и регистрационный номер" },
+        "shareholders": { "label": "Акционеры" },
+        "governanceRights": { "label": "Права управления", "placeholder": "Места в совете директоров, вопросы, требующие вето" },
+        "shareTransferRestrictions": { "label": "Ограничения на передачу долей", "placeholder": "Преимущественное право покупки, положения о согласовании (agrément)" },
+        "exitMechanisms": { "label": "Механизмы выхода", "options": { "drag_along": "Право требовать присоединения (drag-along)", "tag_along": "Право присоединения (tag-along)", "put_option": "Опцион на продажу", "call_option": "Опцион на покупку" } },
+        "nonCompete": { "label": "Включить условие о неконкуренции" },
+        "nonCompeteDuration": { "label": "Срок действия условия о неконкуренции" },
+        "deadlockResolution": { "label": "Механизм разрешения тупиковых ситуаций" },
+        "term": { "label": "Срок действия" }
+      },
+      "cession_parts_actions": {
+        "companyName": { "label": "Компания, доли/акции которой передаются" },
+        "companyRegistrationNumber": { "label": "Регистрационный номер компании" },
+        "shareClassQuantity": { "label": "Класс / количество долей" },
+        "pricePerShare": { "label": "Цена за долю" },
+        "totalPrice": { "label": "Общая цена" },
+        "paymentSchedule": { "label": "График оплаты" },
+        "warrantyClause": { "label": "Условие о гарантиях", "placeholder": "Гарантия активов и пассивов" },
+        "conditionsPrecedent": { "label": "Применяются отлагательные условия", "placeholder": "например, согласие других акционеров, отказ от преимущественного права" },
+        "conditionsPrecedentDetail": { "label": "Подробности отлагательных условий" }
+      },
+      "partnership_agreement": {
+        "jointVentureObjective": { "label": "Цель партнёрства / совместного предприятия" },
+        "partyAContribution": { "label": "Вклад стороны A", "placeholder": "Капитал, ресурсы, экспертиза" },
+        "partyBContribution": { "label": "Вклад стороны B", "placeholder": "Капитал, ресурсы, экспертиза" },
+        "profitLossSharing": { "label": "Формула распределения прибыли / убытков" },
+        "governanceDecisionMaking": { "label": "Управление / принятие решений" },
+        "exitTerminationConditions": { "label": "Условия выхода / прекращения" },
+        "nonCompete": { "label": "Включить условие о неконкуренции" },
+        "jointIpOwnership": { "label": "Распределение прав на совместную интеллектуальную собственность", "options": { "party_a": "Сторона A", "party_b": "Сторона B", "shared": "Совместно", "other": "Другое" } }
+      },
+      "contrat_travail": {
+        "jobTitle": { "label": "Должность / классификация" },
+        "contractType": { "label": "Тип договора", "options": { "cdi": "Бессрочный (CDI)", "cdd": "Срочный (CDD)" } },
+        "trialPeriodDuration": { "label": "Срок испытательного периода" },
+        "paymentFrequency": { "label": "Периодичность выплаты заработной платы", "options": { "monthly": "Ежемесячно", "biweekly": "Раз в две недели", "weekly": "Еженедельно" } },
+        "workingHoursSchedule": { "label": "Рабочее время / график" },
+        "workplaceLocation": { "label": "Место работы" },
+        "startDate": { "label": "Дата начала работы" },
+        "collectiveBargainingAgreement": { "label": "Применимое коллективное соглашение", "placeholder": "Необязательно — номер/название" },
+        "noticePeriod": { "label": "Срок уведомления" },
+        "nonCompete": { "label": "Включить условие о неконкуренции (примечание: по французскому законодательству требуется компенсация в случае применения)" }
+      },
+      "accord_teletravail": {
+        "employmentContractReference": { "label": "Ссылка на основной трудовой договор", "placeholder": "Обычно это дополнительное соглашение, а не самостоятельный договор" },
+        "remoteWorkSchedule": { "label": "График удалённой работы", "placeholder": "например, 2 дня в неделю" },
+        "equipmentProvided": { "label": "Предоставляемое оборудование" },
+        "expenseReimbursement": { "label": "Условия возмещения расходов" },
+        "rightToDisconnect": { "label": "Условие о праве на отключение" },
+        "reversibilityClause": { "label": "Условие об обратимости", "placeholder": "Условия возврата к работе в офисе" }
+      },
+      "accord_sous_traitance_donnees": {
+        "processingSubjectPurpose": { "label": "Предмет и цель обработки данных" },
+        "dataSubjectsAndTypes": { "label": "Категории субъектов данных и типы данных" },
+        "securityMeasures": { "label": "Меры безопасности (ст. 32)", "options": { "encryption": "Шифрование", "access_control": "Контроль доступа", "pseudonymization": "Псевдонимизация", "backup": "Резервное копирование и восстановление", "incident_response": "План реагирования на инциденты" } },
+        "securityMeasuresOther": { "label": "Другие меры безопасности", "placeholder": "Необязательное свободное описание" },
+        "subProcessorAuthorized": { "label": "Субобработчики разрешены" },
+        "subProcessorDetail": { "label": "Правила привлечения субобработчиков" },
+        "breachNotificationTimeline": { "label": "Срок уведомления об утечке данных", "placeholder": "например, 72 часа" },
+        "dataDeletionOrReturn": { "label": "Удаление / возврат данных по окончании договора", "options": { "delete": "Удалить", "return": "Вернуть" } },
+        "auditRights": { "label": "Включить право на аудит" }
+      },
+      "contrat_commercial_international": {
+        "governingLaw": { "label": "Применимое право" },
+        "disputeResolution": { "label": "Механизм разрешения споров", "placeholder": "Арбитражное учреждение или судебный порядок + суд" },
+        "paymentCurrency": { "label": "Валюта платежа" },
+        "incoterms": {
+          "label": "Инкотермс",
+          "options": {
+            "EXW": "EXW – Франко склад",
+            "FCA": "FCA – Франко перевозчик",
+            "CPT": "CPT – Перевозка оплачена до",
+            "CIP": "CIP – Перевозка и страхование оплачены до",
+            "DAP": "DAP – Поставка в месте назначения",
+            "DPU": "DPU – Поставка в месте назначения с разгрузкой",
+            "DDP": "DDP – Поставка с оплатой пошлины",
+            "FAS": "FAS – Свободно вдоль борта судна",
+            "FOB": "FOB – Франко борт",
+            "CFR": "CFR – Стоимость и фрахт",
+            "CIF": "CIF – Стоимость, страхование и фрахт"
+          }
+        },
+        "forceMajeure": { "label": "Включить стандартное условие о форс-мажоре" }
+      },
+      "contrat_distribution": {
+        "territoryOfDistribution": { "label": "Территория дистрибуции" },
+        "exclusive": { "label": "Эксклюзивная дистрибуция (не отмечено = неэксклюзивная)" },
+        "minimumPurchaseCommitments": { "label": "Обязательства по минимальному объёму закупок" },
+        "terminationNoticeCompensation": { "label": "Уведомление о расторжении и компенсация", "placeholder": "Во многих юрисдикциях предусмотрена обязательная компенсация по закону — опишите применимые условия" },
+        "postTerminationNonCompete": { "label": "Включить условие о неконкуренции после прекращения договора" },
+        "postTerminationNonCompeteDuration": { "label": "Срок действия условия о неконкуренции после прекращения договора" },
+        "trademarkLicenseTerms": { "label": "Условия лицензии на товарный знак" }
+      }
+    },
+    "verification": {
+      "title": "Местная проверка",
+      "subtitle": "Укажите желаемый уровень участия в этом процессе.",
+      "included": {
+        "title": "Местная проверка включена в ваш тариф",
+        "body": "Ваш документ проходит процесс, включающий проверку местным специалистом, если это предусмотрено вашим тарифом."
+      },
+      "extraRequested": {
+        "title": "Хочу узнать, нужна ли дополнительная местная проверка",
+        "body": "JurisWoo может указать применимый процесс и любые отдельные сборы, связанные с ним."
+      },
+      "none": {
+        "title": "Местная проверка не требуется",
+        "body": "Только техническое создание/подготовка документа согласно выбранному тарифу."
+      },
+      "transparencyTitle": "Прозрачность — два вида отношений, два счёта.",
+      "transparencyBody": "Вознаграждение JurisWoo покрывает её поддержку и координацию. Вознаграждение местного специалиста выставляется отдельно, если оно не включено в ваш тариф."
+    },
+    "step5": {
+      "submittedTitle": "Запрос успешно отправлен",
+      "submittedBody": "Ваш документ обрабатывается. Наша юридическая команда проверит его перед передачей, если только вы не отказались от запроса местной проверки.",
+      "startNew": "← Создать новый документ",
+      "reviewTitle": "Сводка и подтверждение",
+      "reviewSubtitle": "Проверьте приведённую ниже сводную информацию, затем создайте предварительный черновик.",
+      "previewTitle": "Предварительный просмотр черновика",
+      "previewSubtitle": "Это черновик, созданный ИИ. Проверьте его, затем отправьте — наша юридическая команда проверит документ перед передачей вам окончательной версии.",
+      "draftGenerated": "Черновик создан — отправьте его ниже, чтобы запустить процесс.",
+      "editRegenerate": "← Изменить и создать заново",
+      "priceLabel": "Первый документ, на который распространяется предложение",
+      "priceSub": "Ознакомительное предложение",
+      "priceValue": "БЕСПЛАТНО",
+      "confirmLabel": "Я проверил(а) эти сведения и хочу запустить этот процесс."
+    },
+    "summary": {
+      "documentType": "Тип документа",
+      "jurisdiction": "Юрисдикция",
+      "objective": "Цель",
+      "language": "Язык",
+      "relationshipType": "Тип отношений",
+      "parties": "Стороны",
+      "durationAndDate": "Срок действия и дата вступления в силу",
+      "amount": "Сумма",
+      "paymentTerms": "Условия оплаты",
+      "clauses": "Выбранные пункты",
+      "context": "Контекст",
+      "notes": "Особые примечания",
+      "reviewType": "Местная проверка"
+    },
+    "gate": {
+      "loginTitle": "Необходимо войти в систему.",
+      "loginBody": "Войдите в свою учётную запись JurisWoo, чтобы создать этот документ.",
+      "loginCta": "Войти в JurisWoo",
+      "noPlanTitle": "Нет активного тарифа.",
+      "noPlanBody": "Создание документов включено в платные тарифы JurisWoo. Выберите тариф, чтобы продолжить.",
+      "noPlanCta": "Посмотреть тарифы",
+      "quotaTitle": "Достигнута месячная квота.",
+      "quotaBody": "В этом месяце вы использовали {{used}} из {{quota}} документов. Добавьте дополнительный документ, чтобы продолжить.",
+      "quotaCta": "Купить дополнительный документ"
+    },
+    "actions": {
+      "stepsNote": "Этапы: юрисдикция • потребность • стороны • контекст • подтверждение",
+      "previous": "Назад",
+      "next": "Далее",
+      "checking": "Проверка…",
+      "building": "Формируем ваш черновик…",
+      "previewDraft": "Предпросмотр черновика",
+      "submitForReview": "Запустить создание документа",
+      "proceedToPayment": "Перейти к оплате",
+      "submitError": "Не удалось отправить документ. Пожалуйста, попробуйте ещё раз.",
+      "generatingDraft": "Создаём ваш черновик…",
+      "redirectingToPayment": "Перенаправляем вас на защищённую страницу оплаты…",
+      "retryPayment": "Повторить оплату"
+    },
+    "preview": {
+      "document": "Документ",
+      "between": "Между:",
+      "mainJurisdiction": "Основная юрисдикция",
+      "documentLanguage": "Язык документа",
+      "relationshipType": "Тип отношений",
+      "context": "Контекст:",
+      "mainParameters": "Основные параметры:",
+      "effectiveDate": "Дата вступления в силу",
+      "duration": "Срок действия",
+      "amount": "Сумма / стоимость",
+      "paymentTerms": "Условия оплаты",
+      "plannedClauses": "Планируемые пункты:",
+      "draftHeader": "Черновик JurisWoo (создан ИИ):",
+      "draftFooter": "Этот черновик подготовлен на основе указанных выше сведений. Перед передачей он будет проверен юридической командой JurisWoo — ни один черновик, созданный ИИ, не попадает к вам без проверки."
+    }
+  },
+  "clientTimeline": {
+    "questionnaire": {
+      "title": "Анкета получена",
+      "subtitle": "Предоставленные вами сведения сохранены."
+    },
+    "generation": {
+      "title": "Техническое создание документа",
+      "subtitle": "Файл готовится в соответствии с выбранным процессом."
+    },
+    "verification": {
+      "title": "Местная проверка",
+      "subtitle": "Проверка местным специалистом, если это предусмотрено вашим тарифом.",
+      "titleExtra": "Оценка необходимости проверки",
+      "subtitleExtra": "Администратор оценивает, требуется ли дополнительная местная проверка."
+    },
+    "validation": {
+      "title": "Окончательное утверждение",
+      "subtitle": "Итоговый документ будет размещён в вашей учётной записи."
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Простые и прозрачные тарифы",
+      "title": "Платите только за то, что вам действительно нужно",
+      "subtitle": "Никаких сложных подписок, никаких скрытых квот. Три понятных продукта, каждый со своей логикой ценообразования, отражающей реальное использование."
+    },
+    "viewFullPricing": "Смотреть полный прайс-лист →",
+    "excludingVat": "без учёта НДС",
+    "recommended": "★ РЕКОМЕНДУЕМ",
+    "groups": {
+      "monitoring": "МОНИТОРИНГ И КОНСУЛЬТАЦИИ",
+      "ai": "СОЗДАНИЕ ДОКУМЕНТОВ С ПОМОЩЬЮ ИИ"
+    },
+    "plans": {
+      "essential": {
+        "badge": "Стартовый",
+        "name": "Essentiel",
+        "price": "49",
+        "period": "/месяц",
+        "desc": "Для простых и разовых юридических потребностей.",
+        "g1": [
+          "Срок передачи: в течение 72 рабочих часов",
+          "2 персонализированных оповещения в месяц",
+          "Аудит: не включён",
+          "1 звонок на 20 минут в квартал",
+          "Язык: французский",
+          "Страна: Франция"
+        ],
+        "g1x": [
+          "Не включено: оформление процедур, представительство, сложное составление документов, регулируемые формальности"
+        ],
+        "g2ai": [
+          "ИИ-документы: 2 стандартных документа в месяц"
+        ],
+        "g2": [
+          "0 премиум-документов",
+          "Предпросмотр, редактирование и скачивание"
+        ],
+        "cta": "Выбрать"
+      },
+      "business": {
+        "badge": "Оптимальный выбор",
+        "name": "Business",
+        "price": "149",
+        "period": "/месяц",
+        "desc": "Для компаний малого и среднего бизнеса с регулярными юридическими потребностями в нескольких странах.",
+        "g1": [
+          "Срок передачи: в течение 48 рабочих часов",
+          "6 персонализированных оповещений в месяц",
+          "1 аудиторский документ в месяц",
+          "1 встреча на 30 минут в месяц",
+          "Языки: французский, английский",
+          "Франция + 2 юрисдикции на ваш выбор"
+        ],
+        "g1x": [
+          "Не включено: судебные споры, процессуальные документы, формальности, требующие лицензированного представителя"
+        ],
+        "g2ai": [
+          "ИИ-документы: 6 стандартных документов в месяц",
+          "Премиум ИИ-документы: 2 в месяц"
+        ],
+        "g2": [
+          "Сводка рисков + история версий",
+          "Экспорт в DOCX и PDF"
+        ],
+        "cta": "Выбрать Business"
+      },
+      "premium": {
+        "badge": "Трансграничный",
+        "name": "Premium",
+        "price": "349",
+        "period": "/месяц",
+        "desc": "Для компаний, работающих на нескольких рынках и в нескольких юрисдикциях.",
+        "g1": [
+          "Срок передачи: в течение 24 рабочих часов",
+          "12 персонализированных оповещений в месяц",
+          "3 аудита документов в месяц",
+          "2 встречи по 45 минут в месяц",
+          "Языки: французский, английский, арабский",
+          "Франция, Испания, Италия, Алжир, ОАЭ, Великобритания, США"
+        ],
+        "g1x": [
+          "Не включено: представительство, судебные споры, местные процедуры без уполномоченного партнёра"
+        ],
+        "g2ai": [
+          "ИИ-документы: 12 стандартных документов в месяц",
+          "Премиум ИИ-документы: 6 в месяц"
+        ],
+        "g2": [
+          "До 3 языков + двуязычный экспорт",
+          "1 экспертная проверка в месяц включена"
+        ],
+        "cta": "Выбрать Premium"
+      },
+      "enterprise": {
+        "badge": "Индивидуальный",
+        "name": "Enterprise",
+        "price": "Индивидуальная стоимость",
+        "period": "",
+        "desc": "Для команд, которым требуются большие объёмы и индивидуальная организация работы.",
+        "g1": [
+          "Срок: приоритетный / по договорному SLA",
+          "Оповещения: объём определяется договором",
+          "Аудит: объём определяется договором",
+          "Ежемесячный обзор + выделенная координация",
+          "Языки: французский, английский, арабский",
+          "Страна: индивидуальный охват"
+        ],
+        "g1x": [
+          "Не включено: регулируемые действия без уполномоченного партнёра"
+        ],
+        "g2ai": [
+          "Индивидуальная квота документов"
+        ],
+        "g2": [
+          "Несколько пользователей",
+          "Внутренний рабочий процесс и согласование",
+          "Отчётность + SLA",
+          "Доступен вариант white-label"
+        ],
+        "cta": "Запросить расчёт стоимости"
+      }
+    },
+    "teaser": {
+      "title": "Простые и прозрачные тарифы",
+      "subtitle": "Документы, регистрация компании и юридический мониторинг — с отдельной оплатой, соответствующей тому, как вы их используете."
+    },
+    "subnav": {
+      "label": "Навигация по странице тарифов",
+      "documents": "Документы",
+      "incorporation": "Регистрация компании",
+      "monitoring": "Юридический мониторинг",
+      "faq": "Вопросы и ответы"
+    },
+    "documents": {
+      "eyebrow": "ОПЛАТА ЗА ДОКУМЕНТ",
+      "title": "Создание документов",
+      "subtitle": "Договоры, соглашения о неразглашении и все прочие документы каталога — единая фиксированная цена, без подписки.",
+      "price": "89",
+      "period": "за документ",
+      "desc": "Единая понятная цена для любого типа документа — никакой многоуровневой системы.",
+      "features": [
+        "Экспертная проверка включена в каждый документ",
+        "Доставляется прямо в вашу личную панель сразу после готовности",
+        "23 типа документов в 5 категориях: регистрация компании, коммерческие договоры, трудовые отношения, соответствие требованиям, международная деятельность"
+      ],
+      "cta": "Создать документ"
+    },
+    "incorporation": {
+      "eyebrow": "РЕГИСТРАЦИЯ КОМПАНИИ",
+      "title": "Регистрация компании",
+      "subtitle": "Две страны, две модели ценообразования — с учётом того, как реально устроен процесс в каждой стране.",
+      "france": {
+        "title": "Франция",
+        "cta": "Начать регистрацию"
+      },
+      "algeria": {
+        "title": "Алжир",
+        "badge": "ФИКСИРОВАННЫЙ ПАКЕТ",
+        "price": "2 490",
+        "period": "разово",
+        "cta": "Начать регистрацию"
+      }
+    },
+    "monitoring": {
+      "eyebrow": "ЮРИДИЧЕСКИЙ МОНИТОРИНГ",
+      "title": "Юридический мониторинг",
+      "subtitle": "Будьте в курсе изменений законодательства, влияющих на ваш бизнес.",
+      "price": "79",
+      "period": "/месяц",
+      "trialNote": "14 дней бесплатного пробного периода, без обязательств.",
+      "features": [
+        "Еженедельные оповещения об изменениях законодательства",
+        "Выбирайте темы, которые хотите отслеживать",
+        "Отмена подписки в любой момент"
+      ],
+      "cta": "Начать бесплатный пробный период"
+    },
+    "faq": {
+      "title": "Часто задаваемые вопросы",
+      "items": [
+        [
+          "Есть ли подписка на создание документов?",
+          "Нет. Документы оплачиваются поштучно по фиксированной цене 89 €, без квот и ежемесячных обязательств."
+        ],
+        [
+          "Что входит в стоимость 89 €?",
+          "Каждый документ включает экспертную проверку перед передачей в вашу личную панель."
+        ],
+        [
+          "Есть ли у пакета регистрации в Алжире уровни, как во Франции?",
+          "Нет — для Алжира предусмотрен единый фиксированный пакет за 2 490 €. Три уровня (Essentiel, Accompagné, Premium) применяются только к Франции."
+        ],
+        [
+          "Оплачивается ли Юридический мониторинг ежемесячно?",
+          "Да — это регулярная подписка за 79 €/месяц с 14-дневным бесплатным пробным периодом, которую можно отменить в любой момент."
+        ],
+        [
+          "Нужны ли мне все три продукта?",
+          "Нет. Документы, Регистрация компании и Юридический мониторинг независимы друг от друга — вы можете подключить любой из них отдельно от остальных."
+        ]
+      ]
+    },
+    "bottom": {
+      "title": "Готовы начать?",
+      "text": "Создайте учётную запись и выберите именно то, что вам нужно.",
+      "primary": "Создать учётную запись",
+      "ghost": "Связаться с командой"
+    },
+    "meta": {
+      "title": "Тарифы — JurisWoo",
+      "description": "Реальные, актуальные тарифы JurisWoo: 89 € за документ, регистрация компании от 79 € во Франции или фиксированный пакет за 2 490 € в Алжире, а также Юридический мониторинг за 79 €/месяц с 14-дневным бесплатным пробным периодом."
+    }
+  },
+  "admin": {
+    "brand": {
+      "title": "Администратор"
+    },
+    "nav": {
+      "dashboard": "Панель управления",
+      "queue": "Очередь на проверку",
+      "incorporation": "Регистрация компании",
+      "clients": "Клиенты",
+      "lawyers": "Юристы",
+      "lawyerApplications": "Заявки юристов",
+      "deletionRequests": "Запросы на удаление",
+      "escalations": "Эскалации",
+      "enterpriseInquiries": "Корпоративные запросы",
+      "legalMonitoring": "Юридический мониторинг",
+      "settings": "Настройки",
+      "back": "Вернуться на сайт",
+      "signOut": "Выйти",
+      "tag": "Портал администратора",
+      "sectionLabel": "Навигация",
+      "documentReview": "Проверка документов",
+      "collapse": "Свернуть боковую панель",
+      "expand": "Развернуть боковую панель"
+    },
+    "notifications": {
+      "title": "Уведомления",
+      "empty": "Все дела актуальны."
+    },
+    "status": {
+      "pending_review": "Ожидает проверки",
+      "in_review": "На проверке",
+      "approved": "Одобрено",
+      "rejected": "Отклонено",
+      "escalated": "Эскалировано",
+      "delivered": "Передано"
+    },
+    "actions": {
+      "approve": "Одобрить документ",
+      "reject": "Отклонить",
+      "escalate": "Эскалировать партнёру",
+      "deliver": "Передать клиенту",
+      "start_review": "Начать проверку",
+      "assign": "Назначить"
+    },
+    "reviewType": {
+      "none": "Проверка не запрошена",
+      "extraRequested": "Клиент уточнил насчёт дополнительной проверки"
+    },
+    "clientInfo": {
+      "noPlan": "Нет тарифа"
+    },
+    "monitoring": {
+      "pageTitle": "Операции юридического мониторинга",
+      "pageSubtitle": "Рассылайте целевые обновления законодательства и отслеживайте учётные записи клиентов-подписчиков.",
+      "publishTitle": "Опубликовать оповещение юридического мониторинга",
+      "stats": {
+        "activeSubscribers": "Активные подписчики",
+        "trialingAccounts": "Пробные учётные записи",
+        "alertsPublished": "Разослано оповещений",
+        "topTopic": "Самая отслеживаемая тема"
+      },
+      "tabs": {
+        "compose": "Составить и отправить",
+        "subscribers": "Каталог подписчиков",
+        "history": "История рассылок"
+      },
+      "targeting": {
+        "title": "Умный выбор получателей",
+        "targetByTopic": "Фильтр по интересующей теме",
+        "allTopics": "Все темы",
+        "selectAll": "Выбрать все видимые",
+        "deselectAll": "Снять выбор со всех",
+        "selectedCount": "Выбрано {{count}} из {{total}} подписчиков",
+        "quickSelectTopic": "Выбрать всех, кто отслеживает «{{topic}}»",
+        "selectedRecipients": "Выбранные получатели ({{count}})",
+        "clearSelection": "Очистить выбор",
+        "noRecipientsSelected": "Выберите хотя бы одного получателя, чтобы отправить это оповещение."
+      },
+      "severitySelect": {
+        "label": "Приоритет и уровень важности оповещения",
+        "highTitle": "Высокий приоритет",
+        "highDesc": "Срочные риски несоответствия требованиям, приближающиеся сроки или критические изменения в законодательстве.",
+        "monitorTitle": "Наблюдение",
+        "monitorDesc": "Формирующиеся изменения законодательства, проекты нормативных актов и изменения рынка.",
+        "infoTitle": "Информация",
+        "infoDesc": "Общие уведомления о нормативных актах, рутинные разъяснения и стандартные обновления законодательства."
+      },
+      "preview": {
+        "title": "Предпросмотр ленты клиента в реальном времени",
+        "hint": "Эта карточка отражает именно то, как оповещение будет отображаться в ленте мониторинга клиента.",
+        "badge": "Вид панели клиента",
+        "impactLabel": "Прямое влияние на бизнес",
+        "actionLabel": "Рекомендуемые действия и следующие шаги"
+      },
+      "subscribersTable": {
+        "title": "Подписчики мониторинга",
+        "subtitle": "Все клиенты с активной или пробной подпиской на Юридический мониторинг.",
+        "searchPlaceholder": "Искать подписчиков по имени, электронной почте или компании…",
+        "filterAll": "Все статусы",
+        "filterActive": "Только активные",
+        "filterTrialing": "Только пробный период",
+        "clientCol": "Клиент и учётная запись",
+        "companyCol": "Профиль компании",
+        "statusCol": "Статус подписки",
+        "topicsCol": "Отслеживаемые темы",
+        "actionsCol": "Действия",
+        "targetAction": "Отправить оповещение",
+        "noSearchResults": "Подписчики, соответствующие вашим критериям, не найдены."
+      },
+      "historyTable": {
+        "title": "Журнал истории рассылок",
+        "subtitle": "Полный архив отправленных юридических оповещений и списков получателей.",
+        "searchPlaceholder": "Поиск по названию оповещения или получателю…",
+        "filterAll": "Все уровни важности",
+        "dateCol": "Дата отправки",
+        "clientCol": "Получатель",
+        "severityCol": "Важность",
+        "titleCol": "Название оповещения",
+        "actionsCol": "Действия",
+        "viewDetail": "Посмотреть оповещение полностью",
+        "noHistoryFound": "Отправленные оповещения не найдены."
+      },
+      "alertDetailModal": {
+        "title": "Подробности рассылки оповещения",
+        "dispatchedTo": "Получатель",
+        "dispatchedOn": "Дата отправки",
+        "severityLabel": "Уровень важности",
+        "contentTitle": "Содержание оповещения",
+        "impactTitle": "Влияние на бизнес",
+        "actionTitle": "Рекомендуемое действие",
+        "close": "Закрыть"
+      },
+      "clientDetail": {
+        "targetThisClient": "Составить оповещение для этого клиента",
+        "subscriptionInfo": "Обзор подписки",
+        "allCategories": "Отслеживаемые юридические категории"
+      },
+      "recipients": "Получатели",
+      "recipientsHint": "Отображаются только клиенты с активной или пробной подпиской на Юридический мониторинг.",
+      "searchSubscribers": "Поиск подписчиков…",
+      "noSubscribers": "Активные или пробные подписчики Юридического мониторинга не найдены.",
+      "trialDaysLeft": "Пробный период — осталось дней: {{count}}",
+      "activeSince": "Активна с {{date}}",
+      "add": "Добавить",
+      "remove": "Удалить",
+      "viewDetail": "Посмотреть детали",
+      "detailModalTitle": "Данные клиента",
+      "recipientDetails": "Данные получателя",
+      "companyProfile": "Профиль компании",
+      "companyProfileComingSoon": "Пока недоступно — профили компаний появятся на следующем этапе.",
+      "noCompanyProfile": "Нет профиля компании",
+      "noCompanyProfileHint": "Рассмотрите вариант с общим оповещением или предложите клиенту заполнить профиль, когда он станет доступен.",
+      "trackedTopics": "Отслеживаемые темы",
+      "noTrackedTopics": "Темы не выбраны",
+      "severity": "Важность",
+      "alertTitle": "Название",
+      "description": "Описание",
+      "impact": "Влияние",
+      "recommendedAction": "Рекомендуемое действие",
+      "publish": "Опубликовать оповещение",
+      "publishSuccess": "Оповещение опубликовано для {{count}} клиент(ов).",
+      "historyTitle": "Недавно опубликованные оповещения",
+      "historyEmpty": "Оповещения пока не публиковались."
+    },
+    "history": {
+      "title": "История статусов"
+    },
+    "dashboard": {
+      "recentRequests": "Недавние запросы",
+      "viewAll": "Смотреть все →",
+      "legalTeam": "Юридическая команда",
+      "manageLawyers": "Управление юристами →",
+      "activeSuffix": "активно"
+    },
+    "queue": {
+      "allFilter": "Все",
+      "searchPlaceholder": "Поиск клиента, документа, юрисдикции или языка…",
+      "searchLabel": "Поиск в очереди на проверку",
+      "clearSearch": "Очистить поиск",
+      "sortLabel": "Сортировка",
+      "sortNewest": "Сначала новые",
+      "sortOldest": "Сначала старые",
+      "statusFilterLabel": "Фильтр по статусу документа",
+      "reviewLevel": "Уровень проверки",
+      "includedReview": "Проверка включена",
+      "emptySearchTitle": "Совпадающих документов не найдено",
+      "emptySearchBody": "Попробуйте изменить клиента, документ, юрисдикцию или язык.",
+      "openDocumentLabel": "Открыть документ «{{document}}» клиента {{client}}",
+      "open": "Открыть →",
+      "emptyTitle": "В этой категории нет документов",
+      "notFound": "Документ не найден.",
+      "backToQueue": "← Назад в очередь",
+      "backShort": "← Очередь",
+      "assignmentTitle": "Назначение",
+      "unassigned": "Не назначено",
+      "selectLawyer": "Выберите юриста…",
+      "activeSuffix": "активно",
+      "reassign": "Переназначить",
+      "assign": "Назначить",
+      "noDraft": "Черновик не создан.",
+      "draftReadOnlyLabel": "Черновик, созданный ИИ (только для чтения — редактирует юрист)",
+      "reviewerNotesLabel": "Заметки проверяющего"
+    },
+    "clients": {
+      "searchPlaceholder": "Поиск клиентов…",
+      "searchLabel": "Поиск клиентов",
+      "clearSearch": "Очистить поиск",
+      "statusFilter": "Фильтр клиентов по статусу учётной записи",
+      "allStatuses": "Все статусы учётной записи",
+      "sortLabel": "Сортировка клиентов",
+      "sortNewest": "Сначала новые",
+      "sortOldest": "Сначала старые",
+      "editClientLabel": "Редактировать клиента {{client}}",
+      "standardLabel": "Стандартный",
+      "premiumLabel": "Премиум",
+      "table": {
+        "name": "Имя",
+        "company": "Компания",
+        "country": "Страна",
+        "docsUsed": "Использовано документов",
+        "subscription": "Подписка",
+        "status": "Статус"
+      },
+      "docsTotal": "всего",
+      "subscriptionNone": "нет",
+      "active": "Активен",
+      "deactivated": "Деактивирован",
+      "deactivate": "Деактивировать",
+      "reactivate": "Реактивировать",
+      "emptyTitle": "Клиенты не найдены",
+      "emptyBody": "Попробуйте изменить параметры поиска.",
+      "modalTitle": "Редактировать клиента",
+      "fields": {
+        "name": "Имя",
+        "email": "Электронная почта",
+        "company": "Компания",
+        "companyProfile": "Профиль компании",
+        "country": "Страна"
+      },
+      "viewProfile": "Смотреть полный профиль →",
+      "noCompanyProfile": "Профиль компании не сохранён.",
+      "invoicesLabel": "Счета",
+      "viewInvoices": "Смотреть счета",
+      "noInvoicesYet": "Счетов пока нет.",
+      "invoiceTable": {
+        "invoice": "Счёт",
+        "date": "Дата",
+        "plan": "Тариф",
+        "amount": "Сумма",
+        "status": "Статус"
+      },
+      "deactivateConfirmTitle": "Деактивировать этого клиента?",
+      "deactivateConfirmBody": "Он полностью потеряет возможность входить в систему — это блокирует учётную запись на уровне аутентификации, а не просто меняет статус. Его документы и история сохраняются в неизменном виде и остаются видимыми юристам/администраторам.",
+      "reactivateConfirmTitle": "Реактивировать этого клиента?",
+      "reactivateConfirmBody": "Он снова сможет входить в систему.",
+      "stdAbbr": "станд.",
+      "premAbbr": "прем."
+    },
+    "lawyersPage": {
+      "title": "Юристы",
+      "addLawyer": "+ Добавить юриста",
+      "searchPlaceholder": "Поиск юристов…",
+      "searchLabel": "Поиск юристов",
+      "clearSearch": "Очистить поиск",
+      "statusFilter": "Фильтр юристов по статусу",
+      "allStatuses": "Все статусы",
+      "accountFilter": "Фильтр юристов по доступу к учётной записи",
+      "allAccounts": "Все состояния учётной записи",
+      "sortLabel": "Сортировка юристов",
+      "sortNewest": "Сначала новые",
+      "sortOldest": "Сначала старые",
+      "emptyTitle": "Совпадающих юристов не найдено",
+      "emptyBody": "Попробуйте изменить поиск или фильтры.",
+      "editLawyerLabel": "Редактировать юриста {{lawyer}}",
+      "moreTags": "+{{count}} ещё",
+      "casesShort": "дел",
+      "table": {
+        "lawyer": "Юрист",
+        "specialization": "Специализация",
+        "jurisdictions": "Юрисдикции",
+        "languages": "Языки",
+        "activeCases": "Активные дела",
+        "account": "Учётная запись",
+        "status": "Статус"
+      },
+      "provisioned": "Учётная запись создана",
+      "noLoginYet": "Ещё нет входа",
+      "active": "Активен",
+      "inactive": "Неактивен",
+      "provisionLogin": "Создать доступ для входа",
+      "addLawyerModalTitle": "Добавить юриста",
+      "editLawyerModalTitle": "Редактировать юриста",
+      "fields": {
+        "name": "Имя",
+        "email": "Электронная почта",
+        "emailLockedSuffix": " (заблокировано — учётная запись уже создана)",
+        "emailLockedTitle": "Изменение электронной почты юриста с уже созданной учётной записью пока не поддерживается — потребуется также обновить его учётную запись для входа.",
+        "specializations": "Специализации (через запятую)",
+        "jurisdictions": "Юрисдикции (через запятую)",
+        "languages": "Языки (через запятую)"
+      },
+      "tempPasswordTitle": "Временный пароль для {{name}}",
+      "shareInstructions": "Передайте это {{email}} по защищённому каналу связи. Пароль больше не будет показан повторно — при первом входе потребуется задать настоящий пароль.",
+      "copy": "Копировать",
+      "copied": "Скопировано",
+      "doneSaved": "Готово — я сохранил(а) пароль",
+      "deactivateConfirmTitle": "Деактивировать этого юриста?",
+      "deactivateConfirmBody": "Он полностью потеряет возможность входить в портал проверяющего — это блокирует учётную запись на уровне аутентификации, а не просто меняет статус. История назначенных дел сохраняется.",
+      "reactivateConfirmTitle": "Реактивировать этого юриста?",
+      "reactivateConfirmBody": "Он снова сможет входить в портал проверяющего."
+    },
+    "escalationsPage": {
+      "countSuffix_one": "дело ожидает проверки партнёром",
+      "countSuffix_other": "дел ожидают проверки партнёром",
+      "table": {
+        "assignedTo": "Назначено",
+        "note": "Примечание"
+      },
+      "emptyTitle": "Нет эскалированных документов",
+      "emptyBody": "Все дела обрабатываются в рамках стандартного процесса проверки."
+    },
+    "incorporation": {
+      "title": "Регистрация компании",
+      "emptyTitle": "Заявок на регистрацию пока нет",
+      "searchPlaceholder": "Поиск клиента, страны, организационно-правовой формы или тарифа…",
+      "searchLabel": "Поиск заявок на регистрацию",
+      "clearSearch": "Очистить поиск",
+      "statusFilter": "Фильтр по статусу регистрации",
+      "paymentFilter": "Фильтр по статусу оплаты",
+      "assignmentFilter": "Фильтр по назначению",
+      "allStatuses": "Все статусы",
+      "allPayments": "Все статусы оплаты",
+      "allAssignments": "Все назначения",
+      "assigned": "Назначено",
+      "unassignedOnly": "Не назначено",
+      "sortLabel": "Сортировка заявок на регистрацию",
+      "sortNewest": "Сначала новые",
+      "sortOldest": "Сначала старые",
+      "submitted": "Подано",
+      "saved": "Назначение сохранено",
+      "noResultsTitle": "Совпадающих заявок на регистрацию не найдено",
+      "noResultsBody": "Попробуйте изменить поиск или фильтры.",
+      "openCaseLabel": "Открыть дело о регистрации клиента {{client}}",
+      "country": "Страна",
+      "legalForm": "Организационно-правовая форма",
+      "payment": "Оплата",
+      "paid": "Оплачено",
+      "unpaid": "Не оплачено",
+      "assignedTo": "Назначено",
+      "manage": "Управление →",
+      "back": "← Назад"
+    },
+    "lawyerApplications": {
+      "searchPlaceholder": "Поиск по имени, номеру в реестре адвокатов или специализации…",
+      "statusFilter": "Фильтр по статусу заявки",
+      "status": {
+        "pending": "На рассмотрении",
+        "approved": "Одобрено",
+        "rejected": "Отклонено"
+      },
+      "emptyTitle": "Заявок юристов пока нет",
+      "table": {
+        "applicant": "Заявитель",
+        "barNumber": "Номер в реестре адвокатов",
+        "specializations": "Специализации",
+        "jurisdictions": "Юрисдикция(и)"
+      },
+      "review": "Рассмотреть →",
+      "back": "← Назад",
+      "notFound": "Заявка не найдена.",
+      "documentsTitle": "Поданные документы",
+      "noDocuments": "Документы не загружены.",
+      "notUploaded": "Не загружено",
+      "approve": "Одобрить",
+      "reject": "Отклонить",
+      "rejectConfirmTitle": "Отклонить эту заявку?",
+      "rejectConfirmBody": "Заявителю не будет предоставлен доступ к рабочему пространству. Сама учётная запись остаётся без изменений — это лишь помечает заявку как отклонённую.",
+      "reviewedAt": "Дата рассмотрения",
+      "documentPreview": {
+        "unsupported": "Предпросмотр для этого типа файла недоступен. Используйте кнопку «Скачать», чтобы сохранить его."
+      }
+    },
+    "deletionRequests": {
+      "emptyTitle": "Нет ожидающих запросов",
+      "emptyBody": "Здесь будут отображаться запросы клиентов и юристов на удаление или удаление из очереди.",
+      "table": {
+        "type": "Тип",
+        "requester": "Инициатор",
+        "detail": "Детали",
+        "requestedAt": "Дата запроса"
+      },
+      "kind": {
+        "documentDeletion": "Удаление документа",
+        "incorporationDeletion": "Удаление дела о регистрации",
+        "queueRemoval": "Удаление из очереди"
+      },
+      "approve": "Одобрить",
+      "reject": "Отклонить",
+      "approveConfirmTitle": "Одобрить это удаление?",
+      "approveConfirmBody": "«{{detail}}» будет удалено безвозвратно. Это действие нельзя отменить."
+    },
+    "enterpriseInquiries": {
+      "title": "Корпоративные запросы",
+      "table": {
+        "name": "Имя",
+        "email": "Электронная почта",
+        "company": "Компания",
+        "message": "Сообщение",
+        "date": "Дата",
+        "status": "Статус"
+      },
+      "statusNew": "Новый",
+      "statusContacted": "Связались",
+      "statusClosed": "Закрыт",
+      "emptyTitle": "Запросов пока нет",
+      "emptyBody": "Здесь будут отображаться корпоративные обращения через форму «Связаться с нами»."
+    },
+    "settingsPage": {
+      "adminProfile": "Профиль администратора",
+      "password": "Пароль",
+      "currentPassword": "Текущий пароль",
+      "newPassword": "Новый пароль",
+      "confirmPassword": "Подтвердите новый пароль",
+      "updatePassword": "Обновить пароль",
+      "errorEnterCurrent": "Введите текущий пароль.",
+      "errorWeakPassword": "Выберите более надёжный новый пароль.",
+      "errorMismatch": "Новые пароли не совпадают.",
+      "errorIncorrectCurrent": "Текущий пароль указан неверно.",
+      "success": "Ваш пароль обновлён.",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль"
+    }
+  },
+  "lawyer": {
+    "brand": {
+      "title": "Портал проверяющего",
+      "subtitle": "Юридическая команда — только для авторизованных проверяющих"
+    },
+    "login": {
+      "emailLabel": "Электронная почта проверяющего",
+      "emailPlaceholder": "your.name@juriswoo.com",
+      "passwordLabel": "Пароль",
+      "passwordPlaceholder": "Введите пароль проверяющего",
+      "submit": "Войти в портал проверяющего",
+      "error": "Неверный адрес электронной почты или пароль.",
+      "back": "← Вернуться в JurisWoo"
+    },
+    "nav": {
+      "overview": "Обзор",
+      "myCases": "Мои дела",
+      "completed": "Завершённые",
+      "incorporationCases": "Регистрация компании",
+      "queue": "Очередь",
+      "myProfile": "Мой профиль",
+      "back": "Вернуться на сайт",
+      "signOut": "Выйти",
+      "collapse": "Свернуть боковую панель",
+      "expand": "Развернуть боковую панель"
+    },
+    "overview": {
+      "activeCases": "Активные назначенные дела",
+      "completedThisWeek": "Завершено на этой неделе",
+      "totalCompleted": "Всего завершено",
+      "specialization": "Специализация",
+      "myAssignedCases": "Мои назначенные дела",
+      "emptyTitle": "Нет активных дел",
+      "emptyBody": "Документы появятся здесь, как только администратор назначит их вам."
+    },
+    "myCases": {
+      "title": "Мои дела",
+      "emptyTitle": "Нет активных дел",
+      "emptyBody": "Документы появятся здесь, как только администратор назначит их вам.",
+      "awaitingDelivery": "Ожидает передачи",
+      "requestRemoval": "Запросить удаление из моих дел",
+      "requestRemovalConfirmTitle": "Запросить удаление из ваших дел?",
+      "requestRemovalConfirmBody": "Это лишь уберёт дело из вашей личной очереди после одобрения администратором — сам документ не удаляется и никак иначе не затрагивается.",
+      "removalPending": "Удаление запрошено — ожидает одобрения администратора"
+    },
+    "completed": {
+      "title": "Завершённые",
+      "emptyTitle": "Завершённых дел пока нет"
+    },
+    "incorporation": {
+      "title": "Дела о регистрации компаний",
+      "emptyTitle": "Вам пока не назначено ни одного дела о регистрации",
+      "notFound": "Дело не найдено.",
+      "advanceStatus": "Перейти к следующему статусу →",
+      "markDone": "Отметить выполненным",
+      "undo": "Отменить",
+      "done": "Готово",
+      "view": "Просмотр"
+    },
+    "table": {
+      "client": "Клиент",
+      "documentType": "Тип документа",
+      "jurisdiction": "Юрисдикция",
+      "status": "Статус",
+      "submitted": "Подано",
+      "reviewed": "Проверено",
+      "review": "Проверить →",
+      "view": "Просмотр →"
+    },
+    "review": {
+      "pageTitle": "Проверка документа",
+      "back": "← Назад",
+      "notAssignedTitle": "Не назначено вам.",
+      "revisionBadge": "Запрошена незначительная правка",
+      "revisionNoteLabel": "Запрошенное клиентом изменение",
+      "clientLabel": "Клиент",
+      "partiesLabel": "Стороны",
+      "termsLabel": "Условия",
+      "clausesLabel": "Запрошенные пункты",
+      "contextLabel": "Контекст деятельности",
+      "notesLabel": "Примечания клиента",
+      "draftLabel": "Черновик, созданный ИИ",
+      "draftEditable": "(редактируется)",
+      "draftClosed": "(закрыто — только для чтения)",
+      "draftPlaceholder": "Черновик недоступен.",
+      "reviewNotesLabel": "Заметки по проверке",
+      "reviewNotesPlaceholder": "Ваши внутренние заметки…",
+      "vigilanceNoteLabel": "Предупреждение",
+      "vigilanceNoteHint": "Отображается клиенту после передачи документа — это предупреждение о риске, а не часть текста договора.",
+      "vigilanceNotePlaceholder": "например, подпишите этот документ обеими сторонами, прежде чем полагаться на раздел 6…",
+      "actionsLabel": "Действия",
+      "approve": "✓ Одобрить документ",
+      "escalate": "⚠ Эскалировать (передаётся администратору)",
+      "reject": "✕ Отклонить",
+      "submittedLabel": "Подано",
+      "reviewedLabel": "Проверено",
+      "deliveredLabel": "Передано",
+      "approveModalTitle": "Одобрить этот документ?",
+      "approveModalBody": "После одобрения его можно будет передать клиенту.",
+      "approveConfirm": "Одобрить",
+      "rejectModalTitle": "Отклонить документ",
+      "rejectModalBody": "Укажите причину для клиента.",
+      "rejectPlaceholder": "Причина отклонения…",
+      "rejectConfirm": "Отклонить",
+      "escalateModalTitle": "Эскалировать администратору",
+      "escalateModalBody": "Добавьте примечание с пояснением, почему требуется проверка специалиста. Администратор переназначит это дело — вы не можете передать его напрямую другому юристу.",
+      "escalatePlaceholder": "Примечание об эскалации…",
+      "escalateConfirm": "Эскалировать",
+      "cancel": "Отмена",
+      "effectiveLabel": "Вступление в силу",
+      "durationLabel": "Срок действия",
+      "amountLabel": "Сумма",
+      "paymentLabel": "Оплата",
+      "deliver": "Передать клиенту",
+      "deliverModalTitle": "Передать этот документ клиенту?",
+      "deliverModalBody": "Клиент увидит документ как переданный. Это действие нельзя отменить.",
+      "deliverConfirm": "Передать"
+    },
+    "setPassword": {
+      "title": "Установите пароль",
+      "subtitle": "Это ваш первый вход в систему. Задайте настоящий пароль, прежде чем продолжить, — доступ в портал проверяющего будет открыт только после этого.",
+      "temporaryPasswordLabel": "Временный пароль",
+      "newPasswordLabel": "Новый пароль",
+      "confirmPasswordLabel": "Подтвердите новый пароль",
+      "errorEnterTemp": "Введите временный пароль, который вам предоставили.",
+      "errorWeak": "Выберите более надёжный новый пароль.",
+      "errorMismatch": "Новые пароли не совпадают.",
+      "errorIncorrectTemp": "Указан неверный временный пароль.",
+      "submitting": "Установка пароля…",
+      "submit": "Установить пароль и продолжить"
+    },
+    "application": {
+      "pendingTitle": "Ваша заявка на рассмотрении",
+      "pendingBody": "Спасибо за подачу заявки — наша команда рассматривает ваши документы и сведения. Вы сможете войти в своё рабочее пространство, как только администратор одобрит вашу заявку.",
+      "rejectedTitle": "Ваша заявка не была одобрена",
+      "rejectedBody": "К сожалению, на этот раз ваша заявка на вступление в сеть юристов JurisWoo не была одобрена. Свяжитесь с нами, если считаете, что это ошибка.",
+      "approvedTitle": "Ваша заявка одобрена",
+      "approvedBody": "Ваше рабочее пространство активируется — попробуйте войти снова через некоторое время.",
+      "signOut": "Выйти",
+      "formTitle": "Заполните свою заявку",
+      "formSubtitle": "Отправьте свои сведения и документы на рассмотрение администратору перед активацией вашего рабочего пространства.",
+      "fields": {
+        "fullName": "Полное имя",
+        "barRegistrationNumber": "Номер в реестре адвокатов",
+        "specializations": "Специализации",
+        "specializationsPlaceholder": "например, коммерческое право, интеллектуальная собственность, трудовое право",
+        "jurisdictions": "Юрисдикция(и), в которых вы имеете право практиковать",
+        "documents": "Документы"
+      },
+      "docTypes": {
+        "bar_certificate": "Свидетельство о членстве в коллегии адвокатов",
+        "id_document": "Документ, удостоверяющий личность",
+        "qualifications": "Квалификационные документы"
+      },
+      "noFileChosen": "Файл не выбран",
+      "errorNameRequired": "Введите ваше полное имя.",
+      "submitting": "Отправка…",
+      "submit": "Отправить заявку"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "tag": "Портал клиента",
+      "dashboard": "Услуги",
+      "overview": "Панель управления",
+      "myDocuments": "Мои документы",
+      "newDocument": "Создать документ",
+      "verification": "Местная проверка",
+      "billing": "Оплата",
+      "account": "Мой аккаунт",
+      "backToSite": "← Вернуться на сайт",
+      "signOut": "Выйти",
+      "collapse": "Свернуть боковую панель",
+      "expand": "Развернуть боковую панель",
+      "companyIncorporation": "Создать мою компанию",
+      "myCompany": "Моя компания",
+      "legalMonitoring": "Юридический мониторинг",
+      "comingSoon": "Скоро"
+    },
+    "topbar": {
+      "greeting": "Здравствуйте"
+    },
+    "hub": {
+      "title": "Ваши услуги JurisWoo",
+      "subtitle": "Выберите услугу, чтобы перейти в соответствующий раздел.",
+      "enter": "Перейти →",
+      "comingSoon": "Скоро",
+      "documents": {
+        "title": "Документы",
+        "desc": "Создавайте, проверяйте и управляйте своими юридическими договорами и документами."
+      },
+      "company": {
+        "title": "Создать мою компанию",
+        "desc": "Зарегистрируйте свой бизнес во Франции или Алжире, шаг за шагом."
+      },
+      "monitoring": {
+        "title": "Юридический мониторинг",
+        "desc": "Будьте в курсе изменений законодательства, влияющих на ваш бизнес."
+      }
+    },
+    "monitoring": {
+      "title": "Юридический мониторинг",
+      "subscribeTitle": "Будьте в курсе изменений законодательства и нормативных актов.",
+      "subscribeSub": "Начните 14-дневный бесплатный пробный период. Далее — 79 €/месяц, отмена в любой момент.",
+      "startTrial": "Начать бесплатный пробный период",
+      "checkoutCancelled": "Оформление заказа отменено — подписка не была оформлена.",
+      "plan": "Тариф",
+      "planName": "Юридический мониторинг — 79 €/месяц",
+      "statusLabel": "Статус",
+      "status": {
+        "trialing": "Бесплатный пробный период",
+        "active": "Активна",
+        "cancelled": "Отменена",
+        "past_due": "Просрочен платёж"
+      },
+      "trialEnds": "Пробный период заканчивается",
+      "trialDaysLeft": "Пробный период — осталось дней: {{count}}",
+      "activeNote": "Ваша подписка активна.",
+      "manage": "Управление подпиской",
+      "preferences": "Настройки",
+      "preferencesSectionTitle": "Отслеживаемые вами темы",
+      "preferencesPanelTitle": "Отслеживаемые вами юридические направления",
+      "preferencesPanelSubtitle": "Выберите направления права, актуальные для вашей деятельности. Оповещения будут подбираться с учётом этих тем.",
+      "preferencesActiveCount": "Активно {{count}} из {{total}} тем",
+      "preferencesCustomize": "Настроить темы",
+      "preferencesEmpty": "Темы пока не выбраны.",
+      "preferencesEmptyDesc": "Настройте отслеживаемые темы, чтобы наши юристы могли адаптировать оповещения именно под потребности вашего бизнеса.",
+      "preferencesModalTitle": "Настройка отслеживаемых тем",
+      "preferencesModalSub": "Выберите направления права и регулирования, которые хотите отслеживать. Вы можете изменить это в любой момент.",
+      "preferencesSearchPlaceholder": "Поиск тем (например, налоги, ИИ, GDPR, договоры...)",
+      "preferencesFilterAll": "Все темы",
+      "preferencesSelectAll": "Выбрать все",
+      "preferencesClearAll": "Снять весь выбор",
+      "preferencesSelectedCount": "Выбрано {{count}} из {{total}}",
+      "preferencesCancel": "Отмена",
+      "preferencesSave": "Сохранить настройки",
+      "preferencesSaved": "Настройки успешно обновлены.",
+      "preferencesError": "Произошла ошибка. Пожалуйста, попробуйте ещё раз.",
+      "preferencesClose": "Закрыть",
+      "preferencesNoSearchResults": "По вашему запросу тем не найдено.",
+      "preferencesResetSearch": "Сбросить фильтр поиска",
+      "preferencesTip": "Юридические оповещения, публикуемые нашими специалистами, подбираются с учётом ваших активных настроек и профиля компании.",
+      "categories": {
+        "corporate_tax": "Корпоративное право и налоги",
+        "tech_privacy": "Технологии, ИИ и конфиденциальность",
+        "regulation_esg": "Регулирование и ESG",
+        "trade_disputes": "Торговля и споры"
+      },
+      "topics": {
+        "company_law": "Корпоративное право",
+        "labor_law": "Трудовое право",
+        "taxation": "Налогообложение",
+        "contracts": "Договоры",
+        "gdpr": "GDPR / Защита данных",
+        "ai": "Искусственный интеллект",
+        "cybersecurity": "Кибербезопасность",
+        "environment": "Окружающая среда",
+        "urbanism_construction": "Градостроительство / Строительство",
+        "financial_regulation": "Финансовое регулирование",
+        "health_regulation": "Регулирование здравоохранения",
+        "consumer_law": "Право потребителей",
+        "international_trade": "Международная торговля",
+        "customs": "Таможня",
+        "e_invoicing": "Электронный документооборот",
+        "litigation": "Судебные споры / Судебная практика",
+        "eu_law": "Право ЕС"
+      },
+      "topicDescriptions": {
+        "company_law": "Корпоративное управление, соглашения акционеров и структурирование юридических лиц",
+        "labor_law": "Трудовые договоры, регулирование трудовых отношений и социальное соответствие",
+        "taxation": "Налог на прибыль организаций, НДС, трансграничные налоговые правила и льготы",
+        "contracts": "Коммерческие договоры, SLA, условия об ответственности и закупки",
+        "gdpr": "Соответствие GDPR, права субъектов данных и трансграничная передача данных",
+        "ai": "Закон ЕС об ИИ, прозрачность алгоритмов и управление ответственностью",
+        "cybersecurity": "Директива NIS2, стандарты киберустойчивости и отчётность об инцидентах",
+        "environment": "CSRD, устойчивое развитие ESG, отчётность по выбросам углерода и обязательства",
+        "urbanism_construction": "Разрешения на застройку, коммерческая аренда и регулирование недвижимости",
+        "financial_regulation": "Банковское соответствие, ПОД/ФТ и правила платёжных услуг",
+        "health_regulation": "Медицинские изделия, фармацевтическое соответствие и санитарные нормы",
+        "consumer_law": "Защита прав потребителей, гарантии, дистанционная торговля и электронная коммерция",
+        "international_trade": "Трансграничная торговля, торговые соглашения и доступ на рынки",
+        "customs": "Таможенное оформление, классификация ТН ВЭД и оптимизация пошлин",
+        "e_invoicing": "Обязательные форматы электронных счетов-фактур B2B и электронная отчётность",
+        "litigation": "Коммерческие споры, арбитраж и судебные прецеденты",
+        "eu_law": "Директивы ЕС, правила единого рынка и решения европейских судов"
+      },
+      "severity": {
+        "high": "Высокое влияние",
+        "monitor": "Наблюдение",
+        "info": "Информация"
+      },
+      "whyTitle": "Почему это важно для вас",
+      "whyNote": "Оповещения подбираются с учётом вашего текущего тарифа и подписки. Более детальное представление на основе профиля появится после настройки профиля компании.",
+      "completeProfileTitle": "Заполните профиль компании для персонализированного мониторинга",
+      "completeProfileSub": "Добавьте профиль компании, чтобы мы могли адаптировать оповещения под ваш бизнес и юрисдикцию.",
+      "completeProfileCta": "Добавить компанию →",
+      "why": {
+        "profileNode": "Профиль компании",
+        "jurisdictionNode": "Отслеживаемая юрисдикция",
+        "jurisdictionUnset": "Не указано",
+        "connectionNode": "Как это связано",
+        "connectionBody": "Мы отслеживаем изменения законодательства и нормативных актов, влияющие на компании сферы {{activity}} в стране {{country}}, поэтому оповещения здесь подобраны с учётом вашего реального бизнеса.",
+        "yourActivity": "вашей",
+        "yourJurisdiction": "вашей юрисдикции"
+      },
+      "feedTitle": "Обзоры законодательства и оповещения",
+      "feedSubtitle": "Аналитика юридического мониторинга в реальном времени, подобранная для вашего бизнеса и активных настроек по направлениям.",
+      "filterAll": "Все оповещения",
+      "searchPlaceholder": "Поиск оповещений по ключевому слову, теме или названию…",
+      "noSearchResults": "По вашему запросу оповещений не найдено.",
+      "clearSearch": "Очистить фильтр поиска",
+      "allSeverities": "Все уровни важности",
+      "feedEmptyTitle": "Оповещений пока нет",
+      "feedEmptySub": "Здесь будут появляться новые обзоры законодательства, публикуемые нашей юридической командой по отслеживаемым вами направлениям.",
+      "impact": "Прямое влияние на бизнес",
+      "recommendedAction": "Рекомендуемые действия и следующие шаги",
+      "features": {
+        "title": "Непрерывная нормативная аналитика, адаптированная под ваш бизнес",
+        "subtitle": "Будьте на шаг впереди рисков несоответствия требованиям, изменений законодательства и трансграничных обязательств.",
+        "f1Title": "Индивидуальное отслеживание направлений",
+        "f1Desc": "Выбирайте именно те направления права, которые актуальны для вашей деятельности — от GDPR и ИИ до корпоративного налогообложения.",
+        "f2Title": "Анализ юристов, сертифицированных коллегией адвокатов",
+        "f2Desc": "Понятные разборы влияния и конкретные шаги, подготовленные квалифицированными юридическими специалистами.",
+        "f3Title": "Мгновенные критические оповещения",
+        "f3Desc": "Оповещения высокого приоритета доставляются напрямую, чтобы ваша компания никогда не пропустила установленный законом срок."
+      },
+      "trialPill": "14 дней бесплатно • Отмена в любой момент",
+      "activeSubscriptionBadge": "Активный тариф мониторинга",
+      "trialSubscriptionBadge": "Активный пробный период"
+    },
+    "overview": {
+      "title": "Здравствуйте, добро пожаловать в JurisWoo.",
+      "subtitle": "Ваше пространство для подготовки, создания и отслеживания международных юридических документов.",
+      "card1Label": "Документы в процессе",
+      "card1BodyOne": "Один документ ожидает вашего подтверждения.",
+      "card1BodyMany": "{{count}} документов ожидают вашего подтверждения.",
+      "card2Label": "Готовые документы",
+      "card2Body": "Доступны в вашем личном кабинете.",
+      "card3Label": "Местные проверки",
+      "card3BodyOne": "Одна проверка в процессе.",
+      "card3BodyMany": "{{count}} проверок в процессе.",
+      "createTitle": "Создать документ",
+      "createBody": "Ответьте на вопросы анкеты. Платформа подготовит дело в соответствии с выбранным процессом. В зависимости от вашего тарифа может быть включена местная проверка.",
+      "createCta": "Создать документ →",
+      "heroBadge": "На основе ИИ и с участием сертифицированных юристов",
+      "popularTemplates": "Популярные юридические шаблоны",
+      "exploreAll": "Смотреть все документы",
+      "startDrafting": "Начать составление",
+      "viewAll": "Смотреть все ({{count}})",
+      "templates": {
+        "nda": {
+          "title": "NDA / Конфиденциальность",
+          "desc": "Защитите конфиденциальную информацию до переговоров и партнёрств."
+        },
+        "service": {
+          "title": "Договор оказания услуг",
+          "desc": "Определите результаты, условия оплаты и обязанности клиента."
+        },
+        "partnership": {
+          "title": "Договор о партнёрстве",
+          "desc": "Регулируйте доли соучредителей, распределение прибыли и принятие решений."
+        },
+        "freelance": {
+          "title": "Фрилансер и подрядчик",
+          "desc": "Оформите объём работ независимого подрядчика, права на интеллектуальную собственность и сроки."
+        }
+      }
+    },
+    "verification": {
+      "pageTitle": "Местная проверка",
+      "pageSubtitle": "Отслеживайте этап проверки, предусмотренный в вашем процессе.",
+      "emptyTitle": "Проверок в процессе нет.",
+      "emptySubtitle": "Здесь будут отображаться документы, проходящие местную проверку.",
+      "backToList": "← Назад",
+      "notFound": "Документ не найден.",
+      "timeline": {
+        "stage1Title": "Заказ получен, оплата подтверждена",
+        "stage1Amount": "Оплачено {{amount}}",
+        "stage1Reference": "Номер платежа: {{reference}}",
+        "stage1EmailSent": "Письмо с подтверждением отправлено",
+        "stage2Title": "Документ создан",
+        "stage3Title": "Назначен проверяющий юрист",
+        "stage3Jurisdictions": "Коллегия / юрисдикция(и): {{list}}",
+        "stage3Pending": "Пока не назначен",
+        "stage3VerifyingCaption": "Юридическая проверка в процессе",
+        "stage4Title": "Одобрено — готовится окончательная передача",
+        "stage4Estimate": "Ориентировочный срок передачи: {{date}}",
+        "stage4EstimateCaption": "Это лишь оценка, а не гарантированный срок передачи.",
+        "stage4Rejected": "Этот документ не удалось одобрить",
+        "stage5Title": "Передача окончательного документа",
+        "stage5Pending": "Ожидание окончательной передачи.",
+        "stage5Formats": "Доступные форматы",
+        "vigilanceNoteTitle": "Предупреждение от вашего проверяющего юриста",
+        "minorRevisionCta": "Запросить незначительную правку",
+        "minorRevisionModalTitle": "Запросить незначительную правку",
+        "minorRevisionModalBody": "Опишите, что нужно изменить. Ваш документ вернётся к проверяющему юристу.",
+        "minorRevisionNoteLabel": "Что вы хотели бы изменить?",
+        "minorRevisionPlaceholder": "например, исправить условия оплаты в разделе 4…",
+        "minorRevisionConfirm": "Отправить запрос",
+        "minorRevisionCancel": "Отмена",
+        "minorRevisionSuccess": "Правка запрошена — юрист рассмотрит её в ближайшее время.",
+        "minorRevisionClosedUsed": "Вы уже использовали свою единственную возможность запросить незначительную правку для этого документа.",
+        "minorRevisionClosedExpired": "7-дневный срок для запроса незначительной правки истёк."
+      }
+    },
+    "quota": {
+      "title": "Месячная квота",
+      "standard": "Стандартные документы",
+      "premium": "Премиум-документы",
+      "of": "из"
+    },
+    "stats": {
+      "total": "Всего запросов",
+      "underReview": "На проверке",
+      "approved": "Одобрено",
+      "rejected": "Отклонено"
+    },
+    "documents": {
+      "title": "Мои документы",
+      "newRequest": "Новый запрос",
+      "type": "Тип документа",
+      "jurisdiction": "Юрисдикция",
+      "language": "Язык",
+      "submitted": "Подано",
+      "status": "Статус",
+      "actions": "Действия",
+      "download": "Скачать PDF",
+      "openTrack": "Открыть и отследить",
+      "open": "Открыть",
+      "track": "Отследить",
+      "close": "Закрыть",
+      "noDraft": "Черновик недоступен.",
+      "empty": "Документов пока нет",
+      "emptySubtitle": "Создайте свой первый юридический документ, чтобы начать работу.",
+      "resumePayment": "Продолжить оплату",
+      "deletePending": "Удалить",
+      "deleteConfirmTitle": "Удалить этот неоплаченный документ?",
+      "deleteConfirmDesc": "Этот запрос на документ ещё не был оплачен. Он будет безвозвратно удалён из вашего списка.",
+      "deleteConfirmBtn": "Удалить безвозвратно",
+      "cancel": "Отмена",
+      "deleting": "Удаление…",
+      "deleteSuccess": "Документ успешно удалён.",
+      "deleteError": "Не удалось удалить этот документ. Пожалуйста, попробуйте ещё раз.",
+      "requestDeletion": "Запросить удаление",
+      "requestDeletionConfirmTitle": "Запросить удаление этого документа?",
+      "requestDeletionConfirmDesc": "По этому документу уже проведена реальная работа, поэтому удалить его напрямую нельзя. Администратор рассмотрит ваш запрос и либо удалит документ, либо отклонит запрос.",
+      "requestDeletionConfirmBtn": "Запросить удаление",
+      "requesting": "Отправка запроса…",
+      "deletionPending": "Удаление запрошено — ожидает одобрения администратора",
+      "checkoutCancelled": "Оплата отменена — списание не производилось. Используйте кнопку «Продолжить оплату» на этом документе, чтобы попробовать снова.",
+      "requestReview": "Запросить проверку специалиста",
+      "generatingTitle": "Создаём ваш документ…",
+      "generatingBody": "Оплата подтверждена — мы уже составляем ваш документ. Обычно это занимает меньше минуты.",
+      "generatingErrorTitle": "Всё ещё работаем над этим",
+      "generatingErrorBody": "Это занимает больше времени, чем ожидалось, но ваша оплата подтверждена. Вы можете подождать ещё или перейти в раздел «Мои документы» и проверить чуть позже.",
+      "generatingRetry": "Проверить снова",
+      "generatingContinue": "Перейти в «Мои документы»"
+    },
+    "status": {
+      "submitted": "Подано",
+      "received": "Получено",
+      "generating": "Создаётся",
+      "generated": "Создано",
+      "pending_review": "Ожидает проверки",
+      "in_review": "На проверке",
+      "escalated": "Эскалировано",
+      "approved": "Одобрено",
+      "rejected": "Отклонено",
+      "delivered": "Передано",
+      "pending_payment": "Требуется оплата",
+      "paid": "Оплата подтверждена",
+      "review_requested": "Проверка запрошена"
+    },
+    "track": {
+      "close": "Закрыть",
+      "rejectedTitle": "Причина отклонения:",
+      "escalatedNote": "Этот документ передан специалисту для дополнительной проверки."
+    },
+    "billing": {
+      "title": "Оплата и подписка",
+      "currentPlan": "Текущий тариф",
+      "usageThisCycle": "Использование в этом периоде",
+      "changePlan": "Сменить тариф",
+      "addons": "Дополнительные опции",
+      "invoices": "История счетов"
+    },
+    "account": {
+      "title": "Профиль и пароль",
+      "profileTitle": "Профиль",
+      "companyLabel": "Компания",
+      "emailLabel": "Электронная почта",
+      "countryLabel": "Основная страна",
+      "saveButton": "Сохранить",
+      "profileSaved": "Профиль сохранён.",
+      "currentPlanLabel": "Текущий тариф",
+      "detailsTitle": "Данные учётной записи",
+      "manageBilling": "Управление оплатой",
+      "upgradePlan": "Улучшить тариф",
+      "passwordTitle": "Пароль",
+      "passwordSub": "Выберите надёжный пароль, который вы не используете больше нигде.",
+      "currentPassword": "Текущий пароль",
+      "newPassword": "Новый пароль",
+      "confirmPassword": "Подтвердите новый пароль",
+      "updateButton": "Обновить пароль",
+      "successMessage": "Ваш пароль обновлён.",
+      "errorRequired": "Введите текущий пароль.",
+      "errorWeak": "Выберите более надёжный новый пароль.",
+      "errorMismatch": "Новые пароли не совпадают.",
+      "errorWrongCurrent": "Текущий пароль указан неверно."
+    },
+    "new": {
+      "title": "Новый документ"
+    },
+    "myCompany": {
+      "title": "Моя компания",
+      "subtitle": "Сохранённый профиль вашей компании — используется во всех сервисах JurisWoo после его настройки.",
+      "saveButton": "Сохранить",
+      "saved": "Профиль компании сохранён.",
+      "editLink": "Изменить данные →",
+      "addLink": "Добавить компанию →",
+      "noneYet": "Профиля компании пока нет.",
+      "noCompanyNote": "Ещё нет зарегистрированной компании?",
+      "noCompanyLink": "Создайте её через раздел «Регистрация компании» →",
+      "fields": {
+        "companyName": "Наименование",
+        "legalForm": "Организационно-правовая форма",
+        "registrationNumber": "SIREN / идентификатор",
+        "country": "Страна",
+        "directorName": "Управляющий / представитель",
+        "activity": "Деятельность",
+        "address": "Адрес / юридический адрес",
+        "description": "Описание деятельности",
+        "selectPlaceholder": "Выберите…"
+      }
+    }
+  },
+  "common": {
+    "confirm": "Подтвердить",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "saving": "Сохранение…",
+    "edit": "Изменить",
+    "loading": "Загрузка…",
+    "close": "Закрыть",
+    "pagination": {
+      "previous": "← Назад",
+      "next": "Далее →",
+      "pageOf": "Страница {{page}} из {{total}}",
+      "summary": "{{from}}–{{to}} из {{total}}"
+    }
+  }
+}

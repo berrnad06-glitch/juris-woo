@@ -30,6 +30,7 @@ export const JURISDICTIONS = [
   "United Kingdom",
   "United States",
   "Algeria",
+  "Turkey",
 ];
 
 // Wizard's new dedicated jurisdiction step (card grid, not a dropdown) —
@@ -49,6 +50,7 @@ export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
   { country: "Italy", flag: "🇮🇹" },
   { country: "UAE", flag: "🇦🇪" },
   { country: "United States", flag: "🇺🇸" },
+  { country: "Turkey", flag: "🇹🇷" },
 ];
 
 // Flag glyphs for the full JURISDICTIONS list (JURISDICTION_CARDS above only
@@ -63,14 +65,16 @@ export const COUNTRY_FLAGS: Record<string, string> = {
   "United Kingdom": "🇬🇧",
   "United States": "🇺🇸",
   Algeria: "🇩🇿",
+  Turkey: "🇹🇷",
 };
 
 // Client confirmed: French by default. Single-choice only — no combined
 // "X + Y" values (retired in favor of standalone languages). Turkish added
 // alongside the Turkish platform locale (tr) — same 1:1 principle as
 // Italian before it: every supported platform language is also a
-// document-generation language option.
-export const LANGUAGES = ["French", "English", "Arabic", "Spanish", "Italian", "Turkish"];
+// document-generation language option. Russian added the same way,
+// alongside the Russian platform locale (ru).
+export const LANGUAGES = ["French", "English", "Arabic", "Spanish", "Italian", "Turkish", "Russian"];
 
 export const RELATIONSHIP_TYPES = ["B2B", "B2C", "Mixed partnership"];
 
