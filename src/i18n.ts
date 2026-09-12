@@ -10,13 +10,13 @@ import tr from "./locales/tr.json";
 import ru from "./locales/ru.json";
 
 export const SUPPORTED_LANGUAGES = [
-  { code: "ar", label: "العربية", short: "AR" },
-  { code: "en", label: "English", short: "EN" },
-  { code: "fr", label: "Français", short: "FR" },
-  { code: "es", label: "Español", short: "ES" },
-  { code: "it", label: "Italiano", short: "IT" },
-  { code: "tr", label: "Türkçe", short: "TR" },
-  { code: "ru", label: "Русский", short: "RU" },
+  { code: "ar", label: "العربية", short: "AR", flag: "🇸🇦" },
+  { code: "en", label: "English", short: "EN", flag: "🇬🇧" },
+  { code: "fr", label: "Français", short: "FR", flag: "🇫🇷" },
+  { code: "es", label: "Español", short: "ES", flag: "🇪🇸" },
+  { code: "it", label: "Italiano", short: "IT", flag: "🇮🇹" },
+  { code: "tr", label: "Türkçe", short: "TR", flag: "🇹🇷" },
+  { code: "ru", label: "Русский", short: "RU", flag: "🇷🇺" },
 ] as const;
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];

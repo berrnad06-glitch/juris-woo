@@ -490,6 +490,10 @@ html {
 .jw-lang-trigger:hover {
   background: var(--jw-primary-2);
 }
+.jw-lang-trigger__flag {
+  font-size: 13px;
+  line-height: 1;
+}
 .jw-lang-trigger:focus-visible {
   outline: 2px solid var(--jw-accent-2);
   outline-offset: 2px;
@@ -537,6 +541,22 @@ html {
 }
 .jw-lang-option:hover {
   background: var(--jw-bg-soft);
+}
+.jw-lang-option__main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.jw-lang-option__flag {
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.jw-lang-option__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .jw-lang-option.on {
   color: var(--jw-primary);

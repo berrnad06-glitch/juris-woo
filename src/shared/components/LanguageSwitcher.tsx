@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Globe, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import i18n, {
   applyDocumentDirection,
   DEFAULT_LANGUAGE,
@@ -41,7 +41,7 @@ export function LanguageSwitcher() {
         aria-label="Language"
         onClick={() => setOpen((v) => !v)}
       >
-        <Globe size={14} aria-hidden="true" />
+        <span className="jw-lang-trigger__flag" aria-hidden="true">{current.flag}</span>
         <span>{current.short}</span>
       </button>
 
@@ -58,7 +58,10 @@ export function LanguageSwitcher() {
                   className={`jw-lang-option${instance.language === l.code ? ' on' : ''}`}
                   onClick={() => changeLanguage(l.code)}
                 >
-                  <span className="jw-lang-option__label">{l.label}</span>
+                  <span className="jw-lang-option__main">
+                    <span className="jw-lang-option__flag" aria-hidden="true">{l.flag}</span>
+                    <span className="jw-lang-option__label">{l.label}</span>
+                  </span>
                   {instance.language === l.code && <Check size={14} aria-hidden="true" />}
                 </button>
               </li>
