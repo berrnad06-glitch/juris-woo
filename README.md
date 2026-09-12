@@ -4,7 +4,7 @@ JurisWoo is a legal-document generation platform for SMEs: an AI-assisted
 drafting wizard, subscription-based document quotas, and a lawyer review
 workflow before anything is delivered to a client.
 
-## Stack
+## Stack 
 
 - [TanStack Start](https://tanstack.com/start) (React + file-based routing)
 - TypeScript
