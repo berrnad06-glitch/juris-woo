@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Globe, Check } from 'lucide-react';
 import i18n, {
   applyDocumentDirection,
   DEFAULT_LANGUAGE,
@@ -10,6 +11,7 @@ import i18n, {
 
 export function LanguageSwitcher() {
   const { i18n: instance } = useTranslation();
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY) as LanguageCode | null;
@@ -24,22 +26,46 @@ export function LanguageSwitcher() {
   const changeLanguage = (code: LanguageCode) => {
     void i18n.changeLanguage(code);
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+    setOpen(false);
   };
 
+  const current = SUPPORTED_LANGUAGES.find((l) => l.code === instance.language) ?? SUPPORTED_LANGUAGES[0];
+
   return (
-    <div className="jw-lang-switch" role="group" aria-label="Language">
-      {SUPPORTED_LANGUAGES.map((l) => (
-        <button
-          key={l.code}
-          type="button"
-          className={`jw-lang-pill${instance.language === l.code ? ' on' : ''}`}
-          aria-pressed={instance.language === l.code}
-          title={l.label}
-          onClick={() => changeLanguage(l.code)}
-        >
-          {l.short}
-        </button>
-      ))}
+    <div className="jw-lang-switch">
+      <button
+        type="button"
+        className="jw-lang-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label="Language"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Globe size={14} aria-hidden="true" />
+        <span>{current.short}</span>
+      </button>
+
+      {open && (
+        <>
+          <div className="jw-lang-backdrop" onClick={() => setOpen(false)} />
+          <ul className="jw-lang-dropdown" role="listbox" aria-label="Language">
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <li key={l.code}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={instance.language === l.code}
+                  className={`jw-lang-option${instance.language === l.code ? ' on' : ''}`}
+                  onClick={() => changeLanguage(l.code)}
+                >
+                  <span className="jw-lang-option__label">{l.label}</span>
+                  {instance.language === l.code && <Check size={14} aria-hidden="true" />}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
