@@ -298,7 +298,7 @@ function MonitoringPage() {
                       : t('dashboard.monitoring.activeSubscriptionBadge')}
                   </span>
                   {subscription.status === 'trialing' && (
-                    <span style={{ fontSize: 12, color: '#fde68a', fontWeight: 600 }}>
+                    <span className="clt-mon-hero__trial-remaining">
                       {t('dashboard.monitoring.trialDaysLeft', { count: daysUntil(subscription.trial_ends_at) })}
                     </span>
                   )}
