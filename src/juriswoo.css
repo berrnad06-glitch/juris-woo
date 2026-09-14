@@ -7507,12 +7507,84 @@ p.jw-sub {
   .clt-content { padding: 16px 18px; }
   .clt-topbar { padding: 0 18px; }
   .clt-topbar__right { gap: 8px; }
+
+  .clt-hero-banner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .clt-hero-banner__content,
+  .clt-hero-banner__actions {
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 640px) {
   .clt-stats-grid { grid-template-columns: repeat(2, 1fr); }
   .clt-overview-stats { grid-template-columns: 1fr; }
   .clt-verification-steps { grid-template-columns: 1fr; }
+
+  .clt-dashboard,
+  .clt-section {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .clt-hero-banner {
+    gap: 20px;
+    padding: 24px 20px;
+  }
+
+  .clt-hero-banner__badge-row {
+    min-width: 0;
+  }
+
+  .clt-hero-banner__badge {
+    max-width: 100%;
+    width: fit-content;
+    border-radius: 999px;
+    white-space: normal;
+  }
+
+  .clt-hero-banner__title {
+    font-size: 24px;
+  }
+
+  .clt-hero-banner__actions,
+  .clt-hero-btn {
+    width: 100%;
+  }
+
+  .clt-hero-btn {
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 16px;
+    text-align: center;
+  }
+
+  .clt-templates-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(160px, 46vw);
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 10px;
+  }
+
+  .clt-template-card {
+    min-width: 0;
+    min-height: 285px;
+    padding: 16px;
+    scroll-snap-align: start;
+  }
 
   /* Card layout for .clt-table--cards: stacked label/value rows instead
      of a cramped horizontally-scrolled table. */
