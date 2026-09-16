@@ -32,17 +32,14 @@ export function applyDocumentDirection(lng: string) {
   document.documentElement.dir = RTL_LANGUAGES.has(lng as LanguageCode) ? "rtl" : "ltr";
 }
 
-function getSavedLanguage(): LanguageCode {
-  try {
-    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY) as LanguageCode | null;
-    if (saved && SUPPORTED_LANGUAGES.some(l => l.code === saved)) return saved;
-  } catch {}
-  return DEFAULT_LANGUAGE;
-}
-
 if (!i18n.isInitialized) {
-  const initialLang = getSavedLanguage();
-
+  // Always init with DEFAULT_LANGUAGE, on both server and client, so the
+  // client's first render matches the server-rendered HTML. Reading the
+  // visitor's saved language from localStorage here would only be possible
+  // on the client (the server has no localStorage), so the two would
+  // start out of sync and React would throw away the SSR tree on hydrate.
+  // LanguageSwitcher applies the saved language afterwards, in a
+  // useEffect (i.e. after hydration completes), which is safe.
   void i18n.use(initReactI18next).init({
     resources: {
       en: { translation: en },
@@ -53,7 +50,7 @@ if (!i18n.isInitialized) {
       tr: { translation: tr },
       ru: { translation: ru },
     },
-    lng: initialLang,
+    lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
