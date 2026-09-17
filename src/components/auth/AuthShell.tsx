@@ -50,7 +50,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <div className="jw-auth-panel__body">
           <div className="jw-auth-panel__badge">
             <Sparkles size={13} aria-hidden="true" />
-            <span>{t("auth.panel.badge", "AI-Powered Legal Automation")}</span>
+            <span>{t("auth.panel.badge", "Anticipate · Develop · Secure")}</span>
           </div>
 
           <h2 className="jw-auth-panel__heading">{t("auth.panel.heading")}</h2>
