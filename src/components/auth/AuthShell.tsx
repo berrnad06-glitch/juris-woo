@@ -16,6 +16,20 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
+import { COUNTRY_TAGS_SHORT } from "../../constants/wizardOptions";
+
+// Same 7 countries the homepage already shows (Hero's COUNTRY_TAGS_SHORT) —
+// flags are a purely visual addition here, not present on the homepage's
+// own plain-text tags, so they're kept local to this panel.
+const COUNTRY_FLAGS: Record<string, string> = {
+  France: "🇫🇷",
+  Spain: "🇪🇸",
+  Italy: "🇮🇹",
+  Algeria: "🇩🇿",
+  UAE: "🇦🇪",
+  UK: "🇬🇧",
+  USA: "🇺🇸",
+};
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -89,6 +103,14 @@ export function AuthShell({ children }: { children: ReactNode }) {
               </div>
             </li>
           </ul>
+
+          <div className="jw-auth-panel__countries" aria-label="Countries covered">
+            {COUNTRY_TAGS_SHORT.map((c) => (
+              <span className="jw-auth-panel__country-tag" key={c}>
+                <span aria-hidden="true">{COUNTRY_FLAGS[c] ?? "🌍"}</span> {c}
+              </span>
+            ))}
+          </div>
 
           {/* Live floating preview badge */}
           <div className="jw-auth-preview-badge">
