@@ -603,22 +603,22 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "La tua piattaforma legale intelligente per le imprese.",
-      "sub": "Genera, fai revisionare e gestisci i tuoi documenti legali, segui gli aggiornamenti normativi e costituisci la tua azienda — tutto in un'unica piattaforma.",
+      "heading": "La tua piattaforma legale per le imprese.",
+      "sub": "Genera, fai revisionare e gestisci i tuoi documenti legali, segui l'attualità legale e costituisci la tua azienda — con un unico interlocutore.",
       "f1_title": "Documenti legali",
       "f1_desc": "Crea, personalizza e gestisci contratti e atti conformi alla legislazione vigente.",
       "f2_title": "Monitoraggio legale",
       "f2_desc": "Segui in tempo reale le novità legislative e normative che impattano la tua attività.",
       "f3_title": "Costituzione d'impresa",
-      "f3_desc": "Crea la tua azienda in Francia o in Algeria, passo dopo passo, con i nostri esperti.",
+      "f3_desc": "Crea la tua azienda all'estero e in Francia, passo dopo passo, con i nostri esperti.",
       "f4_title": "Revisione legale",
       "f4_desc": "Fai verificare i tuoi documenti da giuristi e avvocati abilitati per la massima sicurezza.",
       "f5_title": "Internazionale",
-      "f5_desc": "Francia, Algeria, Europa e MENA — supporto legale transfrontaliero senza confini.",
+      "f5_desc": "Europa, Maghreb, MENA e Stati Uniti — coordinamento legale senza confini.",
       "badge": "Anticipare · Sviluppare · Proteggere",
       "protectionTitle": "PROTEZIONE CERTIFICATA",
-      "protectionDesc": "Conforme GDPR • Rete di avvocati certificati • Sicurezza di livello enterprise",
-      "rating": "4.9/5 Valutazioni",
+      "protectionDesc": "Conforme GDPR • Professionisti locali selezionati • Sicurezza di livello enterprise",
+      "rating": "4,9 / 5 — Recensioni dei clienti",
       "trust": "Più di 500 aziende si affidano a noi in Europa e MENA"
     },
     "login": {

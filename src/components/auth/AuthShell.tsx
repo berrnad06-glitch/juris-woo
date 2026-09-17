@@ -16,20 +16,22 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
-import { COUNTRY_TAGS_SHORT } from "../../constants/wizardOptions";
 
-// Same 7 countries the homepage already shows (Hero's COUNTRY_TAGS_SHORT) —
-// flags are a purely visual addition here, not present on the homepage's
-// own plain-text tags, so they're kept local to this panel.
-const COUNTRY_FLAGS: Record<string, string> = {
-  France: "🇫🇷",
-  Spain: "🇪🇸",
-  Italy: "🇮🇹",
-  Algeria: "🇩🇿",
-  UAE: "🇦🇪",
-  UK: "🇬🇧",
-  USA: "🇺🇸",
-};
+// Client's reference (juriswoo-login.html) list of active jurisdictions —
+// deliberately its own list rather than the homepage's Hero/International
+// tags (those are stale: missing Turkey, which is an active incorporation
+// country, and don't include Monaco). GB/UK dropped per the reference —
+// flagged for client confirmation since it's not an active jurisdiction.
+const AUTH_PANEL_COUNTRIES: { name: string; flag: string }[] = [
+  { name: "France", flag: "🇫🇷" },
+  { name: "Spain", flag: "🇪🇸" },
+  { name: "Italy", flag: "🇮🇹" },
+  { name: "Algeria", flag: "🇩🇿" },
+  { name: "UAE", flag: "🇦🇪" },
+  { name: "USA", flag: "🇺🇸" },
+  { name: "Monaco", flag: "🇲🇨" },
+  { name: "Turkey", flag: "🇹🇷" },
+];
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -105,9 +107,9 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </ul>
 
           <div className="jw-auth-panel__countries" aria-label="Countries covered">
-            {COUNTRY_TAGS_SHORT.map((c) => (
-              <span className="jw-auth-panel__country-tag" key={c}>
-                <span aria-hidden="true">{COUNTRY_FLAGS[c] ?? "🌍"}</span> {c}
+            {AUTH_PANEL_COUNTRIES.map((c) => (
+              <span className="jw-auth-panel__country-tag" key={c.name}>
+                <span aria-hidden="true">{c.flag}</span> {c.name}
               </span>
             ))}
           </div>
@@ -131,9 +133,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
             ))}
             <span>{t("auth.panel.rating")}</span>
           </div>
-          <p className="jw-auth-panel__trust">
-            {t("auth.panel.trust")}
-          </p>
         </div>
       </div>
 

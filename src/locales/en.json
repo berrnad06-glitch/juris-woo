@@ -598,22 +598,22 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Your smart legal platform for businesses.",
-      "sub": "Generate, review and manage your legal documents, track legal updates and incorporate your company — all in one platform.",
+      "heading": "Your legal platform for businesses.",
+      "sub": "Generate, review and manage your legal documents, keep up with legal news and start your business — all with a single point of contact.",
       "f1_title": "Legal documents",
       "f1_desc": "Create, customize and manage contracts and agreements compliant with applicable laws.",
       "f2_title": "Legal monitoring",
       "f2_desc": "Track real-time regulatory and legal developments that impact your business.",
       "f3_title": "Company formation",
-      "f3_desc": "Incorporate your company in France or Algeria, step by step, with our experts.",
+      "f3_desc": "Create your company abroad as well as in France, step by step, with our experts.",
       "f4_title": "Legal review",
       "f4_desc": "Have your documents reviewed by certified legal experts for greater peace of mind.",
       "f5_title": "International",
-      "f5_desc": "France, Algeria, Europe & MENA — cross-border legal support without boundaries.",
+      "f5_desc": "Europe, Maghreb, MENA & United States — legal coordination without borders.",
       "badge": "Anticipate · Develop · Secure",
       "protectionTitle": "CERTIFIED PROTECTION",
-      "protectionDesc": "GDPR Compliant • Bar-Certified Network • Enterprise Grade Security",
-      "rating": "4.9/5 Rating",
+      "protectionDesc": "GDPR Compliant • Selected Local Professionals • Enterprise Grade Security",
+      "rating": "4.9 / 5 — Customer reviews",
       "trust": "Trusted by 500+ businesses across Europe & MENA"
     },
     "login": {

@@ -577,22 +577,22 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Votre plateforme juridique intelligente pour les entreprises.",
-      "sub": "Générez, faites réviser et gérez vos documents juridiques, suivez l'actualité juridique et créez votre entreprise — sur une seule plateforme.",
+      "heading": "Votre plateforme juridique pour les entreprises.",
+      "sub": "Générez, faites réviser et gérez vos documents juridiques, suivez l'actualité légale et créez votre entreprise — avec un seul interlocuteur.",
       "f1_title": "Documents juridiques",
       "f1_desc": "Créez, personnalisez et gérez vos contrats et actes conformes au droit français.",
       "f2_title": "Veille juridique",
       "f2_desc": "Suivez en temps réel les évolutions légales et réglementaires qui impactent votre activité.",
       "f3_title": "Création d'entreprise",
-      "f3_desc": "Créez votre entreprise en France ou en Algérie, étape par étape, avec nos experts.",
+      "f3_desc": "Créez votre société à l'étranger comme en France, étape par étape, avec nos experts.",
       "f4_title": "Révision juridique",
       "f4_desc": "Faites réviser vos documents par des juristes certifiés pour plus de sécurité.",
       "f5_title": "International",
-      "f5_desc": "France, Algérie, Europe & MENA — accompagnement juridique sans frontières.",
+      "f5_desc": "Europe, Maghreb, MENA & États-Unis — une coordination juridique sans frontières.",
       "badge": "Anticiper · Se développer · Sécuriser",
       "protectionTitle": "PROTECTION CERTIFIÉE",
-      "protectionDesc": "Conforme RGPD • Réseau d’avocats certifiés • Sécurité de niveau entreprise",
-      "rating": "4.9/5 Avis",
+      "protectionDesc": "Conforme RGPD • Professionnels locaux sélectionnés • Sécurité de niveau entreprise",
+      "rating": "4,9 / 5 — avis clients",
       "trust": "Plus de 500 entreprises nous font confiance en Europe & MENA"
     },
     "login": {

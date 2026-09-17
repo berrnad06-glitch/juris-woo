@@ -586,22 +586,22 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "İşletmeler için akıllı hukuk platformunuz.",
-      "sub": "Hukuki belgelerinizi oluşturun, inceleyin ve yönetin, mevzuat değişikliklerini takip edin ve şirketinizi kurun — hepsi tek bir platformda.",
+      "heading": "İşletmeler için hukuk platformunuz.",
+      "sub": "Hukuki belgelerinizi oluşturun, inceleyin ve yönetin, hukuki gelişmeleri takip edin ve şirketinizi kurun — tek bir muhatapla.",
       "f1_title": "Hukuki belgeler",
       "f1_desc": "Yürürlükteki mevzuata uygun sözleşmeler ve anlaşmalar oluşturun, özelleştirin ve yönetin.",
       "f2_title": "Hukuki izleme",
       "f2_desc": "İşletmenizi etkileyen mevzuat ve hukuki gelişmeleri gerçek zamanlı takip edin.",
       "f3_title": "Şirket kuruluşu",
-      "f3_desc": "Uzmanlarımızla birlikte şirketinizi Fransa veya Cezayir'de adım adım kurun.",
+      "f3_desc": "Uzmanlarımızla birlikte, Fransa'nın yanı sıra yurt dışında da şirketinizi adım adım kurun.",
       "f4_title": "Hukuki inceleme",
       "f4_desc": "Daha fazla gönül rahatlığı için belgelerinizin sertifikalı hukuk uzmanları tarafından incelenmesini sağlayın.",
       "f5_title": "Uluslararası",
-      "f5_desc": "Fransa, Cezayir, Avrupa ve MENA — sınır ötesi hukuki destek, sınır tanımadan.",
+      "f5_desc": "Avrupa, Mağrip, MENA ve Amerika Birleşik Devletleri — sınır tanımayan hukuki koordinasyon.",
       "badge": "Öngör · Geliştir · Güvence Altına Al",
       "protectionTitle": "SERTİFİKALI KORUMA",
-      "protectionDesc": "GDPR Uyumlu • Baro Sertifikalı Ağ • Kurumsal Düzeyde Güvenlik",
-      "rating": "4,9/5 Puan",
+      "protectionDesc": "GDPR Uyumlu • Seçilmiş Yerel Profesyoneller • Kurumsal Düzeyde Güvenlik",
+      "rating": "4,9 / 5 — Müşteri değerlendirmeleri",
       "trust": "Avrupa ve MENA genelinde 500'den fazla işletmenin güvendiği platform"
     },
     "login": {

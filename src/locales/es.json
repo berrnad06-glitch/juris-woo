@@ -586,22 +586,22 @@
   "auth": {
     "brand": "JurisWoo",
     "panel": {
-      "heading": "Su plataforma jurídica inteligente para empresas.",
-      "sub": "Genere, revise y gestione sus documentos legales, siga las novedades legales y cree su empresa — en una sola plataforma.",
+      "heading": "Su plataforma jurídica para empresas.",
+      "sub": "Genere, revise y gestione sus documentos legales, siga la actualidad legal y cree su empresa — con un único interlocutor.",
       "f1_title": "Documentos legales",
       "f1_desc": "Cree, personalice y gestione contratos conformes a la legislación aplicable.",
       "f2_title": "Vigilancia jurídica",
       "f2_desc": "Siga en tiempo real las novedades legislativas y normativas que afectan a su negocio.",
       "f3_title": "Creación de empresas",
-      "f3_desc": "Cree su empresa en Francia o Argelia, paso a paso, con nuestros expertos.",
+      "f3_desc": "Cree su empresa en el extranjero y en Francia, paso a paso, con nuestros expertos.",
       "f4_title": "Revisión jurídica",
       "f4_desc": "Haga revisar sus documentos por juristas certificados para mayor tranquilidad.",
       "f5_title": "Internacional",
-      "f5_desc": "Francia, Argelia, Europa y MENA — asesoramiento legal sin fronteras.",
+      "f5_desc": "Europa, Magreb, MENA y Estados Unidos — coordinación jurídica sin fronteras.",
       "badge": "Anticipar · Desarrollar · Proteger",
       "protectionTitle": "PROTECCIÓN CERTIFICADA",
-      "protectionDesc": "Conforme RGPD • Red de abogados certificados • Seguridad de nivel empresarial",
-      "rating": "4.9/5 Reseñas",
+      "protectionDesc": "Conforme RGPD • Profesionales locales seleccionados • Seguridad de nivel empresarial",
+      "rating": "4,9 / 5 — Reseñas de clientes",
       "trust": "Más de 500 empresas confían en nosotros en Europa y MENA"
     },
     "login": {
