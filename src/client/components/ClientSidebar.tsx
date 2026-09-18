@@ -15,6 +15,7 @@ import {
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
 import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
+import { WP_LINKS, isFromWordpress } from '../../constants/wpLinks';
 
 // Phase 3 fix: "Créer mon entreprise" (the incorporation service) stays.
 // The locked "Veille juridique" entry was removed entirely back then — it
@@ -43,6 +44,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
   const { user, logout } = useClientAuth();
   const navigate = useNavigate();
   const { collapsed, toggle } = useSidebarCollapse('jw-sidebar-collapsed-client');
+  const fromWordpress = isFromWordpress();
 
   function handleLogout() {
     logout();
@@ -116,10 +118,17 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
             </Link>
           )}
           <div className="clt-sidebar__footer-links">
-            <Link to="/" className="clt-sidebar__back" onClick={onClose} title={t('dashboard.sidebar.backToSite')}>
-              <ArrowLeft size={13} aria-hidden="true" />
-              <span>{t('dashboard.sidebar.backToSite')}</span>
-            </Link>
+            {fromWordpress ? (
+              <a href={WP_LINKS.home} className="clt-sidebar__back" onClick={onClose} title={t('dashboard.sidebar.backToSite')}>
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>{t('dashboard.sidebar.backToSite')}</span>
+              </a>
+            ) : (
+              <Link to="/" className="clt-sidebar__back" onClick={onClose} title={t('dashboard.sidebar.backToSite')}>
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>{t('dashboard.sidebar.backToSite')}</span>
+              </Link>
+            )}
             <button className="clt-sidebar__logout" onClick={handleLogout} title={t('dashboard.sidebar.signOut')}>
               <LogOut size={13} aria-hidden="true" />
               <span>{t('dashboard.sidebar.signOut')}</span>

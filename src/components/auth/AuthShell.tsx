@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
+import { WP_LINKS, isFromWordpress } from "../../constants/wpLinks";
 
 // Client's reference (juriswoo-login.html) list of active jurisdictions —
 // deliberately its own list rather than the homepage's Hero/International
@@ -35,6 +36,7 @@ const AUTH_PANEL_COUNTRIES: { name: string; flag: string }[] = [
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  const fromWordpress = isFromWordpress();
   return (
     <div className="jw-auth-split">
       {/* Left brand showcase panel */}
@@ -139,10 +141,17 @@ export function AuthShell({ children }: { children: ReactNode }) {
       {/* Right form panel */}
       <div className="jw-auth-form-side">
         <div className="jw-auth-top-nav">
-          <Link to="/" className="jw-auth-back-btn">
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>Back to site</span>
-          </Link>
+          {fromWordpress ? (
+            <a href={WP_LINKS.home} className="jw-auth-back-btn">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back to site</span>
+            </a>
+          ) : (
+            <Link to="/" className="jw-auth-back-btn">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back to site</span>
+            </Link>
+          )}
           <LanguageSwitcher />
         </div>
 
