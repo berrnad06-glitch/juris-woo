@@ -69,7 +69,7 @@ export function formatPriceEUR(cents: number | null): string {
   return (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-const APP_ORIGIN = "https://juris-woo.vercel.app";
+const APP_ORIGIN = "https://www.juriswoo.my";
 export const DASHBOARD_DOCUMENTS_URL = `${APP_ORIGIN}/dashboard/documents`;
 export const LOGIN_URL = `${APP_ORIGIN}/login`;
 

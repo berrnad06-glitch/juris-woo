@@ -91,7 +91,7 @@ async function sendEmail({ to, subject, html }: { to: string; subject: string; h
   }
 }
 
-const APP_ORIGIN = "https://juris-woo.vercel.app";
+const APP_ORIGIN = "https://www.juriswoo.my";
 const LOGIN_URL = `${APP_ORIGIN}/login`;
 
 function emailShell(bodyHtml: string, footerNote: string): string {

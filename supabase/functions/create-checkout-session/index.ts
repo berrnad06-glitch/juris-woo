@@ -98,7 +98,7 @@ Deno.serve(async (req: Request) => {
   // for callers that don't send an Origin header, e.g. a non-browser
   // client; real browser calls via supabase-js always send one, so this
   // fallback shouldn't normally fire.
-  const origin = req.headers.get("origin") || "https://juris-woo.vercel.app";
+  const origin = req.headers.get("origin") || "https://www.juriswoo.my";
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,

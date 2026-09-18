@@ -152,7 +152,7 @@ function formatPriceEUR(cents: number | null): string {
   return (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-const DASHBOARD_DOCUMENTS_URL = "https://juris-woo.vercel.app/dashboard/documents";
+const DASHBOARD_DOCUMENTS_URL = "https://www.juriswoo.my/dashboard/documents";
 
 function emailShell(bodyHtml: string, footerNote: string): string {
   return `<!doctype html>

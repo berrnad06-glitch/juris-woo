@@ -73,7 +73,7 @@ function buildRefDossier(documentId: string, createdAt: string): string {
   return `JW-${yyyy}-${mm}-${num}`;
 }
 
-const DASHBOARD_DOCUMENTS_URL = "https://juris-woo.vercel.app/dashboard/documents";
+const DASHBOARD_DOCUMENTS_URL = "https://www.juriswoo.my/dashboard/documents";
 
 function emailShell(bodyHtml: string, footerNote: string): string {
   return `<!doctype html>

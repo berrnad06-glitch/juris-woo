@@ -131,7 +131,7 @@ Deno.serve(async (req: Request) => {
   // client straight to the Track page (/dashboard/verification/$id)
   // instead of leaving them on My Documents. Same origin-fallback pattern
   // as create-checkout-session.
-  const origin = req.headers.get("origin") || "https://juris-woo.vercel.app";
+  const origin = req.headers.get("origin") || "https://www.juriswoo.my";
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,

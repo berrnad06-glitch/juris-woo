@@ -74,7 +74,7 @@ Deno.serve(async (req: Request) => {
     if (updateError) return json({ error: updateError.message }, 500);
   }
 
-  const origin = req.headers.get("origin") || "https://juris-woo.vercel.app";
+  const origin = req.headers.get("origin") || "https://www.juriswoo.my";
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
