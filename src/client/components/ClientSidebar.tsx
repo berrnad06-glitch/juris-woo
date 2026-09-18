@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -44,7 +45,12 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
   const { user, logout } = useClientAuth();
   const navigate = useNavigate();
   const { collapsed, toggle } = useSidebarCollapse('jw-sidebar-collapsed-client');
-  const fromWordpress = isFromWordpress();
+  // Read after mount (see AuthShell) — SSR has no window to detect the
+  // wp referral flag, and React won't patch a mismatched href post-hydration.
+  const [fromWordpress, setFromWordpress] = useState(false);
+  useEffect(() => {
+    setFromWordpress(isFromWordpress());
+  }, []);
 
   function handleLogout() {
     logout();

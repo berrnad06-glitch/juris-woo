@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Check,
@@ -36,7 +36,15 @@ const AUTH_PANEL_COUNTRIES: { name: string; flag: string }[] = [
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const fromWordpress = isFromWordpress();
+  // Read after mount, not during render: this is SSR-rendered, and the
+  // server has no window/location to detect the ?from=wp referral. Doing
+  // it as a post-mount state update (rather than a hydration-time branch)
+  // avoids the "won't be patched up" hydration-mismatch trap React 18+
+  // has for attributes that differ between server and client output.
+  const [fromWordpress, setFromWordpress] = useState(false);
+  useEffect(() => {
+    setFromWordpress(isFromWordpress());
+  }, []);
   return (
     <div className="jw-auth-split">
       {/* Left brand showcase panel */}
