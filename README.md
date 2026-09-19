@@ -1,7 +1,5 @@
 # JurisWoo
  
-
-   
 JurisWoo is a legal-document generation platform for SMEs: an AI-assisted
 drafting wizard, subscription-based document quotas, and a lawyer review
 workflow before anything is delivered to a client.
