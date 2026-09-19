@@ -284,7 +284,7 @@ function AdminIncorporation() {
                         onChange={event => void handleAssign(row.id, event.target.value)}
                       >
                         <option value="">{t('admin.queue.unassigned')}</option>
-                        {lawyers.map((lawyer) => (
+                        {lawyers.filter(l => l.status === 'active').map((lawyer) => (
                           <option key={lawyer.id} value={lawyer.id}>{lawyer.name}</option>
                         ))}
                       </select>

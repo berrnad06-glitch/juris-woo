@@ -16,6 +16,14 @@ interface Row {
   status: string;
   payment_status: 'unpaid' | 'paid';
   created_at: string;
+  answers: Record<string, string> | null;
+}
+
+// Same derivation stripe-webhook uses to auto-fill the client's company
+// profile once incorporation is paid — there's no dedicated company_name
+// column on this table, just the wizard's free-form answers jsonb.
+function companyNameFromAnswers(answers: Row['answers']): string {
+  return answers?.['company'] || answers?.['project'] || '—';
 }
 
 // RLS (incorp_staff_select_own) already scopes this to the signed-in
@@ -29,7 +37,7 @@ function IncorporationCases() {
   useEffect(() => {
     void supabase
       .from('company_incorporation_requests')
-      .select('id, country, legal_form, status, payment_status, created_at')
+      .select('id, country, legal_form, status, payment_status, created_at, answers')
       .order('created_at', { ascending: false })
       .then(({ data, error }) => {
         if (!error && data) setRows(data as Row[]);
@@ -50,6 +58,7 @@ function IncorporationCases() {
             <table className="adm-table adm-table--cards">
               <thead>
                 <tr>
+                  <th>{t('incorporation.payment.company')}</th>
                   <th>{t('admin.incorporation.country')}</th>
                   <th>{t('admin.incorporation.legalForm')}</th>
                   <th>{t('lawyer.table.status')}</th>
@@ -59,10 +68,11 @@ function IncorporationCases() {
               </thead>
               <tbody>
                 {loading && rows.length === 0 && (
-                  <TableSkeleton columns={['text', 'text', 'badge', 'text', 'button']} />
+                  <TableSkeleton columns={['text', 'text', 'text', 'badge', 'text', 'button']} />
                 )}
                 {rows.map((row) => (
                   <tr key={row.id}>
+                    <td data-label={t('incorporation.payment.company')}>{companyNameFromAnswers(row.answers)}</td>
                     <td data-label={t('admin.incorporation.country')}>{row.country}</td>
                     <td data-label={t('admin.incorporation.legalForm')}>{row.legal_form ?? '—'}</td>
                     <td data-label={t('lawyer.table.status')}>{t(`incorporation.status.${row.status}`)}</td>
