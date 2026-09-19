@@ -1485,13 +1485,13 @@
       "subtitle": "Anticipez les évolutions réglementaires qui concernent votre activité.",
       "price": "79",
       "period": "/mois",
-      "trialNote": "14 jours d'essai gratuit, sans engagement.",
+      "trialNote": "1 document offert (Mentions légales) inclus dès l'abonnement.",
       "features": [
         "Alertes hebdomadaires sur les évolutions réglementaires",
         "Choisissez les thématiques que vous souhaitez suivre",
         "Résiliable à tout moment"
       ],
-      "cta": "Démarrer l'essai gratuit"
+      "cta": "S'abonner"
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -1510,7 +1510,7 @@
         ],
         [
           "La surveillance juridique est-elle facturée mensuellement ?",
-          "Oui — c'est un abonnement récurrent à 79€/mois avec 14 jours d'essai gratuit, résiliable à tout moment."
+          "Oui — c'est un abonnement récurrent à 79€/mois, et vous recevez 1 document offert (Mentions légales) dès l'abonnement. Résiliable à tout moment."
         ],
         [
           "Dois-je souscrire aux trois produits ?",
@@ -1526,7 +1526,7 @@
     },
     "meta": {
       "title": "Tarifs — JurisWoo",
-      "description": "Les tarifs réels et actuels de JurisWoo : 89€ par document, création d'entreprise dès 79€ en France ou pack forfaitaire à 2 490€ en Algérie, et surveillance juridique à 79€/mois avec 14 jours d'essai gratuit."
+      "description": "Les tarifs réels et actuels de JurisWoo : 89€ par document, création d'entreprise dès 79€ en France ou pack forfaitaire à 2 490€ en Algérie, et surveillance juridique à 79€/mois avec 1 document offert (Mentions légales) inclus."
     }
   },
   "admin": {
@@ -2165,8 +2165,9 @@
     "monitoring": {
       "title": "Veille juridique",
       "subscribeTitle": "Restez informé des évolutions légales et réglementaires.",
-      "subscribeSub": "Démarrez votre essai gratuit de 14 jours. 79€/mois ensuite — annulable à tout moment.",
-      "startTrial": "Démarrer l'essai gratuit",
+      "subscribeSub": "Abonnez-vous pour 79€/mois et recevez 1 document offert (Mentions légales) — résiliable à tout moment.",
+      "freeLegalNoticeBadge": "Offert (Surveillance juridique)",
+      "startTrial": "S'abonner",
       "checkoutCancelled": "Le paiement a été annulé — aucun abonnement n'a été créé.",
       "plan": "Formule",
       "planName": "Veille juridique — 79€/mois",
@@ -2288,7 +2289,7 @@
         "f3Title": "Alertes Critiques Immédiates",
         "f3Desc": "Des notifications prioritaires diffusées sans délai pour ne jamais manquer une échéance légale."
       },
-      "trialPill": "Essai gratuit de 14 jours • Résiliable à tout moment",
+      "trialPill": "1 Document Offert (Mentions légales) • Résiliable à tout moment",
       "activeSubscriptionBadge": "Abonnement Veille Actif",
       "trialSubscriptionBadge": "Période d'Essai en Cours"
     },

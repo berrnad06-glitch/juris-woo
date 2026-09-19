@@ -18,6 +18,7 @@ const WIZARD_STEP_KEYS = ["jurisdiction", "need", "parties", "context", "validat
 import { WP_LINKS } from "../constants/wpLinks";
 import { supabase } from "../lib/supabaseClient";
 import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
+import { callRedeemMonitoringDocumentCredit } from "../shared/lib/monitoringDocumentCredit";
 import {
   fetchCatalog,
   formatCatalogPrice,
@@ -108,6 +109,11 @@ const EMPTY_FORM: Form = {
 // R2: Verification step removed.
 // Flat-pricing phase: jurisdiction split into its own first step — 5
 // steps now (index 0-4).
+// Phase 27: the one catalog entry a Legal Monitoring subscription's free
+// document credit can redeem — must match redeem-monitoring-document-
+// credit's own FREE_CATALOG_ID constant.
+const FREE_LEGAL_NOTICE_CATALOG_ID = "mentions_legales";
+
 const STEP_JURISDICTION = 0;
 const STEP_NEED = 1;
 const STEP_PARTIES = 2;
@@ -148,6 +154,11 @@ export type WizardAuth =
       // itself. Language is unrestricted for everyone (documents are
       // pay-per-generation, not plan-gated) — see LANGUAGES below.
       allowedJurisdictions: string[];
+      // Phase 27: an unredeemed free Legal Notice (mentions_legales)
+      // document credit from a Legal Monitoring subscription — when true
+      // and the client submits that exact document type, submission
+      // redeems the credit instead of starting Stripe Checkout.
+      hasFreeLegalNoticeCredit: boolean;
     }; // authenticated client, real quota
 
 // Best-effort parse of the wizard's free-text amount field into the
@@ -608,6 +619,22 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     window.location.href = result.url;
   };
 
+  // Phase 27: the free-Legal-Notice-credit path — same end state as
+  // Stripe Checkout (land on My Documents with ?checkout=success&doc=id
+  // so its existing GeneratingModal polling takes over) but no redirect
+  // to Stripe at all, since nothing is being charged.
+  const redeemFreeDocument = async (documentId: string) => {
+    setCheckoutPending(true);
+    setCheckoutError("");
+    const result = await callRedeemMonitoringDocumentCredit(documentId);
+    if (!result.ok) {
+      setCheckoutPending(false);
+      setCheckoutError(result.message);
+      return;
+    }
+    window.location.href = `/dashboard/documents?checkout=success&doc=${documentId}`;
+  };
+
   const handleSubmitForReview = async () => {
     if (auth.mode === "dashboard") {
       const catalogId = form.catalogId || null;
@@ -657,7 +684,11 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
       setGenState("submitted");
       auth.onSubmitted?.();
 
-      await startCheckout(data.id);
+      if (auth.hasFreeLegalNoticeCredit && catalogId === FREE_LEGAL_NOTICE_CATALOG_ID) {
+        await redeemFreeDocument(data.id);
+      } else {
+        await startCheckout(data.id);
+      }
       return;
     }
     setSubmitError("");
@@ -869,6 +900,14 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                               const price = formatCatalogPrice(row);
                               const displayName = getCatalogName(row, i18n.language);
                               const displayDescription = getCatalogDescription(row, i18n.language);
+                              // Phase 27: the free Legal Notice credit
+                              // from an active Legal Monitoring
+                              // subscription — shown as "Free" on its
+                              // own card instead of the normal price.
+                              const isFreeViaMonitoring =
+                                auth.mode === "dashboard" &&
+                                auth.hasFreeLegalNoticeCredit &&
+                                row.id === FREE_LEGAL_NOTICE_CATALOG_ID;
                               return (
                                 <button
                                   type="button"
@@ -891,7 +930,13 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                                   {displayDescription && (
                                     <span className="jw-doctype-card__desc">{displayDescription}</span>
                                   )}
-                                  {price !== null && <span className="jw-doctype-card__price">€{price}</span>}
+                                  {isFreeViaMonitoring ? (
+                                    <span className="jw-doctype-card__price jw-doctype-card__price--free">
+                                      {t("wizard.freeLegalNoticeBadge")}
+                                    </span>
+                                  ) : (
+                                    price !== null && <span className="jw-doctype-card__price">€{price}</span>
+                                  )}
                                 </button>
                               );
                             })}

@@ -49,6 +49,7 @@ function NewDocument() {
           hasSubmittedBefore: documents.length > 0,
           onSubmitted: refetchDocuments,
           allowedJurisdictions,
+          hasFreeLegalNoticeCredit: user.free_legal_notice_credit,
         }}
       />
     </div>

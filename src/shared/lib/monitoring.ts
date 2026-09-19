@@ -195,7 +195,8 @@ export const SEVERITY_ORDER: MonitoringSeverity[] = ['high', 'monitor', 'info'];
 export type BillingSessionResult = { ok: true; url: string } | { ok: false; message: string };
 
 // Calls supabase/functions/create-monitoring-checkout-session — starts the
-// recurring Legal Monitoring subscription (€79/month, 14-day trial).
+// recurring Legal Monitoring subscription (€79/month, billed immediately;
+// the incentive is 1 free Legal Notice document, not a trial period).
 export async function callCreateMonitoringCheckoutSession(): Promise<BillingSessionResult> {
   const { data, error } = await supabase.functions.invoke('create-monitoring-checkout-session', { body: {} });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };

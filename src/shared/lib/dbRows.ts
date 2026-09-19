@@ -23,6 +23,7 @@ export interface ProfileRow {
   current_period_end: string | null;
   selected_jurisdictions: string[];
   jurisdiction_override: string[] | null;
+  free_legal_notice_credit: boolean;
 }
 
 export function profileFromRow(row: ProfileRow): Profile {

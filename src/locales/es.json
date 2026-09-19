@@ -1494,13 +1494,13 @@
       "subtitle": "Anticípate a los cambios normativos que afectan a tu negocio.",
       "price": "79",
       "period": "/mes",
-      "trialNote": "14 días de prueba gratuita, sin compromiso.",
+      "trialNote": "1 documento gratis (Aviso legal) incluido al suscribirte.",
       "features": [
         "Alertas semanales sobre cambios normativos",
         "Elige los temas que quieres seguir",
         "Cancela cuando quieras"
       ],
-      "cta": "Iniciar prueba gratuita"
+      "cta": "Suscribirme"
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -1519,7 +1519,7 @@
         ],
         [
           "¿La vigilancia legal se factura mensualmente?",
-          "Sí — es una suscripción recurrente de 79€/mes con 14 días de prueba gratuita, cancelable en cualquier momento."
+          "Sí — es una suscripción recurrente de 79€/mes, y recibes 1 documento gratis (Aviso legal) al suscribirte. Cancela cuando quieras."
         ],
         [
           "¿Necesito contratar los tres productos?",
@@ -1535,7 +1535,7 @@
     },
     "meta": {
       "title": "Precios — JurisWoo",
-      "description": "Los precios reales y actuales de JurisWoo: 89€ por documento, creación de empresas desde 79€ en Francia o un paquete fijo de 2.490€ en Argelia, y vigilancia legal a 79€/mes con 14 días de prueba gratuita."
+      "description": "Los precios reales y actuales de JurisWoo: 89€ por documento, creación de empresas desde 79€ en Francia o un paquete fijo de 2.490€ en Argelia, y vigilancia legal a 79€/mes con 1 documento gratis (Aviso legal) incluido."
     }
   },
   "admin": {
@@ -2171,8 +2171,9 @@
     "monitoring": {
       "title": "Vigilancia legal",
       "subscribeTitle": "Adelántate a los cambios legales y normativos.",
-      "subscribeSub": "Comienza tu prueba gratuita de 14 días. 79€/mes después — cancela cuando quieras.",
-      "startTrial": "Comenzar prueba gratuita",
+      "subscribeSub": "Suscríbete por 79€/mes y recibe 1 documento gratis (Aviso legal) — cancela cuando quieras.",
+      "freeLegalNoticeBadge": "Gratis (Vigilancia legal)",
+      "startTrial": "Suscribirme",
       "checkoutCancelled": "El pago fue cancelado — no se inició ninguna suscripción.",
       "plan": "Plan",
       "planName": "Vigilancia legal — 79€/mes",
@@ -2294,7 +2295,7 @@
         "f3Title": "Alertas Críticas Inmediatas",
         "f3Desc": "Notificaciones prioritarias enviadas al instante para que nunca pases por alto un plazo legal."
       },
-      "trialPill": "Prueba gratuita de 14 días • Cancela en cualquier momento",
+      "trialPill": "1 Documento Gratis (Aviso Legal) Incluido • Cancela Cuando Quieras",
       "activeSubscriptionBadge": "Plan de Vigilancia Activo",
       "trialSubscriptionBadge": "Periodo de Prueba en Curso"
     },

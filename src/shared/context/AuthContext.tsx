@@ -122,7 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     supabase
       .from('profiles')
-      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override, free_legal_notice_credit')
       .eq('id', userId)
       .single()
       .then(({ data, error }) => {
@@ -190,6 +190,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     docs_quota_premium: 2,
     selected_jurisdictions: ['France', 'Spain', 'Algeria'],
     jurisdiction_override: null,
+    free_legal_notice_credit: false,
     status: 'active',
     stripe_customer_id: null,
     stripe_subscription_id: null,
@@ -311,7 +312,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .from('profiles')
       .update(patch)
       .eq('id', userId)
-      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override')
+      .select('id, name, email, company, country, plan, docs_used_standard, docs_used_premium, docs_quota_standard, docs_quota_premium, status, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, selected_jurisdictions, jurisdiction_override, free_legal_notice_credit')
       .single();
     if (error || !data) return { ok: false, message: error?.message ?? 'Update failed.' };
     setClient(profileFromRow(data as ProfileRow));

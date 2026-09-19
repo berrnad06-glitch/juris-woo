@@ -1494,13 +1494,13 @@
       "subtitle": "İşletmenizi etkileyen mevzuat değişikliklerinin önünde kalın.",
       "price": "79",
       "period": "/ay",
-      "trialNote": "14 gün ücretsiz deneme, taahhüt gerekmez.",
+      "trialNote": "Abone olduğunuzda 1 ücretsiz belge (Yasal Bildirim) dahildir.",
       "features": [
         "Mevzuat değişiklikleri hakkında haftalık uyarılar",
         "Takip etmek istediğiniz konuları seçin",
         "İstediğiniz zaman iptal edin"
       ],
-      "cta": "Ücretsiz denemeyi başlat"
+      "cta": "Şimdi abone ol"
     },
     "faq": {
       "title": "Sıkça sorulan sorular",
@@ -1519,7 +1519,7 @@
         ],
         [
           "Hukuki İzleme aylık mı faturalandırılıyor?",
-          "Evet — 14 gün ücretsiz denemeli, aylık 79€'luk tekrarlayan bir abonelik olup istediğiniz zaman iptal edebilirsiniz."
+          "Evet — aylık 79€'luk tekrarlayan bir abonelik olup, abone olduğunuzda 1 ücretsiz belge (Yasal Bildirim) kazanırsınız. İstediğiniz zaman iptal edebilirsiniz."
         ],
         [
           "Üç ürünün de tamamına ihtiyacım var mı?",
@@ -1535,7 +1535,7 @@
     },
     "meta": {
       "title": "Fiyatlandırma — JurisWoo",
-      "description": "Gerçek, güncel JurisWoo fiyatlandırması: belge başına 89€, Fransa'da 79€'dan başlayan veya Cezayir'de 2.490€ sabit paket şirket kuruluşu ve 14 gün ücretsiz deneme ile aylık 79€'luk Hukuki İzleme."
+      "description": "Gerçek, güncel JurisWoo fiyatlandırması: belge başına 89€, Fransa'da 79€'dan başlayan veya Cezayir'de 2.490€ sabit paket şirket kuruluşu ve 1 ücretsiz belge (Yasal Bildirim) dahil olmak üzere aylık 79€'luk Hukuki İzleme."
     }
   },
   "admin": {
@@ -2174,8 +2174,9 @@
     "monitoring": {
       "title": "Hukuki İzleme",
       "subscribeTitle": "Hukuki ve mevzuat değişikliklerinin önünde kalın.",
-      "subscribeSub": "14 günlük ücretsiz denemenizi başlatın. Sonrasında ayda 79€ — istediğiniz zaman iptal edin.",
-      "startTrial": "Ücretsiz denemeyi başlat",
+      "subscribeSub": "Ayda 79€ karşılığında abone olun ve 1 ücretsiz belge (Yasal Bildirim) kazanın — istediğiniz zaman iptal edin.",
+      "freeLegalNoticeBadge": "Ücretsiz (Hukuki İzleme)",
+      "startTrial": "Şimdi abone ol",
       "checkoutCancelled": "Ödeme iptal edildi — herhangi bir abonelik başlatılmadı.",
       "plan": "Plan",
       "planName": "Hukuki İzleme — ayda 79€",
@@ -2297,7 +2298,7 @@
         "f3Title": "Anlık Kritik Uyarılar",
         "f3Desc": "Şirketinizin hiçbir yasal son tarihi kaçırmaması için doğrudan iletilen yüksek öncelikli bildirimler."
       },
-      "trialPill": "14 Gün Ücretsiz Deneme • İstediğiniz Zaman İptal Edin",
+      "trialPill": "1 Ücretsiz Belge (Yasal Bildirim) Dahil • İstediğiniz Zaman İptal Edin",
       "activeSubscriptionBadge": "Aktif İzleme Planı",
       "trialSubscriptionBadge": "Aktif Deneme Süresi"
     },

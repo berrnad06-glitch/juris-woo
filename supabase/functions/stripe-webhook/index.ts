@@ -784,6 +784,21 @@ Deno.serve(async (req: Request) => {
         if (upsertError) {
           console.error(`[stripe-webhook] Failed to upsert monitoring_subscriptions for client ${clientId}: ${upsertError.message}`);
         }
+
+        // Phase 27: the 1-free-Legal-Notice-document incentive replacing
+        // the old 14-day trial. Granted here (subscription genuinely
+        // started, confirmed by Stripe) rather than at checkout-session
+        // creation, same "don't trust the client, trust the webhook"
+        // rule every other paid grant in this file already follows.
+        // Redeemed later by redeem-monitoring-document-credit, which
+        // flips this back to false.
+        const { error: creditError } = await admin
+          .from("profiles")
+          .update({ free_legal_notice_credit: true })
+          .eq("id", clientId);
+        if (creditError) {
+          console.error(`[stripe-webhook] Failed to grant free Legal Notice credit for client ${clientId}: ${creditError.message}`);
+        }
         break;
       }
 

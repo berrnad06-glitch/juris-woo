@@ -1506,13 +1506,13 @@
       "subtitle": "Stay ahead of the regulatory changes that affect your business.",
       "price": "79",
       "period": "/month",
-      "trialNote": "14-day free trial, no commitment required.",
+      "trialNote": "1 free document (Legal Notice) included when you subscribe.",
       "features": [
         "Weekly alerts on regulatory changes",
         "Choose the topics you want to track",
         "Cancel anytime"
       ],
-      "cta": "Start free trial"
+      "cta": "Subscribe now"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -1531,7 +1531,7 @@
         ],
         [
           "Is Legal Monitoring billed monthly?",
-          "Yes — it's a recurring €79/month subscription with a 14-day free trial, and you can cancel anytime."
+          "Yes — it's a recurring €79/month subscription, and you get 1 free Legal Notice document when you subscribe. Cancel anytime."
         ],
         [
           "Do I need all three products?",
@@ -1547,7 +1547,7 @@
     },
     "meta": {
       "title": "Pricing — JurisWoo",
-      "description": "Real, current JurisWoo pricing: €89 per document, company incorporation from €79 in France or a €2,490 flat pack in Algeria, and Legal Monitoring at €79/month with a 14-day free trial."
+      "description": "Real, current JurisWoo pricing: €89 per document, company incorporation from €79 in France or a €2,490 flat pack in Algeria, and Legal Monitoring at €79/month with 1 free Legal Notice document included."
     }
   },
   "admin": {
@@ -2186,8 +2186,9 @@
     "monitoring": {
       "title": "Legal Monitoring",
       "subscribeTitle": "Stay ahead of legal and regulatory changes.",
-      "subscribeSub": "Start your 14-day free trial. €79/month after — cancel anytime.",
-      "startTrial": "Start free trial",
+      "subscribeSub": "Subscribe for €79/month and get 1 free Legal Notice document included — cancel anytime.",
+      "startTrial": "Subscribe now",
+      "freeLegalNoticeBadge": "Free (Legal Monitoring)",
       "checkoutCancelled": "Checkout was cancelled — no subscription was started.",
       "plan": "Plan",
       "planName": "Legal Monitoring — €79/month",
@@ -2309,7 +2310,7 @@
         "f3Title": "Instant Critical Alerts",
         "f3Desc": "High-priority notices delivered directly so your company never misses a statutory deadline."
       },
-      "trialPill": "14-Day Free Trial • Cancel Anytime",
+      "trialPill": "1 Free Legal Notice Document Included • Cancel Anytime",
       "activeSubscriptionBadge": "Active Monitoring Plan",
       "trialSubscriptionBadge": "Active Trial Period"
     },

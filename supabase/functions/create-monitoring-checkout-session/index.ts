@@ -1,8 +1,16 @@
 // Phase 24 (Legal Monitoring): client-only. Creates (or reuses) a Stripe
 // customer for the caller and starts a recurring Checkout Session for the
-// Legal Monitoring subscription — €79/month with a 14-day trial. Mirrors
+// Legal Monitoring subscription — €79/month, billed immediately. Mirrors
 // create-checkout-session's shape, but the price is a fixed constant
 // (there's only one Legal Monitoring plan, not a table of tiers).
+//
+// Phase 27: the old 14-day Stripe trial (trial_period_days) is gone —
+// the real incentive is 1 free Legal Notice document, granted by
+// stripe-webhook once this checkout confirms (see MONITORING_PRICE_ID's
+// other reference there) and redeemed through the normal Documents
+// wizard, not a delay before the subscription starts billing. No trial
+// is configured on the Stripe Price itself either — trials are only ever
+// set at Checkout-Session/subscription time, never on the Price object.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17";
 
@@ -13,7 +21,6 @@ const corsHeaders = {
 
 // Real Legal Monitoring Stripe Price/Product ids (client-provided).
 const MONITORING_PRICE_ID = "price_1U694C3p35nLtrvweAjLK5zV";
-const MONITORING_TRIAL_DAYS = 14;
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -79,7 +86,6 @@ Deno.serve(async (req: Request) => {
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: MONITORING_PRICE_ID, quantity: 1 }],
-    subscription_data: { trial_period_days: MONITORING_TRIAL_DAYS },
     success_url: `${origin}/dashboard/monitoring?checkout=success`,
     cancel_url: `${origin}/dashboard/monitoring?checkout=cancelled`,
     metadata: { kind: "legal_monitoring", client_id: profile.id },

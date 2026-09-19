@@ -1523,13 +1523,13 @@
       "subtitle": "Resta aggiornato sulle novità normative che riguardano la tua attività.",
       "price": "79",
       "period": "/mese",
-      "trialNote": "14 giorni di prova gratuita, nessun impegno richiesto.",
+      "trialNote": "1 documento gratuito (Nota legale) incluso all'abbonamento.",
       "features": [
         "Alert settimanali sulle novità normative",
         "Scegli i temi che vuoi monitorare",
         "Disdici quando vuoi"
       ],
-      "cta": "Avvia la prova gratuita"
+      "cta": "Abbonati ora"
     },
     "faq": {
       "title": "Domande frequenti",
@@ -1548,7 +1548,7 @@
         ],
         [
           "Il monitoraggio legale viene fatturato mensilmente?",
-          "Sì — è un abbonamento ricorrente a 79€/mese con 14 giorni di prova gratuita, disdicibile in qualsiasi momento."
+          "Sì — è un abbonamento ricorrente a 79€/mese, e ricevi 1 documento gratuito (Nota legale) all'abbonamento. Disdicibile in qualsiasi momento."
         ],
         [
           "Devo sottoscrivere tutti e tre i prodotti?",
@@ -1564,7 +1564,7 @@
     },
     "meta": {
       "title": "Prezzi — JurisWoo",
-      "description": "I prezzi reali e attuali di JurisWoo: 89€ per documento, costituzione società a partire da 79€ in Francia o pacchetto forfettario a 2.490€ in Algeria, e monitoraggio legale a 79€/mese con 14 giorni di prova gratuita."
+      "description": "I prezzi reali e attuali di JurisWoo: 89€ per documento, costituzione società a partire da 79€ in Francia o pacchetto forfettario a 2.490€ in Algeria, e monitoraggio legale a 79€/mese con 1 documento gratuito (Nota legale) incluso."
     }
   },
   "admin": {
@@ -2229,8 +2229,9 @@
     "monitoring": {
       "title": "Monitoraggio legale & normativo",
       "subscribeTitle": "Resta al passo con i cambiamenti legali e normativi.",
-      "subscribeSub": "Inizia la tua prova gratuita di 14 giorni. Poi €79/mese — annullabile in qualsiasi momento.",
-      "startTrial": "Inizia la prova gratuita",
+      "subscribeSub": "Abbonati a 79€/mese e ricevi 1 documento gratuito (Nota legale) — disdicibile in qualsiasi momento.",
+      "freeLegalNoticeBadge": "Gratuito (Monitoraggio legale)",
+      "startTrial": "Abbonati ora",
       "checkoutCancelled": "Il pagamento è stato annullato — nessun abbonamento è stato avviato.",
       "plan": "Piano",
       "planName": "Veille juridique — €79/mese",
@@ -2352,7 +2353,7 @@
         "f3Title": "Alert Critici Immediati",
         "f3Desc": "Notifiche ad alta priorità per non perdere mai una scadenza legale o un obbligo di adeguamento."
       },
-      "trialPill": "14 giorni di prova gratuita • Annulla in qualsiasi momento",
+      "trialPill": "1 Documento Gratuito (Nota Legale) Incluso • Annulla Quando Vuoi",
       "activeSubscriptionBadge": "Piano di Monitoraggio Attivo",
       "trialSubscriptionBadge": "Periodo di Prova in Corso"
     },

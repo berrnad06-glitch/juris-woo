@@ -29,4 +29,8 @@ export interface Profile {
   // scope") that bypasses plan defaults entirely when non-null. Admin-only
   // write, enforced by enforce_profile_column_restrictions.
   jurisdiction_override: string[] | null;
+  // Phase 27: an unredeemed free Legal Notice document, granted when a
+  // Legal Monitoring subscription starts (replaces the old 14-day Stripe
+  // trial) — see redeem-monitoring-document-credit.
+  free_legal_notice_credit: boolean;
 }
