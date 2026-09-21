@@ -11,11 +11,16 @@
 // Relations avec JurisWoo, Relation avec le client final, Limites, Durée,
 // signature block) is fixed/shared text.
 //
-// French only — the source specimen for this document was provided in
-// French only, unlike the Client Mandate (which follows the client's
-// platform language). No AI/OpenAI call: the mission clause is selected
-// deterministically by `missionType`, everything else is fixed legal text
-// with factual substitution only.
+// Bilingual (fr/en), chosen by the admin per-generation (2026-09-27) —
+// originally French-only, matching the client's specimen exactly. Lawyers
+// may be English-speaking, so the admin picks fr/en at the point they
+// generate this Mandate; the choice is stored on the partner_mandates row
+// (`language`) for later reference, same audit-trail spirit as
+// mandate_template_version. No AI/OpenAI call: the mission clause and
+// every other section is fixed legal text (human-translated, not
+// generated), selected deterministically by `missionType`/`lang`.
+// Proper nouns/legal-form codes stay untranslated (JurisWoo, SAS) — same
+// convention as the Client Mandate's own fr/en split.
 //
 // PDF-generation engine reused from create-signwell-request/index.ts
 // (same pdf-lib layout helpers: wrapLine/heading/labelValue/paragraph/
@@ -25,7 +30,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "npm:pdf-lib@1.17.1";
 
 const SIGNWELL_BASE = "https://www.signwell.com/api/v1";
-const PARTNER_MANDATE_TEMPLATE_VERSION = "partner-mandat-v1-2026-09-25";
+const PARTNER_MANDATE_TEMPLATE_VERSION = "partner-mandat-v2-bilingual-2026-09-27";
 
 const JURISWOO_LEGAL_FORM = "JurisWoo SAS";
 const JURISWOO_ADDRESS = "8 bis rue Abel, 75012 Paris, France";
@@ -44,6 +49,11 @@ function json(body: unknown, status = 200): Response {
 }
 
 type MissionType = "document_review" | "company_incorporation";
+type LangCode = "fr" | "en";
+
+function resolveLang(input: string | undefined): LangCode {
+  return input === "en" ? "en" : "fr";
+}
 
 interface LawyerInfo {
   id: string;
@@ -55,12 +65,16 @@ interface LawyerInfo {
 
 const dash = (v: string | null | undefined) => (v && v.trim() ? v : "—");
 
-function lawyerQualite(lawyer: LawyerInfo): string {
+function lawyerQualite(lawyer: LawyerInfo, lang: LangCode): string {
   const jur = (lawyer.jurisdictions ?? []).join(", ");
-  if (lawyer.bar_registration_number) {
-    return `Avocat inscrit${jur ? ` — ${jur}` : ""} — N° ${lawyer.bar_registration_number}`;
+  if (lang === "en") {
+    return lawyer.bar_registration_number
+      ? `Registered lawyer${jur ? ` — ${jur}` : ""} — No. ${lawyer.bar_registration_number}`
+      : `Registered legal professional${jur ? ` — ${jur}` : ""}`;
   }
-  return `Juriste inscrit${jur ? ` — ${jur}` : ""}`;
+  return lawyer.bar_registration_number
+    ? `Avocat inscrit${jur ? ` — ${jur}` : ""} — N° ${lawyer.bar_registration_number}`
+    : `Juriste inscrit${jur ? ` — ${jur}` : ""}`;
 }
 
 function wrapLine(text: string, font: PDFFont, size: number, maxWidth: number): string[] {
@@ -93,35 +107,217 @@ interface PartnerMandatePdfResult {
   lawyerSignature: SignatureBox;
 }
 
-const MISSION_CLAUSES: Record<MissionType, { heading: string; intro: string; bullets: string[]; outro?: string }> = {
-  company_incorporation: {
-    heading: "4. CRÉATION ET CONSTITUTION D'ENTREPRISE",
-    intro: "Le Partenaire est mandaté, lorsque cette mission lui est confiée, afin de :",
-    bullets: [
-      "préparer et constituer les dossiers nécessaires à la création de l'entreprise ;",
-      "accomplir les formalités administratives et d'immatriculation ;",
-      "déposer et transmettre les documents auprès des autorités, administrations, registres et organismes compétents ;",
-      "effectuer les démarches nécessaires auprès des registres compétents ;",
-      "assurer le suivi des demandes et formalités ;",
-      "recevoir les récépissés, notifications, attestations et documents relatifs aux démarches ;",
-      "effectuer les corrections, compléments ou mises à jour demandés par les administrations ;",
-      "informer JurisWoo de l'avancement de la mission et lui transmettre les documents obtenus.",
-    ],
+interface MissionClause {
+  heading: string;
+  intro: string;
+  bullets: string[];
+  outro?: string;
+}
+
+interface PartnerMandateText {
+  title: string;
+  subtitle: string;
+  s1Heading: string;
+  s1Body: string;
+  s2Heading: string;
+  s2NameLabel: string;
+  s2QualiteLabel: string;
+  s2AddressLabel: string;
+  s2RegistryLabel: string;
+  s2ContactLabel: string;
+  s2Designation: string;
+  s3Heading: string;
+  s3Body: string;
+  missionClauses: Record<MissionType, MissionClause>;
+  s5Heading: string;
+  s5Body: string;
+  s6Heading: string;
+  s6Body: string;
+  s7Heading: string;
+  s7Body: string;
+  s8Heading: string;
+  s8Body: string;
+  s9Heading: string;
+  adminRoleLabel: string;
+  adminQualite: string;
+  partnerRoleLabel: string;
+  nameLabel: string;
+  qualiteLabel: string;
+  dateLabel: string;
+  signatureLabel: string;
+  dateLocale: string;
+}
+
+// Human-translated (not AI-generated) — English mirrors the French
+// specimen sentence-for-sentence, same standard as the Client Mandate's
+// own fr/en split. "JurisWoo"/legal-form codes ("SAS") stay untranslated,
+// same convention used throughout this project's i18n work.
+const PARTNER_MANDATE_TEXT: Record<LangCode, PartnerMandateText> = {
+  fr: {
+    title: "MANDAT DE PARTENARIAT",
+    subtitle: "Entre JurisWoo et son Partenaire professionnel",
+    s1Heading: "1. MANDANT",
+    s1Body:
+      `JurisWoo ${JURISWOO_LEGAL_FORM}, ${JURISWOO_ADDRESS}, ${JURISWOO_REGISTRY}, représentée par son ` +
+      "représentant légal, ci-après dénommée « JurisWoo » ou « le Mandant ».",
+    s2Heading: "2. MANDATAIRE",
+    s2NameLabel: "Nom / Dénomination",
+    s2QualiteLabel: "Qualité",
+    s2AddressLabel: "Adresse",
+    s2RegistryLabel: "Registre (barreau / ordre)",
+    s2ContactLabel: "Contact",
+    s2Designation: "Ci-après dénommé « le Partenaire » ou « le Mandataire ».",
+    s3Heading: "3. OBJET DU MANDAT",
+    s3Body:
+      "JurisWoo mandate le Partenaire afin d'accomplir, dans le cadre de la mission qui lui est confiée, les " +
+      "démarches et prestations relevant de ses compétences professionnelles et du droit applicable dans le " +
+      "pays concerné.",
+    missionClauses: {
+      company_incorporation: {
+        heading: "4. CRÉATION ET CONSTITUTION D'ENTREPRISE",
+        intro: "Le Partenaire est mandaté, lorsque cette mission lui est confiée, afin de :",
+        bullets: [
+          "préparer et constituer les dossiers nécessaires à la création de l'entreprise ;",
+          "accomplir les formalités administratives et d'immatriculation ;",
+          "déposer et transmettre les documents auprès des autorités, administrations, registres et organismes compétents ;",
+          "effectuer les démarches nécessaires auprès des registres compétents ;",
+          "assurer le suivi des demandes et formalités ;",
+          "recevoir les récépissés, notifications, attestations et documents relatifs aux démarches ;",
+          "effectuer les corrections, compléments ou mises à jour demandés par les administrations ;",
+          "informer JurisWoo de l'avancement de la mission et lui transmettre les documents obtenus.",
+        ],
+      },
+      document_review: {
+        heading: "4. VÉRIFICATION JURIDIQUE DES DOCUMENTS",
+        intro: "Lorsque la mission concerne la vérification juridique d'un document, le Partenaire est mandaté afin de :",
+        bullets: [
+          "examiner le document qui lui est transmis ;",
+          "vérifier sa conformité au regard du droit applicable dans la juridiction concernée ;",
+          "identifier les éventuelles irrégularités, omissions ou modifications nécessaires ;",
+          "formuler ses observations et recommandations professionnelles ;",
+          "proposer, lorsque cela relève de sa mission, les modifications nécessaires ;",
+          "confirmer à JurisWoo le résultat de la vérification.",
+        ],
+        outro:
+          "La vérification est réalisée conformément au droit applicable dans la juridiction concernée et dans les " +
+          "limites des compétences professionnelles du Partenaire.",
+      },
+    },
+    s5Heading: "5. RELATIONS AVEC JURISWOO",
+    s5Body:
+      "Le Partenaire s'engage à réaliser la mission conformément aux instructions transmises par JurisWoo, " +
+      "respecter les délais convenus, informer JurisWoo de toute difficulté ou demande complémentaire des " +
+      "autorités compétentes, transmettre les documents et informations nécessaires et préserver la " +
+      "confidentialité des informations et documents auxquels il a accès.",
+    s6Heading: "6. RELATION AVEC LE CLIENT FINAL",
+    s6Body:
+      "Lorsque le Partenaire intervient pour le compte d'un client de JurisWoo, il reconnaît que son " +
+      "intervention s'inscrit dans le cadre de la mission coordonnée par JurisWoo. Sauf accord contraire " +
+      "écrit, le Partenaire ne pourra pas modifier l'objet de la mission, engager le client sur une " +
+      "prestation supplémentaire ou lui facturer directement des prestations qui ne sont pas prévues dans " +
+      "le cadre convenu avec JurisWoo.",
+    s7Heading: "7. LIMITES DU MANDAT",
+    s7Body:
+      "Le présent mandat est limité aux missions expressément confiées au Partenaire. Le Partenaire ne peut " +
+      "engager JurisWoo au-delà des pouvoirs qui lui sont expressément accordés par le présent mandat ou par " +
+      "les instructions écrites relatives à la mission. Toute mission supplémentaire ou tout acte dépassant " +
+      "le périmètre défini devra faire l'objet d'une autorisation préalable de JurisWoo.",
+    s8Heading: "8. DURÉE",
+    s8Body:
+      "Le présent mandat prend effet à compter de sa signature électronique et demeure valable pendant la " +
+      "durée nécessaire à l'accomplissement de la mission qui lui est confiée, sauf révocation anticipée ou " +
+      "expiration de la mission.",
+    s9Heading: "9. SIGNATURES",
+    adminRoleLabel: "Pour JurisWoo (Mandant)",
+    adminQualite: "Représentant légal de JurisWoo",
+    partnerRoleLabel: "Pour le Partenaire (Mandataire)",
+    nameLabel: "Nom",
+    qualiteLabel: "Qualité",
+    dateLabel: "Date",
+    signatureLabel: "Signature :",
+    dateLocale: "fr-FR",
   },
-  document_review: {
-    heading: "4. VÉRIFICATION JURIDIQUE DES DOCUMENTS",
-    intro: "Lorsque la mission concerne la vérification juridique d'un document, le Partenaire est mandaté afin de :",
-    bullets: [
-      "examiner le document qui lui est transmis ;",
-      "vérifier sa conformité au regard du droit applicable dans la juridiction concernée ;",
-      "identifier les éventuelles irrégularités, omissions ou modifications nécessaires ;",
-      "formuler ses observations et recommandations professionnelles ;",
-      "proposer, lorsque cela relève de sa mission, les modifications nécessaires ;",
-      "confirmer à JurisWoo le résultat de la vérification.",
-    ],
-    outro:
-      "La vérification est réalisée conformément au droit applicable dans la juridiction concernée et dans les " +
-      "limites des compétences professionnelles du Partenaire.",
+  en: {
+    title: "PARTNERSHIP MANDATE",
+    subtitle: "Between JurisWoo and its professional Partner",
+    s1Heading: "1. PRINCIPAL",
+    s1Body:
+      `JurisWoo ${JURISWOO_LEGAL_FORM}, ${JURISWOO_ADDRESS}, ${JURISWOO_REGISTRY}, represented by its ` +
+      'legal representative, hereinafter referred to as "JurisWoo" or "the Principal".',
+    s2Heading: "2. AGENT",
+    s2NameLabel: "Name / Business name",
+    s2QualiteLabel: "Capacity",
+    s2AddressLabel: "Address",
+    s2RegistryLabel: "Registration (bar / professional order)",
+    s2ContactLabel: "Contact",
+    s2Designation: 'Hereinafter referred to as "the Partner" or "the Agent".',
+    s3Heading: "3. PURPOSE OF THE MANDATE",
+    s3Body:
+      "JurisWoo mandates the Partner to carry out, within the scope of the mission entrusted to it, the " +
+      "steps and services falling within its professional competence and the law applicable in the country " +
+      "concerned.",
+    missionClauses: {
+      company_incorporation: {
+        heading: "4. INCORPORATION AND FORMATION OF THE COMPANY",
+        intro: "The Partner is mandated, when this mission is entrusted to it, to:",
+        bullets: [
+          "prepare and put together the files necessary for the incorporation of the company;",
+          "carry out the administrative and registration formalities;",
+          "file and transmit documents to the relevant authorities, administrations, registers and bodies;",
+          "carry out the necessary steps with the relevant registers;",
+          "follow up on requests and formalities;",
+          "receive receipts, notifications, certificates and documents relating to the formalities;",
+          "make the corrections, additions or updates requested by the administrations;",
+          "inform JurisWoo of the progress of the mission and forward to it the documents obtained.",
+        ],
+      },
+      document_review: {
+        heading: "4. LEGAL REVIEW OF DOCUMENTS",
+        intro: "When the mission concerns the legal review of a document, the Partner is mandated to:",
+        bullets: [
+          "examine the document submitted to it;",
+          "verify its compliance with the law applicable in the jurisdiction concerned;",
+          "identify any irregularities, omissions or necessary amendments;",
+          "provide its professional observations and recommendations;",
+          "propose, where this falls within its mission, the necessary amendments;",
+          "confirm to JurisWoo the outcome of the review.",
+        ],
+        outro:
+          "The review is carried out in accordance with the law applicable in the jurisdiction concerned and " +
+          "within the limits of the Partner's professional competence.",
+      },
+    },
+    s5Heading: "5. RELATIONSHIP WITH JURISWOO",
+    s5Body:
+      "The Partner undertakes to carry out the mission in accordance with the instructions given by " +
+      "JurisWoo, to comply with the agreed deadlines, to inform JurisWoo of any difficulty or additional " +
+      "request from the competent authorities, to provide the necessary documents and information, and to " +
+      "preserve the confidentiality of the information and documents to which it has access.",
+    s6Heading: "6. RELATIONSHIP WITH THE END CLIENT",
+    s6Body:
+      "When the Partner acts on behalf of a JurisWoo client, it acknowledges that its involvement forms " +
+      "part of the mission coordinated by JurisWoo. Unless otherwise agreed in writing, the Partner may not " +
+      "change the purpose of the mission, commit the client to any additional service, or invoice the " +
+      "client directly for services not provided for under the arrangement agreed with JurisWoo.",
+    s7Heading: "7. LIMITS OF THE MANDATE",
+    s7Body:
+      "This mandate is limited to the missions expressly entrusted to the Partner. The Partner may not " +
+      "commit JurisWoo beyond the powers expressly granted to it by this mandate or by the written " +
+      "instructions relating to the mission. Any additional mission or any act exceeding the defined scope " +
+      "must be subject to JurisWoo's prior authorization.",
+    s8Heading: "8. DURATION",
+    s8Body:
+      "This mandate takes effect upon its electronic signature and remains valid for the time required to " +
+      "carry out the mission entrusted to it, unless revoked early or upon expiry of the mission.",
+    s9Heading: "9. SIGNATURES",
+    adminRoleLabel: "For JurisWoo (Principal)",
+    adminQualite: "Legal representative of JurisWoo",
+    partnerRoleLabel: "For the Partner (Agent)",
+    nameLabel: "Name",
+    qualiteLabel: "Capacity",
+    dateLabel: "Date",
+    signatureLabel: "Signature:",
+    dateLocale: "en-GB",
   },
 };
 
@@ -129,7 +325,9 @@ async function buildPartnerMandatePdf(
   missionType: MissionType,
   lawyer: LawyerInfo,
   adminName: string,
+  lang: LangCode,
 ): Promise<PartnerMandatePdfResult> {
+  const t = PARTNER_MANDATE_TEXT[lang];
   const PAGE_W = 595.28;
   const PAGE_H = 841.89;
   const ML = 50;
@@ -203,12 +401,12 @@ async function buildPartnerMandatePdf(
     ensureSpace(110);
     page.drawText(roleLabel, { x: ML, y, size: 10.5, font: bold, color: ink });
     y -= 16;
-    labelValue("Nom", dash(name));
-    labelValue("Qualité", dash(qualite));
-    labelValue("Date", new Date().toLocaleDateString("fr-FR"));
+    labelValue(t.nameLabel, dash(name));
+    labelValue(t.qualiteLabel, dash(qualite));
+    labelValue(t.dateLabel, new Date().toLocaleDateString(t.dateLocale));
     spacer(8);
     const sigLabelY = y;
-    page.drawText("Signature :", { x: ML, y, size: 10, font: bold, color: muted });
+    page.drawText(t.signatureLabel, { x: ML, y, size: 10, font: bold, color: muted });
     const boxTop = sigLabelY - 8;
     const boxHeight = 60;
     const boxWidth = 220;
@@ -223,40 +421,33 @@ async function buildPartnerMandatePdf(
   }
 
   // ── Title ──
-  page.drawText("MANDAT DE PARTENARIAT", { x: ML, y, size: 18, font: bold, color: ink });
+  page.drawText(t.title, { x: ML, y, size: 18, font: bold, color: ink });
   y -= 22;
-  page.drawText("Entre JurisWoo et son Partenaire professionnel", { x: ML, y, size: 11, font: regular, color: muted });
+  page.drawText(t.subtitle, { x: ML, y, size: 11, font: regular, color: muted });
   y -= 30;
 
-  // ── Section 1 — Mandant (JurisWoo) ──
-  heading("1. MANDANT");
-  paragraph(
-    `JurisWoo ${JURISWOO_LEGAL_FORM}, ${JURISWOO_ADDRESS}, ${JURISWOO_REGISTRY}, représentée par son ` +
-      "représentant légal, ci-après dénommée « JurisWoo » ou « le Mandant ».",
-  );
+  // ── Section 1 — Mandant/Principal (JurisWoo) ──
+  heading(t.s1Heading);
+  paragraph(t.s1Body);
   spacer(16);
 
-  // ── Section 2 — Mandataire (Partner/Lawyer, dynamic) ──
-  heading("2. MANDATAIRE");
-  labelValue("Nom / Dénomination", dash(lawyer.name));
-  labelValue("Qualité", lawyerQualite(lawyer));
-  labelValue("Adresse", "—");
-  labelValue("Registre (barreau / ordre)", dash(lawyer.bar_registration_number));
-  labelValue("Contact", dash(lawyer.email));
-  paragraph('Ci-après dénommé « le Partenaire » ou « le Mandataire ».', 10.5, 15);
+  // ── Section 2 — Mandataire/Agent (Partner/Lawyer, dynamic) ──
+  heading(t.s2Heading);
+  labelValue(t.s2NameLabel, dash(lawyer.name));
+  labelValue(t.s2QualiteLabel, lawyerQualite(lawyer, lang));
+  labelValue(t.s2AddressLabel, "—");
+  labelValue(t.s2RegistryLabel, dash(lawyer.bar_registration_number));
+  labelValue(t.s2ContactLabel, dash(lawyer.email));
+  paragraph(t.s2Designation, 10.5, 15);
   spacer(16);
 
-  // ── Section 3 — Objet du mandat (fixed) ──
-  heading("3. OBJET DU MANDAT");
-  paragraph(
-    "JurisWoo mandate le Partenaire afin d'accomplir, dans le cadre de la mission qui lui est confiée, les " +
-      "démarches et prestations relevant de ses compétences professionnelles et du droit applicable dans le " +
-      "pays concerné.",
-  );
+  // ── Section 3 — Objet du mandat / Purpose (fixed) ──
+  heading(t.s3Heading);
+  paragraph(t.s3Body);
   spacer(16);
 
   // ── Section 4 — Mission clause (dynamic: exactly one of the two) ──
-  const clause = MISSION_CLAUSES[missionType];
+  const clause = t.missionClauses[missionType];
   heading(clause.heading);
   paragraph(clause.intro);
   spacer(2);
@@ -267,51 +458,31 @@ async function buildPartnerMandatePdf(
   }
   spacer(16);
 
-  // ── Section 5 — Relations avec JurisWoo (fixed) ──
-  heading("5. RELATIONS AVEC JURISWOO");
-  paragraph(
-    "Le Partenaire s'engage à réaliser la mission conformément aux instructions transmises par JurisWoo, " +
-      "respecter les délais convenus, informer JurisWoo de toute difficulté ou demande complémentaire des " +
-      "autorités compétentes, transmettre les documents et informations nécessaires et préserver la " +
-      "confidentialité des informations et documents auxquels il a accès.",
-  );
+  // ── Section 5 — Relations avec JurisWoo / Relationship with JurisWoo (fixed) ──
+  heading(t.s5Heading);
+  paragraph(t.s5Body);
   spacer(16);
 
-  // ── Section 6 — Relation avec le client final (fixed) ──
-  heading("6. RELATION AVEC LE CLIENT FINAL");
-  paragraph(
-    "Lorsque le Partenaire intervient pour le compte d'un client de JurisWoo, il reconnaît que son " +
-      "intervention s'inscrit dans le cadre de la mission coordonnée par JurisWoo. Sauf accord contraire " +
-      "écrit, le Partenaire ne pourra pas modifier l'objet de la mission, engager le client sur une " +
-      "prestation supplémentaire ou lui facturer directement des prestations qui ne sont pas prévues dans " +
-      "le cadre convenu avec JurisWoo.",
-  );
+  // ── Section 6 — Relation avec le client final / End client (fixed) ──
+  heading(t.s6Heading);
+  paragraph(t.s6Body);
   spacer(16);
 
-  // ── Section 7 — Limites du mandat (fixed) ──
-  heading("7. LIMITES DU MANDAT");
-  paragraph(
-    "Le présent mandat est limité aux missions expressément confiées au Partenaire. Le Partenaire ne peut " +
-      "engager JurisWoo au-delà des pouvoirs qui lui sont expressément accordés par le présent mandat ou par " +
-      "les instructions écrites relatives à la mission. Toute mission supplémentaire ou tout acte dépassant " +
-      "le périmètre défini devra faire l'objet d'une autorisation préalable de JurisWoo.",
-  );
+  // ── Section 7 — Limites du mandat / Limits (fixed) ──
+  heading(t.s7Heading);
+  paragraph(t.s7Body);
   spacer(16);
 
-  // ── Section 8 — Durée (fixed) ──
-  heading("8. DURÉE");
-  paragraph(
-    "Le présent mandat prend effet à compter de sa signature électronique et demeure valable pendant la " +
-      "durée nécessaire à l'accomplissement de la mission qui lui est confiée, sauf révocation anticipée ou " +
-      "expiration de la mission.",
-  );
+  // ── Section 8 — Durée / Duration (fixed) ──
+  heading(t.s8Heading);
+  paragraph(t.s8Body);
   spacer(16);
 
   // ── Section 9 — Signatures (JurisWoo first, then the Partner) ──
-  heading("9. SIGNATURES");
-  const adminBox = signatureBlock("Pour JurisWoo (Mandant)", adminName, "Représentant légal de JurisWoo");
+  heading(t.s9Heading);
+  const adminBox = signatureBlock(t.adminRoleLabel, adminName, t.adminQualite);
   spacer(10);
-  const lawyerBox = signatureBlock("Pour le Partenaire (Mandataire)", lawyer.name, lawyerQualite(lawyer));
+  const lawyerBox = signatureBlock(t.partnerRoleLabel, lawyer.name, lawyerQualite(lawyer, lang));
 
   const bytes = await pdfDoc.save();
   return { bytes, adminSignature: adminBox, lawyerSignature: lawyerBox };
@@ -373,7 +544,7 @@ Deno.serve(async (req: Request) => {
   const role = (caller.user_metadata as Record<string, unknown> | null)?.["role"];
   if (role !== "admin") return json({ error: "Forbidden — admin only" }, 403);
 
-  let body: { missionType?: MissionType; missionId?: string };
+  let body: { missionType?: MissionType; missionId?: string; lang?: string };
   try {
     body = await req.json();
   } catch {
@@ -384,6 +555,9 @@ Deno.serve(async (req: Request) => {
     return json({ error: "missionType must be 'document_review' or 'company_incorporation'" }, 400);
   }
   if (!missionId) return json({ error: "missionId is required" }, 400);
+  // Genuine per-generation choice — the admin picks fr/en each time this
+  // is called, not a fixed account/lawyer setting.
+  const lang = resolveLang(body.lang);
 
   const admin = createClient(supabaseUrl, serviceKey);
 
@@ -426,17 +600,20 @@ Deno.serve(async (req: Request) => {
   const missionColumn = missionType === "document_review" ? "document_id" : "incorporation_id";
   const { data: existing } = await admin
     .from("partner_mandates")
-    .select("id, status, signwell_document_id, admin_recipient_id")
+    .select("id, status, signwell_document_id, admin_recipient_id, language")
     .eq(missionColumn, missionId)
     .eq("lawyer_id", lawyerId)
     .in("status", ["admin_pending", "partner_pending"])
-    .maybeSingle<{ id: string; status: string; signwell_document_id: string | null; admin_recipient_id: string | null }>();
-  if (existing?.signwell_document_id) {
+    .maybeSingle<{ id: string; status: string; signwell_document_id: string | null; admin_recipient_id: string | null; language: string | null }>();
+  if (existing?.signwell_document_id && existing.language === lang) {
     if (existing.status === "partner_pending") {
       return json({ error: "JurisWoo has already signed this mandate — waiting on the Partner to sign." }, 409);
     }
-    // Still admin_pending — fetch the current signing URL again rather
-    // than creating a second SignWell document for the same mandate.
+    // Still admin_pending, same language already requested — fetch the
+    // current signing URL again rather than creating a second SignWell
+    // document for the same mandate. A different `lang` than what's
+    // already in flight deliberately skips this reuse path below and
+    // generates a fresh document in the newly-requested language instead.
     const getRes = await signwellFetch(`/documents/${existing.signwell_document_id}`, apiKey);
     if (!getRes.ok) return failStep("re-fetch existing mandate document", getRes);
     const doc = await getRes.json();
@@ -454,7 +631,7 @@ Deno.serve(async (req: Request) => {
   if (!adminEmail) return json({ error: "Your account has no email on file — cannot sign as JurisWoo." }, 500);
 
   try {
-    const pdf = await buildPartnerMandatePdf(missionType, lawyer, adminDisplayName);
+    const pdf = await buildPartnerMandatePdf(missionType, lawyer, adminDisplayName, lang);
     const fileBase64 = uint8ToBase64(pdf.bytes);
 
     const adminRecipientId = "1";
@@ -525,6 +702,7 @@ Deno.serve(async (req: Request) => {
       admin_signer_email: adminEmail,
       lawyer_signer_name: lawyer.name,
       lawyer_signer_email: lawyer.email,
+      language: lang,
       template_version: PARTNER_MANDATE_TEMPLATE_VERSION,
       updated_at: new Date().toISOString(),
     };

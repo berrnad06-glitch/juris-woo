@@ -416,6 +416,7 @@
     "errors": {
       "paymentRequired": "Payment is required before continuing.",
       "mandateRequired": "Signing the mandate is required before continuing.",
+      "documentsRequired": "Please upload all required documents before continuing.",
       "uploadNotPdf": "Only PDF files are accepted.",
       "uploadTooLarge": "The file exceeds the maximum allowed size of 10MB."
     },
@@ -1558,6 +1559,7 @@
       "dashboard": "Dashboard",
       "queue": "Review Queue",
       "incorporation": "Company Incorporation",
+      "mandates": "Mandates",
       "clients": "Clients",
       "lawyers": "Lawyers",
       "lawyerApplications": "Lawyer Applications",
@@ -1807,6 +1809,43 @@
       "reactivateConfirmBody": "They will be able to sign in again.",
       "stdAbbr": "std",
       "premAbbr": "prem"
+    },
+    "mandatesPage": {
+      "title": "Mandates",
+      "searchPlaceholder": "Search by client, lawyer or case…",
+      "searchLabel": "Search mandates",
+      "clearSearch": "Clear search",
+      "typeFilter": "Filter by mandate type",
+      "allTypes": "All types",
+      "typeClient": "Client Mandate",
+      "typePartner": "Partner Mandate",
+      "statusFilter": "Filter by status",
+      "allStatuses": "All statuses",
+      "statusPending": "Pending",
+      "statusSigned": "Signed",
+      "sortLabel": "Sort mandates",
+      "sortNewest": "Newest first",
+      "sortOldest": "Oldest first",
+      "emptyTitle": "No mandates found",
+      "emptyBody": "Try adjusting your search or filters.",
+      "table": {
+        "type": "Type",
+        "case": "Case / Document",
+        "language": "Language",
+        "person": "Client / Lawyer",
+        "status": "Status",
+        "generatedAt": "Date generated",
+        "signedAt": "Date signed"
+      },
+      "missionIncorporation": "Company incorporation",
+      "missionDocumentReview": "Document review",
+      "unknownCase": "Unknown case",
+      "view": "View",
+      "download": "Download",
+      "notAvailable": "—",
+      "documentPreview": {
+        "unsupported": "This file type can't be previewed inline. Use Download instead."
+      }
     },
     "lawyersPage": {
       "title": "Lawyers",

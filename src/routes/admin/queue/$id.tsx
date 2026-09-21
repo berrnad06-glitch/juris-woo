@@ -8,8 +8,9 @@ import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
 import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
 import { PartnerMandateSigningModal } from '../../../shared/components/PartnerMandateSigningModal';
+import { PartnerMandateLanguagePrompt } from '../../../shared/components/PartnerMandateLanguagePrompt';
 import { resolveStatusHistory, type StatusHistoryRow } from '../../../shared/lib/dbRows';
-import { callCreatePartnerMandateRequest } from '../../../shared/lib/partnerMandate';
+import { callCreatePartnerMandateRequest, type PartnerMandateLanguage } from '../../../shared/lib/partnerMandate';
 import type { StatusHistoryEntry } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/$id')({
@@ -31,6 +32,8 @@ function DocumentReview() {
   const [history, setHistory] = useState<StatusHistoryEntry[]>([]);
   const [mandateSigningUrl, setMandateSigningUrl] = useState<string | null>(null);
   const [mandateError, setMandateError] = useState('');
+  const [awaitingMandateLanguage, setAwaitingMandateLanguage] = useState(false);
+  const [mandatePending, setMandatePending] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -74,13 +77,23 @@ function DocumentReview() {
       setAssignError(result.message);
       return;
     }
-    // Admin<->Partner Mandate: assignment now also creates the 2-signer
-    // SignWell document and immediately opens JurisWoo's (the admin's)
-    // own signing step — the lawyer signs later from their own portal
-    // once this lands (mandate flips to 'partner_pending' via
-    // signwell-webhook's document_signed handling).
+    // Admin<->Partner Mandate: assignment now prompts for which language
+    // to generate it in (a genuine per-generation choice, since lawyers
+    // may be English-speaking) before creating the 2-signer SignWell
+    // document — see handleMandateLanguageChosen below.
     setMandateError('');
-    const mandateResult = await callCreatePartnerMandateRequest('document_review', docId);
+    setAwaitingMandateLanguage(true);
+  }
+
+  async function handleMandateLanguageChosen(lang: PartnerMandateLanguage) {
+    setAwaitingMandateLanguage(false);
+    setMandatePending(true);
+    // Immediately opens JurisWoo's (the admin's) own signing step — the
+    // lawyer signs later from their own portal once this lands (mandate
+    // flips to 'partner_pending' via signwell-webhook's document_signed
+    // handling).
+    const mandateResult = await callCreatePartnerMandateRequest('document_review', docId, lang);
+    setMandatePending(false);
     if (!mandateResult.ok) {
       setMandateError(mandateResult.message);
       return;
@@ -206,7 +219,15 @@ function DocumentReview() {
             )}
             {assignError && <p className="adm-login-error">{assignError}</p>}
             {mandateError && <p className="adm-login-error">{mandateError}</p>}
+            {mandatePending && <p className="adm-muted">Generating the Partner Mandate…</p>}
           </div>
+
+          {awaitingMandateLanguage && (
+            <PartnerMandateLanguagePrompt
+              onSelect={lang => void handleMandateLanguageChosen(lang)}
+              onCancel={() => setAwaitingMandateLanguage(false)}
+            />
+          )}
 
           {mandateSigningUrl && (
             <PartnerMandateSigningModal

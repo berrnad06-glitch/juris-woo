@@ -404,6 +404,7 @@
     "errors": {
       "paymentRequired": "Se requiere el pago para continuar.",
       "mandateRequired": "Se requiere firmar el mandato para continuar.",
+      "documentsRequired": "Sube todos los documentos requeridos antes de continuar.",
       "uploadNotPdf": "Solo se aceptan archivos PDF.",
       "uploadTooLarge": "El archivo supera el tamaño máximo permitido de 10 MB."
     },
@@ -1546,6 +1547,7 @@
       "dashboard": "Panel de control",
       "queue": "Cola de revisión",
       "incorporation": "Constitución de empresas",
+      "mandates": "Mandatos",
       "clients": "Clientes",
       "lawyers": "Abogados",
       "lawyerApplications": "Solicitudes de abogados",
@@ -1795,6 +1797,43 @@
       "reactivateConfirmBody": "Podrá volver a iniciar sesión.",
       "stdAbbr": "estánd.",
       "premAbbr": "prem."
+    },
+    "mandatesPage": {
+      "title": "Mandatos",
+      "searchPlaceholder": "Buscar por cliente, abogado o caso…",
+      "searchLabel": "Buscar mandatos",
+      "clearSearch": "Borrar búsqueda",
+      "typeFilter": "Filtrar por tipo de mandato",
+      "allTypes": "Todos los tipos",
+      "typeClient": "Mandato del cliente",
+      "typePartner": "Mandato del socio",
+      "statusFilter": "Filtrar por estado",
+      "allStatuses": "Todos los estados",
+      "statusPending": "Pendiente",
+      "statusSigned": "Firmado",
+      "sortLabel": "Ordenar mandatos",
+      "sortNewest": "Más recientes",
+      "sortOldest": "Más antiguos",
+      "emptyTitle": "No se encontraron mandatos",
+      "emptyBody": "Intenta ajustar tu búsqueda o filtros.",
+      "table": {
+        "type": "Tipo",
+        "case": "Caso / Documento",
+        "language": "Idioma",
+        "person": "Cliente / Abogado",
+        "status": "Estado",
+        "generatedAt": "Fecha de generación",
+        "signedAt": "Fecha de firma"
+      },
+      "missionIncorporation": "Constitución de empresa",
+      "missionDocumentReview": "Revisión de documento",
+      "unknownCase": "Caso desconocido",
+      "view": "Ver",
+      "download": "Descargar",
+      "notAvailable": "—",
+      "documentPreview": {
+        "unsupported": "Este tipo de archivo no se puede previsualizar. Usa Descargar."
+      }
     },
     "lawyersPage": {
       "title": "Abogados",

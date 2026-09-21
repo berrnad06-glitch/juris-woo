@@ -2,18 +2,25 @@ import { supabase } from '../../lib/supabaseClient';
 import { extractFunctionErrorMessage } from './documentTransition';
 
 export type MissionType = 'document_review' | 'company_incorporation';
+export type PartnerMandateLanguage = 'fr' | 'en';
 
 export type CreatePartnerMandateResult =
   | { ok: true; signingUrl: string; mandateId: string }
   | { ok: false; message: string };
 
 // Calls supabase/functions/create-partner-mandate-request — admin-only.
-// Creates (or reuses an in-flight) 2-signer SignWell document for the
-// Admin<->Partner Mandate and returns JurisWoo's own embedded signing URL
-// (the admin signs first, in the same session).
-export async function callCreatePartnerMandateRequest(missionType: MissionType, missionId: string): Promise<CreatePartnerMandateResult> {
+// Creates (or reuses an in-flight, same-language) 2-signer SignWell
+// document for the Admin<->Partner Mandate and returns JurisWoo's own
+// embedded signing URL (the admin signs first, in the same session).
+// `lang` is a genuine per-generation choice the admin makes each time,
+// not a fixed setting — see the language selector at the call site.
+export async function callCreatePartnerMandateRequest(
+  missionType: MissionType,
+  missionId: string,
+  lang: PartnerMandateLanguage,
+): Promise<CreatePartnerMandateResult> {
   const { data, error } = await supabase.functions.invoke('create-partner-mandate-request', {
-    body: { missionType, missionId },
+    body: { missionType, missionId, lang },
   });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };
   if (typeof data?.signingUrl !== 'string' || typeof data?.mandateId !== 'string') {
@@ -45,4 +52,21 @@ export interface PartnerMandateRow {
   lawyer_id: string;
   status: 'unsigned' | 'admin_pending' | 'partner_pending' | 'signed';
   signed_doc_path: string | null;
+  language: PartnerMandateLanguage;
+}
+
+export const PARTNER_MANDATE_BUCKET = 'partner-mandate-documents';
+
+// Short-lived signed URL for the signed Partner Mandate PDF — mirrors
+// getIncorporationDocSignedUrl/getLawyerCredentialSignedUrl. RLS on this
+// bucket (see the partner_mandate_storage migration) already grants admin
+// full access and the assigned lawyer read access to their own mandate's
+// folder, so a plain client-side createSignedUrl call is enough — no edge
+// function needed.
+export async function getPartnerMandateDocSignedUrl(path: string, download = false): Promise<string | null> {
+  const { data, error } = await supabase.storage
+    .from(PARTNER_MANDATE_BUCKET)
+    .createSignedUrl(path, 3600, download ? { download: true } : undefined);
+  if (error || !data) return null;
+  return data.signedUrl;
 }

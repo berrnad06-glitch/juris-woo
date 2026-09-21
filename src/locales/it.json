@@ -404,6 +404,7 @@
     "errors": {
       "paymentRequired": "Il pagamento è necessario per procedere.",
       "mandateRequired": "La firma del mandato è necessaria per procedere.",
+      "documentsRequired": "Carica tutti i documenti richiesti prima di continuare.",
       "uploadNotPdf": "Sono accettati solo file PDF.",
       "uploadTooLarge": "Il file supera la dimensione massima consentita di 10 MB."
     },
@@ -1575,6 +1576,7 @@
       "dashboard": "Panoramica",
       "queue": "Coda di revisione",
       "incorporation": "Costituzione società",
+      "mandates": "Mandati",
       "clients": "Clienti registrati",
       "lawyers": "Avvocati e Giuristi",
       "lawyerApplications": "Candidature avvocati",
@@ -1829,6 +1831,43 @@
       "reactivateConfirmBody": "Potrà accedere di nuovo.",
       "stdAbbr": "std",
       "premAbbr": "prem"
+    },
+    "mandatesPage": {
+      "title": "Mandati",
+      "searchPlaceholder": "Cerca per cliente, avvocato o pratica…",
+      "searchLabel": "Cerca mandati",
+      "clearSearch": "Cancella ricerca",
+      "typeFilter": "Filtra per tipo di mandato",
+      "allTypes": "Tutti i tipi",
+      "typeClient": "Mandato cliente",
+      "typePartner": "Mandato partner",
+      "statusFilter": "Filtra per stato",
+      "allStatuses": "Tutti gli stati",
+      "statusPending": "In attesa",
+      "statusSigned": "Firmato",
+      "sortLabel": "Ordina mandati",
+      "sortNewest": "Più recenti",
+      "sortOldest": "Meno recenti",
+      "emptyTitle": "Nessun mandato trovato",
+      "emptyBody": "Prova a modificare la ricerca o i filtri.",
+      "table": {
+        "type": "Tipo",
+        "case": "Pratica / Documento",
+        "language": "Lingua",
+        "person": "Cliente / Avvocato",
+        "status": "Stato",
+        "generatedAt": "Data di generazione",
+        "signedAt": "Data di firma"
+      },
+      "missionIncorporation": "Costituzione societaria",
+      "missionDocumentReview": "Verifica del documento",
+      "unknownCase": "Pratica sconosciuta",
+      "view": "Visualizza",
+      "download": "Scarica",
+      "notAvailable": "—",
+      "documentPreview": {
+        "unsupported": "Questo tipo di file non può essere visualizzato in anteprima. Usa Scarica."
+      }
     },
     "lawyersPage": {
       "title": "Avvocati",

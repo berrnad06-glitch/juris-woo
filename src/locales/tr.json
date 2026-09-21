@@ -404,6 +404,7 @@
     "errors": {
       "paymentRequired": "Devam etmeden önce ödeme yapılması gerekiyor.",
       "mandateRequired": "Devam etmeden önce vekaletnamenin imzalanması gerekiyor.",
+      "documentsRequired": "Devam etmeden önce gerekli tüm belgeleri yükleyin.",
       "uploadNotPdf": "Yalnızca PDF dosyaları kabul edilir.",
       "uploadTooLarge": "Dosya, izin verilen azami boyut olan 10 MB'ı aşıyor."
     },
@@ -1546,6 +1547,7 @@
       "dashboard": "Panel",
       "queue": "İnceleme Kuyruğu",
       "incorporation": "Şirket Kuruluşu",
+      "mandates": "Vekaletnameler",
       "clients": "Müşteriler",
       "lawyers": "Avukatlar",
       "lawyerApplications": "Avukat Başvuruları",
@@ -1795,6 +1797,43 @@
       "reactivateConfirmBody": "Tekrar giriş yapabilecekler.",
       "stdAbbr": "std",
       "premAbbr": "prem"
+    },
+    "mandatesPage": {
+      "title": "Vekaletnameler",
+      "searchPlaceholder": "Müşteri, avukat veya dosyaya göre ara…",
+      "searchLabel": "Vekaletnamelerde ara",
+      "clearSearch": "Aramayı temizle",
+      "typeFilter": "Vekaletname türüne göre filtrele",
+      "allTypes": "Tüm türler",
+      "typeClient": "Müşteri Vekaletnamesi",
+      "typePartner": "Ortak Vekaletnamesi",
+      "statusFilter": "Duruma göre filtrele",
+      "allStatuses": "Tüm durumlar",
+      "statusPending": "Beklemede",
+      "statusSigned": "İmzalandı",
+      "sortLabel": "Vekaletnameleri sırala",
+      "sortNewest": "En yeni",
+      "sortOldest": "En eski",
+      "emptyTitle": "Vekaletname bulunamadı",
+      "emptyBody": "Aramanızı veya filtrelerinizi ayarlamayı deneyin.",
+      "table": {
+        "type": "Tür",
+        "case": "Dosya / Belge",
+        "language": "Dil",
+        "person": "Müşteri / Avukat",
+        "status": "Durum",
+        "generatedAt": "Oluşturulma tarihi",
+        "signedAt": "İmza tarihi"
+      },
+      "missionIncorporation": "Şirket kuruluşu",
+      "missionDocumentReview": "Belge incelemesi",
+      "unknownCase": "Bilinmeyen dosya",
+      "view": "Görüntüle",
+      "download": "İndir",
+      "notAvailable": "—",
+      "documentPreview": {
+        "unsupported": "Bu dosya türü satır içi önizlenemiyor. İndir seçeneğini kullanın."
+      }
     },
     "lawyersPage": {
       "title": "Avukatlar",

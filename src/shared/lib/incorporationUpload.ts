@@ -35,8 +35,13 @@ export async function uploadIncorporationDoc(
 
 // Short-lived signed URL — the bucket is private, so staff/client both
 // need a fresh signed link rather than a public URL to view/download.
-export async function getIncorporationDocSignedUrl(path: string): Promise<string | null> {
-  const { data, error } = await supabase.storage.from(INCORPORATION_BUCKET).createSignedUrl(path, 3600);
+// `download` forces Content-Disposition: attachment (same option used by
+// getLawyerCredentialSignedUrl) — same signed URL otherwise serves fine
+// inline (e.g. in an <iframe> preview).
+export async function getIncorporationDocSignedUrl(path: string, download = false): Promise<string | null> {
+  const { data, error } = await supabase.storage
+    .from(INCORPORATION_BUCKET)
+    .createSignedUrl(path, 3600, download ? { download: true } : undefined);
   if (error || !data) return null;
   return data.signedUrl;
 }

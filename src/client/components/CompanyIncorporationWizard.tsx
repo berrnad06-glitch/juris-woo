@@ -37,6 +37,7 @@ import {
   translateCommonOption,
   type IncorporationCountry,
   type StepKind,
+  type IncorporationDoc,
 } from '../../shared/lib/companyIncorporation';
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
@@ -144,6 +145,8 @@ function getStepErrors(
   paymentStatus: 'unpaid' | 'paid',
   mandateStatus: 'unsigned' | 'pending' | 'signed',
   t: TFunction,
+  docs: IncorporationDoc[] = [],
+  uploadedDocs: UploadedDocs = {},
 ): Record<string, string> {
   const required = t('wizard.errors.required');
   const e: Record<string, string> = {};
@@ -177,6 +180,19 @@ function getStepErrors(
       if (!(answers['director'] || '').trim()) e['director'] = required;
       if (!(answers['role'] || '').trim()) e['role'] = required;
       break;
+    case 'documents': {
+      // Only docs actually marked 'required' for this legal form block
+      // progression — 'conditional' docs have no machine-readable trigger
+      // condition in the data (status is the only structured field; the
+      // rest is free-text description), so treating them as blocking would
+      // mean guessing at a condition that was never modeled. Leaving them
+      // non-blocking matches "don't change which documents are required/
+      // conditional" — it's the enforcement that was missing, not the
+      // classification.
+      const missing = docs.some((doc, idx) => doc.status === 'required' && !uploadedDocs[String(idx)]?.path);
+      if (missing) e['documents'] = t('incorporation.errors.documentsRequired');
+      break;
+    }
     case 'formule':
       if (country === 'France' && !plan) e['plan'] = required;
       break;
@@ -463,7 +479,7 @@ export function CompanyIncorporationWizard() {
     }
     for (let s = stepIndex; s < target; s++) {
       const kindAtS = resolveStepKind(steps[s] ?? '', country);
-      const errs = getStepErrors(kindAtS, answers, legalForm, country, plan, paymentStatus, mandateStatus, t);
+      const errs = getStepErrors(kindAtS, answers, legalForm, country, plan, paymentStatus, mandateStatus, t, workflow?.docs ?? [], uploadedDocs);
       if (Object.keys(errs).length > 0) {
         setStepErrors(errs);
         setStepIndex(s);
@@ -502,6 +518,15 @@ export function CompanyIncorporationWizard() {
     if (result.ok) {
       const next = { ...uploadedDocs, [String(idx)]: result.meta };
       setUploadedDocs(next);
+      // Same immediate-clear UX as text fields (setAnswer) — a successful
+      // upload can resolve the "documents required" block right away
+      // rather than waiting for the next Next-button attempt to recompute it.
+      setStepErrors((errs) => {
+        if (!('documents' in errs)) return errs;
+        const rest = { ...errs };
+        delete rest['documents'];
+        return rest;
+      });
       await supabase
         .from('company_incorporation_requests')
         .update({ uploaded_docs: next, updated_at: new Date().toISOString() })
@@ -1176,6 +1201,7 @@ export function CompanyIncorporationWizard() {
               )}
               <p className="jw-subcopy" style={{ marginTop: 8 }}>{t('incorporation.notes.uploadConstraints')}</p>
               {uploadError && <div className="jw-field-error">{uploadError}</div>}
+              {stepErrors['documents'] && <div className="jw-field-error">{stepErrors['documents']}</div>}
               <div className="clt-doc-checklist">
                 {(workflow?.docs ?? []).map((doc, idx) => {
                   const uploaded = uploadedDocs[String(idx)];

@@ -416,6 +416,7 @@
     "errors": {
       "paymentRequired": "Для продолжения необходимо произвести оплату.",
       "mandateRequired": "Для продолжения необходимо подписать доверенность.",
+      "documentsRequired": "Пожалуйста, загрузите все необходимые документы, прежде чем продолжить.",
       "uploadNotPdf": "Принимаются только файлы формата PDF.",
       "uploadTooLarge": "Размер файла превышает максимально допустимый — 10 МБ."
     },
@@ -1558,6 +1559,7 @@
       "dashboard": "Панель управления",
       "queue": "Очередь на проверку",
       "incorporation": "Регистрация компании",
+      "mandates": "Доверенности",
       "clients": "Клиенты",
       "lawyers": "Юристы",
       "lawyerApplications": "Заявки юристов",
@@ -1807,6 +1809,43 @@
       "reactivateConfirmBody": "Он снова сможет входить в систему.",
       "stdAbbr": "станд.",
       "premAbbr": "прем."
+    },
+    "mandatesPage": {
+      "title": "Доверенности",
+      "searchPlaceholder": "Поиск по клиенту, юристу или делу…",
+      "searchLabel": "Поиск доверенностей",
+      "clearSearch": "Очистить поиск",
+      "typeFilter": "Фильтр по типу доверенности",
+      "allTypes": "Все типы",
+      "typeClient": "Доверенность клиента",
+      "typePartner": "Доверенность партнёра",
+      "statusFilter": "Фильтр по статусу",
+      "allStatuses": "Все статусы",
+      "statusPending": "Ожидает",
+      "statusSigned": "Подписано",
+      "sortLabel": "Сортировать доверенности",
+      "sortNewest": "Сначала новые",
+      "sortOldest": "Сначала старые",
+      "emptyTitle": "Доверенности не найдены",
+      "emptyBody": "Попробуйте изменить поиск или фильтры.",
+      "table": {
+        "type": "Тип",
+        "case": "Дело / документ",
+        "language": "Язык",
+        "person": "Клиент / Юрист",
+        "status": "Статус",
+        "generatedAt": "Дата создания",
+        "signedAt": "Дата подписания"
+      },
+      "missionIncorporation": "Регистрация компании",
+      "missionDocumentReview": "Проверка документа",
+      "unknownCase": "Неизвестное дело",
+      "view": "Просмотр",
+      "download": "Скачать",
+      "notAvailable": "—",
+      "documentPreview": {
+        "unsupported": "Этот тип файла нельзя предварительно просмотреть. Используйте «Скачать»."
+      }
     },
     "lawyersPage": {
       "title": "Юристы",

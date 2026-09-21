@@ -404,6 +404,7 @@
     "errors": {
       "paymentRequired": "الدفع مطلوب للمتابعة.",
       "mandateRequired": "يجب توقيع التفويض للمتابعة.",
+      "documentsRequired": "يرجى تحميل جميع المستندات المطلوبة قبل المتابعة.",
       "uploadNotPdf": "يُقبل فقط ملفات PDF.",
       "uploadTooLarge": "يتجاوز الملف الحجم الأقصى المسموح به وهو 10 ميجابايت."
     },
@@ -1546,6 +1547,7 @@
       "dashboard": "لوحة التحكم",
       "queue": "قائمة المراجعة",
       "incorporation": "تأسيس الشركات",
+      "mandates": "التفويضات",
       "clients": "العملاء",
       "lawyers": "المحامون",
       "lawyerApplications": "طلبات المحامين",
@@ -1795,6 +1797,43 @@
       "reactivateConfirmBody": "سيتمكن من تسجيل الدخول مرة أخرى.",
       "stdAbbr": "قياسي",
       "premAbbr": "مميز"
+    },
+    "mandatesPage": {
+      "title": "التفويضات",
+      "searchPlaceholder": "البحث حسب العميل أو المحامي أو الملف…",
+      "searchLabel": "البحث في التفويضات",
+      "clearSearch": "مسح البحث",
+      "typeFilter": "التصفية حسب نوع التفويض",
+      "allTypes": "جميع الأنواع",
+      "typeClient": "تفويض العميل",
+      "typePartner": "تفويض الشريك",
+      "statusFilter": "التصفية حسب الحالة",
+      "allStatuses": "جميع الحالات",
+      "statusPending": "قيد الانتظار",
+      "statusSigned": "موقّع",
+      "sortLabel": "ترتيب التفويضات",
+      "sortNewest": "الأحدث أولاً",
+      "sortOldest": "الأقدم أولاً",
+      "emptyTitle": "لم يتم العثور على تفويضات",
+      "emptyBody": "حاول تعديل البحث أو عوامل التصفية.",
+      "table": {
+        "type": "النوع",
+        "case": "الملف / المستند",
+        "language": "اللغة",
+        "person": "العميل / المحامي",
+        "status": "الحالة",
+        "generatedAt": "تاريخ الإنشاء",
+        "signedAt": "تاريخ التوقيع"
+      },
+      "missionIncorporation": "تأسيس الشركة",
+      "missionDocumentReview": "مراجعة المستند",
+      "unknownCase": "ملف غير معروف",
+      "view": "عرض",
+      "download": "تنزيل",
+      "notAvailable": "—",
+      "documentPreview": {
+        "unsupported": "لا يمكن معاينة هذا النوع من الملفات مضمّنًا. استخدم زر التنزيل."
+      }
     },
     "lawyersPage": {
       "title": "المحامون",
