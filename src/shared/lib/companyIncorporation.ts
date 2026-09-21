@@ -345,7 +345,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
   Algérie: {
     // Literal transcription of forms.SARL (Algeria).
     SARL: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associés & gérant(s)","Capital","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associés & gérant(s)","Capital","Statuts & notaire","Publication","Documents","Mandat JurisWoo","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
       label: 'SARL',
       law: "La loi n°15-20 a modifié le régime de la SARL. Pour cette version, JurisWoo retient 2 à 50 associés et un capital librement fixé dans les statuts, sous réserve de la version applicable du Code de commerce.",
       conditions: [
@@ -379,7 +379,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.EURL (Algeria).
     EURL: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associé unique & gérant","Capital","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associé unique & gérant","Capital","Statuts & notaire","Publication","Documents","Mandat JurisWoo","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
       label: 'EURL',
       law: "Le Ministère du Commerce indique un associé unique et un capital minimum de 100 000 DA sur sa page de choix de forme juridique. JurisWoo doit conserver cette référence officielle dans son parcours, tout en affichant la date de vérification.",
       conditions: [
@@ -413,7 +413,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.SPA.
     SPA: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Actionnaires","Capital","Organes de gestion","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Actionnaires","Capital","Organes de gestion","Statuts & notaire","Publication","Documents","Mandat JurisWoo","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
       label: 'SPA',
       law: "Le Ministère du Commerce indique au minimum 7 actionnaires et un capital de 1 000 000 DA hors appel public à l'épargne, ou 5 000 000 DA en cas d'appel public à l'épargne.",
       conditions: [
@@ -447,7 +447,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.SNC.
     SNC: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associés & gérance","Capital","Statuts & notaire","Publication","Documents","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & local","Associés & gérance","Capital","Statuts & notaire","Publication","Documents","Mandat JurisWoo","Dossier CNRC","Formalités fiscales","Pack Algérie","Paiement","Finalisation"],
       label: 'SNC',
       law: "Le Ministère du Commerce indique au minimum 2 associés, sans minimum légal de capital social, et une responsabilité indéfinie et solidaire des associés.",
       conditions: [
@@ -482,7 +482,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     // form). `badge` in the source is "ANAE"; kept as key 'AE' here since
     // LegalForm already uses that code.
     AE: {
-      wizardSteps: ["Projet","Forme juridique","Identité & activité","Domiciliation","Documents","Dossier ANAE","Formalités fiscales","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Identité & activité","Domiciliation","Documents","Mandat JurisWoo","Dossier ANAE","Formalités fiscales","Paiement","Finalisation"],
       label: 'AE',
       law: "Le statut de l'auto-entrepreneur est régi par la loi n°22-23 du 18 décembre 2022. Les seuils, activités éligibles et obligations doivent être récupérés depuis les sources ANAE et les textes à jour avant affichage contractuel.",
       conditions: [
@@ -534,9 +534,21 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
   // exists for Turkey yet. `docs`/`steps` below are this session's own
   // reasonable placeholder content pending that correction, not a
   // verified-final transcription — flagged as such in the phase report.
+  // Fix (2026-09-29): "Mandat JurisWoo" — the real client-signing Mandate
+  // step (SignWell, kind 'mandate' in classifyStep) — was entirely absent
+  // from Turkey's wizardSteps. "Mandat / procuration" (kept, unchanged) is
+  // a different, pre-existing thing: a Yes/No/TBD business question about
+  // wanting a local representative (kind 'localRepresentative'), not the
+  // signable document. Inserted right after "Documents des associés",
+  // mirroring France's own Documents -> Mandat JurisWoo adjacency exactly
+  // — same step component/logic, no new content (the Mandate template
+  // itself already names France/Algérie/Turquie, see
+  // create-signwell-request/index.ts). The audit for this fix also found
+  // the same step missing from every Algeria legal form below — fixed
+  // there too, right after each form's own "Documents" step.
   Turquie: {
     LtdSti: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat JurisWoo","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
       label: 'Ltd. Şti.',
       // Indicative — no source `conditions[]`/`law` yet for Turkey.
       steps: [
@@ -553,7 +565,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
       ],
     },
     AS: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat JurisWoo","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
       label: 'A.Ş.',
       steps: [
         "Choisir et vérifier la dénomination",
@@ -574,7 +586,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     // fidelity; reuses Ltd. Şti.'s steps/docs since the source gives this
     // catch-all no content of its own.
     Autre: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
+      wizardSteps: ["Projet","Forme juridique","Dénomination","Siège & adresse","Associé(s) & dirigeant(s)","Capital","Résidence & nationalité","Activité","Investissement étranger","Documents des associés","Mandat JurisWoo","Mandat / procuration","Vérification du dossier","Formalités","Formule","Paiement","Finalisation"],
       label: 'Autre forme à déterminer',
       steps: [
         "Choisir et vérifier la dénomination",
