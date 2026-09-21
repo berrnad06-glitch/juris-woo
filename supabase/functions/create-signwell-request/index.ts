@@ -9,11 +9,13 @@
 // _shared-inlining gotcha as sendEmail.ts/generationCore.ts) — only the
 // signing-request creation (the final third of this file) is new.
 //
-// Real production integration, NOT sandbox-only like Yousign's original
-// (deliberate, permanent) sandbox restriction — SignWell's live API host
-// is used directly. SignWell's free tier (3 real documents/month,
-// unlimited test_mode) is enough to verify this without a paid plan; a
-// paid plan only matters once volume exceeds 3/month in production.
+// Uses SignWell's live API host directly (unlike Yousign's original,
+// permanent api-sandbox host) — but per-request `test_mode` (see
+// SIGNWELL_TEST_MODE below) controls whether SignWell treats each
+// document as a real, chargeable, fully-authorized document or a free,
+// unlimited test one. Currently defaults to test_mode until that env
+// var is explicitly set to "false" — see SIGNWELL_TEST_MODE's own
+// comment for why and what flipping it to real mode requires.
 //
 // Field-placement coordinates: SignWell's Fields API measures x/y in
 // pixels from the page's top-left corner (y = top edge of the field, down
@@ -613,6 +615,28 @@ async function failStep(step: string, res: Response): Promise<Response> {
 const PT_TO_PX = 96 / 72;
 const SIGNATURE_FIELD_X_PT = 50; // matches ML in buildMandatePdf
 
+// ⚠️ FLAGGED, NOT A SILENT DECISION — see the phase report for this fix.
+// `test_mode` was entirely absent from the SignWell request body (the
+// original "real production, no sandbox" comment above this was this
+// project's own earlier design choice, on the assumption the free tier's
+// 3 real docs/month was enough — it turned out SignWell also gates real
+// (non-test) document creation behind full account/email verification,
+// which is what caused the 401 "you need to verify your email" /
+// generic-502 bug this fix addresses).
+//
+// Defaults to TEST MODE (`true`) when SIGNWELL_TEST_MODE is unset, so
+// Mandate signing is unblocked for testing right now without requiring
+// any new secret. This is deliberately the OPPOSITE of "safe until
+// explicitly enabled" — it is safe against accidentally billing/creating
+// real documents, but it means every Mandate generated while this secret
+// is unset is a SignWell test-mode document, not a real one.
+//
+// TODO before real production launch: set the SIGNWELL_TEST_MODE edge
+// function secret to the literal string "false" in the Supabase
+// dashboard. Until that's done, every "signed" Mandate from this flow is
+// a SignWell test document, not a legally real signature.
+const SIGNWELL_TEST_MODE = Deno.env.get("SIGNWELL_TEST_MODE") !== "false";
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -690,6 +714,9 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         name: `Mandat JurisWoo — ${incorp.answers["company"] || incorp.id}`,
         embedded_signing: true,
+        // See SIGNWELL_TEST_MODE's own comment above — flagged, configurable,
+        // defaults to true (test document) until explicitly turned off.
+        test_mode: SIGNWELL_TEST_MODE,
         files: [{ name: "mandat-juriswoo.pdf", file_base64: fileBase64 }],
         recipients: [
           {
