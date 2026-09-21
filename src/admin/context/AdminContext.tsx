@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabaseClient';
 import { callDocumentTransition, type TransitionResult } from '../../shared/lib/documentTransition';
 import { callAdminLawyerAccount, type AdminLawyerAccountResult } from '../../shared/lib/adminLawyerAccount';
 import { callAdminClientAccount, type AdminClientAccountResult } from '../../shared/lib/adminClientAccount';
+import { deleteAccount as callDeleteAccount, type DeleteAccountResult, type DeleteAccountType } from '../../shared/lib/adminDeleteAccount';
 import type { JurisDocument, Lawyer } from '../../shared/types/document';
 import type { Profile } from '../../shared/types/profile';
 import {
@@ -56,6 +57,7 @@ interface AdminContextValue {
     >,
   ) => Promise<{ ok: boolean }>;
   setClientStatus: (id: string, status: Profile['status']) => Promise<AdminClientAccountResult>;
+  deleteAccount: (accountType: DeleteAccountType, accountId: string) => Promise<DeleteAccountResult>;
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
@@ -155,6 +157,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     return callAdminClientAccount(status === 'active' ? 'reactivate' : 'deactivate', { clientId: id });
   }
 
+  async function deleteAccount(accountType: DeleteAccountType, accountId: string) {
+    const result = await callDeleteAccount(accountType, accountId);
+    if (result.ok && accountType === 'lawyer') await refetchLawyers();
+    return result;
+  }
+
   async function assignDoc(docId: string, lawyerId: string): Promise<TransitionResult> {
     const result = await callDocumentTransition(docId, 'assign', { lawyerId });
     if (result.ok) await refetchDocuments();
@@ -176,6 +184,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         setLawyerStatus,
         updateClient,
         setClientStatus,
+        deleteAccount,
       }}
     >
       {children}

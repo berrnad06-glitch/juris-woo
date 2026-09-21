@@ -22,6 +22,39 @@
 // needed, unaffected by whether a request exists on the item.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// deno-lint-ignore no-explicit-any
+type SupabaseAdminClient = any;
+
+// Same recursive Storage-cleanup helper as admin-delete-account/index.ts
+// (cross-function imports don't survive the Supabase MCP deploy bundler,
+// same gotcha as everywhere else in this project) — admin_delete below is
+// the direct-delete counterpart added for documents/incorporation cases,
+// and needs the identical cleanup since Postgres FK cascades never touch
+// Storage.
+async function collectFilePaths(admin: SupabaseAdminClient, bucket: string, prefix: string): Promise<string[]> {
+  const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: 1000 });
+  if (error || !data) return [];
+  let paths: string[] = [];
+  for (const entry of data) {
+    const entryPath = `${prefix}/${entry.name}`;
+    if (entry.id === null) {
+      paths = paths.concat(await collectFilePaths(admin, bucket, entryPath));
+    } else {
+      paths.push(entryPath);
+    }
+  }
+  return paths;
+}
+
+async function deleteStorageFolder(admin: SupabaseAdminClient, bucket: string, prefix: string): Promise<void> {
+  const paths = await collectFilePaths(admin, bucket, prefix);
+  if (paths.length === 0) return;
+  const { error } = await admin.storage.from(bucket).remove(paths);
+  if (error) {
+    console.error(`[deletion-requests] Failed to remove ${paths.length} file(s) from ${bucket}/${prefix}: ${error.message}`);
+  }
+}
+
 type ItemType = "document" | "incorporation";
 
 type Action =
@@ -257,6 +290,17 @@ Deno.serve(async (req: Request) => {
     if (!itemType || !itemId) return json({ error: "payload.itemType and payload.itemId are required" }, 400);
     const table = itemType === "document" ? "document_requests" : itemType === "incorporation" ? "company_incorporation_requests" : null;
     if (!table) return json({ error: "Invalid payload.itemType" }, 400);
+
+    // Storage cleanup first — deleting the row cascades any attached
+    // partner_mandates rows (document_id/incorporation_id are both `on
+    // delete cascade`), but that cascade never touches Storage, so their
+    // signed-PDF files (and, for an incorporation case, its uploaded
+    // documents) would otherwise be orphaned forever.
+    const fkColumn = itemType === "document" ? "document_id" : "incorporation_id";
+    const { data: pmRows, error: pmError } = await admin.from("partner_mandates").select("id").eq(fkColumn, itemId);
+    if (pmError) return json({ error: pmError.message }, 500);
+    for (const pm of pmRows ?? []) await deleteStorageFolder(admin, "partner-mandate-documents", pm.id);
+    if (itemType === "incorporation") await deleteStorageFolder(admin, "incorporation-documents", itemId);
 
     // Independent of any request state — admin can delete regardless of
     // whether deletion_requested_at is set or null.

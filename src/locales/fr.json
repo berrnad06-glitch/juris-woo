@@ -1879,6 +1879,60 @@
       "reactivateConfirmTitle": "Réactiver cet avocat ?",
       "reactivateConfirmBody": "Il pourra de nouveau se connecter au portail réviseur."
     },
+    "deleteAccount": {
+      "deleteAction": "Supprimer",
+      "titleClient": "Supprimer ce compte client ?",
+      "titleLawyer": "Supprimer ce compte avocat ?",
+      "intro": "Cette action supprime définitivement le compte de {{name}} ({{email}}) et est irréversible. Voici ce qui sera supprimé :",
+      "items": {
+        "documents": "{{count}} demande(s) de document, y compris tous les fichiers et l'historique",
+        "incorporations": "{{count}} dossier(s) de création d'entreprise, y compris les documents envoyés et le mandat signé le cas échéant",
+        "monitoringWithStatus": "Son abonnement Veille Juridique ({{status}}) et toutes les alertes",
+        "monitoringNone": "Aucun abonnement Veille Juridique",
+        "partnerMandates": "{{count}} mandat(s) Admin↔Partenaire, y compris le PDF signé le cas échéant",
+        "assignedDocuments": "{{count}} demande(s) de document actuellement assignée(s) — seront désassignées, pas supprimées (le dossier du client reste intact)",
+        "assignedIncorporations": "{{count}} dossier(s) de création d'entreprise actuellement assigné(s) — seront désassignés, pas supprimés (le dossier du client reste intact)"
+      },
+      "importantTitle": "Ce compte a une activité réelle associée :",
+      "reasons": {
+        "active_subscription": "Un abonnement payant actif",
+        "past_due_subscription": "Un abonnement payant en retard de paiement",
+        "active_monitoring": "Un abonnement Veille Juridique actif",
+        "trialing_monitoring": "Un abonnement Veille Juridique en période d'essai",
+        "signed_mandate": "Un Mandat JurisWoo signé",
+        "paid_incorporation": "Un dossier de création d'entreprise payé",
+        "delivered_document": "Un document livré",
+        "signed_partner_mandate": "Un mandat Admin↔Partenaire signé",
+        "active_assignments": "Des dossiers actuellement assignés à cet avocat"
+      },
+      "importantAck": "Je comprends que ce compte a une activité réelle associée et qu'il sera définitivement supprimé.",
+      "typeEmailLabel": "Tapez {{email}} pour confirmer",
+      "confirmButton": "Supprimer définitivement",
+      "deleting": "Suppression…"
+    },
+    "deleteItem": {
+      "deleteAction": "Supprimer",
+      "titleDocument": "Supprimer ce document ?",
+      "titleIncorporation": "Supprimer ce dossier ?",
+      "intro": "Cette action supprime définitivement {{label}} et est irréversible.",
+      "items": {
+        "item": "Le document/dossier lui-même, y compris son brouillon généré et son historique",
+        "partnerMandates": "{{count}} mandat(s) Admin↔Partenaire qui y est/sont rattaché(s), y compris le PDF signé le cas échéant"
+      },
+      "importantTitle": "Cet élément a une activité réelle associée :",
+      "reasons": {
+        "delivered_document": "Ce document a déjà été livré au client",
+        "approved_document": "Ce document a déjà été approuvé",
+        "paid_incorporation": "Ce dossier a été payé",
+        "delivered_incorporation": "Ce dossier a déjà été livré au client",
+        "signed_mandate": "Ce dossier a un Mandat JurisWoo signé",
+        "signed_partner_mandate": "Un mandat Admin↔Partenaire signé y est rattaché"
+      },
+      "importantAck": "Je comprends que cet élément a une activité réelle associée et qu'il sera définitivement supprimé.",
+      "typeWordLabel": "Tapez {{word}} pour confirmer",
+      "confirmButton": "Supprimer définitivement",
+      "deleting": "Suppression…"
+    },
     "escalationsPage": {
       "countSuffix_one": "dossier en attente de révision par un associé",
       "countSuffix_other": "dossiers en attente de révision par un associé",

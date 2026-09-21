@@ -6,7 +6,9 @@ import { useAdmin } from '../../admin/context/AdminContext';
 import { supabase } from '../../lib/supabaseClient';
 import { lawyerFromRow, type LawyerRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
+import { DeleteAccountModal } from '../../shared/components/DeleteAccountModal';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { fetchAccountDeletionSummary, type AccountDeletionSummary } from '../../shared/lib/adminDeleteAccount';
 import { PaginationControls } from '../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import type { Lawyer } from '../../shared/types/document';
@@ -55,7 +57,7 @@ function CompactTags({ values, moreLabel }: { values: string[]; moreLabel: (coun
 
 function LawyersAdmin() {
   const { t } = useTranslation();
-  const { addLawyer, updateLawyer, setLawyerStatus } = useAdmin();
+  const { addLawyer, updateLawyer, setLawyerStatus, deleteAccount } = useAdmin();
   const [modal, setModal] = useState<'create' | 'edit' | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -63,6 +65,12 @@ function LawyersAdmin() {
   const [saving, setSaving] = useState(false);
   const [deactivateTarget, setDeactivateTarget] = useState<Lawyer | null>(null);
   const [statusError, setStatusError] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState<Lawyer | null>(null);
+  const [deleteSummary, setDeleteSummary] = useState<AccountDeletionSummary | null>(null);
+  const [deleteSummaryLoading, setDeleteSummaryLoading] = useState(false);
+  const [deleteSummaryError, setDeleteSummaryError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const [passwordCopied, setPasswordCopied] = useState(false);
   // Phase 6: the temp password is shown exactly once, in this piece of
   // state only — never written to localStorage, never persisted, cleared
@@ -192,6 +200,37 @@ function LawyersAdmin() {
     const result = await setLawyerStatus(deactivateTarget.id, nextStatus);
     if (!result.ok) setStatusError(result.message);
     setDeactivateTarget(null);
+    refetchCurrentPage();
+  }
+
+  function openDeleteTarget(lawyer: Lawyer) {
+    setDeleteTarget(lawyer);
+    setDeleteSummary(null);
+    setDeleteSummaryError('');
+    setDeleteError('');
+    setDeleteSummaryLoading(true);
+    void fetchAccountDeletionSummary('lawyer', lawyer.id).then(result => {
+      setDeleteSummaryLoading(false);
+      if (!result.ok) {
+        setDeleteSummaryError(result.message);
+        return;
+      }
+      setDeleteSummary(result);
+    });
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDeleteError('');
+    const result = await deleteAccount('lawyer', deleteTarget.id);
+    setDeleting(false);
+    if (!result.ok) {
+      setDeleteError(result.message);
+      return;
+    }
+    setDeleteTarget(null);
+    setDeleteSummary(null);
     refetchCurrentPage();
   }
 
@@ -351,6 +390,15 @@ function LawyersAdmin() {
                     >
                       {l.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
                     </button>
+                    <button
+                      className="adm-btn adm-btn--sm adm-btn--danger-ghost"
+                      onClick={event => {
+                        event.stopPropagation();
+                        openDeleteTarget(l);
+                      }}
+                    >
+                      {t('admin.deleteAccount.deleteAction')}
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -468,6 +516,23 @@ function LawyersAdmin() {
           danger={deactivateTarget.status === 'active'}
           onConfirm={() => void confirmDeactivate()}
           onCancel={() => setDeactivateTarget(null)}
+        />
+      )}
+
+      {deleteTarget && (
+        <DeleteAccountModal
+          accountType="lawyer"
+          accountEmail={deleteTarget.email}
+          summary={deleteSummary}
+          summaryLoading={deleteSummaryLoading}
+          summaryError={deleteSummaryError}
+          deleting={deleting}
+          deleteError={deleteError}
+          onConfirm={() => void confirmDelete()}
+          onCancel={() => {
+            setDeleteTarget(null);
+            setDeleteSummary(null);
+          }}
         />
       )}
     </div>

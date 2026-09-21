@@ -1922,6 +1922,60 @@
       "reactivateConfirmTitle": "Riattivare questo avvocato?",
       "reactivateConfirmBody": "Potrà accedere di nuovo al portale revisori."
     },
+    "deleteAccount": {
+      "deleteAction": "Elimina",
+      "titleClient": "Eliminare questo account cliente?",
+      "titleLawyer": "Eliminare questo account avvocato?",
+      "intro": "Questa azione elimina definitivamente l'account di {{name}} ({{email}}) e non può essere annullata. Verrà eliminato quanto segue:",
+      "items": {
+        "documents": "{{count}} richiesta/e di documento, inclusi tutti i file caricati e la cronologia",
+        "incorporations": "{{count}} pratica/che di costituzione societaria, inclusi i documenti caricati e il mandato firmato se presente",
+        "monitoringWithStatus": "Il suo abbonamento Monitoraggio Legale ({{status}}) e tutti gli avvisi",
+        "monitoringNone": "Nessun abbonamento Monitoraggio Legale",
+        "partnerMandates": "{{count}} mandato/i Admin↔Partner, incluso il PDF firmato se presente",
+        "assignedDocuments": "{{count}} richiesta/e di documento attualmente assegnata/e — verranno disassegnate, non eliminate (la pratica del cliente resta intatta)",
+        "assignedIncorporations": "{{count}} pratica/che di costituzione attualmente assegnata/e — verranno disassegnate, non eliminate (la pratica del cliente resta intatta)"
+      },
+      "importantTitle": "Questo account ha attività reale associata:",
+      "reasons": {
+        "active_subscription": "Un abbonamento a pagamento attivo",
+        "past_due_subscription": "Un abbonamento a pagamento scaduto",
+        "active_monitoring": "Un abbonamento Monitoraggio Legale attivo",
+        "trialing_monitoring": "Un abbonamento Monitoraggio Legale in prova",
+        "signed_mandate": "Un Mandato JurisWoo firmato",
+        "paid_incorporation": "Una pratica di costituzione societaria pagata",
+        "delivered_document": "Un documento consegnato",
+        "signed_partner_mandate": "Un mandato Admin↔Partner firmato",
+        "active_assignments": "Pratiche attualmente assegnate a questo avvocato"
+      },
+      "importantAck": "Comprendo che questo account ha attività reale associata e che verrà eliminato definitivamente.",
+      "typeEmailLabel": "Digita {{email}} per confermare",
+      "confirmButton": "Elimina definitivamente",
+      "deleting": "Eliminazione…"
+    },
+    "deleteItem": {
+      "deleteAction": "Elimina",
+      "titleDocument": "Eliminare questo documento?",
+      "titleIncorporation": "Eliminare questa pratica?",
+      "intro": "Questa azione elimina definitivamente {{label}} e non può essere annullata.",
+      "items": {
+        "item": "Il documento/pratica stesso, inclusa la bozza generata e la cronologia",
+        "partnerMandates": "{{count}} mandato/i Admin↔Partner ad esso collegato/i, incluso il PDF firmato se presente"
+      },
+      "importantTitle": "Questo elemento ha attività reale associata:",
+      "reasons": {
+        "delivered_document": "Questo documento è già stato consegnato al cliente",
+        "approved_document": "Questo documento è già stato approvato",
+        "paid_incorporation": "Questa pratica è già stata pagata",
+        "delivered_incorporation": "Questa pratica è già stata consegnata al cliente",
+        "signed_mandate": "Questa pratica ha un Mandato JurisWoo firmato",
+        "signed_partner_mandate": "È collegato un mandato Admin↔Partner firmato"
+      },
+      "importantAck": "Comprendo che questo elemento ha attività reale associata e che verrà eliminato definitivamente.",
+      "typeWordLabel": "Digita {{word}} per confermare",
+      "confirmButton": "Elimina definitivamente",
+      "deleting": "Eliminazione…"
+    },
     "escalationsPage": {
       "countSuffix_one": "caso in attesa di revisione del partner",
       "countSuffix_other": "casi in attesa di revisione del partner",

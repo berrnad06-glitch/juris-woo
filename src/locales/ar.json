@@ -1888,6 +1888,60 @@
       "reactivateConfirmTitle": "هل تريد إعادة تفعيل هذا المحامي؟",
       "reactivateConfirmBody": "سيتمكن من تسجيل الدخول إلى بوابة المراجعين مرة أخرى."
     },
+    "deleteAccount": {
+      "deleteAction": "حذف",
+      "titleClient": "هل تريد حذف حساب هذا العميل؟",
+      "titleLawyer": "هل تريد حذف حساب هذا المحامي؟",
+      "intro": "يؤدي هذا الإجراء إلى حذف حساب {{name}} ({{email}}) نهائيًا ولا يمكن التراجع عنه. سيتم حذف ما يلي:",
+      "items": {
+        "documents": "{{count}} طلب/طلبات مستندات، بما في ذلك جميع الملفات المرفوعة والسجل",
+        "incorporations": "{{count}} ملف/ملفات تأسيس شركة، بما في ذلك المستندات المرفوعة والتفويض الموقّع إن وُجد",
+        "monitoringWithStatus": "اشتراكه في المراقبة القانونية ({{status}}) وجميع التنبيهات",
+        "monitoringNone": "لا يوجد اشتراك في المراقبة القانونية",
+        "partnerMandates": "{{count}} تفويض/تفويضات إدارة↔شريك، بما في ذلك ملف PDF الموقّع إن وُجد",
+        "assignedDocuments": "{{count}} طلب/طلبات مستندات مُسندة إليه حاليًا — سيتم إلغاء إسنادها وليس حذفها (يبقى ملف العميل كما هو)",
+        "assignedIncorporations": "{{count}} ملف/ملفات تأسيس مُسندة إليه حاليًا — سيتم إلغاء إسنادها وليس حذفها (يبقى ملف العميل كما هو)"
+      },
+      "importantTitle": "لهذا الحساب نشاط حقيقي مرتبط به:",
+      "reasons": {
+        "active_subscription": "اشتراك مدفوع نشط",
+        "past_due_subscription": "اشتراك مدفوع متأخر السداد",
+        "active_monitoring": "اشتراك نشط في المراقبة القانونية",
+        "trialing_monitoring": "اشتراك في المراقبة القانونية ضمن الفترة التجريبية",
+        "signed_mandate": "تفويض JurisWoo موقّع",
+        "paid_incorporation": "ملف تأسيس شركة مدفوع",
+        "delivered_document": "مستند تم تسليمه",
+        "signed_partner_mandate": "تفويض إدارة↔شريك موقّع",
+        "active_assignments": "ملفات مُسندة حاليًا إلى هذا المحامي"
+      },
+      "importantAck": "أفهم أن لهذا الحساب نشاطًا حقيقيًا مرتبطًا به وأنه سيُحذف نهائيًا.",
+      "typeEmailLabel": "اكتب {{email}} للتأكيد",
+      "confirmButton": "حذف نهائي",
+      "deleting": "جارٍ الحذف…"
+    },
+    "deleteItem": {
+      "deleteAction": "حذف",
+      "titleDocument": "هل تريد حذف هذا المستند؟",
+      "titleIncorporation": "هل تريد حذف هذا الملف؟",
+      "intro": "يؤدي هذا الإجراء إلى حذف {{label}} نهائيًا ولا يمكن التراجع عنه.",
+      "items": {
+        "item": "المستند/الملف نفسه، بما في ذلك المسودة المُنشأة والسجل",
+        "partnerMandates": "{{count}} تفويض/تفويضات إدارة↔شريك مرتبطة به، بما في ذلك ملف PDF الموقّع إن وُجد"
+      },
+      "importantTitle": "لهذا العنصر نشاط حقيقي مرتبط به:",
+      "reasons": {
+        "delivered_document": "تم تسليم هذا المستند للعميل بالفعل",
+        "approved_document": "تمت الموافقة على هذا المستند بالفعل",
+        "paid_incorporation": "تم دفع مستحقات هذا الملف بالفعل",
+        "delivered_incorporation": "تم تسليم هذا الملف للعميل بالفعل",
+        "signed_mandate": "لهذا الملف تفويض JurisWoo موقّع",
+        "signed_partner_mandate": "مرتبط به تفويض إدارة↔شريك موقّع"
+      },
+      "importantAck": "أفهم أن لهذا العنصر نشاطًا حقيقيًا مرتبطًا به وأنه سيُحذف نهائيًا.",
+      "typeWordLabel": "اكتب {{word}} للتأكيد",
+      "confirmButton": "حذف نهائي",
+      "deleting": "جارٍ الحذف…"
+    },
     "escalationsPage": {
       "countSuffix_one": "قضية بانتظار مراجعة الشريك",
       "countSuffix_other": "قضايا بانتظار مراجعة الشريك",

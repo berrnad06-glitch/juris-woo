@@ -1900,6 +1900,60 @@
       "reactivateConfirmTitle": "Reactivate this lawyer?",
       "reactivateConfirmBody": "They will be able to sign in to the reviewer portal again."
     },
+    "deleteAccount": {
+      "deleteAction": "Delete",
+      "titleClient": "Delete this client account?",
+      "titleLawyer": "Delete this lawyer account?",
+      "intro": "This permanently deletes {{name}} ({{email}})'s account and cannot be undone. The following will be removed:",
+      "items": {
+        "documents": "{{count}} document request(s), including all uploaded files and history",
+        "incorporations": "{{count}} company incorporation case(s), including uploaded documents and the signed mandate if any",
+        "monitoringWithStatus": "Their Legal Monitoring subscription ({{status}}) and all alerts",
+        "monitoringNone": "No Legal Monitoring subscription",
+        "partnerMandates": "{{count}} Admin↔Partner mandate(s), including the signed PDF if any",
+        "assignedDocuments": "{{count}} document request(s) currently assigned to them — will be unassigned, not deleted (the client's case stays intact)",
+        "assignedIncorporations": "{{count}} incorporation case(s) currently assigned to them — will be unassigned, not deleted (the client's case stays intact)"
+      },
+      "importantTitle": "This account has real associated work:",
+      "reasons": {
+        "active_subscription": "An active paid subscription",
+        "past_due_subscription": "A past-due paid subscription",
+        "active_monitoring": "An active Legal Monitoring subscription",
+        "trialing_monitoring": "A Legal Monitoring subscription in trial",
+        "signed_mandate": "A signed Client Mandate",
+        "paid_incorporation": "A paid incorporation case",
+        "delivered_document": "A delivered document",
+        "signed_partner_mandate": "A signed Admin↔Partner mandate",
+        "active_assignments": "Cases currently assigned to this lawyer"
+      },
+      "importantAck": "I understand this account has real associated work and will be permanently deleted.",
+      "typeEmailLabel": "Type {{email}} to confirm",
+      "confirmButton": "Permanently delete",
+      "deleting": "Deleting…"
+    },
+    "deleteItem": {
+      "deleteAction": "Delete",
+      "titleDocument": "Delete this document?",
+      "titleIncorporation": "Delete this case?",
+      "intro": "This permanently deletes {{label}} and cannot be undone.",
+      "items": {
+        "item": "The document/case itself, including its generated draft and history",
+        "partnerMandates": "{{count}} Admin↔Partner mandate(s) attached to it, including the signed PDF if any"
+      },
+      "importantTitle": "This item has real associated work:",
+      "reasons": {
+        "delivered_document": "This document has already been delivered to the client",
+        "approved_document": "This document has already been approved",
+        "paid_incorporation": "This case has been paid for",
+        "delivered_incorporation": "This case has already been delivered to the client",
+        "signed_mandate": "This case has a signed Client Mandate",
+        "signed_partner_mandate": "A signed Admin↔Partner mandate is attached"
+      },
+      "importantAck": "I understand this item has real associated work and will be permanently deleted.",
+      "typeWordLabel": "Type {{word}} to confirm",
+      "confirmButton": "Permanently delete",
+      "deleting": "Deleting…"
+    },
     "escalationsPage": {
       "countSuffix_one": "case awaiting partner review",
       "countSuffix_other": "cases awaiting partner review",

@@ -1888,6 +1888,60 @@
       "reactivateConfirmTitle": "¿Reactivar este abogado?",
       "reactivateConfirmBody": "Podrá volver a iniciar sesión en el portal de revisores."
     },
+    "deleteAccount": {
+      "deleteAction": "Eliminar",
+      "titleClient": "¿Eliminar esta cuenta de cliente?",
+      "titleLawyer": "¿Eliminar esta cuenta de abogado?",
+      "intro": "Esta acción elimina de forma permanente la cuenta de {{name}} ({{email}}) y no se puede deshacer. Se eliminará lo siguiente:",
+      "items": {
+        "documents": "{{count}} solicitud(es) de documento, incluidos todos los archivos subidos y el historial",
+        "incorporations": "{{count}} caso(s) de constitución de empresa, incluidos los documentos subidos y el mandato firmado si lo hubiera",
+        "monitoringWithStatus": "Su suscripción de Vigilancia Legal ({{status}}) y todas las alertas",
+        "monitoringNone": "Sin suscripción de Vigilancia Legal",
+        "partnerMandates": "{{count}} mandato(s) Admin↔Socio, incluido el PDF firmado si lo hubiera",
+        "assignedDocuments": "{{count}} solicitud(es) de documento actualmente asignada(s) — se desasignarán, no se eliminarán (el caso del cliente permanece intacto)",
+        "assignedIncorporations": "{{count}} caso(s) de constitución actualmente asignado(s) — se desasignarán, no se eliminarán (el caso del cliente permanece intacto)"
+      },
+      "importantTitle": "Esta cuenta tiene actividad real asociada:",
+      "reasons": {
+        "active_subscription": "Una suscripción de pago activa",
+        "past_due_subscription": "Una suscripción de pago atrasada",
+        "active_monitoring": "Una suscripción activa de Vigilancia Legal",
+        "trialing_monitoring": "Una suscripción de Vigilancia Legal en periodo de prueba",
+        "signed_mandate": "Un Mandato JurisWoo firmado",
+        "paid_incorporation": "Un caso de constitución de empresa pagado",
+        "delivered_document": "Un documento entregado",
+        "signed_partner_mandate": "Un mandato Admin↔Socio firmado",
+        "active_assignments": "Casos actualmente asignados a este abogado"
+      },
+      "importantAck": "Entiendo que esta cuenta tiene actividad real asociada y que se eliminará de forma permanente.",
+      "typeEmailLabel": "Escriba {{email}} para confirmar",
+      "confirmButton": "Eliminar permanentemente",
+      "deleting": "Eliminando…"
+    },
+    "deleteItem": {
+      "deleteAction": "Eliminar",
+      "titleDocument": "¿Eliminar este documento?",
+      "titleIncorporation": "¿Eliminar este caso?",
+      "intro": "Esta acción elimina de forma permanente {{label}} y no se puede deshacer.",
+      "items": {
+        "item": "El documento/caso en sí, incluido su borrador generado y su historial",
+        "partnerMandates": "{{count}} mandato(s) Admin↔Socio asociado(s), incluido el PDF firmado si lo hubiera"
+      },
+      "importantTitle": "Este elemento tiene actividad real asociada:",
+      "reasons": {
+        "delivered_document": "Este documento ya ha sido entregado al cliente",
+        "approved_document": "Este documento ya ha sido aprobado",
+        "paid_incorporation": "Este caso ya ha sido pagado",
+        "delivered_incorporation": "Este caso ya ha sido entregado al cliente",
+        "signed_mandate": "Este caso tiene un Mandato JurisWoo firmado",
+        "signed_partner_mandate": "Tiene un mandato Admin↔Socio firmado asociado"
+      },
+      "importantAck": "Entiendo que este elemento tiene actividad real asociada y que se eliminará de forma permanente.",
+      "typeWordLabel": "Escriba {{word}} para confirmar",
+      "confirmButton": "Eliminar permanentemente",
+      "deleting": "Eliminando…"
+    },
     "escalationsPage": {
       "countSuffix_one": "caso a la espera de revisión de un socio",
       "countSuffix_other": "casos a la espera de revisión de un socio",

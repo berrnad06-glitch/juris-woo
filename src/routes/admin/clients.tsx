@@ -6,7 +6,9 @@ import { useAdmin } from '../../admin/context/AdminContext';
 import { supabase } from '../../lib/supabaseClient';
 import { profileFromRow, type ProfileRow } from '../../shared/lib/dbRows';
 import { ConfirmModal } from '../../shared/components/ConfirmModal';
+import { DeleteAccountModal } from '../../shared/components/DeleteAccountModal';
 import { EmptyState } from '../../shared/components/EmptyState';
+import { fetchAccountDeletionSummary, type AccountDeletionSummary } from '../../shared/lib/adminDeleteAccount';
 import { PaginationControls } from '../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../shared/components/TableSkeleton';
 import type { Profile } from '../../shared/types/profile';
@@ -80,7 +82,7 @@ function Clients() {
   // Phase 7: soft-delete/deactivate via admin-client-account — real
   // hard-delete never existed and isn't added here, this replaces the
   // idea entirely.
-  const { documents, updateClient, setClientStatus } = useAdmin();
+  const { documents, updateClient, setClientStatus, deleteAccount } = useAdmin();
   const [search, setSearch] = useState('');
   // Debounced separately from `search` so the query only re-fires ~300ms
   // after the user stops typing, instead of on every keystroke.
@@ -96,6 +98,12 @@ function Clients() {
   const [form, setForm] = useState<FormState | null>(null);
   const [deactivateTarget, setDeactivateTarget] = useState<Profile | null>(null);
   const [statusError, setStatusError] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState<Profile | null>(null);
+  const [deleteSummary, setDeleteSummary] = useState<AccountDeletionSummary | null>(null);
+  const [deleteSummaryLoading, setDeleteSummaryLoading] = useState(false);
+  const [deleteSummaryError, setDeleteSummaryError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   // Read-only invoice visibility per client (this phase's item 7) — no
   // nav item/page, just a contained addition to the existing edit modal.
   // null = not fetched yet for this open modal; [] = fetched, none found.
@@ -225,6 +233,37 @@ function Clients() {
     const result = await setClientStatus(deactivateTarget.id, nextStatus);
     if (!result.ok) setStatusError(result.message);
     setDeactivateTarget(null);
+    refetchCurrentPage();
+  }
+
+  function openDeleteTarget(client: Profile) {
+    setDeleteTarget(client);
+    setDeleteSummary(null);
+    setDeleteSummaryError('');
+    setDeleteError('');
+    setDeleteSummaryLoading(true);
+    void fetchAccountDeletionSummary('client', client.id).then(result => {
+      setDeleteSummaryLoading(false);
+      if (!result.ok) {
+        setDeleteSummaryError(result.message);
+        return;
+      }
+      setDeleteSummary(result);
+    });
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDeleteError('');
+    const result = await deleteAccount('client', deleteTarget.id);
+    setDeleting(false);
+    if (!result.ok) {
+      setDeleteError(result.message);
+      return;
+    }
+    setDeleteTarget(null);
+    setDeleteSummary(null);
     refetchCurrentPage();
   }
 
@@ -372,6 +411,15 @@ function Clients() {
                         }}
                       >
                         {client.status === 'active' ? t('admin.clients.deactivate') : t('admin.clients.reactivate')}
+                      </button>
+                      <button
+                        className="adm-btn adm-btn--sm adm-btn--danger-ghost"
+                        onClick={event => {
+                          event.stopPropagation();
+                          openDeleteTarget(client);
+                        }}
+                      >
+                        {t('admin.deleteAccount.deleteAction')}
                       </button>
                     </div>
                   </td>
@@ -561,6 +609,23 @@ function Clients() {
           danger={deactivateTarget.status === 'active'}
           onConfirm={() => void confirmDeactivate()}
           onCancel={() => setDeactivateTarget(null)}
+        />
+      )}
+
+      {deleteTarget && (
+        <DeleteAccountModal
+          accountType="client"
+          accountEmail={deleteTarget.email}
+          summary={deleteSummary}
+          summaryLoading={deleteSummaryLoading}
+          summaryError={deleteSummaryError}
+          deleting={deleting}
+          deleteError={deleteError}
+          onConfirm={() => void confirmDelete()}
+          onCancel={() => {
+            setDeleteTarget(null);
+            setDeleteSummary(null);
+          }}
         />
       )}
     </div>

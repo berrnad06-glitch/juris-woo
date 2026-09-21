@@ -11,7 +11,10 @@ import { PaginationControls } from '../../../shared/components/PaginationControl
 import { TableSkeleton } from '../../../shared/components/TableSkeleton';
 import { PartnerMandateSigningModal } from '../../../shared/components/PartnerMandateSigningModal';
 import { PartnerMandateLanguagePrompt } from '../../../shared/components/PartnerMandateLanguagePrompt';
+import { DeleteItemModal } from '../../../shared/components/DeleteItemModal';
 import { callCreatePartnerMandateRequest, type PartnerMandateLanguage } from '../../../shared/lib/partnerMandate';
+import { fetchItemDeletionSummary, type ItemDeletionSummary } from '../../../shared/lib/adminItemDelete';
+import { adminDeleteItem } from '../../../shared/lib/deletionRequests';
 
 export const Route = createFileRoute('/admin/incorporation/')({
   component: AdminIncorporation,
@@ -71,6 +74,11 @@ function AdminIncorporation() {
   const [assignmentFilter, setAssignmentFilter] = useState<'all' | 'assigned' | 'unassigned'>('all');
   const [sort, setSort] = useState<'newest' | 'oldest'>('newest');
   const [page, setPage] = useState(1);
+  const [deleteTarget, setDeleteTarget] = useState<Row | null>(null);
+  const [deleteSummary, setDeleteSummary] = useState<ItemDeletionSummary | null>(null);
+  const [deleteSummaryLoading, setDeleteSummaryLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   async function refetch() {
     setLoading(true);
@@ -160,6 +168,32 @@ function AdminIncorporation() {
 
   function openCase(id: string) {
     void navigate({ to: '/admin/incorporation/$id', params: { id } });
+  }
+
+  function openDeleteTarget(row: Row) {
+    setDeleteTarget(row);
+    setDeleteSummary(null);
+    setDeleteError('');
+    setDeleteSummaryLoading(true);
+    void fetchItemDeletionSummary('incorporation', row.id, { status: row.status, paymentStatus: row.payment_status }).then(summary => {
+      setDeleteSummaryLoading(false);
+      setDeleteSummary(summary);
+    });
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDeleteError('');
+    const result = await adminDeleteItem('incorporation', deleteTarget.id);
+    setDeleting(false);
+    if (!result.ok) {
+      setDeleteError(result.message);
+      return;
+    }
+    setDeleteTarget(null);
+    setDeleteSummary(null);
+    setRows(prev => prev.filter(r => r.id !== deleteTarget.id));
   }
 
   return (
@@ -339,14 +373,26 @@ function AdminIncorporation() {
                     {new Date(row.created_at).toLocaleDateString()}
                   </td>
                   <td className="adm-table__actions-cell">
-                    <Link
-                      to="/admin/incorporation/$id"
-                      params={{ id: row.id }}
-                      className="adm-btn adm-btn--sm adm-btn--soft"
-                      onClick={event => event.stopPropagation()}
-                    >
-                      {t('admin.incorporation.manage')}
-                    </Link>
+                    <div className="adm-row-actions">
+                      <Link
+                        to="/admin/incorporation/$id"
+                        params={{ id: row.id }}
+                        className="adm-btn adm-btn--sm adm-btn--soft"
+                        onClick={event => event.stopPropagation()}
+                      >
+                        {t('admin.incorporation.manage')}
+                      </Link>
+                      <button
+                        type="button"
+                        className="adm-btn adm-btn--sm adm-btn--danger-ghost"
+                        onClick={event => {
+                          event.stopPropagation();
+                          openDeleteTarget(row);
+                        }}
+                      >
+                        {t('admin.deleteItem.deleteAction')}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -359,6 +405,23 @@ function AdminIncorporation() {
             onPageChange={setPage}
           />
         </div>
+      )}
+
+      {deleteTarget && (
+        <DeleteItemModal
+          itemType="incorporation"
+          itemKey={deleteTarget.id}
+          itemLabel={`${deleteTarget.country}${deleteTarget.legal_form ? ` — ${deleteTarget.legal_form}` : ''} — ${deleteTarget.profiles?.name ?? '—'}`}
+          summary={deleteSummary}
+          summaryLoading={deleteSummaryLoading}
+          deleting={deleting}
+          deleteError={deleteError}
+          onConfirm={() => void confirmDelete()}
+          onCancel={() => {
+            setDeleteTarget(null);
+            setDeleteSummary(null);
+          }}
+        />
       )}
     </div>
   );

@@ -4600,6 +4600,53 @@ p.jw-sub {
   border-top: 1px solid var(--adm-border-light);
 }
 
+/* â”€â”€â”€ Delete-account confirmation (admin-delete-account) â”€â”€â”€ */
+.adm-delete-summary-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  color: var(--adm-text-2);
+  line-height: 1.6;
+}
+
+.adm-delete-warning {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: var(--adm-r-md, 10px);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-delete-warning__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.adm-delete-warning ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #9f1239;
+  line-height: 1.55;
+}
+
+.adm-delete-warning__ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #7f1d1d;
+  cursor: pointer;
+}
+
+.adm-delete-warning__ack input[type='checkbox'] {
+  margin-top: 2px;
+}
+
 /* â”€â”€â”€ Document preview modal â”€â”€â”€ */
 .adm-modal--doc-preview {
   width: 780px;

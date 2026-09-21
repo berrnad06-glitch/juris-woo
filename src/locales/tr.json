@@ -1888,6 +1888,60 @@
       "reactivateConfirmTitle": "Bu avukat yeniden etkinleştirilsin mi?",
       "reactivateConfirmBody": "İnceleyen portalına tekrar giriş yapabilecek."
     },
+    "deleteAccount": {
+      "deleteAction": "Sil",
+      "titleClient": "Bu müşteri hesabı silinsin mi?",
+      "titleLawyer": "Bu avukat hesabı silinsin mi?",
+      "intro": "Bu işlem {{name}} ({{email}}) hesabını kalıcı olarak siler ve geri alınamaz. Aşağıdakiler silinecek:",
+      "items": {
+        "documents": "{{count}} belge talebi, yüklenen tüm dosyalar ve geçmiş dahil",
+        "incorporations": "{{count}} şirket kuruluş dosyası, yüklenen belgeler ve varsa imzalanan vekaletname dahil",
+        "monitoringWithStatus": "Hukuki İzleme aboneliği ({{status}}) ve tüm uyarılar",
+        "monitoringNone": "Hukuki İzleme aboneliği yok",
+        "partnerMandates": "{{count}} Yönetici↔Ortak vekaletnamesi, varsa imzalanan PDF dahil",
+        "assignedDocuments": "{{count}} şu anda kendisine atanmış belge talebi — silinmeyecek, ataması kaldırılacak (müşterinin dosyası olduğu gibi kalır)",
+        "assignedIncorporations": "{{count}} şu anda kendisine atanmış şirket kuruluş dosyası — silinmeyecek, ataması kaldırılacak (müşterinin dosyası olduğu gibi kalır)"
+      },
+      "importantTitle": "Bu hesabın gerçek ilişkili işleri var:",
+      "reasons": {
+        "active_subscription": "Aktif ücretli abonelik",
+        "past_due_subscription": "Ödemesi gecikmiş ücretli abonelik",
+        "active_monitoring": "Aktif Hukuki İzleme aboneliği",
+        "trialing_monitoring": "Deneme sürecinde Hukuki İzleme aboneliği",
+        "signed_mandate": "İmzalanmış JurisWoo Vekaletnamesi",
+        "paid_incorporation": "Ödemesi yapılmış şirket kuruluş dosyası",
+        "delivered_document": "Teslim edilmiş bir belge",
+        "signed_partner_mandate": "İmzalanmış Yönetici↔Ortak vekaletnamesi",
+        "active_assignments": "Bu avukata şu anda atanmış dosyalar"
+      },
+      "importantAck": "Bu hesabın gerçek ilişkili işleri olduğunu ve kalıcı olarak silineceğini anlıyorum.",
+      "typeEmailLabel": "Onaylamak için {{email}} yazın",
+      "confirmButton": "Kalıcı olarak sil",
+      "deleting": "Siliniyor…"
+    },
+    "deleteItem": {
+      "deleteAction": "Sil",
+      "titleDocument": "Bu belge silinsin mi?",
+      "titleIncorporation": "Bu dosya silinsin mi?",
+      "intro": "Bu işlem {{label}} kalıcı olarak siler ve geri alınamaz.",
+      "items": {
+        "item": "Oluşturulan taslak ve geçmiş dahil, belgenin/dosyanın kendisi",
+        "partnerMandates": "Buna bağlı {{count}} Yönetici↔Ortak vekaletnamesi, varsa imzalanan PDF dahil"
+      },
+      "importantTitle": "Bu öğenin gerçek ilişkili işi var:",
+      "reasons": {
+        "delivered_document": "Bu belge müşteriye zaten teslim edildi",
+        "approved_document": "Bu belge zaten onaylandı",
+        "paid_incorporation": "Bu dosyanın ödemesi yapıldı",
+        "delivered_incorporation": "Bu dosya müşteriye zaten teslim edildi",
+        "signed_mandate": "Bu dosyada imzalanmış bir JurisWoo Vekaletnamesi var",
+        "signed_partner_mandate": "İmzalanmış bir Yönetici↔Ortak vekaletnamesi bağlı"
+      },
+      "importantAck": "Bu öğenin gerçek ilişkili işi olduğunu ve kalıcı olarak silineceğini anlıyorum.",
+      "typeWordLabel": "Onaylamak için {{word}} yazın",
+      "confirmButton": "Kalıcı olarak sil",
+      "deleting": "Siliniyor…"
+    },
     "escalationsPage": {
       "countSuffix_one": "dosya ortak incelemesini bekliyor",
       "countSuffix_other": "dosya ortak incelemesini bekliyor",

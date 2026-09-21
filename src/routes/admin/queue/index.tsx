@@ -15,6 +15,9 @@ import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PaginationControls } from '../../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../../shared/components/TableSkeleton';
+import { DeleteItemModal } from '../../../shared/components/DeleteItemModal';
+import { fetchItemDeletionSummary, type ItemDeletionSummary } from '../../../shared/lib/adminItemDelete';
+import { adminDeleteItem } from '../../../shared/lib/deletionRequests';
 import type { DocStatus, JurisDocument } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/')({
@@ -55,7 +58,7 @@ function ReviewQueue() {
   // below (and is already fetched for other consumers — admin dashboard,
   // escalations, doc detail) — the table itself is now its own paginated,
   // filter-scoped query so no more than one page loads per request.
-  const { documents, documentsLoading } = useAdmin();
+  const { documents, documentsLoading, refetchDocuments } = useAdmin();
   const { adminId } = useAdminAuth();
   // Notification bell: entering this section resets its unread count.
   useEffect(() => {
@@ -69,6 +72,11 @@ function ReviewQueue() {
   const [rows, setRows] = useState<JurisDocument[]>([]);
   const [total, setTotal] = useState(0);
   const [rowsLoading, setRowsLoading] = useState(true);
+  const [deleteTarget, setDeleteTarget] = useState<JurisDocument | null>(null);
+  const [deleteSummary, setDeleteSummary] = useState<ItemDeletionSummary | null>(null);
+  const [deleteSummaryLoading, setDeleteSummaryLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedSearch(search), 250);
@@ -137,6 +145,34 @@ function ReviewQueue() {
 
   function openDocument(id: string) {
     void navigate({ to: '/admin/queue/$id', params: { id } });
+  }
+
+  function openDeleteTarget(doc: JurisDocument) {
+    setDeleteTarget(doc);
+    setDeleteSummary(null);
+    setDeleteError('');
+    setDeleteSummaryLoading(true);
+    void fetchItemDeletionSummary('document', doc.id, { status: doc.status }).then(summary => {
+      setDeleteSummaryLoading(false);
+      setDeleteSummary(summary);
+    });
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDeleteError('');
+    const result = await adminDeleteItem('document', deleteTarget.id);
+    setDeleting(false);
+    if (!result.ok) {
+      setDeleteError(result.message);
+      return;
+    }
+    setDeleteTarget(null);
+    setDeleteSummary(null);
+    setRows(prev => prev.filter(r => r.id !== deleteTarget.id));
+    setTotal(t => Math.max(0, t - 1));
+    void refetchDocuments();
   }
 
   return (
@@ -264,14 +300,26 @@ function ReviewQueue() {
                     {new Date(doc.created_at).toLocaleDateString()}
                   </td>
                   <td className="adm-table__actions-cell">
-                    <Link
-                      to="/admin/queue/$id"
-                      params={{ id: doc.id }}
-                      className="adm-btn adm-btn--sm adm-btn--soft adm-review-open"
-                      onClick={event => event.stopPropagation()}
-                    >
-                      {t('admin.queue.open')}
-                    </Link>
+                    <div className="adm-row-actions">
+                      <Link
+                        to="/admin/queue/$id"
+                        params={{ id: doc.id }}
+                        className="adm-btn adm-btn--sm adm-btn--soft adm-review-open"
+                        onClick={event => event.stopPropagation()}
+                      >
+                        {t('admin.queue.open')}
+                      </Link>
+                      <button
+                        type="button"
+                        className="adm-btn adm-btn--sm adm-btn--danger-ghost"
+                        onClick={event => {
+                          event.stopPropagation();
+                          openDeleteTarget(doc);
+                        }}
+                      >
+                        {t('admin.deleteItem.deleteAction')}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -279,6 +327,23 @@ function ReviewQueue() {
           </table>
           <PaginationControls page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
         </div>
+      )}
+
+      {deleteTarget && (
+        <DeleteItemModal
+          itemType="document"
+          itemKey={deleteTarget.id}
+          itemLabel={`${deleteTarget.document_type} — ${deleteTarget.client.name}`}
+          summary={deleteSummary}
+          summaryLoading={deleteSummaryLoading}
+          deleting={deleting}
+          deleteError={deleteError}
+          onConfirm={() => void confirmDelete()}
+          onCancel={() => {
+            setDeleteTarget(null);
+            setDeleteSummary(null);
+          }}
+        />
       )}
     </div>
   );
