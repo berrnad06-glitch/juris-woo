@@ -10,6 +10,7 @@ import {
   type IncorporationCountry,
 } from '../../../shared/lib/companyIncorporation';
 import { getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../../shared/lib/incorporationUpload';
+import { PartnerMandateLawyerCard } from '../../../shared/components/PartnerMandateLawyerCard';
 
 export const Route = createFileRoute('/lawyer/incorporation-cases/$id')({
   component: IncorporationCaseDetail,
@@ -132,6 +133,8 @@ function IncorporationCaseDetail() {
           {isLast ? t('incorporation.status.delivered') : t('lawyer.incorporation.advanceStatus')}
         </button>
       </section>
+
+      <PartnerMandateLawyerCard missionType="company_incorporation" missionId={id} />
 
       <section className="adm-section" style={{ marginTop: 20 }}>
         <div className="adm-section-header">

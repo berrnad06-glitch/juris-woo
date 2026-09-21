@@ -18,6 +18,12 @@
 // function imports don't resolve with the Supabase MCP deploy tool,
 // see that file's header comment for why every edge function here
 // duplicates its own copy of shared logic instead).
+//
+// Updated specimen (2026-09-21, content-only): Turkey added to the
+// Purpose clause, new "Use of local partners" section (5), Limits/
+// Duration wording updated, and the Agent section now states JurisWoo's
+// real entity details — mirrors create-yousign-request/index.ts and
+// create-signwell-request/index.ts exactly; keep all three in sync.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "npm:pdf-lib@1.17.1";
 
@@ -259,7 +265,7 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
 
   spacer(16);
 
-  // ── Section 2 — Agent (fixed JurisWoo text) ──
+  // ── Section 2 — Agent (fixed JurisWoo text + real entity details) ──
   heading("2. AGENT");
   paragraph("I hereby grant a mandate to:");
   spacer(4);
@@ -267,6 +273,10 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
   page.drawText("JurisWoo", { x: ML, y, size: 12, font: bold, color: ink });
   y -= 17;
   paragraph("Platform supporting business formalities and legal services");
+  spacer(6);
+  labelValue("Legal form", "JurisWoo SAS");
+  labelValue("Registered office address", "8 bis rue Abel, 75012 Paris, France");
+  labelValue("Registration ID", "SIREN: 108733486");
   spacer(6);
   paragraph('Hereinafter referred to as the "Agent".');
 
@@ -277,7 +287,8 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
   paragraph(
     "Under this mandate, the Principal authorizes the Agent to carry out, in the Principal's name and on " +
       "the Principal's behalf, the steps and formalities required for the incorporation and registration of " +
-      "the Principal's company in France. This mandate may notably enable the Agent to prepare, complete, " +
+      "the Principal's company in the country selected on the JurisWoo platform, notably France, Algeria or " +
+      "Turkey. This mandate may notably enable the Agent to prepare, complete, " +
       "submit and follow up on the formalities required with the relevant bodies and administrations.",
   );
   spacer(12);
@@ -304,20 +315,34 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
   ]);
   spacer(12);
 
-  // ── Section 5 — Limits of the mandate ──
-  heading("5. LIMITS OF THE MANDATE");
+  // ── Section 5 — Use of local partners ──
+  heading("5. USE OF LOCAL PARTNERS");
+  paragraph(
+    "The Principal expressly authorizes JurisWoo to engage professionals, jurists, lawyers, chartered " +
+      "accountants, administrative service providers or other qualified local partners, when necessary or " +
+      "useful to carry out the assignment. JurisWoo may entrust to these partners, under its coordination, " +
+      "all or part of the steps within their area of expertise.",
+  );
+  spacer(12);
+
+  // ── Section 6 — Limits of the mandate ──
+  heading("6. LIMITS OF THE MANDATE");
   for (const p of [
-    "This mandate is limited to the formalities expressly related to the incorporation and registration of the company identified in this document.",
-    "The Agent may not make, on the Principal's behalf, any decision relating to the management, direction or general representation of the company beyond the formalities covered by this mandate.",
-    "The Principal remains responsible for the accuracy, truthfulness and completeness of the information and documents provided to the Agent.",
+    "This mandate is limited to the steps necessary to carry out the incorporation and administrative " +
+      "support assignment subscribed by the Principal. Unless the Principal gives separate written " +
+      "authorization, this mandate does not authorize JurisWoo to commit the Principal to acts unrelated " +
+      "to the assignment, to freely dispose of the Principal's assets or funds, or to sign contracts in " +
+      "the Principal's name other than those strictly necessary to carry out the formalities provided for " +
+      "by the assignment. The Principal remains responsible for the accuracy, truthfulness and " +
+      "authenticity of the information and documents provided to JurisWoo.",
   ]) {
     paragraph(p);
     spacer(4);
   }
   spacer(8);
 
-  // ── Section 6 — Principal's declaration ──
-  heading("6. PRINCIPAL'S DECLARATION");
+  // ── Section 7 — Principal's declaration ──
+  heading("7. PRINCIPAL'S DECLARATION");
   paragraph("The Principal declares:");
   spacer(2);
   bulletList([
@@ -328,21 +353,21 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
   ]);
   spacer(12);
 
-  // ── Section 7 — Duration of the mandate ──
-  heading("7. DURATION OF THE MANDATE");
+  // ── Section 8 — Duration of the mandate ──
+  heading("8. DURATION OF THE MANDATE");
   paragraph(
-    "This mandate takes effect upon signature and remains valid for the time required to complete the " +
-      "relevant incorporation and registration formalities, unless revoked beforehand by the Principal or " +
-      "the assignment is completed.",
+    "This mandate takes effect upon its electronic signature and remains valid until the completion of " +
+      "the steps covered by the assignment, unless revoked early in accordance with the applicable " +
+      "provisions.",
   );
 
-  // ── Section 8 — Signature record (historical fact, not a signable box:
+  // ── Section 9 — Signature record (historical fact, not a signable box:
   // the mandate is already signed — in French — by the time this
   // translation can be downloaded at all, so this reports that fact
   // rather than presenting anything that could look like a second,
   // independently signable copy). ──
   ensureSpace(160);
-  heading("8. SIGNATURE");
+  heading("9. SIGNATURE");
   labelValue("Signed at", dash(city));
   const signedAtFormatted = row.mandate_signed_at
     ? new Date(row.mandate_signed_at).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" })

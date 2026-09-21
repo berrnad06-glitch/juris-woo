@@ -41,6 +41,17 @@
 // CompanyIncorporationWizard.tsx); company name/legal form/registered
 // office reuse the existing `answers['company'|'project']`/`legal_form`/
 // `answers['address']` values already collected earlier in the flow.
+//
+// Updated specimen (2026-09-21, content-only — signing mechanism
+// untouched): Turkey added to the jurisdiction coverage in the Objet
+// clause; new "Recours à des partenaires locaux" section inserted after
+// Étendue des pouvoirs (renumbers Limites/Déclaration/Durée/Signature
+// from 5-8 to 6-9); Limites du mandat and Durée du mandat replaced with
+// the client's new exact wording; the Mandataire section now fills in
+// JurisWoo's real entity details (legal form, registered office, SIREN)
+// instead of showing only the bare name + tagline. Mirrored in
+// create-signwell-request/index.ts and mandate-translation/index.ts —
+// keep all three in sync by hand (same cross-function-import gotcha).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "npm:pdf-lib@1.17.1";
 
@@ -50,7 +61,13 @@ const YOUSIGN_BASE = "https://api-sandbox.yousign.app/v3";
 // the incorporation row (mandate_template_version) at request-creation
 // time so a signed document can always be traced back to the exact
 // template version that produced it (audit-trail completeness item).
-const MANDATE_TEMPLATE_VERSION = "mandat-v2-reference-2026-09-10";
+const MANDATE_TEMPLATE_VERSION = "mandat-v3-turkey-partners-2026-09-21";
+
+// JurisWoo's real entity details (Mandataire section) — factual, never
+// translated between fr/en.
+const MANDATAIRE_LEGAL_NAME = "JurisWoo SAS";
+const MANDATAIRE_ADDRESS = "8 bis rue Abel, 75012 Paris, France";
+const MANDATAIRE_REGISTRY = "SIREN : 108733486";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -142,12 +159,17 @@ interface MandateText {
   s2Heading: string;
   iGrantMandateTo: string;
   jurisWooTagline: string;
+  mandataireLegalFormLabel: string;
+  mandataireAddressLabel: string;
+  mandataireRegistryLabel: string;
   agentDesignation: string;
   s3Heading: string;
   s3Body: string;
   s4Heading: string;
   s4Intro: string;
   s4Bullets: string[];
+  partnersHeading: string;
+  partnersBody: string;
   s5Heading: string;
   s5Paragraphs: string[];
   s6Heading: string;
@@ -188,11 +210,15 @@ const MANDATE_TEXT: Record<LangCode, MandateText> = {
     s2Heading: "2. MANDATAIRE",
     iGrantMandateTo: "Je donne mandat à :",
     jurisWooTagline: "Plateforme d'accompagnement aux formalités et services juridiques",
+    mandataireLegalFormLabel: "Forme juridique",
+    mandataireAddressLabel: "Adresse du siège",
+    mandataireRegistryLabel: "Identifiant / Registre",
     agentDesignation: "Ci-après dénommée « le Mandataire ».",
     s3Heading: "3. OBJET DU MANDAT",
     s3Body:
       "Par le présent mandat, le Mandant autorise le Mandataire à effectuer, en son nom et pour son compte, " +
-      "les démarches et formalités nécessaires à la création et à l'immatriculation de son entreprise en France. " +
+      "les démarches et formalités nécessaires à la création et à l'immatriculation de son entreprise dans le " +
+      "pays sélectionné sur la plateforme JurisWoo, notamment en France, en Algérie ou en Turquie. " +
       "Le présent mandat peut notamment permettre au Mandataire de préparer, compléter, transmettre et suivre " +
       "les formalités nécessaires auprès des organismes et administrations compétents.",
     s4Heading: "4. ÉTENDUE DES POUVOIRS",
@@ -212,13 +238,23 @@ const MANDATE_TEXT: Record<LangCode, MandateText> = {
       "accomplir les formalités relatives à la déclaration des bénéficiaires effectifs lorsque celles-ci sont nécessaires ;",
       "assurer le suivi administratif de la formalité jusqu'à son aboutissement.",
     ],
-    s5Heading: "5. LIMITES DU MANDAT",
+    partnersHeading: "5. RECOURS À DES PARTENAIRES LOCAUX",
+    partnersBody:
+      "Le Mandant autorise expressément JurisWoo à recourir à des professionnels, juristes, avocats, " +
+      "experts-comptables, prestataires administratifs ou autres partenaires locaux qualifiés, lorsque cela " +
+      "est nécessaire ou utile à l'accomplissement de la mission. JurisWoo pourra confier à ces partenaires, " +
+      "sous sa coordination, tout ou partie des démarches relevant de leur compétence.",
+    s5Heading: "6. LIMITES DU MANDAT",
     s5Paragraphs: [
-      "Le présent mandat est limité aux formalités expressément liées à la création et à l'immatriculation de l'entreprise indiquée dans le présent document.",
-      "Le Mandataire ne peut prendre, au nom du Mandant, aucune décision relevant de la gestion, de la direction ou de la représentation générale de l'entreprise en dehors des formalités couvertes par le présent mandat.",
-      "Le Mandant demeure responsable de l'exactitude, de la sincérité et de l'exhaustivité des informations et documents transmis au Mandataire.",
+      "Le présent mandat est limité aux démarches nécessaires à la réalisation de la mission de création et " +
+        "d'accompagnement administratif souscrite par le Mandant. Sauf autorisation écrite distincte du " +
+        "Mandant, ce mandat n'autorise pas JurisWoo à engager le Mandant dans des actes étrangers à la " +
+        "mission, à disposer librement de ses biens ou de ses fonds, ni à signer en son nom des contrats " +
+        "autres que ceux strictement nécessaires à l'accomplissement des formalités prévues par la mission. " +
+        "Le Mandant demeure responsable de l'exactitude, de la sincérité et de l'authenticité des informations " +
+        "et documents communiqués à JurisWoo.",
     ],
-    s6Heading: "6. DÉCLARATION DU MANDANT",
+    s6Heading: "7. DÉCLARATION DU MANDANT",
     s6Intro: "Le Mandant déclare :",
     s6Bullets: [
       "avoir fourni des informations exactes et complètes ;",
@@ -226,12 +262,12 @@ const MANDATE_TEXT: Record<LangCode, MandateText> = {
       "avoir pris connaissance des informations et documents constituant son dossier ;",
       "autoriser le Mandataire à utiliser les informations et pièces communiquées dans la seule mesure nécessaire à l'accomplissement des formalités faisant l'objet du présent mandat.",
     ],
-    s7Heading: "7. DURÉE DU MANDAT",
+    s7Heading: "8. DURÉE DU MANDAT",
     s7Body:
-      "Le présent mandat prend effet à compter de sa signature et demeure valable pendant la durée nécessaire à " +
-      "l'accomplissement des formalités de création et d'immatriculation concernées, sauf révocation préalable " +
-      "par le Mandant ou achèvement de la mission.",
-    s8Heading: "8. SIGNATURE",
+      "Le présent mandat prend effet à compter de sa signature électronique et demeure valable jusqu'à " +
+      "l'accomplissement des démarches couvertes par la mission, sauf révocation anticipée conformément aux " +
+      "dispositions applicables.",
+    s8Heading: "9. SIGNATURE",
     signedAtLabel: "Fait à",
     dateLabel: "Le",
     principalAgainLabel: "Le Mandant",
@@ -257,12 +293,16 @@ const MANDATE_TEXT: Record<LangCode, MandateText> = {
     s2Heading: "2. AGENT",
     iGrantMandateTo: "I hereby grant a mandate to:",
     jurisWooTagline: "Platform supporting business formalities and legal services",
+    mandataireLegalFormLabel: "Legal form",
+    mandataireAddressLabel: "Registered office address",
+    mandataireRegistryLabel: "Registration ID",
     agentDesignation: 'Hereinafter referred to as the "Agent".',
     s3Heading: "3. PURPOSE OF THE MANDATE",
     s3Body:
       "Under this mandate, the Principal authorizes the Agent to carry out, in the Principal's name and on the " +
       "Principal's behalf, the steps and formalities required for the incorporation and registration of the " +
-      "Principal's company in France. This mandate may notably enable the Agent to prepare, complete, submit " +
+      "Principal's company in the country selected on the JurisWoo platform, notably France, Algeria or " +
+      "Turkey. This mandate may notably enable the Agent to prepare, complete, submit " +
       "and follow up on the formalities required with the relevant bodies and administrations.",
     s4Heading: "4. SCOPE OF AUTHORITY",
     s4Intro:
@@ -281,13 +321,23 @@ const MANDATE_TEXT: Record<LangCode, MandateText> = {
       "carry out the formalities relating to the declaration of beneficial owners where required;",
       "ensure administrative follow-up of the formality through to completion.",
     ],
-    s5Heading: "5. LIMITS OF THE MANDATE",
+    partnersHeading: "5. USE OF LOCAL PARTNERS",
+    partnersBody:
+      "The Principal expressly authorizes JurisWoo to engage professionals, jurists, lawyers, chartered " +
+      "accountants, administrative service providers or other qualified local partners, when necessary or " +
+      "useful to carry out the assignment. JurisWoo may entrust to these partners, under its coordination, " +
+      "all or part of the steps within their area of expertise.",
+    s5Heading: "6. LIMITS OF THE MANDATE",
     s5Paragraphs: [
-      "This mandate is limited to the formalities expressly related to the incorporation and registration of the company identified in this document.",
-      "The Agent may not make, on the Principal's behalf, any decision relating to the management, direction or general representation of the company beyond the formalities covered by this mandate.",
-      "The Principal remains responsible for the accuracy, truthfulness and completeness of the information and documents provided to the Agent.",
+      "This mandate is limited to the steps necessary to carry out the incorporation and administrative " +
+        "support assignment subscribed by the Principal. Unless the Principal gives separate written " +
+        "authorization, this mandate does not authorize JurisWoo to commit the Principal to acts unrelated " +
+        "to the assignment, to freely dispose of the Principal's assets or funds, or to sign contracts in " +
+        "the Principal's name other than those strictly necessary to carry out the formalities provided for " +
+        "by the assignment. The Principal remains responsible for the accuracy, truthfulness and " +
+        "authenticity of the information and documents provided to JurisWoo.",
     ],
-    s6Heading: "6. PRINCIPAL'S DECLARATION",
+    s6Heading: "7. PRINCIPAL'S DECLARATION",
     s6Intro: "The Principal declares:",
     s6Bullets: [
       "having provided accurate and complete information;",
@@ -295,12 +345,12 @@ const MANDATE_TEXT: Record<LangCode, MandateText> = {
       "having reviewed the information and documents making up the file;",
       "authorizing the Agent to use the information and documents provided only to the extent necessary to carry out the formalities covered by this mandate.",
     ],
-    s7Heading: "7. DURATION OF THE MANDATE",
+    s7Heading: "8. DURATION OF THE MANDATE",
     s7Body:
-      "This mandate takes effect upon signature and remains valid for the time required to complete the " +
-      "relevant incorporation and registration formalities, unless revoked beforehand by the Principal or the " +
-      "assignment is completed.",
-    s8Heading: "8. SIGNATURE",
+      "This mandate takes effect upon its electronic signature and remains valid until the completion of " +
+      "the steps covered by the assignment, unless revoked early in accordance with the applicable " +
+      "provisions.",
+    s8Heading: "9. SIGNATURE",
     signedAtLabel: "Signed at",
     dateLabel: "Date",
     principalAgainLabel: "The Principal",
@@ -479,7 +529,7 @@ async function buildMandatePdf(row: IncorpRow, clientName: string, lang: LangCod
 
   spacer(16);
 
-  // ── Section 2 — Mandataire (fixed JurisWoo text) ──
+  // ── Section 2 — Mandataire (fixed JurisWoo text + real entity details) ──
   heading(t.s2Heading);
   paragraph(t.iGrantMandateTo);
   spacer(4);
@@ -487,6 +537,10 @@ async function buildMandatePdf(row: IncorpRow, clientName: string, lang: LangCod
   page.drawText("JurisWoo", { x: ML, y, size: 12, font: bold, color: ink });
   y -= 17;
   paragraph(t.jurisWooTagline);
+  spacer(6);
+  labelValue(t.mandataireLegalFormLabel, MANDATAIRE_LEGAL_NAME);
+  labelValue(t.mandataireAddressLabel, MANDATAIRE_ADDRESS);
+  labelValue(t.mandataireRegistryLabel, MANDATAIRE_REGISTRY);
   spacer(6);
   paragraph(t.agentDesignation);
 
@@ -504,7 +558,12 @@ async function buildMandatePdf(row: IncorpRow, clientName: string, lang: LangCod
   bulletList(t.s4Bullets);
   spacer(12);
 
-  // ── Section 5 — Limites du mandat ──
+  // ── Section 5 — Recours à des partenaires locaux ──
+  heading(t.partnersHeading);
+  paragraph(t.partnersBody);
+  spacer(12);
+
+  // ── Section 6 — Limites du mandat ──
   heading(t.s5Heading);
   for (const p of t.s5Paragraphs) {
     paragraph(p);
@@ -512,18 +571,18 @@ async function buildMandatePdf(row: IncorpRow, clientName: string, lang: LangCod
   }
   spacer(8);
 
-  // ── Section 6 — Déclaration du mandant ──
+  // ── Section 7 — Déclaration du mandant ──
   heading(t.s6Heading);
   paragraph(t.s6Intro);
   spacer(2);
   bulletList(t.s6Bullets);
   spacer(12);
 
-  // ── Section 7 — Durée du mandat ──
+  // ── Section 8 — Durée du mandat ──
   heading(t.s7Heading);
   paragraph(t.s7Body);
 
-  // ── Section 8 — Signature (kept together on one page: heading, two
+  // ── Section 9 — Signature (kept together on one page: heading, two
   // label lines, principal name line, signature box and footer) ──
   ensureSpace(230);
   const signaturePage = pageNumber;

@@ -40,12 +40,21 @@ import {
 } from '../../shared/lib/companyIncorporation';
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
+// Left in place, unused — create-yousign-request/yousign-webhook are kept
+// as a rollback path, same no-deletion pattern as everywhere else in this
+// project. See signwellMandate.ts for the active provider.
 import { callCreateYousignRequest } from '../../shared/lib/yousignMandate';
+import { callCreateSignwellRequest } from '../../shared/lib/signwellMandate';
 import { callDownloadMandateTranslationEnglish } from '../../shared/lib/mandateTranslation';
 import { requestDeletion } from '../../shared/lib/deletionRequests';
 
+// Yousign SDK loader — dead code, kept unused for the same rollback reason
+// as the import above. Not wired into any effect below anymore.
 const YOUSIGN_SDK_URL = 'https://cdn.yousign.tech/iframe-sdk-1.6.0.min.js';
 const YOUSIGN_IFRAME_CONTAINER_ID = 'yousign-mandate-iframe';
+
+const SIGNWELL_SDK_URL = 'https://static.signwell.com/assets/embedded.js';
+const SIGNWELL_IFRAME_CONTAINER_ID = 'signwell-mandate-iframe';
 
 declare global {
   interface Window {
@@ -53,6 +62,15 @@ declare global {
       onSuccess: (cb: () => void) => void;
       onError: (cb: () => void) => void;
     };
+    SignWellEmbed?: new (config: {
+      url: string;
+      containerId: string;
+      events?: {
+        completed?: (e: unknown) => void;
+        closed?: (e: unknown) => void;
+        error?: (e: unknown) => void;
+      };
+    }) => { open: () => void };
   }
 }
 
@@ -67,6 +85,21 @@ function loadYousignSdk(): Promise<void> {
     script.src = YOUSIGN_SDK_URL;
     script.onload = () => resolve();
     script.onerror = () => reject(new Error('Failed to load the Yousign signing widget.'));
+    document.body.appendChild(script);
+  });
+}
+
+function loadSignWellSdk(): Promise<void> {
+  if (window.SignWellEmbed) return Promise.resolve();
+  const existing = document.querySelector(`script[src="${SIGNWELL_SDK_URL}"]`);
+  if (existing) {
+    return new Promise((resolve) => existing.addEventListener('load', () => resolve()));
+  }
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = SIGNWELL_SDK_URL;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Failed to load the SignWell signing widget.'));
     document.body.appendChild(script);
   });
 }
@@ -525,18 +558,18 @@ export function CompanyIncorporationWizard() {
     const id = await ensureRequestId();
     if (!id) return;
     setSignaturePending(true);
-    const result = await callCreateYousignRequest(id, i18n.language);
+    const result = await callCreateSignwellRequest(id, i18n.language);
     setSignaturePending(false);
     if (!result.ok) {
-      // Fix round 4: the edge function itself now only ever returns a
-      // clean, human-readable message (never raw Yousign JSON) — shown as
-      // a toast rather than a persistent inline error, per the same
-      // pattern used everywhere else a transient action fails.
+      // Fix round 4 (kept for SignWell too): the edge function itself only
+      // ever returns a clean, human-readable message (never raw provider
+      // JSON) — shown as a toast rather than a persistent inline error,
+      // per the same pattern used everywhere else a transient action fails.
       toast.error(result.message);
       return;
     }
     setMandateStatus('pending');
-    setSignatureLink(result.signatureLink);
+    setSignatureLink(result.signingUrl);
   }
 
   // Fix round 4: dev-only escape hatch so steps 10-13 can be tested
@@ -569,33 +602,36 @@ export function CompanyIncorporationWizard() {
   }
 
   // Once the client finishes signing in the embedded iframe, the actual
-  // "signed" flip happens asynchronously via the yousign-webhook edge
+  // "signed" flip happens asynchronously via the signwell-webhook edge
   // function (it downloads + stores the signed PDF, then updates the row)
-  // — so onSuccess here just starts polling this row until that lands,
-  // rather than assuming completion is immediate.
+  // — so the completed callback here just starts polling this row until
+  // that lands, rather than assuming completion is immediate. Same
+  // polling contract as the old Yousign flow.
   useEffect(() => {
     if (!signatureLink) return;
     let cancelled = false;
-    void loadYousignSdk().then(() => {
-      if (cancelled || !window.Yousign) return;
-      const widget = new window.Yousign({
-        signatureLink,
-        iframeContainerId: YOUSIGN_IFRAME_CONTAINER_ID,
-        isSandbox: true,
+    void loadSignWellSdk().then(() => {
+      if (cancelled || !window.SignWellEmbed) return;
+      const widget = new window.SignWellEmbed({
+        url: signatureLink,
+        containerId: SIGNWELL_IFRAME_CONTAINER_ID,
+        events: {
+          completed: () => {
+            if (cancelled) return;
+            setSignatureConfirming(true);
+          },
+        },
       });
+      widget.open();
       // The SDK's <iframe> ships with no width/height, so it falls back to
       // the HTML default replaced-element size (300x150) — style it to
       // fill the reserved container instead.
-      const iframe = document.querySelector<HTMLIFrameElement>(`#${YOUSIGN_IFRAME_CONTAINER_ID} iframe`);
+      const iframe = document.querySelector<HTMLIFrameElement>(`#${SIGNWELL_IFRAME_CONTAINER_ID} iframe`);
       if (iframe) {
         iframe.style.width = '100%';
         iframe.style.height = '650px';
         iframe.style.border = 'none';
       }
-      widget.onSuccess(() => {
-        if (cancelled) return;
-        setSignatureConfirming(true);
-      });
     });
     return () => {
       cancelled = true;
@@ -1494,7 +1530,7 @@ export function CompanyIncorporationWizard() {
                 <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.mandate.confirming')}</div>
               ) : signatureLink ? (
                 <div style={{ marginTop: 15 }}>
-                  <div id={YOUSIGN_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+                  <div id={SIGNWELL_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
                 </div>
               ) : (
                 <div style={{ marginTop: 15, maxWidth: 360 }}>

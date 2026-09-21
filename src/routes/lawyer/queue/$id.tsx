@@ -8,6 +8,7 @@ import { StatusBadge } from '../../../shared/components/StatusBadge';
 import { ConfirmModal } from '../../../shared/components/ConfirmModal';
 import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
 import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
+import { PartnerMandateLawyerCard } from '../../../shared/components/PartnerMandateLawyerCard';
 import { resolveStatusHistory, type StatusHistoryRow } from '../../../shared/lib/dbRows';
 import type { StatusHistoryEntry } from '../../../shared/types/document';
 import '../../../i18n';
@@ -268,6 +269,8 @@ function LawyerDocReview() {
               {actionError && <p className="adm-login-error">{actionError}</p>}
             </div>
           )}
+
+          <PartnerMandateLawyerCard missionType="document_review" missionId={id} />
 
           <StatusHistoryTimeline history={history} />
 

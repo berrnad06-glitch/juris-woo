@@ -7,7 +7,9 @@ import { StatusBadge } from '../../../shared/components/StatusBadge';
 import { ReviewTypeBadge } from '../../../shared/components/ReviewTypeBadge';
 import { ClientInfoPanel } from '../../../shared/components/ClientInfoPanel';
 import { StatusHistoryTimeline } from '../../../shared/components/StatusHistoryTimeline';
+import { PartnerMandateSigningModal } from '../../../shared/components/PartnerMandateSigningModal';
 import { resolveStatusHistory, type StatusHistoryRow } from '../../../shared/lib/dbRows';
+import { callCreatePartnerMandateRequest } from '../../../shared/lib/partnerMandate';
 import type { StatusHistoryEntry } from '../../../shared/types/document';
 
 export const Route = createFileRoute('/admin/queue/$id')({
@@ -27,6 +29,8 @@ function DocumentReview() {
   const [selectedLawyer, setSelectedLawyer] = useState(doc?.assigned_to ?? '');
   const [assignError, setAssignError] = useState('');
   const [history, setHistory] = useState<StatusHistoryEntry[]>([]);
+  const [mandateSigningUrl, setMandateSigningUrl] = useState<string | null>(null);
+  const [mandateError, setMandateError] = useState('');
 
   useEffect(() => {
     if (!id) return;
@@ -66,7 +70,22 @@ function DocumentReview() {
     if (!selectedLawyer) return;
     setAssignError('');
     const result = await assignDoc(docId, selectedLawyer);
-    if (!result.ok) setAssignError(result.message);
+    if (!result.ok) {
+      setAssignError(result.message);
+      return;
+    }
+    // Admin<->Partner Mandate: assignment now also creates the 2-signer
+    // SignWell document and immediately opens JurisWoo's (the admin's)
+    // own signing step — the lawyer signs later from their own portal
+    // once this lands (mandate flips to 'partner_pending' via
+    // signwell-webhook's document_signed handling).
+    setMandateError('');
+    const mandateResult = await callCreatePartnerMandateRequest('document_review', docId);
+    if (!mandateResult.ok) {
+      setMandateError(mandateResult.message);
+      return;
+    }
+    setMandateSigningUrl(mandateResult.signingUrl);
   }
 
   return (
@@ -186,7 +205,17 @@ function DocumentReview() {
               </div>
             )}
             {assignError && <p className="adm-login-error">{assignError}</p>}
+            {mandateError && <p className="adm-login-error">{mandateError}</p>}
           </div>
+
+          {mandateSigningUrl && (
+            <PartnerMandateSigningModal
+              signingUrl={mandateSigningUrl}
+              title="Sign the Partner Mandate — JurisWoo (Mandant)"
+              onClose={() => setMandateSigningUrl(null)}
+              onCompleted={() => setMandateSigningUrl(null)}
+            />
+          )}
 
           <StatusHistoryTimeline history={history} />
 

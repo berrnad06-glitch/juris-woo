@@ -9,6 +9,8 @@ import { supabase } from '../../../lib/supabaseClient';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PaginationControls } from '../../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../../shared/components/TableSkeleton';
+import { PartnerMandateSigningModal } from '../../../shared/components/PartnerMandateSigningModal';
+import { callCreatePartnerMandateRequest } from '../../../shared/lib/partnerMandate';
 
 export const Route = createFileRoute('/admin/incorporation/')({
   component: AdminIncorporation,
@@ -60,6 +62,7 @@ function AdminIncorporation() {
   const [assignError, setAssignError] = useState('');
   const [assigningId, setAssigningId] = useState<string | null>(null);
   const [assignmentSavedId, setAssignmentSavedId] = useState<string | null>(null);
+  const [mandateSigningUrl, setMandateSigningUrl] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<Row['status'] | 'all'>('all');
   const [paymentFilter, setPaymentFilter] = useState<Row['payment_status'] | 'all'>('all');
@@ -100,6 +103,20 @@ function AdminIncorporation() {
     window.setTimeout(() => {
       setAssignmentSavedId(current => (current === id ? null : current));
     }, 1800);
+
+    // Admin<->Partner Mandate: assigning a staff/lawyer to an incorporation
+    // case creates the 2-signer SignWell document and opens JurisWoo's own
+    // (admin's) signing step immediately — same trigger point as the
+    // document-review "assign" action in admin/queue/$id.tsx. Only fires
+    // on a real assignment, not on clearing it back to unassigned.
+    if (staffId) {
+      const mandateResult = await callCreatePartnerMandateRequest('company_incorporation', id);
+      if (!mandateResult.ok) {
+        setAssignError(mandateResult.message);
+        return;
+      }
+      setMandateSigningUrl(mandateResult.signingUrl);
+    }
   }
 
   const filteredRows = useMemo(() => {
@@ -206,6 +223,15 @@ function AdminIncorporation() {
       </div>
 
       {assignError && <div className="jw-auth-error" style={{ marginBottom: 12 }}>{assignError}</div>}
+
+      {mandateSigningUrl && (
+        <PartnerMandateSigningModal
+          signingUrl={mandateSigningUrl}
+          title="Sign the Partner Mandate — JurisWoo (Mandant)"
+          onClose={() => setMandateSigningUrl(null)}
+          onCompleted={() => setMandateSigningUrl(null)}
+        />
+      )}
 
       {!loading && rows.length === 0 ? (
         <EmptyState icon="🏢" title={t('admin.incorporation.emptyTitle')} />
