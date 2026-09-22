@@ -418,6 +418,8 @@
       "devBypass": "Salta firma (solo sviluppo)",
       "confirming": "Firma ricevuta — conferma in corso…",
       "confirmTimeout": "La conferma sta richiedendo più tempo del previsto. Riprova tra qualche istante.",
+      "sdkLoadError": "Impossibile caricare lo strumento di firma. Potrebbe essere causato da un blocco degli annunci o da un problema di rete.",
+      "retry": "Riprova",
       "signedConfirmation": "Il mandato è stato firmato con successo.",
       "downloadFrench": "Scarica in francese (firmato)",
       "downloadEnglish": "Scarica in inglese (traduzione)",

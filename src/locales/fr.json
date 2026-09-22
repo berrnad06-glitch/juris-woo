@@ -418,6 +418,8 @@
       "devBypass": "Ignorer la signature (dev uniquement)",
       "confirming": "Signature reçue — confirmation en cours…",
       "confirmTimeout": "La confirmation prend plus de temps que prévu. Réessayez dans quelques instants.",
+      "sdkLoadError": "Impossible de charger l'outil de signature. Cela peut être dû à un bloqueur de publicités ou à un problème réseau.",
+      "retry": "Réessayer",
       "signedConfirmation": "Le mandat a été signé avec succès.",
       "downloadFrench": "Télécharger en français (signé)",
       "downloadEnglish": "Télécharger en anglais (traduction)",

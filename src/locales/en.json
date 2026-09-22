@@ -430,6 +430,8 @@
       "devBypass": "Skip signature (dev only)",
       "confirming": "Signature received — confirming…",
       "confirmTimeout": "Confirmation is taking longer than expected. Please try again shortly.",
+      "sdkLoadError": "Unable to load the signing tool. This may be caused by an ad-blocker or network issue.",
+      "retry": "Retry",
       "signedConfirmation": "The mandate has been signed successfully.",
       "downloadFrench": "Download in French (signed)",
       "downloadEnglish": "Download in English (translation)",

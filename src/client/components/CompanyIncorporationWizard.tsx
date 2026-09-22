@@ -352,6 +352,10 @@ export function CompanyIncorporationWizard() {
   const [signaturePending, setSignaturePending] = useState(false);
   const [englishDownloadPending, setEnglishDownloadPending] = useState(false);
   const [signatureConfirming, setSignatureConfirming] = useState(false);
+  const [signwellSdkLoadError, setSignwellSdkLoadError] = useState(false);
+  // Bumped on retry to force the SDK-load effect to run again — loadSignWellSdk
+  // itself is cached (see its own module), so a retry is cheap.
+  const [signwellSdkRetryToken, setSignwellSdkRetryToken] = useState(0);
   const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
@@ -369,7 +373,14 @@ export function CompanyIncorporationWizard() {
       .maybeSingle()
       .then(({ data }) => {
         if (cancelled) return;
-        if (data) {
+        // Only auto-resume a genuinely still-in-progress draft. A most-recent
+        // request that's already submitted/in_review/delivered is a
+        // finished case, not something to silently reload into an editable
+        // wizard (that previously made this component wrongly show
+        // "Download" for the Mandate step on what the client thought was a
+        // brand-new case) — treat it exactly like having no prior requests
+        // at all and start fresh instead.
+        if (data && (data as IncorpRow).status === 'in_progress') {
           const row = data as IncorpRow;
           setRequestId(row.id);
           setCountry(row.country);
@@ -635,33 +646,39 @@ export function CompanyIncorporationWizard() {
   useEffect(() => {
     if (!signatureLink) return;
     let cancelled = false;
-    void loadSignWellSdk().then(() => {
-      if (cancelled || !window.SignWellEmbed) return;
-      const widget = new window.SignWellEmbed({
-        url: signatureLink,
-        containerId: SIGNWELL_IFRAME_CONTAINER_ID,
-        events: {
-          completed: () => {
-            if (cancelled) return;
-            setSignatureConfirming(true);
+    setSignwellSdkLoadError(false);
+    loadSignWellSdk()
+      .then(() => {
+        if (cancelled || !window.SignWellEmbed) return;
+        const widget = new window.SignWellEmbed({
+          url: signatureLink,
+          containerId: SIGNWELL_IFRAME_CONTAINER_ID,
+          events: {
+            completed: () => {
+              if (cancelled) return;
+              setSignatureConfirming(true);
+            },
           },
-        },
+        });
+        widget.open();
+        // The SDK's <iframe> ships with no width/height, so it falls back to
+        // the HTML default replaced-element size (300x150) — style it to
+        // fill the reserved container instead.
+        const iframe = document.querySelector<HTMLIFrameElement>(`#${SIGNWELL_IFRAME_CONTAINER_ID} iframe`);
+        if (iframe) {
+          iframe.style.width = '100%';
+          iframe.style.height = '650px';
+          iframe.style.border = 'none';
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setSignwellSdkLoadError(true);
       });
-      widget.open();
-      // The SDK's <iframe> ships with no width/height, so it falls back to
-      // the HTML default replaced-element size (300x150) — style it to
-      // fill the reserved container instead.
-      const iframe = document.querySelector<HTMLIFrameElement>(`#${SIGNWELL_IFRAME_CONTAINER_ID} iframe`);
-      if (iframe) {
-        iframe.style.width = '100%';
-        iframe.style.height = '650px';
-        iframe.style.border = 'none';
-      }
-    });
     return () => {
       cancelled = true;
     };
-  }, [signatureLink]);
+  }, [signatureLink, signwellSdkRetryToken]);
 
   useEffect(() => {
     if (!signatureConfirming || !requestId) return;
@@ -1556,7 +1573,20 @@ export function CompanyIncorporationWizard() {
                 <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.mandate.confirming')}</div>
               ) : signatureLink ? (
                 <div style={{ marginTop: 15 }}>
-                  <div id={SIGNWELL_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+                  {signwellSdkLoadError ? (
+                    <div style={{ minHeight: 650, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: 24 }}>
+                      <p className="jw-subcopy" style={{ margin: 0, maxWidth: 420 }}>{t('incorporation.mandate.sdkLoadError')}</p>
+                      <button
+                        type="button"
+                        className="jw-btn jw-btn-primary jw-btn-sm"
+                        onClick={() => setSignwellSdkRetryToken(token => token + 1)}
+                      >
+                        {t('incorporation.mandate.retry')}
+                      </button>
+                    </div>
+                  ) : (
+                    <div id={SIGNWELL_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+                  )}
                 </div>
               ) : (
                 <div style={{ marginTop: 15, maxWidth: 360 }}>

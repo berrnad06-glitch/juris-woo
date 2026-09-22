@@ -1,7 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { loadSignWellSdk } from '../lib/signwellEmbed';
 
 const CONTAINER_ID = 'partner-mandate-signwell-iframe';
+
+const SDK_LOAD_ERROR_MESSAGE =
+  "Unable to load the signing tool. This may be caused by an ad-blocker or network issue.";
 
 interface PartnerMandateSigningModalProps {
   signingUrl: string;
@@ -15,33 +18,44 @@ interface PartnerMandateSigningModalProps {
 // immediately, in-session), the lawyer uses it from their own portal once
 // it's their turn (mandate status 'partner_pending').
 export function PartnerMandateSigningModal({ signingUrl, title, onClose, onCompleted }: PartnerMandateSigningModalProps) {
+  const [loadError, setLoadError] = useState(false);
+  // Bumped on retry to force the effect below to run again — loadSignWellSdk
+  // itself is cached (see its own module), so a retry is cheap.
+  const [retryToken, setRetryToken] = useState(0);
+
   useEffect(() => {
     let cancelled = false;
-    void loadSignWellSdk().then(() => {
-      if (cancelled || !window.SignWellEmbed) return;
-      const widget = new window.SignWellEmbed({
-        url: signingUrl,
-        containerId: CONTAINER_ID,
-        events: {
-          completed: () => {
-            if (cancelled) return;
-            onCompleted();
+    setLoadError(false);
+    loadSignWellSdk()
+      .then(() => {
+        if (cancelled || !window.SignWellEmbed) return;
+        const widget = new window.SignWellEmbed({
+          url: signingUrl,
+          containerId: CONTAINER_ID,
+          events: {
+            completed: () => {
+              if (cancelled) return;
+              onCompleted();
+            },
           },
-        },
+        });
+        widget.open();
+        const iframe = document.querySelector<HTMLIFrameElement>(`#${CONTAINER_ID} iframe`);
+        if (iframe) {
+          iframe.style.width = '100%';
+          iframe.style.height = '650px';
+          iframe.style.border = 'none';
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setLoadError(true);
       });
-      widget.open();
-      const iframe = document.querySelector<HTMLIFrameElement>(`#${CONTAINER_ID} iframe`);
-      if (iframe) {
-        iframe.style.width = '100%';
-        iframe.style.height = '650px';
-        iframe.style.border = 'none';
-      }
-    });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signingUrl]);
+  }, [signingUrl, retryToken]);
 
   return (
     <div
@@ -70,7 +84,20 @@ export function PartnerMandateSigningModal({ signingUrl, title, onClose, onCompl
             ×
           </button>
         </div>
-        <div id={CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+        {loadError ? (
+          <div style={{ minHeight: 650, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: 24 }}>
+            <p style={{ margin: 0, color: '#4a5568', maxWidth: 420 }}>{SDK_LOAD_ERROR_MESSAGE}</p>
+            <button
+              type="button"
+              className="adm-btn adm-btn--primary"
+              onClick={() => setRetryToken(token => token + 1)}
+            >
+              Retry
+            </button>
+          </div>
+        ) : (
+          <div id={CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+        )}
       </div>
     </div>
   );

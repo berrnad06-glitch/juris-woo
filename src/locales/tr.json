@@ -418,6 +418,8 @@
       "devBypass": "İmzayı atla (yalnızca geliştirme)",
       "confirming": "İmza alındı — onaylanıyor…",
       "confirmTimeout": "Onay beklenenden uzun sürüyor. Lütfen kısa süre sonra tekrar deneyin.",
+      "sdkLoadError": "İmzalama aracı yüklenemedi. Bunun nedeni bir reklam engelleyici veya ağ sorunu olabilir.",
+      "retry": "Tekrar dene",
       "signedConfirmation": "Vekaletname başarıyla imzalandı.",
       "downloadFrench": "Fransızca indir (imzalı)",
       "downloadEnglish": "İngilizce indir (çeviri)",

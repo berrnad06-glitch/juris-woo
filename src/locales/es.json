@@ -418,6 +418,8 @@
       "devBypass": "Omitir firma (solo desarrollo)",
       "confirming": "Firma recibida — confirmando…",
       "confirmTimeout": "La confirmación está tardando más de lo esperado. Inténtelo de nuevo en unos instantes.",
+      "sdkLoadError": "No se pudo cargar la herramienta de firma. Esto puede deberse a un bloqueador de anuncios o a un problema de red.",
+      "retry": "Reintentar",
       "signedConfirmation": "El mandato se ha firmado correctamente.",
       "downloadFrench": "Descargar en francés (firmado)",
       "downloadEnglish": "Descargar en inglés (traducción)",

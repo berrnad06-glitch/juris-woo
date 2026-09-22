@@ -18,10 +18,11 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
   const [signingUrl, setSigningUrl] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [signPending, setSignPending] = useState(false);
+  const [confirming, setConfirming] = useState(false);
 
   const missionColumn = missionType === 'document_review' ? 'document_id' : 'incorporation_id';
 
-  async function refetch() {
+  async function refetch(): Promise<Row | null> {
     const { data } = await supabase
       .from('partner_mandates')
       .select('id, status')
@@ -29,14 +30,43 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
-    setRow(data as Row | null);
+    const next = data as Row | null;
+    setRow(next);
     setLoading(false);
+    return next;
   }
 
   useEffect(() => {
     void refetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [missionId]);
+
+  // The SignWell iframe's `completed` event fires as soon as the lawyer
+  // finishes signing, but the actual "signed" flip happens asynchronously
+  // via signwell-webhook (downloads + stores the signed PDF, then updates
+  // this row) — same latency as the Client Mandate flow in
+  // CompanyIncorporationWizard.tsx. A single immediate refetch here races
+  // that webhook and just re-reads the still-'partner_pending' row, which
+  // is why the button used to stay stuck on "Sign" until a manual reload.
+  // Same polling contract as CompanyIncorporationWizard: ~90s, 3s interval.
+  useEffect(() => {
+    if (!confirming) return;
+    let cancelled = false;
+    let attempts = 0;
+    const interval = setInterval(async () => {
+      attempts += 1;
+      const next = await refetch();
+      if (cancelled) return;
+      if (next?.status === 'signed' || attempts >= 30) {
+        setConfirming(false);
+        clearInterval(interval);
+      }
+    }, 3000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [confirming, missionColumn, missionId]);
 
   async function handleSign() {
     if (!row) return;
@@ -59,14 +89,25 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
       {row.status === 'admin_pending' && (
         <p className="adm-muted">Waiting on JurisWoo to sign first.</p>
       )}
-      {row.status === 'partner_pending' && (
+      {row.status === 'partner_pending' && !confirming && (
         <>
           <p className="adm-muted">JurisWoo has signed — it's your turn to sign as Mandataire.</p>
-          <button type="button" className="jw-btn jw-btn-primary jw-btn-sm" onClick={handleSign} disabled={signPending}>
+          {/* .adm-action-card is a column flexbox with the default
+              align-items: stretch, so a bare button child stretches to
+              fill its width — alignSelf keeps it sized to its content,
+              same as every other single-button row in this app. */}
+          <button
+            type="button"
+            className="jw-btn jw-btn-primary jw-btn-sm"
+            style={{ alignSelf: 'flex-start' }}
+            onClick={handleSign}
+            disabled={signPending}
+          >
             {signPending ? '…' : 'Sign the Partner Mandate'}
           </button>
         </>
       )}
+      {confirming && <p className="adm-muted">Signature received — confirming…</p>}
       {row.status === 'signed' && <p className="adm-muted">Signed by both parties.</p>}
       {error && <p className="adm-login-error">{error}</p>}
 
@@ -77,7 +118,7 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
           onClose={() => setSigningUrl(null)}
           onCompleted={() => {
             setSigningUrl(null);
-            void refetch();
+            setConfirming(true);
           }}
         />
       )}
