@@ -325,7 +325,7 @@ function CommonOptionSelect({
 }
 
 export function CompanyIncorporationWizard() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user } = useClientAuth();
 
   const [loading, setLoading] = useState(true);
@@ -594,7 +594,7 @@ export function CompanyIncorporationWizard() {
     const id = await ensureRequestId();
     if (!id) return;
     setSignaturePending(true);
-    const result = await callCreateSignwellRequest(id, i18n.language);
+    const result = await callCreateSignwellRequest(id);
     setSignaturePending(false);
     if (!result.ok) {
       // Fix round 4 (kept for SignWell too): the edge function itself only

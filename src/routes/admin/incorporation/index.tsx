@@ -10,9 +10,8 @@ import { EmptyState } from '../../../shared/components/EmptyState';
 import { PaginationControls } from '../../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../../shared/components/TableSkeleton';
 import { PartnerMandateSigningModal } from '../../../shared/components/PartnerMandateSigningModal';
-import { PartnerMandateLanguagePrompt } from '../../../shared/components/PartnerMandateLanguagePrompt';
 import { DeleteItemModal } from '../../../shared/components/DeleteItemModal';
-import { callCreatePartnerMandateRequest, type PartnerMandateLanguage } from '../../../shared/lib/partnerMandate';
+import { callCreatePartnerMandateRequest } from '../../../shared/lib/partnerMandate';
 import { fetchItemDeletionSummary, type ItemDeletionSummary } from '../../../shared/lib/adminItemDelete';
 import { adminDeleteItem } from '../../../shared/lib/deletionRequests';
 
@@ -67,7 +66,6 @@ function AdminIncorporation() {
   const [assigningId, setAssigningId] = useState<string | null>(null);
   const [assignmentSavedId, setAssignmentSavedId] = useState<string | null>(null);
   const [mandateSigningUrl, setMandateSigningUrl] = useState<string | null>(null);
-  const [pendingMandateIncorpId, setPendingMandateIncorpId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<Row['status'] | 'all'>('all');
   const [paymentFilter, setPaymentFilter] = useState<Row['payment_status'] | 'all'>('all');
@@ -115,26 +113,19 @@ function AdminIncorporation() {
     }, 1800);
 
     // Admin<->Partner Mandate: assigning a staff/lawyer to an incorporation
-    // case prompts for which language to generate it in (a genuine
-    // per-generation choice) before creating the 2-signer SignWell document
-    // and opening JurisWoo's own (admin's) signing step — same trigger
-    // point as the document-review "assign" action in admin/queue/$id.tsx.
-    // Only fires on a real assignment, not on clearing it back to unassigned.
+    // case creates the 2-signer SignWell document (always French — see
+    // create-partner-mandate-request's own comment) and opens JurisWoo's
+    // own (admin's) signing step — same trigger point as the document-
+    // review "assign" action in admin/queue/$id.tsx. Only fires on a real
+    // assignment, not on clearing it back to unassigned.
     if (staffId) {
-      setPendingMandateIncorpId(id);
+      const mandateResult = await callCreatePartnerMandateRequest('company_incorporation', id);
+      if (!mandateResult.ok) {
+        setAssignError(mandateResult.message);
+        return;
+      }
+      setMandateSigningUrl(mandateResult.signingUrl);
     }
-  }
-
-  async function handleMandateLanguageChosen(lang: PartnerMandateLanguage) {
-    const id = pendingMandateIncorpId;
-    setPendingMandateIncorpId(null);
-    if (!id) return;
-    const mandateResult = await callCreatePartnerMandateRequest('company_incorporation', id, lang);
-    if (!mandateResult.ok) {
-      setAssignError(mandateResult.message);
-      return;
-    }
-    setMandateSigningUrl(mandateResult.signingUrl);
   }
 
   const filteredRows = useMemo(() => {
@@ -267,13 +258,6 @@ function AdminIncorporation() {
       </div>
 
       {assignError && <div className="jw-auth-error" style={{ marginBottom: 12 }}>{assignError}</div>}
-
-      {pendingMandateIncorpId && (
-        <PartnerMandateLanguagePrompt
-          onSelect={lang => void handleMandateLanguageChosen(lang)}
-          onCancel={() => setPendingMandateIncorpId(null)}
-        />
-      )}
 
       {mandateSigningUrl && (
         <PartnerMandateSigningModal

@@ -11,16 +11,19 @@
 // Relations avec JurisWoo, Relation avec le client final, Limites, Durée,
 // signature block) is fixed/shared text.
 //
-// Bilingual (fr/en), chosen by the admin per-generation (2026-09-27) —
-// originally French-only, matching the client's specimen exactly. Lawyers
-// may be English-speaking, so the admin picks fr/en at the point they
-// generate this Mandate; the choice is stored on the partner_mandates row
-// (`language`) for later reference, same audit-trail spirit as
-// mandate_template_version. No AI/OpenAI call: the mission clause and
-// every other section is fixed legal text (human-translated, not
-// generated), selected deterministically by `missionType`/`lang`.
-// Proper nouns/legal-form codes stay untranslated (JurisWoo, SAS) — same
-// convention as the Client Mandate's own fr/en split.
+// Always generated in French (2026-09-22) — this is a legal document, same
+// as the Client Mandate, and must never follow platform UI language or an
+// admin's per-generation language pick (that briefly existed 2026-09-27 to
+// 2026-09-22 and made it possible for the signed, authoritative document
+// itself to be entirely in English with no French version ever created).
+// `language` is still stored on the partner_mandates row for audit-trail
+// purposes — always 'fr' now — kept as the basis for a future English-
+// translation artifact mirroring the Client Mandate's mandate-translation
+// function. No AI/OpenAI call: the mission clause and every other section
+// is fixed legal text (human-translated, not generated), selected
+// deterministically by `missionType`/`lang`. Proper nouns/legal-form codes
+// stay untranslated (JurisWoo, SAS) — same convention as the Client
+// Mandate's own fr/en split.
 //
 // PDF-generation engine reused from create-signwell-request/index.ts
 // (same pdf-lib layout helpers: wrapLine/heading/labelValue/paragraph/
@@ -49,11 +52,11 @@ function json(body: unknown, status = 200): Response {
 }
 
 type MissionType = "document_review" | "company_incorporation";
+// PARTNER_MANDATE_TEXT keeps both fr/en entries even though generation is
+// now always forced to 'fr' (see the flagged comment near Deno.serve) —
+// the 'en' entry stays as the basis for a future English-translation
+// artifact, mirroring the Client Mandate's mandate-translation function.
 type LangCode = "fr" | "en";
-
-function resolveLang(input: string | undefined): LangCode {
-  return input === "en" ? "en" : "fr";
-}
 
 interface LawyerInfo {
   id: string;
@@ -544,7 +547,7 @@ Deno.serve(async (req: Request) => {
   const role = (caller.user_metadata as Record<string, unknown> | null)?.["role"];
   if (role !== "admin") return json({ error: "Forbidden — admin only" }, 403);
 
-  let body: { missionType?: MissionType; missionId?: string; lang?: string; local?: boolean };
+  let body: { missionType?: MissionType; missionId?: string; local?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -555,9 +558,13 @@ Deno.serve(async (req: Request) => {
     return json({ error: "missionType must be 'document_review' or 'company_incorporation'" }, 400);
   }
   if (!missionId) return json({ error: "missionId is required" }, 400);
-  // Genuine per-generation choice — the admin picks fr/en each time this
-  // is called, not a fixed account/lawyer setting.
-  const lang = resolveLang(body.lang);
+  // Legal document, same as the Client Mandate — always generated in
+  // French now, never a per-generation admin choice or tied to platform
+  // UI language. (2026-09-22: previously let the admin pick fr/en per
+  // generation; that made it possible for the signed, authoritative
+  // Partner Mandate itself to be entirely in English, with no French
+  // version ever created — a real legal problem once actually signed.)
+  const lang: LangCode = "fr";
   // LOCAL override — see create-signwell-request/index.ts's matching
   // comment for why this has to be forwarded by the frontend rather than
   // read from an edge function secret (this project has one shared cloud

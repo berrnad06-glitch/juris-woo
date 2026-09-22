@@ -9,11 +9,12 @@ export type CreatePartnerMandateResult =
   | { ok: false; message: string };
 
 // Calls supabase/functions/create-partner-mandate-request — admin-only.
-// Creates (or reuses an in-flight, same-language) 2-signer SignWell
-// document for the Admin<->Partner Mandate and returns JurisWoo's own
-// embedded signing URL (the admin signs first, in the same session).
-// `lang` is a genuine per-generation choice the admin makes each time,
-// not a fixed setting — see the language selector at the call site.
+// Creates (or reuses an in-flight) 2-signer SignWell document for the
+// Admin<->Partner Mandate and returns JurisWoo's own embedded signing URL
+// (the admin signs first, in the same session). No `lang` param — this is
+// a legal document, always generated in French server-side now, never a
+// per-generation admin choice (that used to let the signed, authoritative
+// document itself end up entirely in English).
 //
 // `local`: forwards import.meta.env.LOCAL (see vite.config.ts's envPrefix
 // and signwellMandate.ts's identical `local` forwarding) so the edge
@@ -22,11 +23,10 @@ export type CreatePartnerMandateResult =
 export async function callCreatePartnerMandateRequest(
   missionType: MissionType,
   missionId: string,
-  lang: PartnerMandateLanguage,
 ): Promise<CreatePartnerMandateResult> {
   const local = import.meta.env['LOCAL'] === 'true';
   const { data, error } = await supabase.functions.invoke('create-partner-mandate-request', {
-    body: { missionType, missionId, lang, local },
+    body: { missionType, missionId, local },
   });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };
   if (typeof data?.signingUrl !== 'string' || typeof data?.mandateId !== 'string') {

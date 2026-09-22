@@ -70,11 +70,12 @@ function splitName(name: string): { first: string; last: string } {
 }
 
 // ─── Mandate templates, one per platform language (exact copy — see file header) ───
+// MANDATE_TEXT keeps both fr/en entries even though this file now always
+// builds 'fr' (see the flagged LOCAL/language comment near Deno.serve) —
+// the 'en' entry is dead here on purpose, kept only so this stays an exact
+// copy of create-yousign-request/index.ts's/mandate-translation's own
+// MANDATE_TEXT, per this file's header comment on why those stay in sync.
 type LangCode = "fr" | "en";
-
-function resolveLang(input: string | undefined): LangCode {
-  return input === "en" ? "en" : "fr";
-}
 
 const dash = (v: string | null | undefined) => (v && v.trim() ? v : "—");
 
@@ -664,7 +665,7 @@ Deno.serve(async (req: Request) => {
   if (userError || !userData?.user) return json({ error: "Invalid session" }, 401);
   const caller = userData.user;
 
-  let body: { requestId?: string; lang?: string; local?: boolean };
+  let body: { requestId?: string; local?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -672,7 +673,15 @@ Deno.serve(async (req: Request) => {
   }
   const { requestId } = body;
   if (!requestId) return json({ error: "requestId is required" }, 400);
-  const lang = resolveLang(body.lang);
+  // Client Mandate is a legal document — always generated in French,
+  // completely decoupled from the caller's platform UI language. This used
+  // to follow a client-supplied `lang` (sourced from i18n.language), which
+  // meant a client using the English UI got an English document signed as
+  // the authoritative original — contradicting the specimen and the
+  // post-sign disclaimer, which both assume French is always the binding
+  // version. English stays available separately via mandate-translation,
+  // gated only on the mandate being signed, never on platform language.
+  const lang: LangCode = "fr";
   // See the flagged LOCAL comment below (near PT_TO_PX/test_mode).
   const forceTestMode = body.local === true;
 
