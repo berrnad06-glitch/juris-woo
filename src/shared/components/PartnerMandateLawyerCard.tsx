@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { supabase } from '../../lib/supabaseClient';
 import { callGetPartnerMandateSigningUrl, type MissionType } from '../lib/partnerMandate';
+import { callDownloadPartnerMandateTranslationEnglish } from '../lib/partnerMandateTranslation';
 import { PartnerMandateSigningModal } from './PartnerMandateSigningModal';
 
 interface Row {
@@ -19,6 +21,7 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
   const [error, setError] = useState('');
   const [signPending, setSignPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [englishDownloadPending, setEnglishDownloadPending] = useState(false);
 
   const missionColumn = missionType === 'document_review' ? 'document_id' : 'incorporation_id';
 
@@ -81,6 +84,24 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
     setSigningUrl(result.signingUrl);
   }
 
+  // English informational translation of the (already French-signed)
+  // Partner Mandate — generated on demand, never stored, never a second
+  // signable document. Same pattern as the Client Mandate's
+  // downloadMandateEnglishTranslation in CompanyIncorporationWizard.tsx.
+  async function downloadEnglishTranslation() {
+    if (!row) return;
+    setEnglishDownloadPending(true);
+    const result = await callDownloadPartnerMandateTranslationEnglish(row.id);
+    setEnglishDownloadPending(false);
+    if (!result.ok) {
+      toast.error(result.message);
+      return;
+    }
+    const url = URL.createObjectURL(result.blob);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
+
   if (loading || !row || row.status === 'unsigned') return null;
 
   return (
@@ -108,7 +129,20 @@ export function PartnerMandateLawyerCard({ missionType, missionId }: { missionTy
         </>
       )}
       {confirming && <p className="adm-muted">Signature received — confirming…</p>}
-      {row.status === 'signed' && <p className="adm-muted">Signed by both parties.</p>}
+      {row.status === 'signed' && (
+        <>
+          <p className="adm-muted">Signed by both parties.</p>
+          <button
+            type="button"
+            className="jw-btn jw-btn-outline jw-btn-sm"
+            style={{ alignSelf: 'flex-start' }}
+            onClick={downloadEnglishTranslation}
+            disabled={englishDownloadPending}
+          >
+            {englishDownloadPending ? '…' : 'Download English translation'}
+          </button>
+        </>
+      )}
       {error && <p className="adm-login-error">{error}</p>}
 
       {signingUrl && (

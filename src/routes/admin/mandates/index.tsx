@@ -1,11 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Search, X, Eye, Download } from 'lucide-react';
+import { Search, X, Eye, Download, Languages } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { supabase } from '../../../lib/supabaseClient';
 import { legalFormDisplayName } from '../../../shared/lib/companyIncorporation';
 import { getIncorporationDocSignedUrl } from '../../../shared/lib/incorporationUpload';
 import { getPartnerMandateDocSignedUrl } from '../../../shared/lib/partnerMandate';
+import { callDownloadPartnerMandateTranslationEnglish } from '../../../shared/lib/partnerMandateTranslation';
 import { EmptyState } from '../../../shared/components/EmptyState';
 import { PaginationControls } from '../../../shared/components/PaginationControls';
 import { TableSkeleton } from '../../../shared/components/TableSkeleton';
@@ -30,6 +32,10 @@ type MandateStatus = 'pending' | 'signed';
 
 interface MandateRow {
   key: string;
+  // Raw row id (company_incorporation_requests.id for 'client',
+  // partner_mandates.id for 'partner') — needed separately from `key`
+  // (which is prefixed) to call get-partner-mandate-translation.
+  id: string;
   type: MandateType;
   caseLabel: string;
   personName: string;
@@ -91,6 +97,7 @@ function AdminMandates() {
   const [sort, setSort] = useState<'newest' | 'oldest'>('newest');
   const [page, setPage] = useState(1);
   const [preview, setPreview] = useState<{ fileName: string; previewUrl: string; downloadUrl: string } | null>(null);
+  const [translationPendingKey, setTranslationPendingKey] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -153,6 +160,7 @@ function AdminMandates() {
 
       const mappedClient: MandateRow[] = clientRows.map(row => ({
         key: `client-${row.id}`,
+        id: row.id,
         type: 'client',
         caseLabel: row.answers?.['company']?.trim() || `${legalFormDisplayName(row.legal_form)} · ${row.country}`,
         personName: row.profiles?.name ?? '—',
@@ -182,6 +190,7 @@ function AdminMandates() {
         }
         return {
           key: `partner-${row.id}`,
+          id: row.id,
           type: 'partner',
           caseLabel,
           personName: row.lawyer_signer_name ?? '—',
@@ -255,6 +264,25 @@ function AdminMandates() {
     document.body.appendChild(a);
     a.click();
     a.remove();
+  }
+
+  // English informational translation of the signed Admin<->Partner
+  // Mandate — same pattern as the Client Mandate's
+  // downloadMandateEnglishTranslation (CompanyIncorporationWizard.tsx) and
+  // the lawyer-side equivalent (PartnerMandateLawyerCard.tsx). Only
+  // offered for 'partner' rows that are fully signed; the French original
+  // at row.docPath is untouched.
+  async function downloadEnglishTranslation(row: MandateRow) {
+    setTranslationPendingKey(row.key);
+    const result = await callDownloadPartnerMandateTranslationEnglish(row.id);
+    setTranslationPendingKey(null);
+    if (!result.ok) {
+      toast.error(result.message);
+      return;
+    }
+    const url = URL.createObjectURL(result.blob);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   function formatDate(value: string | null): string {
@@ -382,6 +410,16 @@ function AdminMandates() {
                         <Download size={13} aria-hidden="true" />
                         <span>{t('admin.mandatesPage.download')}</span>
                       </button>
+                      {row.type === 'partner' && row.status === 'signed' && (
+                        <button
+                          className="adm-btn adm-btn--sm adm-btn--ghost"
+                          disabled={translationPendingKey === row.key}
+                          onClick={() => void downloadEnglishTranslation(row)}
+                        >
+                          <Languages size={13} aria-hidden="true" />
+                          <span>{translationPendingKey === row.key ? '…' : 'EN'}</span>
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
