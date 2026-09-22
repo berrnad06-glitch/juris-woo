@@ -1,5 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { type ReactNode } from "react";
 import {
   Check,
   Eye,
@@ -16,7 +15,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
-import { WP_LINKS, isFromWordpress } from "../../constants/wpLinks";
+import { WP_LINKS } from "../../constants/wpLinks";
 
 // Client's reference (juriswoo-login.html) list of active jurisdictions —
 // deliberately its own list rather than the homepage's Hero/International
@@ -36,27 +35,18 @@ const AUTH_PANEL_COUNTRIES: { name: string; flag: string }[] = [
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  // Read after mount, not during render: this is SSR-rendered, and the
-  // server has no window/location to detect the ?from=wp referral. Doing
-  // it as a post-mount state update (rather than a hydration-time branch)
-  // avoids the "won't be patched up" hydration-mismatch trap React 18+
-  // has for attributes that differ between server and client output.
-  const [fromWordpress, setFromWordpress] = useState(false);
-  useEffect(() => {
-    setFromWordpress(isFromWordpress());
-  }, []);
   return (
     <div className="jw-auth-split">
       {/* Left brand showcase panel */}
       <div className="jw-auth-panel">
         <div className="jw-auth-panel__header">
-          <Link to="/" className="jw-auth-panel__logo-link">
+          <a href={WP_LINKS.home} className="jw-auth-panel__logo-link">
             <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-panel__logo" />
             <div className="jw-auth-panel__brand-text">
               <span className="jw-auth-panel__brand-name">JurisWoo</span>
               <span className="jw-auth-panel__brand-tag">Legaltech</span>
             </div>
-          </Link>
+          </a>
         </div>
 
         <div className="jw-auth-panel__body">
@@ -149,17 +139,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
       {/* Right form panel */}
       <div className="jw-auth-form-side">
         <div className="jw-auth-top-nav">
-          {fromWordpress ? (
-            <a href={WP_LINKS.home} className="jw-auth-back-btn">
-              <ArrowLeft size={14} aria-hidden="true" />
-              <span>Back to site</span>
-            </a>
-          ) : (
-            <Link to="/" className="jw-auth-back-btn">
-              <ArrowLeft size={14} aria-hidden="true" />
-              <span>Back to site</span>
-            </Link>
-          )}
+          <a href={WP_LINKS.home} className="jw-auth-back-btn">
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to site</span>
+          </a>
           <LanguageSwitcher />
         </div>
 

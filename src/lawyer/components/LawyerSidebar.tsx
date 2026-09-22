@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLawyerAuth } from '../../shared/context/AuthContext';
 import { useLawyer } from '../context/LawyerContext';
 import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
+import { WP_LINKS } from '../../constants/wpLinks';
 import '../../i18n';
 
 interface LawyerSidebarProps {
@@ -93,7 +94,7 @@ export function LawyerSidebar({ isOpen, onClose }: LawyerSidebarProps) {
           </div>
         </div>
         <div className="adm-sidebar__footer-links">
-          <Link to="/" className="adm-sidebar__back">{t('lawyer.nav.back')}</Link>
+          <a href={WP_LINKS.home} className="adm-sidebar__back">{t('lawyer.nav.back')}</a>
           <button className="adm-sidebar__logout" onClick={logout}>{t('lawyer.nav.signOut')}</button>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAdmin } from '../context/AdminContext';
 import { useAdminAuth } from '../../shared/context/AuthContext';
 import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
+import { WP_LINKS } from '../../constants/wpLinks';
 import '../../i18n';
 
 interface SidebarProps {
@@ -92,9 +93,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             </div>
           </div>
           <div className="adm-sidebar__footer-links">
-            <Link to="/" className="adm-sidebar__back">
+            <a href={WP_LINKS.home} className="adm-sidebar__back">
               ← {t('admin.nav.back')}
-            </Link>
+            </a>
             <button className="adm-sidebar__logout" onClick={logout}>
               {t('admin.nav.signOut')}
             </button>

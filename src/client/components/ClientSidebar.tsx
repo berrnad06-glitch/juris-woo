@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -16,7 +15,7 @@ import {
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
 import { useSidebarCollapse } from '../../shared/lib/useSidebarCollapse';
-import { WP_LINKS, isFromWordpress } from '../../constants/wpLinks';
+import { WP_LINKS } from '../../constants/wpLinks';
 
 // Phase 3 fix: "Créer mon entreprise" (the incorporation service) stays.
 // The locked "Veille juridique" entry was removed entirely back then — it
@@ -45,12 +44,6 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
   const { user, logout } = useClientAuth();
   const navigate = useNavigate();
   const { collapsed, toggle } = useSidebarCollapse('jw-sidebar-collapsed-client');
-  // Read after mount (see AuthShell) — SSR has no window to detect the
-  // wp referral flag, and React won't patch a mismatched href post-hydration.
-  const [fromWordpress, setFromWordpress] = useState(false);
-  useEffect(() => {
-    setFromWordpress(isFromWordpress());
-  }, []);
 
   function handleLogout() {
     logout();
@@ -124,17 +117,10 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
             </Link>
           )}
           <div className="clt-sidebar__footer-links">
-            {fromWordpress ? (
-              <a href={WP_LINKS.home} className="clt-sidebar__back" onClick={onClose} title={t('dashboard.sidebar.backToSite')}>
-                <ArrowLeft size={13} aria-hidden="true" />
-                <span>{t('dashboard.sidebar.backToSite')}</span>
-              </a>
-            ) : (
-              <Link to="/" className="clt-sidebar__back" onClick={onClose} title={t('dashboard.sidebar.backToSite')}>
-                <ArrowLeft size={13} aria-hidden="true" />
-                <span>{t('dashboard.sidebar.backToSite')}</span>
-              </Link>
-            )}
+            <a href={WP_LINKS.home} className="clt-sidebar__back" onClick={onClose} title={t('dashboard.sidebar.backToSite')}>
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>{t('dashboard.sidebar.backToSite')}</span>
+            </a>
             <button className="clt-sidebar__logout" onClick={handleLogout} title={t('dashboard.sidebar.signOut')}>
               <LogOut size={13} aria-hidden="true" />
               <span>{t('dashboard.sidebar.signOut')}</span>

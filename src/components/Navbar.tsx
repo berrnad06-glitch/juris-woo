@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { scrollToId } from "../hooks/useFadeUp";
 import { LanguageSwitcher } from "../shared/components/LanguageSwitcher";
+import { WP_LINKS } from "../constants/wpLinks";
 
 const LINKS: { key: string; id: string; route?: string }[] = [
   { key: "nav.documents", id: "documents" },
@@ -54,15 +55,9 @@ export function Navbar() {
     <header className="jw-nav">
       <div className="jw-container">
         <div className="jw-nav-inner">
-          <Link
-            className="jw-brand"
-            to="/"
-            onClick={() => {
-              if (onHome) window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
+          <a className="jw-brand" href={WP_LINKS.home}>
             <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-nav-logo-img" />
-          </Link>
+          </a>
 
           <nav className="jw-nav-links">
             {navItems.map(hashLink)}
