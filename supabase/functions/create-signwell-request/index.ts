@@ -10,12 +10,11 @@
 // signing-request creation (the final third of this file) is new.
 //
 // Uses SignWell's live API host directly (unlike Yousign's original,
-// permanent api-sandbox host) — but per-request `test_mode` (see
-// SIGNWELL_TEST_MODE below) controls whether SignWell treats each
-// document as a real, chargeable, fully-authorized document or a free,
-// unlimited test one. Currently defaults to test_mode until that env
-// var is explicitly set to "false" — see SIGNWELL_TEST_MODE's own
-// comment for why and what flipping it to real mode requires.
+// permanent api-sandbox host). `test_mode` is omitted from the request
+// body by default (see the flagged comments near the document-creation
+// call below) — same as create-partner-mandate-request — so this produces
+// real, legally valid documents, no "NOT VALID" watermark, except in local
+// dev (LOCAL=true), where it's forced on.
 //
 // Field-placement coordinates: SignWell's Fields API measures x/y in
 // pixels from the page's top-left corner (y = top edge of the field, down
@@ -615,27 +614,34 @@ async function failStep(step: string, res: Response): Promise<Response> {
 const PT_TO_PX = 96 / 72;
 const SIGNATURE_FIELD_X_PT = 50; // matches ML in buildMandatePdf
 
-// ⚠️ FLAGGED, NOT A SILENT DECISION — see the phase report for this fix.
-// `test_mode` was entirely absent from the SignWell request body (the
-// original "real production, no sandbox" comment above this was this
-// project's own earlier design choice, on the assumption the free tier's
-// 3 real docs/month was enough — it turned out SignWell also gates real
-// (non-test) document creation behind full account/email verification,
-// which is what caused the 401 "you need to verify your email" /
-// generic-502 bug this fix addresses).
+// ⚠️ FLAGGED, NOT A SILENT DECISION.
+// test_mode was previously forced to TEST MODE by default here (via a
+// SIGNWELL_TEST_MODE env toggle, opt-in to real documents) as a temporary
+// workaround for a 401 "you need to verify your email" error that real
+// (non-test) document creation triggered on an unverified SignWell
+// account. That made every "signed" Client Mandate a SignWell test
+// document — showing a "NOT VALID" watermark — which is backwards for a
+// real client-facing signature. Reverted: `test_mode` is omitted from the
+// request body by default now, same as create-partner-mandate-request (the
+// Admin<->Partner Mandate, which was never test-mode and has no
+// watermark). If the account-verification 401 resurfaces, that's a
+// SignWell account issue to resolve on their side — not something to
+// paper over with test_mode again.
 //
-// Defaults to TEST MODE (`true`) when SIGNWELL_TEST_MODE is unset, so
-// Mandate signing is unblocked for testing right now without requiring
-// any new secret. This is deliberately the OPPOSITE of "safe until
-// explicitly enabled" — it is safe against accidentally billing/creating
-// real documents, but it means every Mandate generated while this secret
-// is unset is a SignWell test-mode document, not a real one.
-//
-// TODO before real production launch: set the SIGNWELL_TEST_MODE edge
-// function secret to the literal string "false" in the Supabase
-// dashboard. Until that's done, every "signed" Mandate from this flow is
-// a SignWell test document, not a legally real signature.
-const SIGNWELL_TEST_MODE = Deno.env.get("SIGNWELL_TEST_MODE") !== "false";
+// LOCAL override (2026-09-22): local dev and production/Vercel preview all
+// talk to the same single cloud Supabase project — there's no separate
+// local backend to isolate test_mode automatically, and an edge function
+// secret would apply project-wide (i.e. to production too), which is
+// exactly what must NOT happen. So the frontend forwards whether
+// import.meta.env.LOCAL is set (see vite.config.ts's envPrefix and
+// signwellMandate.ts) as `local` in the request body; when true, force
+// test_mode: true so local dev never creates a real, chargeable,
+// legally-binding document. LOCAL is only ever set in .env.local, which
+// isn't deployed to Vercel, so this is a no-op in preview/production.
+// Trust note: `local` is a client-supplied flag with no independent
+// server-side verification — the worst case of it being forced/spoofed is
+// an extra unwanted TEST-mode document, never a bypass of a real one, so
+// this is acceptable for a dev-convenience toggle.
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -658,7 +664,7 @@ Deno.serve(async (req: Request) => {
   if (userError || !userData?.user) return json({ error: "Invalid session" }, 401);
   const caller = userData.user;
 
-  let body: { requestId?: string; lang?: string };
+  let body: { requestId?: string; lang?: string; local?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -667,6 +673,8 @@ Deno.serve(async (req: Request) => {
   const { requestId } = body;
   if (!requestId) return json({ error: "requestId is required" }, 400);
   const lang = resolveLang(body.lang);
+  // See the flagged LOCAL comment below (near PT_TO_PX/test_mode).
+  const forceTestMode = body.local === true;
 
   const admin = createClient(supabaseUrl, serviceKey);
 
@@ -714,9 +722,9 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         name: `Mandat JurisWoo — ${incorp.answers["company"] || incorp.id}`,
         embedded_signing: true,
-        // See SIGNWELL_TEST_MODE's own comment above — flagged, configurable,
-        // defaults to true (test document) until explicitly turned off.
-        test_mode: SIGNWELL_TEST_MODE,
+        // Real by default (field omitted) — see the flagged LOCAL comment
+        // above for why forceTestMode is the one exception.
+        ...(forceTestMode ? { test_mode: true } : {}),
         files: [{ name: "mandat-juriswoo.pdf", file_base64: fileBase64 }],
         recipients: [
           {

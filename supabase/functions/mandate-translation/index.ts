@@ -47,9 +47,22 @@ interface IncorpRow {
   mandate_signature_status: "unsigned" | "pending" | "signed";
   mandate_signer_name: string | null;
   mandate_signed_at: string | null;
+  mandate_signed_via: "yousign" | "dev_bypass" | "signwell" | null;
 }
 
 const dash = (v: string | null | undefined) => (v && v.trim() ? v : "—");
+
+// Records signed before the SignWell migration (2026-09-21) genuinely went
+// through Yousign — reflect the real per-record provider rather than a
+// hardcoded name, so old Yousign-signed Mandates keep saying Yousign and
+// everything signed since correctly says SignWell. dev_bypass has no real
+// provider, so it gets a neutral phrase instead of naming a tool the
+// client never actually interacted with.
+function signingProviderLabel(via: IncorpRow["mandate_signed_via"]): string {
+  if (via === "signwell") return "SignWell";
+  if (via === "yousign") return "Yousign";
+  return "JurisWoo's electronic signature process";
+}
 
 // Same canonical role keys as create-yousign-request/index.ts and
 // src/shared/lib/companyIncorporation.ts's MANDATE_ROLE_KEYS.
@@ -194,7 +207,8 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
   );
   paragraph(
     "This is an English translation of the signed Mandate, provided for convenience only. The original " +
-      "French version, signed electronically via Yousign, is the sole legally binding document.",
+      `French version, signed electronically via ${signingProviderLabel(row.mandate_signed_via)}, is the ` +
+      "sole legally binding document.",
     9.5,
     13,
     italic,
@@ -379,9 +393,9 @@ async function buildEnglishTranslationPdf(row: IncorpRow): Promise<Uint8Array> {
   labelValue("Full name", dash(row.mandate_signer_name || personName));
   spacer(8);
   paragraph(
-    `This mandate was signed electronically via Yousign on ${signedAtFormatted}. The signed French ` +
-      "original is the authoritative record of that signature; this translation reproduces its content " +
-      "for information only and carries no signature of its own.",
+    `This mandate was signed electronically via ${signingProviderLabel(row.mandate_signed_via)} on ` +
+      `${signedAtFormatted}. The signed French original is the authoritative record of that signature; ` +
+      "this translation reproduces its content for information only and carries no signature of its own.",
     9.5,
     14,
     italic,
@@ -432,7 +446,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: incorp, error: incorpError } = await admin
     .from("company_incorporation_requests")
-    .select("id, client_id, legal_form, answers, mandate_signature_status, mandate_signer_name, mandate_signed_at")
+    .select("id, client_id, legal_form, answers, mandate_signature_status, mandate_signer_name, mandate_signed_at, mandate_signed_via")
     .eq("id", requestId)
     .maybeSingle<IncorpRow>();
   if (incorpError) return json({ error: incorpError.message }, 500);

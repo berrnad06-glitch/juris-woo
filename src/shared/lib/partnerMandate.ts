@@ -14,13 +14,19 @@ export type CreatePartnerMandateResult =
 // embedded signing URL (the admin signs first, in the same session).
 // `lang` is a genuine per-generation choice the admin makes each time,
 // not a fixed setting — see the language selector at the call site.
+//
+// `local`: forwards import.meta.env.LOCAL (see vite.config.ts's envPrefix
+// and signwellMandate.ts's identical `local` forwarding) so the edge
+// function can force test_mode: true when running against the shared
+// cloud Supabase backend from local dev.
 export async function callCreatePartnerMandateRequest(
   missionType: MissionType,
   missionId: string,
   lang: PartnerMandateLanguage,
 ): Promise<CreatePartnerMandateResult> {
+  const local = import.meta.env['LOCAL'] === 'true';
   const { data, error } = await supabase.functions.invoke('create-partner-mandate-request', {
-    body: { missionType, missionId, lang },
+    body: { missionType, missionId, lang, local },
   });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };
   if (typeof data?.signingUrl !== 'string' || typeof data?.mandateId !== 'string') {

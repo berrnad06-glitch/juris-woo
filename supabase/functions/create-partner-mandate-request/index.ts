@@ -544,7 +544,7 @@ Deno.serve(async (req: Request) => {
   const role = (caller.user_metadata as Record<string, unknown> | null)?.["role"];
   if (role !== "admin") return json({ error: "Forbidden — admin only" }, 403);
 
-  let body: { missionType?: MissionType; missionId?: string; lang?: string };
+  let body: { missionType?: MissionType; missionId?: string; lang?: string; local?: boolean };
   try {
     body = await req.json();
   } catch {
@@ -558,6 +558,13 @@ Deno.serve(async (req: Request) => {
   // Genuine per-generation choice — the admin picks fr/en each time this
   // is called, not a fixed account/lawyer setting.
   const lang = resolveLang(body.lang);
+  // LOCAL override — see create-signwell-request/index.ts's matching
+  // comment for why this has to be forwarded by the frontend rather than
+  // read from an edge function secret (this project has one shared cloud
+  // Supabase backend for local dev, Vercel preview and production alike).
+  // Forces test_mode: true only when the caller's local dev process has
+  // LOCAL=true in .env.local — never set in Vercel/production.
+  const forceTestMode = body.local === true;
 
   const admin = createClient(supabaseUrl, serviceKey);
 
@@ -657,6 +664,9 @@ Deno.serve(async (req: Request) => {
         // Recipient array order = signing order when apply_signing_order
         // is set — JurisWoo (admin) signs first, then the Partner.
         apply_signing_order: true,
+        // Real by default (field omitted) — see the flagged LOCAL comment
+        // near forceTestMode above for why this is the one exception.
+        ...(forceTestMode ? { test_mode: true } : {}),
         files: [{ name: "mandat-partenariat-juriswoo.pdf", file_base64: fileBase64 }],
         recipients: [
           {
