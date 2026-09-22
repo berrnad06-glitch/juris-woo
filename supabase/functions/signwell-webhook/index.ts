@@ -77,7 +77,15 @@ interface SignwellWebhookPayload {
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
-  const webhookId = Deno.env.get("SIGNWELL_WEBHOOK_ID");
+  // Confirmed root cause (2026-09-22): SignWell webhook ids are 36-char
+  // UUIDs (see List Webhooks response, e.g. "3c8e7dcc-fbba-4427-a566-
+  // 915f78273dcf"), but SIGNWELL_WEBHOOK_ID as stored came out to 37 chars
+  // — a stray trailing whitespace/newline from however the secret was set.
+  // That extra byte changes the HMAC key entirely, so every single event
+  // failed verification (100% failure rate observed in logs). Trim
+  // defensively rather than only fixing the stored secret, since the same
+  // copy/paste mistake is easy to reintroduce.
+  const webhookId = Deno.env.get("SIGNWELL_WEBHOOK_ID")?.trim();
   if (!webhookId) {
     console.error("[signwell-webhook] Missing SIGNWELL_WEBHOOK_ID — refusing to process.");
     return json({ error: "Webhook not configured" }, 500);
@@ -101,7 +109,10 @@ Deno.serve(async (req: Request) => {
 
   const valid = await verifySignwellHash(eventType, eventTime, eventHash, webhookId);
   if (!valid) {
-    console.error("[signwell-webhook] Hash verification failed.");
+    // webhookIdLen kept in the log (never the value itself) — it's what
+    // exposed the trailing-whitespace bug above; cheap to keep watching for
+    // a regression (should always read 36).
+    console.error(`[signwell-webhook] Hash verification failed. eventType=${eventType} webhookIdLen=${webhookId.length}`);
     return json({ error: "Invalid signature" }, 401);
   }
 
