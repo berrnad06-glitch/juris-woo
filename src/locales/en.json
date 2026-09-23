@@ -939,7 +939,9 @@
       "United Kingdom": "United Kingdom",
       "United States": "United States",
       "Algeria": "Algeria",
-      "Turkey": "Turkey"
+      "Turkey": "Turkey",
+      "Germany": "Germany",
+      "Monaco": "Monaco"
     },
     "relationshipTypes": {
       "B2B": "B2B",
@@ -1532,10 +1534,15 @@
     "documents": {
       "eyebrow": "PAY PER DOCUMENT",
       "title": "Document generation",
-      "subtitle": "Contracts, NDAs, and every other document in the catalog — one flat price, no subscription.",
+      "subtitle": "Contracts, NDAs, and every other document in the catalog — no subscription, priced by document category.",
       "price": "89",
       "period": "per document",
-      "desc": "One clear price for every document type — not a tier system.",
+      "desc": "The price depends on the document's category — Standard, Personalized, or Complex.",
+      "categories": {
+        "standard": { "name": "Standard", "desc": "Common documents, ready to generate quickly." },
+        "personalized": { "name": "Personalized", "desc": "Documents tailored to a specific relationship or situation." },
+        "complex": { "name": "Complex", "desc": "The most structuring documents, including international ones." }
+      },
       "features": [
         "Expert review included on every document",
         "Delivered straight to your dashboard once ready",

@@ -43,14 +43,24 @@ export const JURISDICTIONS = [
 // card instead of a dropdown option. No document count shown per card —
 // document_catalog.jurisdictions is null for every row today (Audit 11),
 // so there's no real per-country count to display, only invented ones.
+//
+// Germany/Monaco added for the category × country document pricing model
+// — these are the two named-pricing countries this list didn't already
+// have. Algeria/United States predate that pricing model and aren't
+// among its 7 priced countries, but stay here unchanged (client
+// confirmed): they still resolve to the category's default/"Other
+// jurisdiction" price at checkout (see resolveDocumentPrice), same as
+// any other unlisted country.
 export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
   { country: "France", flag: "🇫🇷" },
   { country: "Algeria", flag: "🇩🇿" },
   { country: "Spain", flag: "🇪🇸" },
+  { country: "Germany", flag: "🇩🇪" },
   { country: "Italy", flag: "🇮🇹" },
   { country: "UAE", flag: "🇦🇪" },
   { country: "United States", flag: "🇺🇸" },
   { country: "Turkey", flag: "🇹🇷" },
+  { country: "Monaco", flag: "🇲🇨" },
 ];
 
 // Flag glyphs for the full JURISDICTIONS list (JURISDICTION_CARDS above only

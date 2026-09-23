@@ -949,7 +949,9 @@
       "United Kingdom": "Regno Unito",
       "United States": "Stati Uniti",
       "Algeria": "Algeria",
-      "Turkey": "Turchia"
+      "Turkey": "Turchia",
+      "Germany": "Germania",
+      "Monaco": "Monaco"
     },
     "relationshipTypes": {
       "B2B": "B2B",
@@ -1549,10 +1551,15 @@
     "documents": {
       "eyebrow": "PAGAMENTO PER DOCUMENTO",
       "title": "Generazione documenti",
-      "subtitle": "Contratti, NDA e tutti gli altri documenti del catalogo — un prezzo unico, senza abbonamento.",
+      "subtitle": "Contratti, NDA e tutti gli altri documenti del catalogo — senza abbonamento, con un prezzo secondo la categoria del documento.",
       "price": "89",
       "period": "per documento",
-      "desc": "Un prezzo unico per ogni tipo di documento — non un sistema a fasce.",
+      "desc": "Il prezzo dipende dalla categoria del documento — Standard, Personalizzato o Complesso.",
+      "categories": {
+        "standard": { "name": "Standard", "desc": "Documenti comuni, pronti da generare rapidamente." },
+        "personalized": { "name": "Personalizzato", "desc": "Documenti adattati a una relazione o situazione specifica." },
+        "complex": { "name": "Complesso", "desc": "I documenti più strutturanti, compresi quelli internazionali." }
+      },
       "features": [
         "Revisione da parte di un esperto inclusa in ogni documento",
         "Consegnato direttamente nella tua dashboard non appena pronto",

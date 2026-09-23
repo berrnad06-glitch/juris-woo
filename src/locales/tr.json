@@ -927,7 +927,9 @@
       "United Kingdom": "Birleşik Krallık",
       "United States": "Amerika Birleşik Devletleri",
       "Algeria": "Cezayir",
-      "Turkey": "Türkiye"
+      "Turkey": "Türkiye",
+      "Germany": "Almanya",
+      "Monaco": "Monako"
     },
     "relationshipTypes": {
       "B2B": "B2B",
@@ -1520,10 +1522,15 @@
     "documents": {
       "eyebrow": "BELGE BAŞINA ÖDEME",
       "title": "Belge oluşturma",
-      "subtitle": "Sözleşmeler, gizlilik sözleşmeleri ve kataloğumuzdaki diğer tüm belgeler — tek bir sabit fiyat, abonelik yok.",
+      "subtitle": "Sözleşmeler, gizlilik sözleşmeleri ve kataloğumuzdaki diğer tüm belgeler — abonelik yok, fiyat belge kategorisine göre belirlenir.",
       "price": "89",
       "period": "belge başına",
-      "desc": "Her belge türü için tek ve net bir fiyat — kademeli sistem değil.",
+      "desc": "Fiyat, belgenin kategorisine göre değişir — Standart, Kişiselleştirilmiş veya Karmaşık.",
+      "categories": {
+        "standard": { "name": "Standart", "desc": "Yaygın belgeler, hızlıca oluşturulmaya hazır." },
+        "personalized": { "name": "Kişiselleştirilmiş", "desc": "Belirli bir ilişkiye veya duruma göre uyarlanmış belgeler." },
+        "complex": { "name": "Karmaşık", "desc": "Uluslararası olanlar dahil, en kapsamlı belgeler." }
+      },
       "features": [
         "Her belgede uzman incelemesi dahildir",
         "Hazır olduğunda doğrudan panonuza teslim edilir",

@@ -21,7 +21,7 @@ import { callCreateDocumentCheckout } from "../shared/lib/documentCheckout";
 import { callRedeemMonitoringDocumentCredit } from "../shared/lib/monitoringDocumentCredit";
 import {
   fetchCatalog,
-  formatCatalogPrice,
+  formatDocumentPrice,
   getCatalogName,
   getCatalogDescription,
   parseQuestionSchema,
@@ -897,7 +897,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                           <h5 className="jw-doc-category__title">{cat.heading}</h5>
                           <div className="jw-doctype-grid">
                             {cat.rows.map((row) => {
-                              const price = formatCatalogPrice(row);
+                              const price = formatDocumentPrice(row, form.jurisdiction);
                               const displayName = getCatalogName(row, i18n.language);
                               const displayDescription = getCatalogDescription(row, i18n.language);
                               // Phase 27: the free Legal Notice credit

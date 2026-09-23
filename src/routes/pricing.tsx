@@ -6,6 +6,7 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
 import { FRANCE_PLANS, FRANCE_TIER_DISPLAY, ALGERIA_PACK } from "../shared/lib/companyIncorporation";
+import { DOCUMENT_CATEGORY_KEYS, DOCUMENT_DEFAULT_PRICES } from "../shared/lib/documentPricing";
 import "../i18n";
 
 export const Route = createFileRoute("/pricing")({
@@ -80,26 +81,29 @@ function PricingPage() {
               <h2 className="jw-h2">{t("pricing.documents.title")}</h2>
               <p className="jw-h2-sub">{t("pricing.documents.subtitle")}</p>
             </div>
-            <div className="jwp-plans-grid jwp-single-plan">
-              <div className="jwp-plan fade-up">
-                <div className="jwp-price">
-                  <b>€{t("pricing.documents.price")}</b>
-                  <span>{t("pricing.documents.period")}</span>
+            <div className="jwp-plans-grid jwp-doc-plans">
+              {DOCUMENT_CATEGORY_KEYS.map((category) => (
+                <div className="jwp-plan fade-up" key={category}>
+                  <h3>{t(`pricing.documents.categories.${category}.name`)}</h3>
+                  <div className="jwp-price">
+                    <b>€{DOCUMENT_DEFAULT_PRICES[category].priceCents / 100}</b>
+                    <span>{t("pricing.documents.period")}</span>
+                  </div>
+                  <p className="jwp-tax-note">{t("pricing.excludingVat")}</p>
+                  <p className="jwp-plan-desc">{t(`pricing.documents.categories.${category}.desc`)}</p>
+                  <div className="jwp-sep" />
+                  <ul className="jwp-flist">
+                    {documentFeatures.map((f) => (
+                      <Feature key={f} text={f} />
+                    ))}
+                  </ul>
+                  <div className="jwp-cta-wrap">
+                    <Link to="/signup" className="jwp-cta jwp-cta-primary">
+                      {t("pricing.documents.cta")}
+                    </Link>
+                  </div>
                 </div>
-                <p className="jwp-tax-note">{t("pricing.excludingVat")}</p>
-                <p className="jwp-plan-desc">{t("pricing.documents.desc")}</p>
-                <div className="jwp-sep" />
-                <ul className="jwp-flist">
-                  {documentFeatures.map((f) => (
-                    <Feature key={f} text={f} />
-                  ))}
-                </ul>
-                <div className="jwp-cta-wrap">
-                  <Link to="/signup" className="jwp-cta jwp-cta-primary">
-                    {t("pricing.documents.cta")}
-                  </Link>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>

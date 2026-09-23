@@ -116,6 +116,9 @@
 .pricing-page .jwp-single-plan {
   grid-template-columns: minmax(0, 1fr);
 }
+.pricing-page .jwp-doc-plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .pricing-page .jwp-plan {
   min-width: 0;
   padding: 32px;
@@ -296,6 +299,9 @@
     gap: 28px;
   }
   .pricing-page .jwp-france-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pricing-page .jwp-doc-plans {
     grid-template-columns: minmax(0, 1fr);
   }
   .pricing-page .jwp-section {

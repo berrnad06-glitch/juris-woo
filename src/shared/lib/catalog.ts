@@ -1,4 +1,5 @@
 import { supabase } from '../../lib/supabaseClient';
+import { resolveDocumentPrice } from './documentPricing';
 
 // Phase R (wizard document-type cards): same read-only, public-select
 // pattern as plans.ts — document_catalog has no insert/update/delete
@@ -19,6 +20,12 @@ export interface CatalogRow {
   description_es: string | null;
   description_ar: string | null;
   category: string | null;
+  // 'standard' | 'personalized' | 'complex' | 'custom' — fixed per
+  // document (see the document_catalog_category_pricing migration). Real
+  // price is resolved from this + the wizard's chosen jurisdiction via
+  // resolveDocumentPrice (documentPricing.ts), not read directly off
+  // price_cents below except as the "Other jurisdiction" fallback.
+  complexity_tier: string | null;
   price_cents: number | null; // null only for 'custom' tier (quote-based)
   currency: string;
   // Audit 13 / Per-Document Forms Phase 1: raw jsonb, shape validated by
@@ -32,7 +39,7 @@ export async function fetchCatalog(): Promise<CatalogRow[]> {
   const { data, error } = await supabase
     .from('document_catalog')
     .select(
-      'id, name, description, name_fr, name_es, name_ar, description_fr, description_es, description_ar, category, price_cents, currency, question_schema',
+      'id, name, description, name_fr, name_es, name_ar, description_fr, description_es, description_ar, category, complexity_tier, price_cents, currency, question_schema',
     )
     .eq('active', true);
   if (error || !data) return [];
@@ -176,11 +183,14 @@ export function getCatalogDescription(row: CatalogRow, lang: string): string | n
   return row.description;
 }
 
-// price_cents -> "89" (matches the plain-number-string shape formatAmount
-// uses for plans, so callers can keep doing `€${price}`); null (custom
-// tier — none of the flat-EUR-89 catalog rows use it today) falls back to
-// null rather than guessing a figure.
-export function formatCatalogPrice(row: CatalogRow): string | null {
-  if (row.price_cents === null) return null;
-  return String(row.price_cents / 100);
+// row.complexity_tier + the wizard's chosen jurisdiction -> "89" (matches
+// the plain-number-string shape formatAmount uses for plans, so callers
+// can keep doing `€${price}`) — real category × country price via
+// resolveDocumentPrice, not the row's own price_cents (that's now only
+// the "Other jurisdiction" default). null for a tier resolveDocumentPrice
+// doesn't recognize (e.g. 'custom', quote-based).
+export function formatDocumentPrice(row: CatalogRow, jurisdiction: string | null | undefined): string | null {
+  const price = resolveDocumentPrice(row.complexity_tier, jurisdiction);
+  if (!price) return null;
+  return String(price.priceCents / 100);
 }

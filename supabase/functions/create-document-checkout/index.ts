@@ -25,6 +25,7 @@ interface DocumentRow {
   status: string;
   payment_status: string;
   catalog_id: string | null;
+  jurisdiction: string | null;
 }
 
 interface CatalogRow {
@@ -32,6 +33,69 @@ interface CatalogRow {
   complexity_tier: string;
   stripe_price_id: string | null;
   active: boolean;
+}
+
+// Same values as src/shared/lib/documentPricing.ts — duplicated here
+// since edge functions can't import from src/. Keep both in sync if
+// pricing ever changes. Category (complexity_tier) is fixed per
+// document_catalog row; country is document_requests.jurisdiction, set
+// from the wizard's own jurisdiction step.
+type DocumentCategory = "standard" | "personalized" | "complex";
+interface DocumentPriceOption {
+  priceCents: number;
+  stripePriceId: string;
+}
+const DOCUMENT_PRICED_COUNTRIES = ["France", "Spain", "Germany", "Italy", "Turkey", "Monaco", "UAE"] as const;
+type DocumentPricedCountry = (typeof DOCUMENT_PRICED_COUNTRIES)[number];
+const DOCUMENT_COUNTRY_PRICES: Record<DocumentCategory, Record<DocumentPricedCountry, DocumentPriceOption>> = {
+  standard: {
+    France: { priceCents: 8900, stripePriceId: "price_1UIt223p35nLtrvwVJuRvaOC" },
+    Spain: { priceCents: 8900, stripePriceId: "price_1UItGZ3p35nLtrvwxCEwOii3" },
+    Germany: { priceCents: 8900, stripePriceId: "price_1UItH03p35nLtrvwVKZtypLt" },
+    Italy: { priceCents: 8900, stripePriceId: "price_1UItHR3p35nLtrvwiuAiDRHf" },
+    Turkey: { priceCents: 8900, stripePriceId: "price_1UItHp3p35nLtrvw9clTHsHK" },
+    Monaco: { priceCents: 8900, stripePriceId: "price_1UItIF3p35nLtrvwsdkoZeMe" },
+    UAE: { priceCents: 8900, stripePriceId: "price_1UItIg3p35nLtrvwQntN6KHY" },
+  },
+  personalized: {
+    France: { priceCents: 12900, stripePriceId: "price_1UItOa3p35nLtrvwxeF9jsVi" },
+    Spain: { priceCents: 12900, stripePriceId: "price_1UItOx3p35nLtrvw9hAv2ImK" },
+    Germany: { priceCents: 12900, stripePriceId: "price_1UItQ73p35nLtrvwDvq4ffR0" },
+    Italy: { priceCents: 12900, stripePriceId: "price_1UItQg3p35nLtrvwWH1ZueJR" },
+    Turkey: { priceCents: 12900, stripePriceId: "price_1UItR43p35nLtrvwbVmrZMl1" },
+    Monaco: { priceCents: 12900, stripePriceId: "price_1UItRV3p35nLtrvwceTn0UZW" },
+    UAE: { priceCents: 12900, stripePriceId: "price_1UItRv3p35nLtrvwEhctZ0t8" },
+  },
+  complex: {
+    France: { priceCents: 19900, stripePriceId: "price_1UItWc3p35nLtrvw8LaKtaPk" },
+    Spain: { priceCents: 19900, stripePriceId: "price_1UItWz3p35nLtrvw7stbvzAU" },
+    Germany: { priceCents: 19900, stripePriceId: "price_1UItXN3p35nLtrvwFFyKd92Z" },
+    Italy: { priceCents: 19900, stripePriceId: "price_1UItXg3p35nLtrvwKEheNOxn" },
+    Turkey: { priceCents: 19900, stripePriceId: "price_1UItY03p35nLtrvw1BfFu9Sq" },
+    Monaco: { priceCents: 19900, stripePriceId: "price_1UItYK3p35nLtrvwBSMRmm1d" },
+    UAE: { priceCents: 19900, stripePriceId: "price_1UItYi3p35nLtrvwSToR72n7" },
+  },
+};
+// "Other jurisdiction" — no country-specific fee, base price only.
+const DOCUMENT_DEFAULT_PRICES: Record<DocumentCategory, DocumentPriceOption> = {
+  standard: { priceCents: 8900, stripePriceId: "price_1UItc93p35nLtrvwrAOgo8WK" },
+  personalized: { priceCents: 12900, stripePriceId: "price_1UItca3p35nLtrvwxz74gGZh" },
+  complex: { priceCents: 19900, stripePriceId: "price_1UItcs3p35nLtrvwL7GVNsyv" },
+};
+
+function isDocumentCategory(v: string | null | undefined): v is DocumentCategory {
+  return v === "standard" || v === "personalized" || v === "complex";
+}
+function isPricedCountry(v: string | null | undefined): v is DocumentPricedCountry {
+  return !!v && (DOCUMENT_PRICED_COUNTRIES as readonly string[]).includes(v);
+}
+function resolveDocumentPrice(
+  category: string | null | undefined,
+  jurisdiction: string | null | undefined,
+): DocumentPriceOption | null {
+  if (!isDocumentCategory(category)) return null;
+  if (isPricedCountry(jurisdiction)) return DOCUMENT_COUNTRY_PRICES[category][jurisdiction];
+  return DOCUMENT_DEFAULT_PRICES[category];
 }
 
 Deno.serve(async (req: Request) => {
@@ -68,7 +132,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: doc, error: docError } = await admin
     .from("document_requests")
-    .select("id, client_id, status, payment_status, catalog_id")
+    .select("id, client_id, status, payment_status, catalog_id, jurisdiction")
     .eq("id", documentId)
     .maybeSingle<DocumentRow>();
   if (docError) return json({ error: docError.message }, 500);
@@ -99,8 +163,14 @@ Deno.serve(async (req: Request) => {
   if (catalog.complexity_tier === "custom") {
     return json({ error: `'${catalog.id}' is quote-based and not available via self-serve checkout. Contact us for a quote.` }, 400);
   }
-  if (!catalog.stripe_price_id) {
-    return json({ error: `'${catalog.id}' is not yet available for purchase (no Stripe price configured).` }, 400);
+  // Category (complexity_tier) is fixed per catalog row; country is this
+  // document's own jurisdiction (wizard's jurisdiction step) — a named
+  // country gets its own price, anything else (including "Other
+  // jurisdiction" and pre-existing jurisdiction options that predate this
+  // pricing model) gets the category's default price.
+  const price = resolveDocumentPrice(catalog.complexity_tier, doc.jurisdiction);
+  if (!price) {
+    return json({ error: `'${catalog.id}' is not yet available for purchase (unrecognized pricing tier '${catalog.complexity_tier}').` }, 400);
   }
 
   const { data: profile, error: profileError } = await admin
@@ -135,7 +205,7 @@ Deno.serve(async (req: Request) => {
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
-    line_items: [{ price: catalog.stripe_price_id, quantity: 1 }],
+    line_items: [{ price: price.stripePriceId, quantity: 1 }],
     success_url: `${origin}/dashboard/documents?checkout=success&doc=${doc.id}`,
     cancel_url: `${origin}/dashboard/documents?checkout=cancelled&doc=${doc.id}`,
     metadata: { kind: "document_generation", document_id: doc.id, client_id: profile.id },
