@@ -15,6 +15,8 @@
       "Statuts constitutifs": "Statuts constitutifs",
       "Justificatif de domiciliation du siège social": "Justificatif de domiciliation du siège social",
       "Adresse clairement identifiable": "Adresse clairement identifiable",
+      "Justificatif de domicile personnel du dirigeant": "Justificatif de domicile personnel du dirigeant",
+      "Adresse personnelle du dirigeant, distincte du siège social": "Adresse personnelle du dirigeant, distincte du siège social",
       "Attestation de parution de l'avis de constitution": "Attestation de parution de l'avis de constitution",
       "Support d'annonces légales": "Support d'annonces légales",
       "Pièce d'identité du président / représentant": "Pièce d'identité du président / représentant",
@@ -215,6 +217,10 @@
       "title": "Où souhaitez-vous créer votre entreprise ?",
       "subtitle": "JurisWoo adapte les étapes, les documents et les tarifs au pays sélectionné."
     },
+    "residency": {
+      "title": "Résidez-vous en France ?",
+      "subtitle": "Cette réponse détermine l'offre JurisWoo applicable à votre dossier — répondez-y avant toute autre question."
+    },
     "legalForm": {
       "title": "Choisissez votre forme juridique",
       "subtitle": "Les étapes, informations et documents seront adaptés à votre choix.",
@@ -273,7 +279,22 @@
       "currency": "Devise",
       "additionalInfo": "Informations complémentaires",
       "documentReferenceField": "Document / référence",
-      "addressSolution": "Solution d'adresse"
+      "addressSolution": "Solution d'adresse",
+      "uboName": "Bénéficiaire effectif principal",
+      "uboPercent": "Pourcentage / contrôle (optionnel)",
+      "uboControl": "Mode de contrôle (détention ou autre)",
+      "otherUbo": "Autres bénéficiaires effectifs (le cas échéant)",
+      "taxRegime": "Régime d'imposition des bénéfices",
+      "vatRegime": "Régime de TVA",
+      "taxMainActivity": "Objet social (synthèse)",
+      "forecastRevenue": "Prévision de chiffre d'affaires annuel (€)",
+      "founderEmail": "E-mail",
+      "founderPhone": "Téléphone",
+      "founderResidenceCountry": "Pays de résidence",
+      "foreignAddress": "Adresse de résidence à l'étranger",
+      "frAddress": "Adresse de résidence en France",
+      "residenceStatus": "Titre / situation de séjour (si concerné)",
+      "capitalDepositStatus": "Statut du dépôt de capital"
     },
     "placeholders": {
       "projectName": "Ex. Société de conseil international",
@@ -318,6 +339,22 @@
       "sole_trader": "Entrepreneur individuel",
       "other": "Autre"
     },
+    "taxRegimes": {
+      "is": "IS",
+      "ir_option": "IR — option si applicable",
+      "tbd": "À déterminer"
+    },
+    "vatRegimes": {
+      "exemption": "Franchise en base — si applicable",
+      "simplified_real": "Réel simplifié — si applicable",
+      "standard_real": "Réel normal — si applicable",
+      "tbd": "À déterminer"
+    },
+    "capitalDepositStatuses": {
+      "planned": "Capital prévu",
+      "deposited": "Dépôt effectué",
+      "certificate_received": "Attestation de dépôt reçue"
+    },
     "notes": {
       "seatLocal": "Le justificatif du local (acte de propriété ou contrat de location notarié au nom de la société) reste à votre charge — il sera à téléverser à l'étape Documents.",
       "statutes": "JurisWoo prépare les actes constitutifs adaptés à votre forme. Les documents créés par JurisWoo ne sont pas à téléverser.",
@@ -345,7 +382,11 @@
       "turkeySeatAddress": "Si vous ne disposez pas encore d'une adresse professionnelle, Juriswoo peut présenter les options de domiciliation disponibles selon le pays.",
       "activityAuthorization": "L'activité sélectionnée peut modifier les autorisations, obligations ou conditions applicables.",
       "turkeyGenericStep": "Cette étape est indicative dans ce prototype. Le contenu définitif doit être relié au moteur de constitution et aux exigences réglementaires du pays sélectionné.",
-      "turkeyFinalization": "Votre dossier est prêt pour la dernière vérification. Les informations seront contrôlées avant transmission ou intervention d'un professionnel, selon le pays et la nature du dossier."
+      "turkeyFinalization": "Votre dossier est prêt pour la dernière vérification. Les informations seront contrôlées avant transmission ou intervention d'un professionnel, selon le pays et la nature du dossier.",
+      "beneficialOwners": "Un bénéficiaire effectif, un associé et un dirigeant peuvent être la même personne, mais pas nécessairement — indiquez ici la ou les personnes physiques qui détiennent ou contrôlent in fine la société.",
+      "beneficialOwnersDocSummary": "Renseigné : {{name}} ({{percent}})",
+      "taxActivity": "Cette étape sert à préparer les options et informations du dossier ; elle ne remplace pas une analyse fiscale personnalisée.",
+      "inKindContributionWarning": "Un apport en nature peut nécessiter l'intervention d'un commissaire aux apports selon le montant et la nature des biens apportés."
     },
     "docStatus": {
       "required": "Obligatoire",
@@ -374,7 +415,19 @@
       "premium": "Premium",
       "premiumDesc": "Accompagnement renforcé et suivi.",
       "algeriaPackTitle": "Pack Algérie",
-      "algeriaPackDesc": "Accompagnement JurisWoo tout au long du parcours de création."
+      "algeriaPackDesc": "Accompagnement JurisWoo tout au long du parcours de création.",
+      "offerTitle": "Votre offre JurisWoo",
+      "offerSubtitle": "Les honoraires JurisWoo sont distincts des frais administratifs et débours.",
+      "awaitingAnswers": "Répondez aux questions de résidence et de forme juridique pour déterminer l'offre applicable à votre dossier.",
+      "yourOfferBadge": "Votre offre",
+      "residentSasuEurl": "Résident — SASU / EURL",
+      "residentSasuEurlDesc": "Dossier standard pour un associé unique résidant en France.",
+      "residentSasSarl": "Résident — SAS / SARL",
+      "residentSasSarlDesc": "Dossier standard pour plusieurs associés résidant en France.",
+      "nonResident": "Non-résident",
+      "nonResidentDesc": "Création d'une société française depuis l'étranger, avec accompagnement renforcé.",
+      "complex": "Dossier complexe",
+      "complexDesc": "Activité réglementée, montage particulier ou documents étrangers complexes."
     },
     "payment": {
       "title": "Paiement",
@@ -446,10 +499,13 @@
     },
     "stepNames": {
       "Projet": "Projet",
+      "Résidence": "Résidence",
       "Forme juridique": "Forme juridique",
       "Dénomination & siège": "Dénomination & siège",
       "Président": "Président",
       "Capital & apports": "Capital & apports",
+      "Bénéficiaires effectifs": "Bénéficiaires effectifs",
+      "Fiscalité & activité": "Fiscalité & activité",
       "Statuts": "Statuts",
       "Annonce légale": "Annonce légale",
       "Documents": "Documents",

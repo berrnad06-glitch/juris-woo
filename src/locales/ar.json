@@ -15,6 +15,8 @@
       "Statuts constitutifs": "القانون الأساسي التأسيسي",
       "Justificatif de domiciliation du siège social": "وثيقة إثبات توطين المقر الاجتماعي",
       "Adresse clairement identifiable": "عنوان يمكن تحديده بوضوح",
+      "Justificatif de domicile personnel du dirigeant": "إثبات محل الإقامة الشخصي للمدير",
+      "Adresse personnelle du dirigeant, distincte du siège social": "العنوان الشخصي للمدير، مختلف عن المقر الاجتماعي للشركة",
       "Attestation de parution de l'avis de constitution": "شهادة نشر إعلان التأسيس",
       "Support d'annonces légales": "وسيلة معتمدة لنشر الإعلانات القانونية",
       "Pièce d'identité du président / représentant": "وثيقة هوية الرئيس / الممثل",
@@ -215,6 +217,10 @@
       "title": "أين ترغب في تأسيس شركتك؟",
       "subtitle": "يُكيّف JurisWoo الخطوات والمستندات والأسعار حسب البلد الذي تختاره."
     },
+    "residency": {
+      "title": "هل تقيم في فرنسا؟",
+      "subtitle": "تحدد هذه الإجابة عرض JurisWoo المطبق على ملفك — يُرجى الإجابة عنها قبل أي سؤال آخر."
+    },
     "legalForm": {
       "title": "اختر الشكل القانوني",
       "subtitle": "سيتم تكييف الخطوات والمعلومات والمستندات وفق اختيارك.",
@@ -273,7 +279,22 @@
       "currency": "العملة",
       "additionalInfo": "معلومات إضافية",
       "documentReferenceField": "المستند / المرجع",
-      "addressSolution": "حل العنوان"
+      "addressSolution": "حل العنوان",
+      "uboName": "المستفيد الفعلي الرئيسي",
+      "uboPercent": "النسبة المئوية / السيطرة (اختياري)",
+      "uboControl": "أساس السيطرة (الملكية أو غير ذلك)",
+      "otherUbo": "مستفيدون فعليون آخرون (إن وجدوا)",
+      "taxRegime": "نظام الضريبة على الشركات",
+      "vatRegime": "نظام ضريبة القيمة المضافة",
+      "taxMainActivity": "الغرض الاجتماعي (ملخص)",
+      "forecastRevenue": "توقع رقم الأعمال السنوي (€)",
+      "founderEmail": "البريد الإلكتروني",
+      "founderPhone": "الهاتف",
+      "founderResidenceCountry": "بلد الإقامة",
+      "foreignAddress": "عنوان الإقامة في الخارج",
+      "frAddress": "عنوان الإقامة في فرنسا",
+      "residenceStatus": "تصريح / وضعية الإقامة (إن وجدت)",
+      "capitalDepositStatus": "حالة إيداع رأس المال"
     },
     "placeholders": {
       "projectName": "مثال: شركة استشارات دولية",
@@ -318,6 +339,22 @@
       "sole_trader": "صاحب مشروع فردي",
       "other": "أخرى"
     },
+    "taxRegimes": {
+      "is": "ضريبة الشركات (IS)",
+      "ir_option": "ضريبة الدخل (IR) — خيار إذا كان ذلك منطبقًا",
+      "tbd": "سيُحدَّد لاحقًا"
+    },
+    "vatRegimes": {
+      "exemption": "إعفاء من ضريبة القيمة المضافة — إذا كان ذلك منطبقًا",
+      "simplified_real": "النظام الحقيقي المبسط — إذا كان ذلك منطبقًا",
+      "standard_real": "النظام الحقيقي العادي — إذا كان ذلك منطبقًا",
+      "tbd": "سيُحدَّد لاحقًا"
+    },
+    "capitalDepositStatuses": {
+      "planned": "رأس المال مخطط",
+      "deposited": "تم الإيداع",
+      "certificate_received": "تم استلام شهادة الإيداع"
+    },
     "notes": {
       "seatLocal": "إثبات المحل (سند ملكية أو عقد إيجار موثق باسم الشركة) يبقى على عاتقك — سيتم تحميله في خطوة المستندات.",
       "statutes": "يُعدّ JurisWoo عقود التأسيس الخاصة بشكلك القانوني. المستندات التي ينشئها JurisWoo لا تحتاج إلى تحميل.",
@@ -345,7 +382,11 @@
       "turkeySeatAddress": "إذا لم يكن لديك بعد عنوان مهني، يمكن لـ Juriswoo أن يعرض عليك خيارات التوطين المتاحة حسب البلد.",
       "activityAuthorization": "قد يؤدي النشاط المختار إلى تغيير التراخيص أو الالتزامات أو الشروط المعمول بها.",
       "turkeyGenericStep": "هذه الخطوة استرشادية في هذا النموذج الأولي. يجب ربط المحتوى النهائي بمحرك التأسيس والمتطلبات التنظيمية للبلد المختار.",
-      "turkeyFinalization": "ملفك جاهز للمراجعة الأخيرة. سيتم التحقق من المعلومات قبل الإرسال أو تدخل أحد المختصين، حسب البلد وطبيعة الملف."
+      "turkeyFinalization": "ملفك جاهز للمراجعة الأخيرة. سيتم التحقق من المعلومات قبل الإرسال أو تدخل أحد المختصين، حسب البلد وطبيعة الملف.",
+      "beneficialOwners": "قد يكون المستفيد الفعلي والشريك والمدير نفس الشخص، لكن ليس بالضرورة — يُرجى هنا تحديد الشخص (الأشخاص) الطبيعيين الذين يملكون الشركة أو يسيطرون عليها في نهاية المطاف.",
+      "beneficialOwnersDocSummary": "مُسجَّل: {{name}} ({{percent}})",
+      "taxActivity": "تساعد هذه الخطوة في تحضير خيارات ومعلومات الملف؛ ولا تحل محل تحليل ضريبي مخصص.",
+      "inKindContributionWarning": "قد تتطلب الحصة العينية تدخل مراقب للحصص (commissaire aux apports) حسب مبلغ وطبيعة الأصول المقدمة."
     },
     "docStatus": {
       "required": "إلزامي",
@@ -374,7 +415,19 @@
       "premium": "متميزة",
       "premiumDesc": "مرافقة معززة ومتابعة.",
       "algeriaPackTitle": "باقة الجزائر",
-      "algeriaPackDesc": "مرافقة JurisWoo طوال مسار التأسيس."
+      "algeriaPackDesc": "مرافقة JurisWoo طوال مسار التأسيس.",
+      "offerTitle": "عرض JurisWoo الخاص بك",
+      "offerSubtitle": "أتعاب JurisWoo منفصلة عن الرسوم الإدارية والمصاريف الأخرى.",
+      "awaitingAnswers": "أجب عن أسئلة الإقامة والشكل القانوني لتحديد العرض المطبق على ملفك.",
+      "yourOfferBadge": "عرضك",
+      "residentSasuEurl": "مقيم — SASU / EURL",
+      "residentSasuEurlDesc": "ملف قياسي لشريك وحيد مقيم في فرنسا.",
+      "residentSasSarl": "مقيم — SAS / SARL",
+      "residentSasSarlDesc": "ملف قياسي لعدة شركاء مقيمين في فرنسا.",
+      "nonResident": "غير مقيم",
+      "nonResidentDesc": "تأسيس شركة فرنسية من الخارج، مع مرافقة معززة.",
+      "complex": "ملف معقد",
+      "complexDesc": "نشاط منظم، أو هيكل خاص، أو مستندات أجنبية معقدة."
     },
     "payment": {
       "title": "الدفع",
@@ -446,10 +499,13 @@
     },
     "stepNames": {
       "Projet": "المشروع",
+      "Résidence": "الإقامة",
       "Forme juridique": "الشكل القانوني",
       "Dénomination & siège": "التسمية والمقر الاجتماعي",
       "Président": "الرئيس",
       "Capital & apports": "رأس المال والحصص",
+      "Bénéficiaires effectifs": "المستفيدون الفعليون",
+      "Fiscalité & activité": "الضرائب والنشاط",
       "Statuts": "النظام الأساسي",
       "Annonce légale": "الإعلان القانوني",
       "Documents": "المستندات",

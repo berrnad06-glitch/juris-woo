@@ -170,7 +170,7 @@
   border-block: 1px solid var(--jw-border);
 }
 .pricing-page .jwp-france-plans {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .pricing-page .jwp-country-label {
@@ -284,6 +284,11 @@
 .pricing-page :is(a, button, summary):focus-visible {
   outline: 3px solid #22b388;
   outline-offset: 5px;
+}
+@media (max-width: 1050px) and (min-width: 801px) {
+  .pricing-page .jwp-france-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 800px) {
   .pricing-page .jwp-service-layout {

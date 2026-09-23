@@ -8,6 +8,9 @@ import { useClientAuth } from '../../shared/context/AuthContext';
 import {
   LEGAL_FORMS_BY_COUNTRY,
   FRANCE_PLANS,
+  FRANCE_TIER_DISPLAY,
+  determineFrancePlan,
+  franceResidentTierKey,
   ALGERIA_PACK,
   ALGERIA_OFFICIAL_SOURCES,
   getSteps,
@@ -35,6 +38,12 @@ import {
   YES_NO_UNKNOWN_OPTION_KEYS,
   YES_NO_TBD_OPTION_KEYS,
   translateCommonOption,
+  TAX_REGIME_KEYS,
+  translateTaxRegime,
+  VAT_REGIME_KEYS,
+  translateVatRegime,
+  CAPITAL_DEPOSIT_STATUS_KEYS,
+  translateCapitalDepositStatus,
   type IncorporationCountry,
   type StepKind,
   type IncorporationDoc,
@@ -155,6 +164,13 @@ function getStepErrors(
       if (!(answers['project'] || '').trim()) e['project'] = required;
       if (!(answers['activity'] || '').trim()) e['activity'] = required;
       break;
+    // France only — standalone step, asked before 'legalForm'. France's
+    // pricing tier is derived from residency (see determineFrancePlan) —
+    // block progress until it's answered, same as any other required
+    // early-step field.
+    case 'residency':
+      if (country === 'France' && !(answers['isResidentOfCreationCountry'] || '').trim()) e['residency'] = required;
+      break;
     case 'legalForm':
       if (!legalForm) e['legalForm'] = required;
       break;
@@ -171,6 +187,9 @@ function getStepErrors(
       break;
     case 'capital':
       if (!(answers['capital'] || '').trim()) e['capital'] = required;
+      break;
+    case 'beneficialOwners':
+      if (!(answers['uboName'] || '').trim()) e['uboName'] = required;
       break;
     case 'domiciliation':
       if (!(answers['address'] || '').trim()) e['address'] = required;
@@ -481,6 +500,23 @@ export function CompanyIncorporationWizard() {
     void persist({ legal_form: form, country });
   }
 
+  // France's tier is fully determined by residency + legal form (+ the
+  // Complex-dossier override) — see determineFrancePlan — so there's no
+  // user click to persist it from; keep `plan` in sync with those answers
+  // as soon as they change instead. Algeria/Turkey are untouched (their
+  // own plan/no-plan paths don't call this).
+  useEffect(() => {
+    if (country !== 'France') return;
+    const isResident = (answers['isResidentOfCreationCountry'] as 'yes' | 'no' | '' | undefined) || '';
+    const isRegulated = (answers['isRegulatedSector'] as 'yes' | 'no' | 'unknown' | '' | undefined) || '';
+    const derived = determineFrancePlan(isResident, legalForm, isRegulated);
+    if (derived !== plan) {
+      setPlan(derived);
+      void persist({ plan: derived, country, legal_form: legalForm });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [country, legalForm, answers['isResidentOfCreationCountry'], answers['isRegulatedSector']]);
+
   const attemptNavigateTo = (target: number) => {
     if (target <= stepIndex) {
       setStepErrors({});
@@ -547,11 +583,6 @@ export function CompanyIncorporationWizard() {
     }
     setUploadingIndex(null);
     pendingUploadIndex.current = null;
-  }
-
-  async function handleChoosePlan(key: string) {
-    setPlan(key);
-    void persist({ plan: key, country, legal_form: legalForm });
   }
 
   async function handlePay() {
@@ -1007,6 +1038,48 @@ export function CompanyIncorporationWizard() {
             </div>
           </div>
 
+          {/* France only — standalone step, asked before legal form (see
+              the 'residency' StepKind comment above). Regulated activity
+              stays on the Legal Form step (see the comment there). Also
+              carries the founder's own contact/residence block (mockup
+              step 1) — kept on this step rather than a new one so it
+              isn't scattered: email/phone plus, depending on the
+              residency answer, either a foreign address + country of
+              residence, or a French address + residence-status field. */}
+          {currentKind === 'residency' && country === 'France' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.residency.title')}</h4>
+              <p className="jw-subcopy">{t('incorporation.residency.subtitle')}</p>
+              <div className="jw-form-grid">
+                <CommonOptionSelect
+                  label={t('incorporation.fields.isResidentOfCreationCountry')}
+                  value={answers['isResidentOfCreationCountry'] || ''}
+                  onChange={(v) => setAnswer('isResidentOfCreationCountry', v)}
+                  options={YES_NO_OPTION_KEYS}
+                  t={t}
+                />
+              </div>
+              {stepErrors['residency'] && <div className="jw-field-error">{stepErrors['residency']}</div>}
+
+              <div className="jw-form-grid" style={{ marginTop: 16 }}>
+                <Field label={t('incorporation.fields.founderEmail')} type="email" value={answers['founderEmail'] || ''} onChange={(v) => setAnswer('founderEmail', v)} />
+                <Field label={t('incorporation.fields.founderPhone')} type="tel" value={answers['founderPhone'] || ''} onChange={(v) => setAnswer('founderPhone', v)} />
+                {answers['isResidentOfCreationCountry'] === 'no' && (
+                  <>
+                    <Field label={t('incorporation.fields.founderResidenceCountry')} value={answers['founderResidenceCountry'] || ''} onChange={(v) => setAnswer('founderResidenceCountry', v)} />
+                    <Field label={t('incorporation.fields.foreignAddress')} full value={answers['foreignAddress'] || ''} onChange={(v) => setAnswer('foreignAddress', v)} />
+                  </>
+                )}
+                {answers['isResidentOfCreationCountry'] === 'yes' && (
+                  <>
+                    <Field label={t('incorporation.fields.frAddress')} full value={answers['frAddress'] || ''} onChange={(v) => setAnswer('frAddress', v)} />
+                    <Field label={t('incorporation.fields.residenceStatus')} value={answers['residenceStatus'] || ''} onChange={(v) => setAnswer('residenceStatus', v)} />
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
           {currentKind === 'legalForm' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{t('incorporation.legalForm.title')}</h4>
@@ -1025,6 +1098,24 @@ export function CompanyIncorporationWizard() {
                 ))}
               </div>
               {stepErrors['legalForm'] && <div className="jw-field-error">{stepErrors['legalForm']}</div>}
+
+              {/* Regulated-activity stays here (not on the standalone
+                  Résidence step) — it reads most naturally next to the
+                  legal form, since it's what drives the "Autorisation,
+                  diplôme ou titre professionnel" conditional document for
+                  this specific form, whereas residency is a broader,
+                  form-independent question asked earlier on its own. */}
+              {country === 'France' && (
+                <div className="jw-form-grid" style={{ marginTop: 16 }}>
+                  <CommonOptionSelect
+                    label={t('incorporation.fields.isRegulatedSector')}
+                    value={answers['isRegulatedSector'] || ''}
+                    onChange={(v) => setAnswer('isRegulatedSector', v)}
+                    options={YES_NO_UNKNOWN_OPTION_KEYS}
+                    t={t}
+                  />
+                </div>
+              )}
 
               {country === 'Turquie' && (
                 <div className="jw-notice" style={{ marginTop: 16 }}>
@@ -1120,6 +1211,9 @@ export function CompanyIncorporationWizard() {
                 <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
                 <Field label={country === 'France' ? t('incorporation.fields.postalCode') : t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
                 <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                {country === 'France' && (
+                  <Field label={t('incorporation.fields.domiciliationMode')} value={answers['domiciliation'] || ''} onChange={(v) => setAnswer('domiciliation', v)} />
+                )}
               </div>
             </div>
           )}
@@ -1180,7 +1274,65 @@ export function CompanyIncorporationWizard() {
                 <Field label={t('incorporation.fields.inKindContribution')} type="number" value={answers['nature'] || ''} onChange={(v) => setAnswer('nature', v)} />
                 <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
                 <Field label={t('incorporation.fields.capitalMode')} value={answers['capitalMode'] || ''} onChange={(v) => setAnswer('capitalMode', v)} />
+                <div className="jw-field">
+                  <label className="jw-label">{t('incorporation.fields.capitalDepositStatus')}</label>
+                  <select className="jw-select" value={answers['capitalDepositStatus'] || ''} onChange={(e) => setAnswer('capitalDepositStatus', e.target.value)}>
+                    <option value="">{t('wizard.select')}</option>
+                    {CAPITAL_DEPOSIT_STATUS_KEYS.map((key) => (
+                      <option key={key} value={key}>{translateCapitalDepositStatus(key, t)}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
+              {/* Contribution type isn't its own field — this codebase
+                  collects cash/in-kind as two amounts rather than a
+                  separate "type" selector, so an in-kind contribution is
+                  read directly off the in-kind amount being positive. */}
+              {Number(answers['nature'] || 0) > 0 && (
+                <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.notes.inKindContributionWarning')}</div>
+              )}
+            </div>
+          )}
+
+          {currentKind === 'beneficialOwners' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <p className="jw-subcopy">{t('incorporation.notes.beneficialOwners')}</p>
+              <div className="jw-form-grid">
+                <Field label={t('incorporation.fields.uboName')} full value={answers['uboName'] || ''} onChange={(v) => setAnswer('uboName', v)} error={stepErrors['uboName']} />
+                <Field label={t('incorporation.fields.uboPercent')} value={answers['uboPercent'] || ''} onChange={(v) => setAnswer('uboPercent', v)} />
+                <Field label={t('incorporation.fields.uboControl')} value={answers['uboControl'] || ''} onChange={(v) => setAnswer('uboControl', v)} />
+                <Field label={t('incorporation.fields.otherUbo')} full value={answers['otherUbo'] || ''} onChange={(v) => setAnswer('otherUbo', v)} />
+              </div>
+            </div>
+          )}
+
+          {currentKind === 'taxActivity' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-form-grid">
+                <div className="jw-field">
+                  <label className="jw-label">{t('incorporation.fields.taxRegime')}</label>
+                  <select className="jw-select" value={answers['taxRegime'] || ''} onChange={(e) => setAnswer('taxRegime', e.target.value)}>
+                    <option value="">{t('wizard.select')}</option>
+                    {TAX_REGIME_KEYS.map((key) => (
+                      <option key={key} value={key}>{translateTaxRegime(key, t)}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="jw-field">
+                  <label className="jw-label">{t('incorporation.fields.vatRegime')}</label>
+                  <select className="jw-select" value={answers['vatRegime'] || ''} onChange={(e) => setAnswer('vatRegime', e.target.value)}>
+                    <option value="">{t('wizard.select')}</option>
+                    {VAT_REGIME_KEYS.map((key) => (
+                      <option key={key} value={key}>{translateVatRegime(key, t)}</option>
+                    ))}
+                  </select>
+                </div>
+                <Field label={t('incorporation.fields.taxMainActivity')} full value={answers['taxMainActivity'] || ''} onChange={(v) => setAnswer('taxMainActivity', v)} />
+                <Field label={t('incorporation.fields.forecastRevenue')} type="number" value={answers['forecastRevenue'] || ''} onChange={(v) => setAnswer('forecastRevenue', v)} />
+              </div>
+              <div className="jw-notice">{t('incorporation.notes.taxActivity')}</div>
             </div>
           )}
 
@@ -1227,6 +1379,14 @@ export function CompanyIncorporationWizard() {
                       <div className="clt-doc-checklist__info">
                         <span className="clt-doc-checklist__name">{translateDocName(doc.name, t)}</span>
                         <span className="clt-doc-checklist__desc">{translateDocDescription(doc.description, t)}</span>
+                        {doc.name === 'Déclaration des bénéficiaires effectifs' && (answers['uboName'] || '').trim() && (
+                          <span className="clt-doc-checklist__desc">
+                            {t('incorporation.notes.beneficialOwnersDocSummary', {
+                              name: answers['uboName'],
+                              percent: (answers['uboPercent'] || '').trim() || '—',
+                            })}
+                          </span>
+                        )}
                       </div>
                       <div className="clt-doc-checklist__actions">
                         {doc.status && (
@@ -1629,30 +1789,55 @@ export function CompanyIncorporationWizard() {
 
           {currentKind === 'formule' && country === 'France' && (
             <div className="jw-pane">
-              <h4 className="jw-h4">{t('incorporation.formule.title')}</h4>
-              <p className="jw-subcopy">{t('incorporation.formule.subtitle')}</p>
+              <h4 className="jw-h4">{t('incorporation.formule.offerTitle')}</h4>
+              <p className="jw-subcopy">{t('incorporation.formule.offerSubtitle')}</p>
+              {!plan && <div className="jw-notice" style={{ marginBottom: 14 }}>{t('incorporation.formule.awaitingAnswers')}</div>}
               <div className="jwp-plans-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
-                {(Object.keys(FRANCE_PLANS) as Array<keyof typeof FRANCE_PLANS>).map((key) => {
-                  const opt = FRANCE_PLANS[key];
-                  const labelKey = key === '79' ? 'essential' : key === '149' ? 'accompanied' : 'premium';
+                {/* All 3 tiers are always shown, for transparency (client's
+                    mockup) — only the one matching residency/legal
+                    form/regulated-activity (== `plan`, from
+                    determineFrancePlan) is highlighted and is what
+                    checkout actually charges. The other two are inert
+                    displays, not alternative choices: no onClick, no
+                    hover affordance. The Resident card's price/label is
+                    picked by legal form alone (franceResidentTierKey) so
+                    it reads correctly even before residency is answered. */}
+                {[FRANCE_TIER_DISPLAY.find((tr) => tr.plan === franceResidentTierKey(legalForm))!, FRANCE_TIER_DISPLAY.find((tr) => tr.plan === '1290')!, FRANCE_TIER_DISPLAY.find((tr) => tr.plan === '1690')!].map((tier) => {
+                  const opt = FRANCE_PLANS[tier.plan];
+                  const isApplicable = tier.plan === plan;
                   return (
                     <div
-                      key={key}
-                      className={`jwp-plan${plan === key ? ' on' : ''}`}
+                      key={tier.plan}
+                      className={`jwp-plan${isApplicable ? ' on' : ''}`}
+                      aria-disabled={!isApplicable}
                       style={{
-                        border: plan === key ? '2px solid var(--jw-primary)' : '1px solid var(--jw-border)',
+                        position: 'relative',
+                        border: isApplicable ? '2px solid var(--jw-primary)' : '1px solid var(--jw-border)',
                         borderRadius: 'var(--jw-radius-md)',
                         padding: 18,
-                        cursor: 'pointer',
                         background: 'var(--jw-white)',
+                        opacity: isApplicable || !plan ? 1 : 0.5,
+                        // Inline styles beat the shared .jwp-plan:hover rule
+                        // (elevated shadow), so the inactive two cards stay
+                        // visually flat/inert on hover instead of looking
+                        // like clickable alternatives.
+                        boxShadow: isApplicable ? undefined : 'none',
+                        cursor: isApplicable ? undefined : 'default',
                       }}
-                      onClick={() => handleChoosePlan(key)}
                     >
-                      <h3 style={{ margin: 0, fontSize: 15, color: 'var(--jw-primary)' }}>{t(`incorporation.formule.${labelKey}`)}</h3>
+                      {isApplicable && (
+                        <span
+                          className="jw-badge"
+                          style={{ position: 'absolute', top: -11, left: 14, background: 'var(--jw-primary)', color: 'var(--jw-white)' }}
+                        >
+                          {t('incorporation.formule.yourOfferBadge')}
+                        </span>
+                      )}
+                      <h3 style={{ margin: 0, fontSize: 15, color: 'var(--jw-primary)' }}>{t(`incorporation.formule.${tier.nameKey}`)}</h3>
                       <div style={{ fontSize: 22, fontWeight: 800, margin: '8px 0 4px' }}>
                         {(opt.priceCents / 100).toFixed(0)} € <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--jw-muted)' }}>HT</span>
                       </div>
-                      <p style={{ fontSize: 12, color: 'var(--jw-muted)' }}>{t(`incorporation.formule.${labelKey}Desc`)}</p>
+                      <p style={{ fontSize: 12, color: 'var(--jw-muted)' }}>{t(`incorporation.formule.${tier.descKey}`)}</p>
                     </div>
                   );
                 })}

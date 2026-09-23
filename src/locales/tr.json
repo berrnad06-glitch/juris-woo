@@ -15,6 +15,8 @@
       "Statuts constitutifs": "Kuruluş esas sözleşmesi",
       "Justificatif de domiciliation du siège social": "Şirket merkezinin adresini kanıtlayan belge",
       "Adresse clairement identifiable": "Açıkça belirlenebilir adres",
+      "Justificatif de domicile personnel du dirigeant": "Yöneticinin kişisel ikametgâh belgesi",
+      "Adresse personnelle du dirigeant, distincte du siège social": "Yöneticinin kişisel adresi, şirket merkezinden farklı",
       "Attestation de parution de l'avis de constitution": "Kuruluş ilanının yayımlandığına dair belge",
       "Support d'annonces légales": "Yasal ilan yayımlamaya yetkili yayın organı",
       "Pièce d'identité du président / représentant": "Başkanın / temsilcinin kimlik belgesi",
@@ -215,6 +217,10 @@
       "title": "Nerede şirket kurmak istiyorsunuz?",
       "subtitle": "JurisWoo, adımları, belgeleri ve fiyatlandırmayı seçtiğiniz ülkeye göre uyarlar."
     },
+    "residency": {
+      "title": "Fransa'da mı ikamet ediyorsunuz?",
+      "subtitle": "Bu cevap, dosyanıza uygulanacak JurisWoo teklifini belirler — her şeyden önce bu soruyu yanıtlayın."
+    },
     "legalForm": {
       "title": "Şirket türünüzü seçin",
       "subtitle": "Adımlar, bilgiler ve belgeler seçiminize göre uyarlanacaktır.",
@@ -273,7 +279,22 @@
       "currency": "Para birimi",
       "additionalInfo": "Ek bilgiler",
       "documentReferenceField": "Belge / referans",
-      "addressSolution": "Adres çözümü"
+      "addressSolution": "Adres çözümü",
+      "uboName": "Ana gerçek faydalanıcı",
+      "uboPercent": "Yüzde / kontrol (isteğe bağlı)",
+      "uboControl": "Kontrol dayanağı (sahiplik veya diğer)",
+      "otherUbo": "Diğer gerçek faydalanıcılar (varsa)",
+      "taxRegime": "Kurumlar vergisi rejimi",
+      "vatRegime": "KDV rejimi",
+      "taxMainActivity": "Şirket konusu (özet)",
+      "forecastRevenue": "Tahmini yıllık ciro (€)",
+      "founderEmail": "E-posta",
+      "founderPhone": "Telefon",
+      "founderResidenceCountry": "İkamet ülkesi",
+      "foreignAddress": "Yurt dışındaki ikamet adresi",
+      "frAddress": "Fransa'daki ikamet adresi",
+      "residenceStatus": "Oturma izni / durumu (varsa)",
+      "capitalDepositStatus": "Sermaye yatırma durumu"
     },
     "placeholders": {
       "projectName": "Örn. Uluslararası danışmanlık şirketi",
@@ -318,6 +339,22 @@
       "sole_trader": "Şahıs işletmesi sahibi",
       "other": "Diğer"
     },
+    "taxRegimes": {
+      "is": "Kurumlar vergisi (IS)",
+      "ir_option": "Gelir vergisi (IR) — uygunsa seçenek",
+      "tbd": "Belirlenecek"
+    },
+    "vatRegimes": {
+      "exemption": "KDV muafiyeti — uygunsa",
+      "simplified_real": "Basitleştirilmiş gerçek rejim — uygunsa",
+      "standard_real": "Normal gerçek rejim — uygunsa",
+      "tbd": "Belirlenecek"
+    },
+    "capitalDepositStatuses": {
+      "planned": "Sermaye planlandı",
+      "deposited": "Yatırma yapıldı",
+      "certificate_received": "Yatırma belgesi alındı"
+    },
     "notes": {
       "seatLocal": "İşyeri belgesi (tapu senedi veya şirket adına noter onaylı kira sözleşmesi) size aittir — Belgeler adımında yüklenecektir.",
       "statutes": "JurisWoo, şirket türünüze uygun kuruluş sözleşmesini hazırlar. JurisWoo tarafından hazırlanan belgelerin yüklenmesine gerek yoktur.",
@@ -345,7 +382,11 @@
       "turkeySeatAddress": "Henüz bir işyeri adresiniz yoksa, Juriswoo ülkeye göre mevcut sanal ofis/adres seçeneklerini sunabilir.",
       "activityAuthorization": "Seçilen faaliyet, geçerli izinleri, yükümlülükleri veya koşulları değiştirebilir.",
       "turkeyGenericStep": "Bu adım bu prototipte gösterge niteliğindedir. Nihai içerik, kuruluş motoruna ve seçilen ülkenin mevzuat gerekliliklerine bağlanmalıdır.",
-      "turkeyFinalization": "Dosyanız son inceleme için hazır. Bilgiler, ülkeye ve dosyanın niteliğine bağlı olarak iletim veya bir uzmanın müdahalesinden önce kontrol edilecektir."
+      "turkeyFinalization": "Dosyanız son inceleme için hazır. Bilgiler, ülkeye ve dosyanın niteliğine bağlı olarak iletim veya bir uzmanın müdahalesinden önce kontrol edilecektir.",
+      "beneficialOwners": "Gerçek faydalanıcı, ortak ve yönetici aynı kişi olabilir, ancak bu zorunlu değildir — burada şirketi nihai olarak elinde bulunduran veya kontrol eden gerçek kişi(ler)i belirtin.",
+      "beneficialOwnersDocSummary": "Kayıtlı: {{name}} ({{percent}})",
+      "taxActivity": "Bu adım dosyanızın seçeneklerini ve bilgilerini hazırlamaya yardımcı olur; kişiye özel bir vergi analizinin yerini tutmaz.",
+      "inKindContributionWarning": "Ayni sermaye katkısı, katkı tutarına ve niteliğine bağlı olarak bir katkı denetçisinin (commissaire aux apports) müdahalesini gerektirebilir."
     },
     "docStatus": {
       "required": "Zorunlu",
@@ -374,7 +415,19 @@
       "premium": "Premium",
       "premiumDesc": "Gelişmiş destek ve takip.",
       "algeriaPackTitle": "Cezayir Paketi",
-      "algeriaPackDesc": "Kuruluş süreci boyunca JurisWoo desteği."
+      "algeriaPackDesc": "Kuruluş süreci boyunca JurisWoo desteği.",
+      "offerTitle": "JurisWoo teklifiniz",
+      "offerSubtitle": "JurisWoo ücretleri idari masraflardan ve diğer giderlerden ayrıdır.",
+      "awaitingAnswers": "Dosyanıza uygulanacak teklifi belirlemek için ikamet ve şirket türü sorularını yanıtlayın.",
+      "yourOfferBadge": "Teklifiniz",
+      "residentSasuEurl": "Mukim — SASU / EURL",
+      "residentSasuEurlDesc": "Fransa'da ikamet eden tek ortak için standart dosya.",
+      "residentSasSarl": "Mukim — SAS / SARL",
+      "residentSasSarlDesc": "Fransa'da ikamet eden birden fazla ortak için standart dosya.",
+      "nonResident": "Mukim olmayan",
+      "nonResidentDesc": "Yurt dışından Fransız şirketi kurulumu, güçlendirilmiş destekle.",
+      "complex": "Karmaşık dosya",
+      "complexDesc": "Düzenlemeye tabi faaliyet, özel bir yapı veya karmaşık yabancı belgeler."
     },
     "payment": {
       "title": "Ödeme",
@@ -446,10 +499,13 @@
     },
     "stepNames": {
       "Projet": "Proje",
+      "Résidence": "İkamet",
       "Forme juridique": "Şirket türü",
       "Dénomination & siège": "Şirket unvanı ve merkezi",
       "Président": "Başkan",
       "Capital & apports": "Sermaye ve katkılar",
+      "Bénéficiaires effectifs": "Gerçek faydalanıcılar",
+      "Fiscalité & activité": "Vergi ve faaliyet",
       "Statuts": "Ana sözleşme",
       "Annonce légale": "Yasal ilan",
       "Documents": "Belgeler",

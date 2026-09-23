@@ -15,6 +15,8 @@
       "Statuts constitutifs": "Estatutos constitutivos",
       "Justificatif de domiciliation du siège social": "Justificante del domicilio social",
       "Adresse clairement identifiable": "Dirección claramente identificable",
+      "Justificatif de domicile personnel du dirigeant": "Justificante del domicilio personal del administrador",
+      "Adresse personnelle du dirigeant, distincte du siège social": "Dirección personal del administrador, distinta del domicilio social",
       "Attestation de parution de l'avis de constitution": "Certificado de publicación del anuncio de constitución",
       "Support d'annonces légales": "Medio autorizado para anuncios legales",
       "Pièce d'identité du président / représentant": "Documento de identidad del presidente / representante",
@@ -215,6 +217,10 @@
       "title": "¿Dónde deseas constituir tu empresa?",
       "subtitle": "JurisWoo adapta los pasos, documentos y precios al país elegido."
     },
+    "residency": {
+      "title": "¿Reside usted en Francia?",
+      "subtitle": "Esta respuesta determina la oferta de JurisWoo aplicable a su expediente — respóndala antes que cualquier otra pregunta."
+    },
     "legalForm": {
       "title": "Elige tu forma jurídica",
       "subtitle": "Los pasos, la información y los documentos se adaptarán a tu elección.",
@@ -273,7 +279,22 @@
       "currency": "Moneda",
       "additionalInfo": "Información adicional",
       "documentReferenceField": "Documento / referencia",
-      "addressSolution": "Solución de dirección"
+      "addressSolution": "Solución de dirección",
+      "uboName": "Titular real principal",
+      "uboPercent": "Porcentaje / control (opcional)",
+      "uboControl": "Base del control (propiedad u otro)",
+      "otherUbo": "Otros titulares reales (si procede)",
+      "taxRegime": "Régimen de imposición de sociedades",
+      "vatRegime": "Régimen de IVA",
+      "taxMainActivity": "Objeto social (resumen)",
+      "forecastRevenue": "Previsión de facturación anual (€)",
+      "founderEmail": "Correo electrónico",
+      "founderPhone": "Teléfono",
+      "founderResidenceCountry": "País de residencia",
+      "foreignAddress": "Dirección de residencia en el extranjero",
+      "frAddress": "Dirección de residencia en Francia",
+      "residenceStatus": "Permiso / situación de residencia (si procede)",
+      "capitalDepositStatus": "Estado del depósito de capital"
     },
     "placeholders": {
       "projectName": "Ej. Empresa de consultoría internacional",
@@ -318,6 +339,22 @@
       "sole_trader": "Empresario individual",
       "other": "Otro"
     },
+    "taxRegimes": {
+      "is": "Impuesto de sociedades (IS)",
+      "ir_option": "IRPF — opción si procede",
+      "tbd": "Por determinar"
+    },
+    "vatRegimes": {
+      "exemption": "Franquicia de IVA — si procede",
+      "simplified_real": "Régimen real simplificado — si procede",
+      "standard_real": "Régimen real normal — si procede",
+      "tbd": "Por determinar"
+    },
+    "capitalDepositStatuses": {
+      "planned": "Capital previsto",
+      "deposited": "Depósito realizado",
+      "certificate_received": "Certificado de depósito recibido"
+    },
     "notes": {
       "seatLocal": "El justificante del local (escritura de propiedad o contrato de alquiler notarial a nombre de la empresa) corre por tu cuenta — se subirá en el paso Documentos.",
       "statutes": "JurisWoo prepara el acta constitutiva de tu forma jurídica. Los documentos preparados por JurisWoo no necesitan subirse.",
@@ -345,7 +382,11 @@
       "turkeySeatAddress": "Si aún no dispones de una dirección profesional, Juriswoo puede presentarte las opciones de domiciliación disponibles según el país.",
       "activityAuthorization": "La actividad seleccionada puede modificar las autorizaciones, obligaciones o condiciones aplicables.",
       "turkeyGenericStep": "Esta etapa es indicativa en este prototipo. El contenido definitivo debe conectarse al motor de constitución y a los requisitos regulatorios del país seleccionado.",
-      "turkeyFinalization": "Tu expediente está listo para la última revisión. La información se verificará antes de su transmisión o de la intervención de un profesional, según el país y la naturaleza del expediente."
+      "turkeyFinalization": "Tu expediente está listo para la última revisión. La información se verificará antes de su transmisión o de la intervención de un profesional, según el país y la naturaleza del expediente.",
+      "beneficialOwners": "Un titular real, un socio y un directivo pueden ser la misma persona, pero no necesariamente — indique aquí a la(s) persona(s) física(s) que en última instancia poseen o controlan la sociedad.",
+      "beneficialOwnersDocSummary": "Registrado: {{name}} ({{percent}})",
+      "taxActivity": "Este paso sirve para preparar las opciones e información del expediente; no sustituye un análisis fiscal personalizado.",
+      "inKindContributionWarning": "Una aportación en especie puede requerir la intervención de un auditor de aportaciones (commissaire aux apports), según el importe y la naturaleza de los bienes aportados."
     },
     "docStatus": {
       "required": "Obligatorio",
@@ -374,7 +415,19 @@
       "premium": "Premium",
       "premiumDesc": "Acompañamiento reforzado y seguimiento.",
       "algeriaPackTitle": "Pack Argelia",
-      "algeriaPackDesc": "Acompañamiento de JurisWoo durante todo el proceso de constitución."
+      "algeriaPackDesc": "Acompañamiento de JurisWoo durante todo el proceso de constitución.",
+      "offerTitle": "Su oferta JurisWoo",
+      "offerSubtitle": "Los honorarios de JurisWoo son independientes de los gastos administrativos y desembolsos.",
+      "awaitingAnswers": "Responda a las preguntas de residencia y forma jurídica para determinar la oferta aplicable a su expediente.",
+      "yourOfferBadge": "Su oferta",
+      "residentSasuEurl": "Residente — SASU / EURL",
+      "residentSasuEurlDesc": "Expediente estándar para un socio único residente en Francia.",
+      "residentSasSarl": "Residente — SAS / SARL",
+      "residentSasSarlDesc": "Expediente estándar para varios socios residentes en Francia.",
+      "nonResident": "No residente",
+      "nonResidentDesc": "Constitución de una sociedad francesa desde el extranjero, con acompañamiento reforzado.",
+      "complex": "Expediente complejo",
+      "complexDesc": "Actividad regulada, estructura particular o documentos extranjeros complejos."
     },
     "payment": {
       "title": "Pago",
@@ -446,10 +499,13 @@
     },
     "stepNames": {
       "Projet": "Proyecto",
+      "Résidence": "Residencia",
       "Forme juridique": "Forma jurídica",
       "Dénomination & siège": "Denominación y domicilio social",
       "Président": "Presidente",
       "Capital & apports": "Capital y aportaciones",
+      "Bénéficiaires effectifs": "Titulares reales",
+      "Fiscalité & activité": "Fiscalidad y actividad",
       "Statuts": "Estatutos",
       "Annonce légale": "Anuncio legal",
       "Documents": "Documentos",

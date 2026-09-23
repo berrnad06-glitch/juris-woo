@@ -15,6 +15,8 @@
       "Statuts constitutifs": "Statuto costitutivo",
       "Justificatif de domiciliation du siège social": "Documento attestante la domiciliazione della sede legale",
       "Adresse clairement identifiable": "Indirizzo chiaramente identificabile",
+      "Justificatif de domicile personnel du dirigeant": "Giustificativo del domicilio personale dell'amministratore",
+      "Adresse personnelle du dirigeant, distincte du siège social": "Indirizzo personale dell'amministratore, distinto dalla sede legale",
       "Attestation de parution de l'avis de constitution": "Attestazione di pubblicazione dell'avviso di costituzione",
       "Support d'annonces légales": "Mezzo autorizzato per gli annunci legali",
       "Pièce d'identité du président / représentant": "Documento d'identità del presidente / rappresentante",
@@ -215,6 +217,10 @@
       "title": "Dove desideri costituire la tua azienda?",
       "subtitle": "JurisWoo adatta i passaggi, i documenti e le tariffe al Paese selezionato."
     },
+    "residency": {
+      "title": "Risiede in Francia?",
+      "subtitle": "Questa risposta determina l'offerta JurisWoo applicabile al suo fascicolo — risponda prima di qualsiasi altra domanda."
+    },
     "legalForm": {
       "title": "Scegli la tua forma giuridica",
       "subtitle": "I passaggi, le informazioni e i documenti saranno adattati alla tua scelta.",
@@ -273,7 +279,22 @@
       "currency": "Valuta",
       "additionalInfo": "Informazioni aggiuntive",
       "documentReferenceField": "Documento / riferimento",
-      "addressSolution": "Soluzione di indirizzo"
+      "addressSolution": "Soluzione di indirizzo",
+      "uboName": "Titolare effettivo principale",
+      "uboPercent": "Percentuale / controllo (opzionale)",
+      "uboControl": "Base del controllo (proprietà o altro)",
+      "otherUbo": "Altri titolari effettivi (se applicabile)",
+      "taxRegime": "Regime di imposizione sulle società",
+      "vatRegime": "Regime IVA",
+      "taxMainActivity": "Oggetto sociale (sintesi)",
+      "forecastRevenue": "Previsione di fatturato annuo (€)",
+      "founderEmail": "Email",
+      "founderPhone": "Telefono",
+      "founderResidenceCountry": "Paese di residenza",
+      "foreignAddress": "Indirizzo di residenza all'estero",
+      "frAddress": "Indirizzo di residenza in Francia",
+      "residenceStatus": "Permesso / status di soggiorno (se applicabile)",
+      "capitalDepositStatus": "Stato del deposito del capitale"
     },
     "placeholders": {
       "projectName": "Es. Società di consulenza internazionale",
@@ -318,6 +339,22 @@
       "sole_trader": "Imprenditore individuale",
       "other": "Altro"
     },
+    "taxRegimes": {
+      "is": "Imposta sulle società (IS)",
+      "ir_option": "Imposta sul reddito (IR) — opzione se applicabile",
+      "tbd": "Da determinare"
+    },
+    "vatRegimes": {
+      "exemption": "Franchigia IVA — se applicabile",
+      "simplified_real": "Regime reale semplificato — se applicabile",
+      "standard_real": "Regime reale normale — se applicabile",
+      "tbd": "Da determinare"
+    },
+    "capitalDepositStatuses": {
+      "planned": "Capitale previsto",
+      "deposited": "Deposito effettuato",
+      "certificate_received": "Attestazione di deposito ricevuta"
+    },
     "notes": {
       "seatLocal": "La prova della sede (atto di proprietà o contratto di locazione notarile a nome della società) è a tuo carico — andrà caricata nel passaggio Documenti.",
       "statutes": "JurisWoo redige gli atti costitutivi adatti alla tua forma giuridica. I documenti creati da JurisWoo non devono essere caricati.",
@@ -345,7 +382,11 @@
       "turkeySeatAddress": "Se non disponi ancora di un indirizzo professionale, Juriswoo può presentarti le opzioni di domiciliazione disponibili a seconda del paese.",
       "activityAuthorization": "L'attività selezionata può modificare le autorizzazioni, gli obblighi o le condizioni applicabili.",
       "turkeyGenericStep": "Questa fase è indicativa in questo prototipo. Il contenuto definitivo dovrà essere collegato al motore di costituzione e ai requisiti normativi del paese selezionato.",
-      "turkeyFinalization": "La tua pratica è pronta per l'ultima verifica. Le informazioni saranno controllate prima della trasmissione o dell'intervento di un professionista, a seconda del paese e della natura della pratica."
+      "turkeyFinalization": "La tua pratica è pronta per l'ultima verifica. Le informazioni saranno controllate prima della trasmissione o dell'intervento di un professionista, a seconda del paese e della natura della pratica.",
+      "beneficialOwners": "Un titolare effettivo, un socio e un amministratore possono essere la stessa persona, ma non necessariamente — indicare qui la persona o le persone fisiche che possiedono o controllano in ultima istanza la società.",
+      "beneficialOwnersDocSummary": "Registrato: {{name}} ({{percent}})",
+      "taxActivity": "Questa fase serve a preparare le opzioni e le informazioni del fascicolo; non sostituisce un'analisi fiscale personalizzata.",
+      "inKindContributionWarning": "Un conferimento in natura può richiedere l'intervento di un revisore dei conferimenti (commissaire aux apports), a seconda dell'importo e della natura dei beni conferiti."
     },
     "docStatus": {
       "required": "Obbligatorio",
@@ -374,7 +415,19 @@
       "premium": "Premium",
       "premiumDesc": "Supporto completo e monitoraggio prioritario.",
       "algeriaPackTitle": "Pacchetto Algeria",
-      "algeriaPackDesc": "Accompagnamento JurisWoo lungo l'intero percorso di costituzione."
+      "algeriaPackDesc": "Accompagnamento JurisWoo lungo l'intero percorso di costituzione.",
+      "offerTitle": "La sua offerta JurisWoo",
+      "offerSubtitle": "Gli onorari JurisWoo sono distinti dalle spese amministrative ed esborsi.",
+      "awaitingAnswers": "Risponda alle domande su residenza e forma giuridica per determinare l'offerta applicabile al suo fascicolo.",
+      "yourOfferBadge": "La sua offerta",
+      "residentSasuEurl": "Residente — SASU / EURL",
+      "residentSasuEurlDesc": "Fascicolo standard per un socio unico residente in Francia.",
+      "residentSasSarl": "Residente — SAS / SARL",
+      "residentSasSarlDesc": "Fascicolo standard per più soci residenti in Francia.",
+      "nonResident": "Non residente",
+      "nonResidentDesc": "Costituzione di una società francese dall'estero, con assistenza rafforzata.",
+      "complex": "Fascicolo complesso",
+      "complexDesc": "Attività regolamentata, struttura particolare o documenti esteri complessi."
     },
     "payment": {
       "title": "Pagamento",
@@ -446,10 +499,13 @@
     },
     "stepNames": {
       "Projet": "Progetto",
+      "Résidence": "Residenza",
       "Forme juridique": "Forma giuridica",
       "Dénomination & siège": "Denominazione e sede",
       "Président": "Presidente",
       "Capital & apports": "Capitale e conferimenti",
+      "Bénéficiaires effectifs": "Titolari effettivi",
+      "Fiscalité & activité": "Fiscalità e attività",
       "Statuts": "Statuto",
       "Annonce légale": "Annuncio legale",
       "Documents": "Documenti",

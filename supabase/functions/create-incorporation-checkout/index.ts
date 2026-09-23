@@ -2,8 +2,8 @@
 // pattern exactly (client-only, creates/reuses a Stripe customer, starts a
 // one-time `mode: 'payment'` Checkout Session) — priced off the request's
 // own country+plan instead of a document_catalog row, since incorporation
-// pricing is a small fixed set (France's 3 tiers, Algeria's flat pack)
-// rather than a per-catalog-entry price.
+// pricing is a small fixed set (France's 4 residency/legal-form tiers,
+// Algeria's flat pack) rather than a per-catalog-entry price.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17";
 
@@ -30,19 +30,68 @@ interface IncorporationRow {
 }
 
 // Same values as src/shared/lib/companyIncorporation.ts (FRANCE_PLANS /
-// ALGERIA_PACK) — duplicated here since edge functions can't import from
-// src/. Keep both in sync if pricing ever changes.
+// ALGERIA_PACK / COMPLEX_FRANCE_PLAN_KEY) — duplicated here since edge
+// functions can't import from src/. Keep both in sync if pricing ever
+// changes. Tier is fully determined client-side by residency + legal form
+// (see determineFrancePlan) — this function only resolves the already-
+// chosen `plan` key to its Stripe price, same as before.
 const FRANCE_PLANS: Record<string, { priceCents: number; stripePriceId: string }> = {
-  "79": { priceCents: 7900, stripePriceId: "price_1UEBAo3p35nLtrvw9QuFtvKX" },
-  "149": { priceCents: 14900, stripePriceId: "price_1UBFxj3p35nLtrvwUDzCZv9Y" },
-  "229": { priceCents: 22900, stripePriceId: "price_1UBG023p35nLtrvwTzLmt3Ii" },
+  "790": { priceCents: 79000, stripePriceId: "price_1UIrOp3p35nLtrvwXClFk12F" }, // Resident, SASU/EURL
+  "990": { priceCents: 99000, stripePriceId: "price_1UIrQa3p35nLtrvwvTDh1Zjy" }, // Resident, SAS/SARL
+  "1290": { priceCents: 129000, stripePriceId: "price_1UIrS83p35nLtrvw6GqPPDTn" }, // Non-resident
+  "1690": { priceCents: 169000, stripePriceId: "price_1UIrTk3p35nLtrvw8AqoiBWh" }, // Complex dossier
 };
+// The "Complex dossier" tier — kept as its own constant so the Complex-tier
+// checkout branch below can be found/swapped independently of the France
+// pricing table itself.
+const COMPLEX_FRANCE_PLAN_KEY = "1690";
 const ALGERIA_PACK = { priceCents: 249000, stripePriceId: "price_1UAXu23p35nLtrvwlZvQNrrM" };
 
 function resolvePrice(country: string, plan: string | null): { priceCents: number; stripePriceId: string } | null {
   if (country === "Algérie") return ALGERIA_PACK;
   if (!plan) return null;
   return FRANCE_PLANS[plan] ?? null;
+}
+
+// ── Complex-tier checkout (isolated on purpose) ─────────────────────────
+// The client hasn't confirmed yet whether the Complex dossier tier (1690€)
+// should go through direct Stripe payment (current behavior, identical to
+// every other tier) or a "request a quote" flow instead. Everything that
+// tier-specific decision touches is kept inside this one function, so
+// swapping it later — e.g. to create a lead/notify staff and redirect to a
+// contact page instead of a Checkout Session — never requires touching
+// resolvePrice, the standard-tier checkout below, or the France pricing
+// table above.
+async function createComplexTierCheckoutSession(
+  stripe: Stripe,
+  params: { customerId: string; price: { stripePriceId: string }; origin: string; incorp: IncorporationRow; clientId: string },
+): Promise<Stripe.Checkout.Session> {
+  const { customerId, price, origin, incorp, clientId } = params;
+  return await stripe.checkout.sessions.create({
+    mode: "payment",
+    customer: customerId,
+    line_items: [{ price: price.stripePriceId, quantity: 1 }],
+    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}`,
+    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}`,
+    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, tier: "complex" },
+    invoice_creation: { enabled: true },
+  });
+}
+
+async function createStandardCheckoutSession(
+  stripe: Stripe,
+  params: { customerId: string; price: { stripePriceId: string }; origin: string; incorp: IncorporationRow; clientId: string },
+): Promise<Stripe.Checkout.Session> {
+  const { customerId, price, origin, incorp, clientId } = params;
+  return await stripe.checkout.sessions.create({
+    mode: "payment",
+    customer: customerId,
+    line_items: [{ price: price.stripePriceId, quantity: 1 }],
+    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}`,
+    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}`,
+    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId },
+    invoice_creation: { enabled: true },
+  });
 }
 
 Deno.serve(async (req: Request) => {
@@ -94,9 +143,11 @@ Deno.serve(async (req: Request) => {
   if (!incorp.legal_form) {
     return json({ error: "Choose a legal form before checking out." }, 400);
   }
-  // Algeria has no tier choice — plan is only required for France.
+  // Algeria has no tier choice — plan is only required for France. The
+  // France tier itself is derived from residency + legal form on the
+  // client (determineFrancePlan) before this endpoint is ever called.
   if (incorp.country === "France" && !incorp.plan) {
-    return json({ error: "Choose a formule (Essentiel / Accompagné / Premium) before checking out." }, 400);
+    return json({ error: "Complete the residency and legal form questions before checking out." }, 400);
   }
 
   const price = resolvePrice(incorp.country, incorp.plan);
@@ -124,15 +175,11 @@ Deno.serve(async (req: Request) => {
   }
 
   const origin = req.headers.get("origin") || "https://www.juriswoo.my";
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    customer: customerId,
-    line_items: [{ price: price.stripePriceId, quantity: 1 }],
-    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}`,
-    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}`,
-    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: profile.id },
-    invoice_creation: { enabled: true },
-  });
+  const sessionParams = { customerId, price, origin, incorp, clientId: profile.id };
+  const session =
+    incorp.country === "France" && incorp.plan === COMPLEX_FRANCE_PLAN_KEY
+      ? await createComplexTierCheckoutSession(stripe, sessionParams)
+      : await createStandardCheckoutSession(stripe, sessionParams);
 
   const { error: sessionUpdateError } = await admin
     .from("company_incorporation_requests")

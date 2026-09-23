@@ -54,7 +54,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
   France: {
     // Literal transcription of forms.SAS from the France source file.
     SAS: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Associés & président","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Associés & président","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
       label: 'SAS',
       questions: ['Un ou plusieurs associés', 'Président désigné', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -66,6 +66,19 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
         "Déclarer la création via le Guichet unique"
       ],
 
+      // Flagged, not changed: the mockup lists "Attestation de dépôt du
+      // capital" and "Déclaration des bénéficiaires effectifs" as required,
+      // but they stay 'conditional' here (same as every other France legal
+      // form's docs[] below) — getStepErrors's 'documents' case (see the
+      // wizard component) blocks step progression on every 'required' doc,
+      // and neither of these has a real trigger condition modeled in this
+      // data (status is the only structured field). Capital isn't
+      // necessarily deposited yet when this checklist is first shown, and
+      // the UBO step is now a real data-collection step of its own (see
+      // 'beneficialOwners' above) rather than only a document — making
+      // either 'required' would block every dossier on an upload the
+      // client may not yet be able to produce. Left as a product decision
+      // for the client to confirm rather than silently flipped.
       docs: [
         {
           "name": "Statuts de la société datés et signés",
@@ -86,6 +99,11 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
           "name": "Pièce d'identité du président / représentant",
           "status": "required",
           "description": "Dirigeant"
+        },
+        {
+          "name": "Justificatif de domicile personnel du dirigeant",
+          "status": "required",
+          "description": "Adresse personnelle du dirigeant, distincte du siège social"
         },
         {
           "name": "Déclaration de non-condamnation et attestation de filiation",
@@ -116,7 +134,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.SASU.
     SASU: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Président","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Président","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
       label: 'SASU',
       questions: ['Un associé unique', 'Président désigné', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -150,6 +168,11 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
           "description": "Dirigeant"
         },
         {
+          "name": "Justificatif de domicile personnel du dirigeant",
+          "status": "required",
+          "description": "Adresse personnelle du dirigeant, distincte du siège social"
+        },
+        {
           "name": "Déclaration de non-condamnation et attestation de filiation",
           "status": "required",
           "description": "Dirigeant concerné"
@@ -178,7 +201,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.SARL (France).
     SARL: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Associés & gérant(s)","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Associés & gérant(s)","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
       label: 'SARL',
       questions: ['2 à 100 associés', 'Un ou plusieurs gérants', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -211,6 +234,11 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
           "description": "Dirigeant(s)"
         },
         {
+          "name": "Justificatif de domicile personnel du dirigeant",
+          "status": "required",
+          "description": "Adresse personnelle du dirigeant, distincte du siège social"
+        },
+        {
           "name": "Déclaration de non-condamnation et attestation de filiation",
           "status": "required",
           "description": "Gérant(s) concerné(s)"
@@ -239,7 +267,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.EURL (France).
     EURL: {
-      wizardSteps: ["Projet","Forme juridique","Dénomination & siège","Gérant","Capital & apports","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Gérant","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
       label: 'EURL',
       questions: ['Un associé unique', 'Gérant désigné', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -272,6 +300,11 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
           "description": "Dirigeant"
         },
         {
+          "name": "Justificatif de domicile personnel du dirigeant",
+          "status": "required",
+          "description": "Adresse personnelle du dirigeant, distincte du siège social"
+        },
+        {
           "name": "Déclaration de non-condamnation et attestation de filiation",
           "status": "required",
           "description": "Gérant concerné"
@@ -300,7 +333,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.EI.
     EI: {
-      wizardSteps: ["Projet","Forme juridique","Identité & activité","Domiciliation","Activité réglementée","Documents","Mandat JurisWoo","Formule","Paiement","Guichet unique","Finalisation"],
+      wizardSteps: ["Projet","Résidence","Forme juridique","Identité & activité","Domiciliation","Activité réglementée","Fiscalité & activité","Documents","Mandat JurisWoo","Formule","Paiement","Guichet unique","Finalisation"],
       label: 'Entreprise individuelle',
       questions: ['Activité définie', "Adresse de l'entreprise", 'Entrepreneur identifié', 'Régime fiscal/social à déterminer'],
       steps: [
@@ -322,7 +355,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.MICRO.
     Micro: {
-      wizardSteps: ["Projet","Forme juridique","Identité & activité","Éligibilité micro-entreprise","Domiciliation","Activité réglementée","Documents","Mandat JurisWoo","Formule","Paiement","Guichet unique","Finalisation"],
+      wizardSteps: ["Projet","Résidence","Forme juridique","Identité & activité","Éligibilité micro-entreprise","Domiciliation","Activité réglementée","Fiscalité & activité","Documents","Mandat JurisWoo","Formule","Paiement","Guichet unique","Finalisation"],
       label: 'Micro-entreprise',
       questions: ['Activité définie', "Adresse de l'entreprise", 'Entrepreneur identifié', 'Éligibilité au régime vérifiée'],
       steps: [
@@ -854,6 +887,57 @@ export function translateCommonOption(key: string, t: TFunction): string {
   return t(`incorporation.commonOptions.${key}`, { defaultValue: fallback });
 }
 
+// ─── Fiscalité & activité (France, tax/VAT regime) ─────────────────────
+// Same canonical-key/display-label split as MANDATE_ROLE_KEYS/
+// YES_NO_*_OPTION_KEYS above — this step doesn't decide the applicable
+// regime (that's a real tax analysis), it only records what the client
+// declared, same spirit as isRegulatedSector elsewhere in this file.
+export const TAX_REGIME_KEYS = ['is', 'ir_option', 'tbd'] as const;
+export type TaxRegimeKey = (typeof TAX_REGIME_KEYS)[number];
+
+const TAX_REGIME_LABELS_FR: Record<TaxRegimeKey, string> = {
+  is: 'IS',
+  ir_option: 'IR — option si applicable',
+  tbd: 'À déterminer',
+};
+
+export function translateTaxRegime(key: string, t: TFunction): string {
+  const fallback = TAX_REGIME_LABELS_FR[key as TaxRegimeKey] ?? key;
+  return t(`incorporation.taxRegimes.${key}`, { defaultValue: fallback });
+}
+
+export const VAT_REGIME_KEYS = ['exemption', 'simplified_real', 'standard_real', 'tbd'] as const;
+export type VatRegimeKey = (typeof VAT_REGIME_KEYS)[number];
+
+const VAT_REGIME_LABELS_FR: Record<VatRegimeKey, string> = {
+  exemption: 'Franchise en base — si applicable',
+  simplified_real: 'Réel simplifié — si applicable',
+  standard_real: 'Réel normal — si applicable',
+  tbd: 'À déterminer',
+};
+
+export function translateVatRegime(key: string, t: TFunction): string {
+  const fallback = VAT_REGIME_LABELS_FR[key as VatRegimeKey] ?? key;
+  return t(`incorporation.vatRegimes.${key}`, { defaultValue: fallback });
+}
+
+// ─── Capital & apports (France, capital-deposit status) ────────────────
+// Mockup's own distinction between "capital prévu", "dépôt effectué" and
+// "attestation de dépôt reçue" — same canonical-key/label split as above.
+export const CAPITAL_DEPOSIT_STATUS_KEYS = ['planned', 'deposited', 'certificate_received'] as const;
+export type CapitalDepositStatusKey = (typeof CAPITAL_DEPOSIT_STATUS_KEYS)[number];
+
+const CAPITAL_DEPOSIT_STATUS_LABELS_FR: Record<CapitalDepositStatusKey, string> = {
+  planned: 'Capital prévu',
+  deposited: 'Dépôt effectué',
+  certificate_received: 'Attestation de dépôt reçue',
+};
+
+export function translateCapitalDepositStatus(key: string, t: TFunction): string {
+  const fallback = CAPITAL_DEPOSIT_STATUS_LABELS_FR[key as CapitalDepositStatusKey] ?? key;
+  return t(`incorporation.capitalDepositStatuses.${key}`, { defaultValue: fallback });
+}
+
 // ─── Step-content classification ───────────────────────────────────────
 // Classifies a step by name into which generic content block it needs.
 // Kept name-driven (not index-driven) since several different per-form
@@ -862,11 +946,27 @@ export function translateCommonOption(key: string, t: TFunction): string {
 
 export type StepKind =
   | 'project'
+  // France only — standalone step asking only isResidentOfCreationCountry
+  // (pulled out of 'legalForm' per the client's mockup, which asks
+  // residency first, on its own, before anything else — it's the single
+  // most consequential question for which France tier applies).
+  | 'residency'
   | 'legalForm'
   | 'companyName'
   | 'seatLocal'
   | 'directors'
   | 'capital'
+  // France only — SAS/SASU/SARL/EURL's dedicated beneficial-owners step
+  // (mockup step 7). Not offered to EI/Micro: those are sole-trader forms
+  // where the entrepreneur is already the only person identified anywhere
+  // in the dossier, so a separate UBO identification step would just repeat
+  // the 'identityActivity' step's own answers.
+  | 'beneficialOwners'
+  // France only — tax regime, VAT regime, corporate purpose (for tax
+  // purposes) and forecast revenue (mockup step 8). Offered to every
+  // France legal form, including EI/Micro, since the tax/VAT regime
+  // question is independent of having associates or share capital.
+  | 'taxActivity'
   | 'statutes'
   | 'announcement'
   | 'documents'
@@ -915,11 +1015,14 @@ const DIRECTOR_STEP_NAMES = new Set([
 
 export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Projet') return 'project';
+  if (stepName === 'Résidence') return 'residency';
   if (stepName === 'Forme juridique') return 'legalForm';
   if (stepName === 'Dénomination & siège' || stepName === 'Dénomination') return 'companyName';
   if (stepName === 'Siège & local' || stepName === 'Siège & adresse') return 'seatLocal';
   if (DIRECTOR_STEP_NAMES.has(stepName)) return 'directors';
   if (stepName === 'Capital' || stepName === 'Capital & apports') return 'capital';
+  if (stepName === 'Bénéficiaires effectifs') return 'beneficialOwners';
+  if (stepName === 'Fiscalité & activité') return 'taxActivity';
   if (stepName === 'Statuts' || stepName === 'Statuts & notaire') return 'statutes';
   if (stepName === 'Annonce légale' || stepName === 'Publication') return 'announcement';
   if (stepName === 'Documents' || stepName === 'Documents des associés') return 'documents';
@@ -961,10 +1064,11 @@ export function resolveStepKind(stepName: string, country: IncorporationCountry)
 }
 
 // ─── Pricing ────────────────────────────────────────────────────────────
-// France: 3 flat tiers, no per-form price variation. Algeria: single flat
-// pack, no tier choice. Stripe Price/Product ids supplied directly by the
-// client — real one-time Prices, not placeholders.
-export type FrancePlanKey = '79' | '149' | '229';
+// France: residency + legal form (+ a "Complex dossier" override) determine
+// a single applicable tier — the client no longer picks freely among the
+// four. Algeria: single flat pack, no tier choice. Stripe Price/Product ids
+// supplied directly by the client — real one-time Prices, not placeholders.
+export type FrancePlanKey = '790' | '990' | '1290' | '1690';
 
 export interface IncorporationPlanOption {
   key: string;
@@ -973,14 +1077,33 @@ export interface IncorporationPlanOption {
   stripeProductId: string;
 }
 
+// The "Complex dossier" tier's checkout mechanism (direct payment vs. a
+// "request a quote" flow) is still pending client confirmation — this key
+// is exported so the wizard and the create-incorporation-checkout edge
+// function can each isolate their Complex-tier branch behind it, so that
+// swapping the Complex tier's action later doesn't touch the France
+// pricing/tier logic itself.
+export const COMPLEX_FRANCE_PLAN_KEY: FrancePlanKey = '1690';
+
 // No tier is marked "featured" — the wizard's own Formule step doesn't
-// mark one either. Recommending "Accompagné" as featured would be
-// inventing a business decision never stated for this specific service.
+// mark one either. Recommending one tier as featured would be inventing a
+// business decision never stated for this specific service.
 export const FRANCE_PLANS: Record<FrancePlanKey, IncorporationPlanOption> = {
-  '79': { key: '79', priceCents: 7900, stripePriceId: 'price_1UEBAo3p35nLtrvw9QuFtvKX', stripeProductId: 'prod_VEeT00ZGWqukpe' },
-  '149': { key: '149', priceCents: 14900, stripePriceId: 'price_1UBFxj3p35nLtrvwUDzCZv9Y', stripeProductId: 'prod_VBdEFZ6Qw20QCM' },
-  '229': { key: '229', priceCents: 22900, stripePriceId: 'price_1UBG023p35nLtrvwTzLmt3Ii', stripeProductId: 'prod_VBdGMzYDnGncEJ' },
+  '790': { key: '790', priceCents: 79000, stripePriceId: 'price_1UIrOp3p35nLtrvwXClFk12F', stripeProductId: 'prod_VJUNxbeKXy6eG6' },
+  '990': { key: '990', priceCents: 99000, stripePriceId: 'price_1UIrQa3p35nLtrvwvTDh1Zjy', stripeProductId: 'prod_VJUPdYRjTtmMR5' },
+  '1290': { key: '1290', priceCents: 129000, stripePriceId: 'price_1UIrS83p35nLtrvw6GqPPDTn', stripeProductId: 'prod_VJURZbpE0VNoIK' },
+  '1690': { key: COMPLEX_FRANCE_PLAN_KEY, priceCents: 169000, stripePriceId: 'price_1UIrTk3p35nLtrvw8AqoiBWh', stripeProductId: 'prod_VJUSaypQsfLXc0' },
 };
+
+// Display order + i18n key pair for each France tier — shared by the
+// wizard's Formule step and the public pricing page so both read the same
+// name/description copy and can never drift apart.
+export const FRANCE_TIER_DISPLAY: { plan: FrancePlanKey; nameKey: string; descKey: string }[] = [
+  { plan: '790', nameKey: 'residentSasuEurl', descKey: 'residentSasuEurlDesc' },
+  { plan: '990', nameKey: 'residentSasSarl', descKey: 'residentSasSarlDesc' },
+  { plan: '1290', nameKey: 'nonResident', descKey: 'nonResidentDesc' },
+  { plan: '1690', nameKey: 'complex', descKey: 'complexDesc' },
+];
 
 export const ALGERIA_PACK: IncorporationPlanOption = {
   key: 'algeria_pack',
@@ -993,4 +1116,45 @@ export function planOptionFor(country: IncorporationCountry, plan: string | null
   if (country === 'Algérie') return ALGERIA_PACK;
   if (!plan) return null;
   return FRANCE_PLANS[plan as FrancePlanKey] ?? null;
+}
+
+// Determines the single France tier applicable to this dossier from what
+// the wizard has already collected:
+//  - residency ('yes'/'no' from the reused isResidentOfCreationCountry
+//    field, asked on France's own "Forme juridique" step) is the primary
+//    split;
+//  - within residents, SASU/EURL (single-owner forms) price lower than
+//    SAS/SARL (multi-party forms) — matches the four real Stripe tiers
+//    the client created;
+//  - a regulated activity (isRegulatedSector === 'yes', same field Turkey
+//    already asks) always overrides to the Complex-dossier tier, since a
+//    regulated activity is exactly the case that already requires an
+//    extra "Autorisation, diplôme ou titre professionnel" document for
+//    every France legal form (see FORM_WORKFLOWS.France[*].docs above) —
+//    i.e. it's already the signal this codebase treats as "more involved
+//    than the standard dossier".
+//  - EI/Micro (sole-trader forms) aren't named in the client's 4 tiers;
+//    as single-owner structures they're closest to SASU/EURL, so they're
+//    priced on that branch pending explicit client confirmation.
+export function determineFrancePlan(
+  isResident: 'yes' | 'no' | '' | null | undefined,
+  legalForm: string | null | undefined,
+  isRegulatedActivity: 'yes' | 'no' | 'unknown' | '' | null | undefined,
+): FrancePlanKey | null {
+  if (isRegulatedActivity === 'yes') return COMPLEX_FRANCE_PLAN_KEY;
+  if (isResident === 'no') return '1290';
+  if (isResident !== 'yes') return null;
+  if (legalForm === 'SAS' || legalForm === 'SARL') return '990';
+  if (legalForm === 'SASU' || legalForm === 'EURL' || legalForm === 'EI' || legalForm === 'Micro') return '790';
+  return null;
+}
+
+// Which of the two "resident" tiers applies, based on legal form alone —
+// used by the Formule step's 3-card display (Resident / Non-resident /
+// Complex, mirroring the client's mockup) to pick a single Resident
+// card's price/label regardless of whether residency has been answered
+// yet. Same SAS/SARL-vs-SASU/EURL/EI/Micro split as determineFrancePlan
+// above, just without the residency/regulated-activity gating.
+export function franceResidentTierKey(legalForm: string | null | undefined): '790' | '990' {
+  return legalForm === 'SAS' || legalForm === 'SARL' ? '990' : '790';
 }

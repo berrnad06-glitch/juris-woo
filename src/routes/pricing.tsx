@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
-import { FRANCE_PLANS, ALGERIA_PACK, type FrancePlanKey } from "../shared/lib/companyIncorporation";
+import { FRANCE_PLANS, FRANCE_TIER_DISPLAY, ALGERIA_PACK } from "../shared/lib/companyIncorporation";
 import "../i18n";
 
 export const Route = createFileRoute("/pricing")({
@@ -22,18 +22,6 @@ function Feature({ text }: { text: string }) {
     </li>
   );
 }
-
-// France tiers, in display order — wording (name/description) reused
-// verbatim from incorporation.formule.* (the same copy the incorporation
-// wizard's own Formule step shows), prices from FRANCE_PLANS (the real
-// Stripe amounts), so this page can never drift from what's actually
-// charged. No tier is marked "featured": the wizard's Formule step
-// doesn't mark one either (see companyIncorporation.ts).
-const FRANCE_TIER_KEYS: { plan: FrancePlanKey; nameKey: string; descKey: string }[] = [
-  { plan: "79", nameKey: "essential", descKey: "essentialDesc" },
-  { plan: "149", nameKey: "accompanied", descKey: "accompaniedDesc" },
-  { plan: "229", nameKey: "premium", descKey: "premiumDesc" },
-];
 
 function PricingPage() {
   useFadeUp();
@@ -128,7 +116,7 @@ function PricingPage() {
             <h3 className="jwp-country-label">🇫🇷 {t("pricing.incorporation.france.title")}</h3>
             <p className="jwp-country-sub">{t("incorporation.formule.subtitle")}</p>
             <div className="jwp-plans-grid jwp-france-plans">
-              {FRANCE_TIER_KEYS.map((tier, i) => {
+              {FRANCE_TIER_DISPLAY.map((tier, i) => {
                 const plan = FRANCE_PLANS[tier.plan];
                 return (
                   <div

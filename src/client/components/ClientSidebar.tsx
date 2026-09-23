@@ -24,14 +24,14 @@ import { WP_LINKS } from '../../constants/wpLinks';
 // below as a fully functional item, not a locked placeholder. "Mes
 // démarches" remains deliberately absent — still a known gap, not guessed.
 const navItems = [
-  { to: '/dashboard',              label: 'dashboard.sidebar.overview',     icon: LayoutDashboard, exact: true  },
-  { to: '/dashboard/company',      label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
-  { to: '/dashboard/my-company',   label: 'dashboard.sidebar.myCompany',    icon: Briefcase,       exact: false },
-  { to: '/dashboard/monitoring',   label: 'dashboard.sidebar.legalMonitoring', icon: Radar,        exact: false },
-  { to: '/dashboard/new',          label: 'dashboard.sidebar.newDocument',  icon: PlusCircle,      exact: false },
-  { to: '/dashboard/documents',    label: 'dashboard.sidebar.myDocuments',  icon: FileText,        exact: false },
-  { to: '/dashboard/verification', label: 'dashboard.sidebar.verification', icon: ShieldCheck,     exact: false },
-  { to: '/dashboard/account',      label: 'dashboard.sidebar.account',      icon: Settings,        exact: false },
+  { to: '/dashboard', label: 'dashboard.sidebar.overview', icon: LayoutDashboard, exact: true },
+  { to: '/dashboard/company', label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
+  { to: '/dashboard/my-company', label: 'dashboard.sidebar.myCompany', icon: Briefcase, exact: false },
+  { to: '/dashboard/monitoring', label: 'dashboard.sidebar.legalMonitoring', icon: Radar, exact: false },
+  { to: '/dashboard/new', label: 'dashboard.sidebar.newDocument', icon: PlusCircle, exact: false },
+  { to: '/dashboard/documents', label: 'dashboard.sidebar.myDocuments', icon: FileText, exact: false },
+  { to: '/dashboard/verification', label: 'dashboard.sidebar.verification', icon: ShieldCheck, exact: false },
+  { to: '/dashboard/account', label: 'dashboard.sidebar.account', icon: Settings, exact: false },
 ];
 
 interface ClientSidebarProps {
@@ -76,7 +76,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
           >
             <svg className="clt-sidebar__collapse-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg> 
+            </svg>
           </button>
         </div>
 
@@ -99,7 +99,7 @@ export function ClientSidebar({ open, onClose }: ClientSidebarProps) {
                   <Icon size={17} aria-hidden="true" />
                 </span>
                 <span>{t(item.label)}</span>
-              </Link> 
+              </Link>
             );
           })}
         </nav>
