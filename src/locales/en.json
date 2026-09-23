@@ -975,6 +975,7 @@
       "searchPlaceholder": "Search for a document…",
       "allCategories": "All categories",
       "selected": "Selected:",
+      "priceAwaitingSelection": "Choose a document type to see the price.",
       "noResults": "No documents match your search.",
       "notSureTitle": "Not sure which document you need?",
       "notSureBody": "Simply describe your situation in the objective field below — our team can point you toward the right document rather than requiring you to know its exact name."

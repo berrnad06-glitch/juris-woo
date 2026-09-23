@@ -963,6 +963,7 @@
       "searchPlaceholder": "Buscar un documento…",
       "allCategories": "Todas las categorías",
       "selected": "Seleccionado:",
+      "priceAwaitingSelection": "Elige un tipo de documento para ver el precio.",
       "noResults": "Ningún documento coincide con tu búsqueda.",
       "notSureTitle": "¿No sabes qué documento elegir?",
       "notSureBody": "Simplemente describe tu situación en el campo de objetivo más abajo — nuestro equipo puede orientarte hacia el documento adecuado sin que tengas que conocer su nombre exacto."

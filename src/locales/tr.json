@@ -963,6 +963,7 @@
       "searchPlaceholder": "Bir belge arayın…",
       "allCategories": "Tüm kategoriler",
       "selected": "Seçili:",
+      "priceAwaitingSelection": "Fiyatı görmek için bir belge türü seçin.",
       "noResults": "Aramanızla eşleşen belge bulunamadı.",
       "notSureTitle": "Hangi belgeye ihtiyacınız olduğundan emin değil misiniz?",
       "notSureBody": "Aşağıdaki amaç alanına durumunuzu kısaca anlatmanız yeterli — ekibimiz, belgenin tam adını bilmenizi beklemeden size doğru belgeyi önerebilir."

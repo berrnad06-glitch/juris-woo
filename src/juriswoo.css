@@ -1403,13 +1403,41 @@ p.jw-sub {
 .jw-doc-browse-toolbar .jw-select {
   min-width: 180px;
 }
-.jw-doc-browse-selected {
+/* Immediate, prominent document + jurisdiction -> total price, shown as
+   soon as both are picked (jurisdiction is always set by this point —
+   it's step 0 — so this only ever waits on the document type). */
+.jw-price-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  border: 1px solid var(--jw-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: -6px 0 18px;
+  background: var(--jw-success-soft);
+}
+.jw-price-summary__doc {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--jw-text);
+}
+.jw-price-summary__country {
   font-size: 13px;
   color: var(--jw-muted);
-  margin: -8px 0 16px;
 }
-.jw-doc-browse-selected strong {
+.jw-price-summary__country::before {
+  content: "· ";
+}
+.jw-price-summary__amount {
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 800;
   color: var(--jw-primary);
+}
+.jw-price-summary__placeholder {
+  font-size: 13px;
+  color: var(--jw-muted);
 }
 .jw-doc-category {
   margin-bottom: 26px;

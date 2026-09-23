@@ -529,6 +529,15 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   const selectedDisplayName = selectedCatalogRow
     ? getCatalogName(selectedCatalogRow, i18n.language)
     : form.documentType;
+  // Clear, immediate total once both document type and jurisdiction are
+  // picked (jurisdiction is always set by the time STEP_NEED is reached —
+  // it's step 0 — so this only ever waits on documentType). Same
+  // resolveDocumentPrice/formatDocumentPrice pricing already used for the
+  // per-card price tags above, just surfaced as one prominent total
+  // instead of requiring the client to spot it on a small card.
+  const selectedPrice = selectedCatalogRow ? formatDocumentPrice(selectedCatalogRow, form.jurisdiction) : null;
+  const selectedIsFreeViaMonitoring =
+    auth.mode === "dashboard" && auth.hasFreeLegalNoticeCredit && form.catalogId === FREE_LEGAL_NOTICE_CATALOG_ID;
 
   const catalogByCategory = DOCUMENT_CATEGORY_IDS.map((id) => ({
     id,
@@ -882,11 +891,27 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                       </select>
                     </div>
 
-                    {form.documentType && (
-                      <p className="jw-doc-browse-selected">
-                        {t("wizard.step1.selected")} <strong>{selectedDisplayName}</strong>
-                      </p>
-                    )}
+                    <div className="jw-price-summary">
+                      {form.documentType ? (
+                        <>
+                          <span className="jw-price-summary__doc">{selectedDisplayName}</span>
+                          {form.jurisdiction && (
+                            <span className="jw-price-summary__country">
+                              {t(`wizard.countries.${form.jurisdiction}`, { defaultValue: form.jurisdiction })}
+                            </span>
+                          )}
+                          <span className="jw-price-summary__amount">
+                            {selectedIsFreeViaMonitoring
+                              ? t("wizard.freeLegalNoticeBadge")
+                              : selectedPrice !== null
+                                ? `€${selectedPrice}`
+                                : "—"}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="jw-price-summary__placeholder">{t("wizard.step1.priceAwaitingSelection")}</span>
+                      )}
+                    </div>
                     {stepErrors["documentType"] && <div className="jw-field-error">{stepErrors["documentType"]}</div>}
 
                     {catalogByCategory.length === 0 ? (

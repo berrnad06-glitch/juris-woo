@@ -954,6 +954,7 @@
       "searchPlaceholder": "Rechercher un document…",
       "allCategories": "Toutes les catégories",
       "selected": "Sélectionné :",
+      "priceAwaitingSelection": "Choisissez un type de document pour voir le prix.",
       "noResults": "Aucun document ne correspond à votre recherche.",
       "notSureTitle": "Vous ne savez pas quel document choisir ?",
       "notSureBody": "Décrivez simplement votre situation dans le champ objectif ci-dessous — notre équipe peut vous orienter vers le document adapté plutôt que de vous demander de connaître son nom exact."
