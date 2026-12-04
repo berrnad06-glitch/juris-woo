@@ -203,7 +203,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Şirketimi Kur",
-    "subtitle": "İşletmenizi Fransa, Cezayir veya Türkiye'de adım adım kurun.",
+    "subtitle": "İşletmenizi Fransa'da adım adım kurun.",
     "deletion": {
       "deleteCase": "Bu dosyayı sil",
       "deleteConfirmTitle": "Bu dosya silinsin mi?",
@@ -656,12 +656,12 @@
       "f4_title": "Hukuki inceleme",
       "f4_desc": "Daha fazla gönül rahatlığı için belgelerinizin sertifikalı hukuk uzmanları tarafından incelenmesini sağlayın.",
       "f5_title": "Uluslararası",
-      "f5_desc": "Avrupa, Mağrip, MENA ve Amerika Birleşik Devletleri — sınır tanımayan hukuki koordinasyon.",
+      "f5_desc": "Avrupa, Birleşik Krallık, Türkiye ve BAE — sınır tanımayan hukuki koordinasyon.",
       "badge": "Öngör · Geliştir · Güvence Altına Al",
       "protectionTitle": "SERTİFİKALI KORUMA",
       "protectionDesc": "GDPR Uyumlu • Seçilmiş Yerel Profesyoneller • Kurumsal Düzeyde Güvenlik",
       "rating": "4,9 / 5 — Müşteri değerlendirmeleri",
-      "trust": "Avrupa ve MENA genelinde 500'den fazla işletmenin güvendiği platform"
+      "trust": "Avrupa ve Orta Doğu genelinde 500'den fazla işletmenin güvendiği platform"
     },
     "login": {
       "title": "Tekrar hoş geldiniz",
@@ -2323,7 +2323,7 @@
       },
       "company": {
         "title": "Şirketimi Kur",
-        "desc": "İşletmenizi Fransa veya Cezayir'de adım adım kurun."
+        "desc": "İşletmenizi Fransa'da adım adım kurun."
       },
       "monitoring": {
         "title": "Hukuki İzleme",

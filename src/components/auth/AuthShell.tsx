@@ -16,22 +16,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
 import { WP_LINKS } from "../../constants/wpLinks";
-
-// Client's reference (juriswoo-login.html) list of active jurisdictions —
-// deliberately its own list rather than the homepage's Hero/International
-// tags (those are stale: missing Turkey, which is an active incorporation
-// country, and don't include Monaco). GB/UK dropped per the reference —
-// flagged for client confirmation since it's not an active jurisdiction.
-const AUTH_PANEL_COUNTRIES: { name: string; flag: string }[] = [
-  { name: "France", flag: "🇫🇷" },
-  { name: "Spain", flag: "🇪🇸" },
-  { name: "Italy", flag: "🇮🇹" },
-  { name: "Algeria", flag: "🇩🇿" },
-  { name: "UAE", flag: "🇦🇪" },
-  { name: "USA", flag: "🇺🇸" },
-  { name: "Monaco", flag: "🇲🇨" },
-  { name: "Turkey", flag: "🇹🇷" },
-];
+import { SUPPORTED_COUNTRIES } from "../../constants/wizardOptions";
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -107,9 +92,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </ul>
 
           <div className="jw-auth-panel__countries" aria-label="Countries covered">
-            {AUTH_PANEL_COUNTRIES.map((c) => (
-              <span className="jw-auth-panel__country-tag" key={c.name}>
-                <span aria-hidden="true">{c.flag}</span> {c.name}
+            {SUPPORTED_COUNTRIES.map((c) => (
+              <span className="jw-auth-panel__country-tag" key={c.country}>
+                <span aria-hidden="true">{c.flag}</span>{" "}
+                {t(`wizard.countries.${c.country}`, { defaultValue: c.country })}
               </span>
             ))}
           </div>

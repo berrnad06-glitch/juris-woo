@@ -203,7 +203,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Costituisci la tua azienda",
-    "subtitle": "Crea la tua azienda in Francia, Algeria o Turchia, passo dopo passo.",
+    "subtitle": "Crea la tua azienda in Francia, passo dopo passo.",
     "deletion": {
       "deleteCase": "Elimina questo caso",
       "deleteConfirmTitle": "Eliminare questo caso?",
@@ -673,12 +673,12 @@
       "f4_title": "Revisione legale",
       "f4_desc": "Fai verificare i tuoi documenti da giuristi e avvocati abilitati per la massima sicurezza.",
       "f5_title": "Internazionale",
-      "f5_desc": "Europa, Maghreb, MENA e Stati Uniti — coordinamento legale senza confini.",
+      "f5_desc": "Europa, Regno Unito, Turchia ed Emirati Arabi Uniti — coordinamento legale senza confini.",
       "badge": "Anticipare · Sviluppare · Proteggere",
       "protectionTitle": "PROTEZIONE CERTIFICATA",
       "protectionDesc": "Conforme GDPR • Professionisti locali selezionati • Sicurezza di livello enterprise",
       "rating": "4,9 / 5 — Recensioni dei clienti",
-      "trust": "Più di 500 aziende si affidano a noi in Europa e MENA"
+      "trust": "Più di 500 aziende si affidano a noi in Europa e Medio Oriente"
     },
     "login": {
       "title": "Bentornato",
@@ -780,7 +780,7 @@
     "hero": {
       "badge": "Automazione legale & Avvocati abilitati",
       "title": "I tuoi contratti internazionali e la tua impresa, semplificati.",
-      "subtitle": "Genera contratti conformi per Francia, Algeria, Europa e MENA. Fai revisionare i tuoi atti da avvocati esperti o costituisci la tua azienda con un unico interlocutore.",
+      "subtitle": "Genera contratti conformi per l'Europa, il Regno Unito, la Turchia e gli Emirati Arabi Uniti. Fai revisionare i tuoi atti da avvocati esperti o costituisci la tua azienda con un unico interlocutore.",
       "createDocument": "Crea un documento",
       "exploreTemplates": "Esplora i modelli",
       "card": {
@@ -2378,7 +2378,7 @@
       },
       "company": {
         "title": "Crea la mia azienda",
-        "desc": "Costituisci la tua azienda in Francia o Algeria, passo dopo passo."
+        "desc": "Costituisci la tua azienda in Francia, passo dopo passo."
       },
       "monitoring": {
         "title": "Veille juridique",

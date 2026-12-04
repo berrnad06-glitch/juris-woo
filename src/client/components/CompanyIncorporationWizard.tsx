@@ -134,10 +134,14 @@ interface IncorpRow {
   deletion_requested_at: string | null;
 }
 
+// Client, 2026-12-04: company creation is France only — Algeria and Turkey
+// are no longer offered. Only this list shrank: their legal forms,
+// workflows, official-source text and the Algeria pack price all stay in
+// companyIncorporation.ts, because incorporation_cases rows already created
+// for those countries still have to render in the client, admin and lawyer
+// views. Re-adding a country is adding its entry back here.
 const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
   { country: 'France', flag: '🇫🇷' },
-  { country: 'Algérie', flag: '🇩🇿' },
-  { country: 'Turquie', flag: '🇹🇷' },
 ];
 
 // Required/optional split — B3 says "use judgment, flag uncertain calls".
@@ -989,23 +993,25 @@ export function CompanyIncorporationWizard() {
         </div>
       )}
 
-      <div className="jw-wizard-card" style={{ margin: '20px 0' }}>
-        <h2 style={{ fontSize: 17, margin: '0 0 4px' }}>{t('incorporation.country.title')}</h2>
-        <p className="jw-subcopy" style={{ margin: '0 0 15px' }}>{t('incorporation.country.subtitle')}</p>
-        <div className="jw-juris-grid">
-          {COUNTRY_CARDS.map((c) => (
-            <button
-              type="button"
-              key={c.country}
-              className={`jw-juris-card${country === c.country ? ' on' : ''}`}
-              onClick={() => c.country !== country && handleCountryChange(c.country)}
-            >
-              <span className="jw-juris-card__flag" aria-hidden="true">{c.flag}</span>
-              <span className="jw-juris-card__name">{translateCountryName(c.country, t)}</span>
-            </button>
-          ))}
+      {COUNTRY_CARDS.length > 1 && (
+        <div className="jw-wizard-card" style={{ margin: '20px 0' }}>
+          <h2 style={{ fontSize: 17, margin: '0 0 4px' }}>{t('incorporation.country.title')}</h2>
+          <p className="jw-subcopy" style={{ margin: '0 0 15px' }}>{t('incorporation.country.subtitle')}</p>
+          <div className="jw-juris-grid">
+            {COUNTRY_CARDS.map((c) => (
+              <button
+                type="button"
+                key={c.country}
+                className={`jw-juris-card${country === c.country ? ' on' : ''}`}
+                onClick={() => c.country !== country && handleCountryChange(c.country)}
+              >
+                <span className="jw-juris-card__flag" aria-hidden="true">{c.flag}</span>
+                <span className="jw-juris-card__name">{translateCountryName(c.country, t)}</span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="jw-wizard-layout">
         <aside className="jw-aside">

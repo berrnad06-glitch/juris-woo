@@ -215,7 +215,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Create My Company",
-    "subtitle": "Incorporate your business in France, Algeria or Turkey, step by step.",
+    "subtitle": "Incorporate your business in France, step by step.",
     "deletion": {
       "deleteCase": "Delete this case",
       "deleteConfirmTitle": "Delete this case?",
@@ -668,12 +668,12 @@
       "f4_title": "Legal review",
       "f4_desc": "Have your documents reviewed by certified legal experts for greater peace of mind.",
       "f5_title": "International",
-      "f5_desc": "Europe, Maghreb, MENA & United States — legal coordination without borders.",
+      "f5_desc": "Europe, United Kingdom, Turkey & the UAE — legal coordination without borders.",
       "badge": "Anticipate · Develop · Secure",
       "protectionTitle": "CERTIFIED PROTECTION",
       "protectionDesc": "GDPR Compliant • Selected Local Professionals • Enterprise Grade Security",
       "rating": "4.9 / 5 — Customer reviews",
-      "trust": "Trusted by 500+ businesses across Europe & MENA"
+      "trust": "Trusted by 500+ businesses across Europe & the Middle East"
     },
     "login": {
       "title": "Welcome back",
@@ -2335,7 +2335,7 @@
       },
       "company": {
         "title": "Create My Company",
-        "desc": "Incorporate your business in France or Algeria, step by step."
+        "desc": "Incorporate your business in France, step by step."
       },
       "monitoring": {
         "title": "Legal Monitoring",

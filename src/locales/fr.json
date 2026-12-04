@@ -203,7 +203,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Créer mon entreprise",
-    "subtitle": "Créez votre entreprise en France, en Algérie ou en Turquie, étape par étape.",
+    "subtitle": "Créez votre entreprise en France, étape par étape.",
     "deletion": {
       "deleteCase": "Supprimer ce dossier",
       "deleteConfirmTitle": "Supprimer ce dossier ?",
@@ -647,12 +647,12 @@
       "f4_title": "Révision juridique",
       "f4_desc": "Faites réviser vos documents par des juristes certifiés pour plus de sécurité.",
       "f5_title": "International",
-      "f5_desc": "Europe, Maghreb, MENA & États-Unis — une coordination juridique sans frontières.",
+      "f5_desc": "Europe, Royaume-Uni, Turquie & Émirats arabes unis — une coordination juridique sans frontières.",
       "badge": "Anticiper · Se développer · Sécuriser",
       "protectionTitle": "PROTECTION CERTIFIÉE",
       "protectionDesc": "Conforme RGPD • Professionnels locaux sélectionnés • Sécurité de niveau entreprise",
       "rating": "4,9 / 5 — avis clients",
-      "trust": "Plus de 500 entreprises nous font confiance en Europe & MENA"
+      "trust": "Plus de 500 entreprises nous font confiance en Europe & au Moyen-Orient"
     },
     "login": {
       "title": "Bon retour",
@@ -2314,7 +2314,7 @@
       },
       "company": {
         "title": "Créer mon entreprise",
-        "desc": "Créez votre entreprise en France ou en Algérie, étape par étape."
+        "desc": "Créez votre entreprise en France, étape par étape."
       },
       "monitoring": {
         "title": "Veille juridique",
