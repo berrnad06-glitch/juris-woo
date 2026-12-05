@@ -33,35 +33,40 @@ export const JURISDICTIONS = [
   "Turkey",
 ];
 
-// Wizard's new dedicated jurisdiction step (card grid, not a dropdown) —
-// a deliberately narrower list than the full JURISDICTIONS array above
-// (which stays the source for party-country dropdowns elsewhere). Client
-// confirmed these as the real supported set for document generation
-// (originally 5 — Morocco/Tunisia swapped for Spain/Italy; USA added
-// after, document-generation only, since it was already a supported
-// JURISDICTIONS entry); anything else routes to the "Other jurisdiction"
-// card instead of a dropdown option. No document count shown per card —
-// document_catalog.jurisdictions is null for every row today (Audit 11),
-// so there's no real per-country count to display, only invented ones.
+// The countries JurisWoo publicly says it covers, in the order juriswoo.com
+// lists them. One array because the same seven have to appear identically on
+// the wizard's jurisdiction step, the login panel and the two homepage tag
+// rows — four copies that had each drifted (Algeria/USA/Germany shown here
+// but not on the public site, UK shown on the site but not here).
 //
-// Germany/Monaco added for the category × country document pricing model
-// — these are the two named-pricing countries this list didn't already
-// have. Algeria/United States predate that pricing model and aren't
-// among its 7 priced countries, but stay here unchanged (client
-// confirmed): they still resolve to the category's default/"Other
-// jurisdiction" price at checkout (see resolveDocumentPrice), same as
-// any other unlisted country.
-export const JURISDICTION_CARDS: { country: string; flag: string }[] = [
-  { country: "France", flag: "🇫🇷" },
-  { country: "Algeria", flag: "🇩🇿" },
-  { country: "Spain", flag: "🇪🇸" },
-  { country: "Germany", flag: "🇩🇪" },
-  { country: "Italy", flag: "🇮🇹" },
-  { country: "UAE", flag: "🇦🇪" },
-  { country: "United States", flag: "🇺🇸" },
-  { country: "Turkey", flag: "🇹🇷" },
-  { country: "Monaco", flag: "🇲🇨" },
+// `short` is the compact label for narrow tag rows; `country` is the key the
+// rest of the app stores and the one wizard.countries.<key> translates by, so
+// it must stay the canonical English name.
+//
+// Not the same list as JURISDICTIONS above, which stays broader on purpose:
+// that one feeds party-country and lawyer-jurisdiction dropdowns, where the
+// country describes where a person is, not where JurisWoo sells.
+export const SUPPORTED_COUNTRIES: { country: string; flag: string; short: string }[] = [
+  { country: "France", flag: "🇫🇷", short: "France" },
+  { country: "United Kingdom", flag: "🇬🇧", short: "UK" },
+  { country: "UAE", flag: "🇦🇪", short: "UAE" },
+  { country: "Spain", flag: "🇪🇸", short: "Spain" },
+  { country: "Italy", flag: "🇮🇹", short: "Italy" },
+  { country: "Monaco", flag: "🇲🇨", short: "Monaco" },
+  { country: "Turkey", flag: "🇹🇷", short: "Turkey" },
 ];
+
+// Wizard's dedicated jurisdiction step (card grid, not a dropdown). Anything
+// outside this list routes to the "Other jurisdiction" card. No document
+// count shown per card — document_catalog.jurisdictions is null for every row
+// today (Audit 11), so there's no real per-country count to display.
+//
+// NOTE — United Kingdom has no entry in DOCUMENT_COUNTRY_PRICES, so a UK
+// document currently charges the category default (€89/129/199) instead of a
+// UK country price. Needs Stripe price ids from the client.
+export const JURISDICTION_CARDS: { country: string; flag: string }[] = SUPPORTED_COUNTRIES.map(
+  ({ country, flag }) => ({ country, flag }),
+);
 
 // Flag glyphs for the full JURISDICTIONS list (JURISDICTION_CARDS above only
 // covers the 5 wizard-jurisdiction-step countries) — used anywhere a country
@@ -99,27 +104,8 @@ export const CLAUSES = [
 
 export const DEFAULT_CLAUSES = ["Confidentiality", "Termination", "GDPR"];
 
-// R2: Verification step removed — review is no longer chosen before
-// generation, it's requested afterward (next phase).
-// Flat-pricing phase: jurisdiction split out of "Need" into its own first
-// step (mockup: Pays → Catalogue → Questionnaire → Paiement → Suivi) — 5
-// steps now.
-export const COUNTRY_TAGS_SHORT = [
-  "France",
-  "Spain",
-  "Italy",
-  "Algeria",
-  "UAE",
-  "UK",
-  "USA",
-];
+// Homepage tag rows — Hero uses the compact labels, InternationalSection the
+// full names.
+export const COUNTRY_TAGS_SHORT = SUPPORTED_COUNTRIES.map((c) => c.short);
 
-export const COUNTRY_TAGS_LONG = [
-  "France",
-  "Spain",
-  "Italy",
-  "Algeria",
-  "UAE",
-  "United Kingdom",
-  "United States",
-];
+export const COUNTRY_TAGS_LONG = SUPPORTED_COUNTRIES.map((c) => c.country);

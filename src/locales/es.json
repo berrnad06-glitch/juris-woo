@@ -203,7 +203,7 @@
       "dgiTLS": "DGI — TLS"
     },
     "title": "Crear mi empresa",
-    "subtitle": "Constituye tu empresa en Francia, Argelia o Turquía, paso a paso.",
+    "subtitle": "Constituye tu empresa en Francia, paso a paso.",
     "deletion": {
       "deleteCase": "Eliminar este caso",
       "deleteConfirmTitle": "¿Eliminar este caso?",
@@ -656,12 +656,12 @@
       "f4_title": "Revisión jurídica",
       "f4_desc": "Haga revisar sus documentos por juristas certificados para mayor tranquilidad.",
       "f5_title": "Internacional",
-      "f5_desc": "Europa, Magreb, MENA y Estados Unidos — coordinación jurídica sin fronteras.",
+      "f5_desc": "Europa, Reino Unido, Turquía y Emiratos Árabes Unidos — coordinación jurídica sin fronteras.",
       "badge": "Anticipar · Desarrollar · Proteger",
       "protectionTitle": "PROTECCIÓN CERTIFICADA",
       "protectionDesc": "Conforme RGPD • Profesionales locales seleccionados • Seguridad de nivel empresarial",
       "rating": "4,9 / 5 — Reseñas de clientes",
-      "trust": "Más de 500 empresas confían en nosotros en Europa y MENA"
+      "trust": "Más de 500 empresas confían en nosotros en Europa y Oriente Medio"
     },
     "login": {
       "title": "Bienvenido de nuevo",
@@ -2320,7 +2320,7 @@
       },
       "company": {
         "title": "Crear mi empresa",
-        "desc": "Constituye tu empresa en Francia o Argelia, paso a paso."
+        "desc": "Constituye tu empresa en Francia, paso a paso."
       },
       "monitoring": {
         "title": "Vigilancia legal",
