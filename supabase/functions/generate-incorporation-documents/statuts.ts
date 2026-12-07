@@ -14,6 +14,12 @@
 // or a guessed closing date is worse than no statuts at all: it gets
 // signed, filed, and rejected.
 import { STATUTS_SASU, STATUTS_SASU_VERSION, type StatutsBlock } from "./statutsSasu.ts";
+import {
+  STATUTS_SAS,
+  STATUTS_SAS_ANNEXE,
+  STATUTS_SAS_VERSION,
+  type SasBlock,
+} from "./statutsSas.ts";
 import { bold, type RenderBlock, type RenderDocumentInput, type SignatureSlot } from "./render.ts";
 
 export type LegalForm = "SASU" | "SAS" | "EURL" | "SARL";
@@ -33,6 +39,11 @@ export interface Associate {
   address: string;
   /** True for the associate who also takes the Président/Gérant role. */
   isDirector?: boolean;
+  // The SAS text names every founder in full in Article 1, so these are
+  // required there and unused by the shorter templates.
+  nationality?: string;
+  birthDate?: string; // ISO yyyy-mm-dd
+  birthPlace?: string;
 }
 
 export interface StatutsInput {
@@ -62,6 +73,8 @@ export interface StatutsInput {
   taxRegime: "IS" | "IR";
   associates: Associate[];
   hasDomiciliationContract?: boolean;
+  /** Monthly domiciliation fee in euros, printed in Annexe 1. */
+  domiciliationMonthlyFee?: number;
   /**
    * Suppresses every personal address. The published copies of the statuts
    * and of the liste des souscripteurs use this, alongside the
@@ -125,6 +138,10 @@ function directorTitle(form: LegalForm, civility: "M" | "Mme"): string {
 const fullName = (i: StatutsInput) =>
   `${i.civility === "Mme" ? "Madame" : "Monsieur"} ${i.directorFirstName} ${i.directorLastName}`.trim();
 
+/** The other documents in the pack need the same two, so re-export them. */
+export const directorTitleOf = (i: StatutsInput) => directorTitle(i.form, i.civility);
+export const fullNameOf = fullName;
+
 /** "né" / "née", matching the director's civility. */
 const born = (civility: "M" | "Mme") => (civility === "Mme" ? "née" : "né");
 
@@ -177,7 +194,70 @@ function mergeSasu(i: StatutsInput): RenderBlock[] {
   }));
 }
 
-// --- SAS / SARL / EURL: the 17-article template ------------------------
+// --- SAS (multi-associate): the client's 29-article PDF model ----------
+
+function sasFields(i: StatutsInput): Record<string, string> {
+  const paid = (i.capital * i.paidUpPercent) / 100;
+  return {
+    denom: val(i.companyName),
+    siege: val(i.registeredAddress),
+    debut: YEAR_START[i.yearEnd] ?? "1er janvier",
+    fin: val(i.yearEnd),
+    premier: val(frLongDate(i.firstYearEnd)),
+    capital: num(i.capital),
+    nb: num(i.capital),
+    nominal: "1",
+    deposant: val(fullName(i)),
+    banque: val(i.depositaryBank),
+    pres: val(fullName(i)),
+    nat: val(i.directorNationality),
+    naiss: val(frDate(i.directorBirthDate)),
+    lieu: val(i.directorBirthPlace),
+    libere: val(eur(paid)),
+    domiciliation: i.domiciliationMonthlyFee ? num(i.domiciliationMonthlyFee) : blank,
+  };
+}
+
+/** Per-founder values for the blocks marked `repeat: "associates"`. */
+function associateFields(a: Associate, index: number, capital: number): Record<string, string> {
+  const pct = capital ? Math.round((a.contribution / capital) * 10000) / 100 : 0;
+  return {
+    "a.index": String(index + 1),
+    "a.name": val(`${a.firstName} ${a.lastName}`.trim()),
+    "a.nat": val(a.nationality),
+    "a.naiss": val(frDate(a.birthDate ?? "")),
+    "a.lieu": val(a.birthPlace),
+    "a.amount": val(eur(a.contribution)),
+    "a.shares": num(a.contribution),
+    "a.pct": num(pct),
+    "a.address": a.address ? val(a.address) : blank,
+  };
+}
+
+function mergeSas(i: StatutsInput, source: readonly SasBlock[]): RenderBlock[] {
+  const fields = sasFields(i);
+  const ne = born(i.civility);
+  const out: RenderBlock[] = [];
+
+  const fill = (text: string, extra: Record<string, string> = {}) =>
+    text
+      .replace(/\{\{([\w.]+)\}\}/g, (_m, key: string) => extra[key] ?? fields[key] ?? "")
+      .replace(/né\(e\)/g, ne);
+
+  for (const block of source) {
+    const [tag, text, repeat] = block as [StatutsBlock[0], string, "associates" | undefined];
+    if (repeat === "associates") {
+      i.associates.forEach((a, index) => {
+        out.push({ tag, text: fill(text, associateFields(a, index, i.capital)) });
+      });
+      continue;
+    }
+    out.push({ tag, text: fill(text) });
+  }
+  return out;
+}
+
+// --- SARL / EURL: the 17-article template ------------------------------
 
 function buildGeneric(i: StatutsInput): RenderBlock[] {
   const sas = isSAS(i.form);
@@ -504,7 +584,6 @@ function findMissing(i: StatutsInput): MissingField[] {
 // --- entry point -------------------------------------------------------
 
 export function buildStatuts(input: StatutsInput): BuiltStatuts {
-  const sasu = input.form === "SASU";
   const headerLines = [
     input.companyName,
     FORM_LABEL[input.form].replace(/^./, (c) => c.toUpperCase()),
@@ -512,15 +591,36 @@ export function buildStatuts(input: StatutsInput): BuiltStatuts {
     `Siège social : ${input.registeredAddress}`,
   ];
 
+  // SASU and SAS each have a full text from the client; SARL and EURL do
+  // not yet, and fall back to the shorter 17-article version from their
+  // prototype. That fallback is thinner than what a Greffe filing wants —
+  // see the note in buildGeneric.
+  let blocks: RenderBlock[];
+  let annexBody: RenderBlock[];
+  let templateVersion: string;
+  if (input.form === "SASU") {
+    blocks = mergeSasu(input);
+    annexBody = annexBlocks(input);
+    templateVersion = STATUTS_SASU_VERSION;
+  } else if (input.form === "SAS") {
+    blocks = mergeSas(input, STATUTS_SAS);
+    annexBody = mergeSas(input, STATUTS_SAS_ANNEXE);
+    templateVersion = STATUTS_SAS_VERSION;
+  } else {
+    blocks = buildGeneric(input);
+    annexBody = annexBlocks(input);
+    templateVersion = "statuts-generic-prototype-2026-12-05";
+  }
+
   return {
     document: {
       title: "STATUTS CONSTITUTIFS",
       headerLines,
-      blocks: sasu ? mergeSasu(input) : buildGeneric(input),
+      blocks,
       signatures: signatureSlots(input),
-      annex: { title: "ANNEXE 1", headerLines, blocks: annexBlocks(input) },
+      annex: { title: "ANNEXE 1", headerLines, blocks: annexBody },
     },
-    templateVersion: sasu ? STATUTS_SASU_VERSION : "statuts-generic-client-2026-12-05",
+    templateVersion,
     missing: findMissing(input),
   };
 }
