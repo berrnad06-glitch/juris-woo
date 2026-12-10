@@ -54,7 +54,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
   France: {
     // Literal transcription of forms.SAS from the France source file.
     SAS: {
-      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Associés & président","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Résidence","Associés","Forme juridique","Société","Siège social","Dirigeant","Capital & apports","Fiscalité","Pièces obligatoires","Formule","Génération","Paiement","Suivi du dossier"],
       label: 'SAS',
       questions: ['Un ou plusieurs associés', 'Président désigné', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -134,7 +134,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.SASU.
     SASU: {
-      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Président","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Résidence","Associés","Forme juridique","Société","Siège social","Dirigeant","Capital & apports","Fiscalité","Pièces obligatoires","Formule","Génération","Paiement","Suivi du dossier"],
       label: 'SASU',
       questions: ['Un associé unique', 'Président désigné', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -201,7 +201,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.SARL (France).
     SARL: {
-      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Associés & gérant(s)","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Résidence","Associés","Forme juridique","Société","Siège social","Dirigeant","Capital & apports","Fiscalité","Pièces obligatoires","Formule","Génération","Paiement","Suivi du dossier"],
       label: 'SARL',
       questions: ['2 à 100 associés', 'Un ou plusieurs gérants', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -267,7 +267,7 @@ export const FORM_WORKFLOWS: Record<IncorporationCountry, Partial<Record<LegalFo
     },
     // Literal transcription of forms.EURL (France).
     EURL: {
-      wizardSteps: ["Projet","Résidence","Forme juridique","Dénomination & siège","Gérant","Capital & apports","Bénéficiaires effectifs","Fiscalité & activité","Statuts","Annonce légale","Documents","Mandat JurisWoo","Formule","Paiement","Dépôt","Finalisation"],
+      wizardSteps: ["Résidence","Associés","Forme juridique","Société","Siège social","Dirigeant","Capital & apports","Fiscalité","Pièces obligatoires","Formule","Génération","Paiement","Suivi du dossier"],
       label: 'EURL',
       questions: ['Un associé unique', 'Gérant désigné', 'Siège social en France', 'Capital social défini'],
       steps: [
@@ -1023,6 +1023,13 @@ export type StepKind =
   // residency first, on its own, before anything else — it's the single
   // most consequential question for which France tier applies).
   | 'residency'
+  // France only — "Combien serez-vous d'associés ?", asked between
+  // Résidence and Forme juridique. The client's own reference prototype
+  // (JurisWoo-espace-client final.html) asks this before the legal form
+  // so the form list can be narrowed to two cards instead of four: alone
+  // → SASU/EURL, several → SAS/SARL. Narrowing the choice is the point —
+  // the client's complaint was that four unexplained forms was too much.
+  | 'partnerCount'
   | 'legalForm'
   | 'companyName'
   | 'seatLocal'
@@ -1041,6 +1048,17 @@ export type StepKind =
   | 'taxActivity'
   | 'statutes'
   | 'announcement'
+  // France only — the single "Génération" step that replaces the separate
+  // Statuts / Annonce légale / Mandat JurisWoo steps. Those three were
+  // three screens for one idea: here is the paperwork we wrote for you,
+  // read it and sign it. 'statutes' and 'announcement' are kept as kinds
+  // because Algeria still routes "Statuts & notaire" and "Publication"
+  // through them.
+  | 'generation'
+  // France only — the single "Suivi du dossier" step that replaces Dépôt
+  // + Finalisation: one timeline the client reads, rather than two
+  // screens that each describe part of the same wait.
+  | 'tracking'
   | 'documents'
   | 'domiciliation'
   | 'identityActivity'
@@ -1075,6 +1093,10 @@ export type StepKind =
   | 'generic';
 
 const DIRECTOR_STEP_NAMES = new Set([
+  // France's simplified flow names this step "Dirigeant" for every form —
+  // the associates themselves are now captured on "Capital & apports",
+  // next to the apport each one makes, instead of on this step.
+  'Dirigeant',
   'Président',
   'Gérant',
   'Associé unique & gérant',
@@ -1088,16 +1110,19 @@ const DIRECTOR_STEP_NAMES = new Set([
 export function classifyStep(stepName: string): StepKind {
   if (stepName === 'Projet') return 'project';
   if (stepName === 'Résidence') return 'residency';
+  if (stepName === 'Associés') return 'partnerCount';
   if (stepName === 'Forme juridique') return 'legalForm';
-  if (stepName === 'Dénomination & siège' || stepName === 'Dénomination') return 'companyName';
-  if (stepName === 'Siège & local' || stepName === 'Siège & adresse') return 'seatLocal';
+  if (stepName === 'Dénomination & siège' || stepName === 'Dénomination' || stepName === 'Société') return 'companyName';
+  if (stepName === 'Siège & local' || stepName === 'Siège & adresse' || stepName === 'Siège social') return 'seatLocal';
   if (DIRECTOR_STEP_NAMES.has(stepName)) return 'directors';
   if (stepName === 'Capital' || stepName === 'Capital & apports') return 'capital';
   if (stepName === 'Bénéficiaires effectifs') return 'beneficialOwners';
-  if (stepName === 'Fiscalité & activité') return 'taxActivity';
+  if (stepName === 'Fiscalité & activité' || stepName === 'Fiscalité') return 'taxActivity';
+  if (stepName === 'Génération') return 'generation';
+  if (stepName === 'Suivi du dossier') return 'tracking';
   if (stepName === 'Statuts' || stepName === 'Statuts & notaire') return 'statutes';
   if (stepName === 'Annonce légale' || stepName === 'Publication') return 'announcement';
-  if (stepName === 'Documents' || stepName === 'Documents des associés') return 'documents';
+  if (stepName === 'Documents' || stepName === 'Documents des associés' || stepName === 'Pièces obligatoires') return 'documents';
   if (stepName === 'Domiciliation') return 'domiciliation';
   if (stepName === 'Identité & activité' || stepName === 'Activité réglementée') return 'identityActivity';
   if (stepName === 'Guichet unique' || stepName === 'Dossier CNRC' || stepName === 'Dossier ANAE' || stepName === 'Dépôt') return 'registryOffice';
