@@ -51,6 +51,11 @@ import {
   type IncorporationDoc,
 } from '../../shared/lib/companyIncorporation';
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
+import {
+  callGenerateIncorporationDocuments,
+  canGenerateDocuments,
+  type GeneratedPack,
+} from '../../shared/lib/incorporationDocuments';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
 // Left in place, unused — create-yousign-request/yousign-webhook are kept
 // as a rollback path, same no-deletion pattern as everywhere else in this
@@ -533,6 +538,12 @@ export function CompanyIncorporationWizard() {
   const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  // Generated document pack (France, SAS/SASU/SARL/EURL). Held in state
+  // rather than persisted: it is cheap to rebuild, and rebuilding is the
+  // right thing to do anyway once the client corrects an answer.
+  const [generatedPack, setGeneratedPack] = useState<GeneratedPack | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [generateError, setGenerateError] = useState('');
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   useEffect(() => {
@@ -620,6 +631,27 @@ export function CompanyIncorporationWizard() {
       .from('company_incorporation_requests')
       .update({ ...patch, updated_at: new Date().toISOString() })
       .eq('id', id);
+  }
+
+  /**
+   * Same write as `persist`, but reports whether it landed. Document
+   * generation reads the stored row, so it has to know the row is current
+   * before it builds anything — unlike the autosave, where a failed write
+   * just means trying again on the next change.
+   */
+  async function persistAnswersNow(): Promise<boolean> {
+    const id = await ensureRequestId();
+    if (!id) return false;
+    const { error } = await supabase
+      .from('company_incorporation_requests')
+      .update({
+        answers,
+        legal_form: legalForm,
+        current_step_index: stepIndex,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', id);
+    return !error;
   }
 
   function setAnswer(key: string, value: string) {
@@ -757,6 +789,34 @@ export function CompanyIncorporationWizard() {
   async function downloadDoc(path: string) {
     const url = await getIncorporationDocSignedUrl(path);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  // Builds the statuts and the rest of the pack from the answers already
+  // in the dossier. Saving first, because the edge function reads the
+  // stored row rather than anything posted from here — generating from a
+  // row that is one edit behind would hand the client a document that
+  // does not match what they just typed.
+  async function handleGenerateDocuments() {
+    const id = await ensureRequestId();
+    if (!id) return;
+    setGenerating(true);
+    setGenerateError('');
+    const saved = await persistAnswersNow();
+    if (!saved) {
+      setGenerating(false);
+      setGenerateError(t('incorporation.errors.generateSaveFailed'));
+      return;
+    }
+    const result = await callGenerateIncorporationDocuments(id);
+    setGenerating(false);
+    if (!result.ok) {
+      setGenerateError(result.message);
+      return;
+    }
+    setGeneratedPack(result.pack);
+    if (result.pack.missing.length === 0) {
+      toast.success(t('incorporation.notes.generateDone', { count: result.pack.documents.length }));
+    }
   }
 
   // English informational translation of the (already French-signed)
@@ -1610,6 +1670,91 @@ export function CompanyIncorporationWizard() {
               {country === 'France' && (
                 <div className="jw-notice">{translateGuichetUniqueDisclaimer(t)}</div>
               )}
+              {/* Documents JurisWoo writes for the client. Separate from
+                  the checklist below, which is what the client uploads:
+                  these are produced from the answers already given, and
+                  regenerating after an edit replaces the stored copy. */}
+              {canGenerateDocuments(country, legalForm) && (
+                <section className="jw-generated">
+                  <div className="jw-generated__head">
+                    <div>
+                      <h5 className="jw-generated__title">{t('incorporation.generated.title')}</h5>
+                      <p className="jw-subcopy">{t('incorporation.generated.subtitle')}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="jw-btn jw-btn-primary jw-btn-sm"
+                      onClick={() => void handleGenerateDocuments()}
+                      disabled={generating}
+                    >
+                      {generating ? (
+                        <>
+                          <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                          <span>{t('incorporation.generated.working')}</span>
+                        </>
+                      ) : (
+                        <span>
+                          {generatedPack
+                            ? t('incorporation.generated.regenerate')
+                            : t('incorporation.generated.generate')}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+
+                  {generateError && <div className="jw-field-error">{generateError}</div>}
+
+                  {/* Missing answers are listed rather than summarised:
+                      "incomplete" is not actionable, "no depositary bank"
+                      is. The documents are still produced, with a rule
+                      where the value belongs, so the client can see the
+                      shape of what they will sign. */}
+                  {generatedPack && generatedPack.missing.length > 0 && (
+                    <div className="jw-notice jw-notice--warn">
+                      <strong>{t('incorporation.generated.missingTitle')}</strong>
+                      <ul className="jw-generated__missing">
+                        {generatedPack.missing.map((field, i) => (
+                          <li key={`${field.key}-${i}`}>{field.label}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {generatedPack && (
+                    <div className="clt-doc-checklist">
+                      {generatedPack.documents.map((doc) => (
+                        <div className="clt-doc-checklist__row" key={doc.id}>
+                          <div className="clt-doc-checklist__info">
+                            <span className="clt-doc-checklist__name">{doc.label}</span>
+                            <span className="clt-doc-checklist__desc">
+                              {t('incorporation.generated.pages', { count: doc.pageCount })}
+                              {doc.published ? ` · ${t('incorporation.generated.published')}` : ''}
+                            </span>
+                          </div>
+                          <div className="clt-doc-checklist__actions">
+                            {doc.signedByClient && (
+                              <span className="clt-status clt-status--incorp-client">
+                                {t('incorporation.generated.toSign')}
+                              </span>
+                            )}
+                            {doc.path && (
+                              <button
+                                type="button"
+                                className="upload-btn upload-btn--upload"
+                                onClick={() => void downloadDoc(doc.path as string)}
+                              >
+                                <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                                <span>{t('incorporation.generated.download')}</span>
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+
               <p className="jw-subcopy" style={{ marginTop: 8 }}>{t('incorporation.notes.uploadConstraints')}</p>
               {uploadError && <div className="jw-field-error">{uploadError}</div>}
               {stepErrors['documents'] && <div className="jw-field-error">{stepErrors['documents']}</div>}

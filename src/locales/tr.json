@@ -230,6 +230,18 @@
       "existingCase": "Dosyanız bu hukuki yapıyı korur ve erişilebilir kalır: yalnızca yeni kuruluşlar bu seçeneği tamamlayana kadar durdurulmuştur."
     },
     "civility": { "m": "Bay", "mme": "Bayan" },
+    "generated": {
+      "title": "JurisWoo tarafından oluşturulan belgeler",
+      "subtitle": "Ana sözleşmeniz, ortak listesi, nesep beyanı ve vekaletname yanıtlarınızdan oluşturulur. İmzalamadan önce inceleyebilirsiniz.",
+      "generate": "Belgelerimi oluştur",
+      "regenerate": "Yeniden oluştur",
+      "working": "Oluşturuluyor…",
+      "missingTitle": "Hâlâ eksik olanlar:",
+      "pages": "{{count}} sayfa",
+      "published": "RCS’de yayımlanan sürüm",
+      "toSign": "İmzalanacak",
+      "download": "İndir"
+    },
     "legalForm": {
       "title": "Şirket türünüzü seçin",
       "subtitle": "Adımlar, bilgiler ve belgeler seçiminize göre uyarlanacaktır.",
@@ -381,6 +393,7 @@
       "certificate_received": "Yatırma belgesi alındı"
     },
     "notes": {
+      "generateDone": "{{count}} belge oluşturuldu.",
       "associates": "Tüm ortakların payları sermayeye eşit olmalıdır. Bu bilgiler ana sözleşmeye ve ortak listesine aktarılır.",
       "seatLocal": "İşyeri belgesi (tapu senedi veya şirket adına noter onaylı kira sözleşmesi) size aittir — Belgeler adımında yüklenecektir.",
       "statutes": "JurisWoo, şirket türünüze uygun kuruluş sözleşmesini hazırlar. JurisWoo tarafından hazırlanan belgelerin yüklenmesine gerek yoktur.",
@@ -481,6 +494,7 @@
       "delivered": "Teslim edildi"
     },
     "errors": {
+      "generateSaveFailed": "Yanıtlarınız kaydedilemediği için belge oluşturulmadı.",
       "associatesTotal": "Payların toplamı ({{total}} €) sermaye ({{capital}} €) ile uyuşmuyor.",
       "paymentRequired": "Devam etmeden önce ödeme yapılması gerekiyor.",
       "mandateRequired": "Devam etmeden önce vekaletnamenin imzalanması gerekiyor.",

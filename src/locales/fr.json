@@ -230,6 +230,18 @@
       "existingCase": "Votre dossier conserve cette forme juridique et reste accessible : seules les nouvelles créations sont suspendues le temps de finaliser cette formule."
     },
     "civility": { "m": "Monsieur", "mme": "Madame" },
+    "generated": {
+      "title": "Documents générés par JurisWoo",
+      "subtitle": "Vos statuts, la liste des souscripteurs, l'attestation de filiation et le mandat sont rédigés à partir de vos réponses. Vous pourrez les relire avant signature.",
+      "generate": "Générer mes documents",
+      "regenerate": "Régénérer",
+      "working": "Génération…",
+      "missingTitle": "Informations encore manquantes :",
+      "pages": "{{count}} page(s)",
+      "published": "Version publiée au RCS",
+      "toSign": "À signer",
+      "download": "Télécharger"
+    },
     "legalForm": {
       "title": "Choisissez votre forme juridique",
       "subtitle": "Les étapes, informations et documents seront adaptés à votre choix.",
@@ -381,6 +393,7 @@
       "certificate_received": "Attestation de dépôt reçue"
     },
     "notes": {
+      "generateDone": "{{count}} document(s) générés.",
       "associates": "Les apports de tous les associés doivent totaliser le capital social. Ces informations sont reprises dans les statuts et la liste des souscripteurs.",
       "seatLocal": "Le justificatif du local (acte de propriété ou contrat de location notarié au nom de la société) reste à votre charge — il sera à téléverser à l'étape Documents.",
       "statutes": "JurisWoo prépare les actes constitutifs adaptés à votre forme. Les documents créés par JurisWoo ne sont pas à téléverser.",
@@ -481,6 +494,7 @@
       "delivered": "Livré"
     },
     "errors": {
+      "generateSaveFailed": "L'enregistrement de vos réponses a échoué ; vos documents n'ont pas été générés.",
       "associatesTotal": "Le total des apports ({{total}} €) ne correspond pas au capital social ({{capital}} €).",
       "paymentRequired": "Le paiement est requis pour continuer.",
       "mandateRequired": "La signature du mandat est requise pour continuer.",

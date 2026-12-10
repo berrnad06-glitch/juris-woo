@@ -230,6 +230,18 @@
       "existingCase": "La tua pratica mantiene questa forma giuridica e resta accessibile: sono sospese solo le nuove costituzioni mentre completiamo questa formula."
     },
     "civility": { "m": "Signor", "mme": "Signora" },
+    "generated": {
+      "title": "Documenti generati da JurisWoo",
+      "subtitle": "Lo statuto, l’elenco dei sottoscrittori, la dichiarazione di filiazione e il mandato sono redatti dalle tue risposte. Potrai rileggerli prima della firma.",
+      "generate": "Genera i miei documenti",
+      "regenerate": "Rigenera",
+      "working": "Generazione…",
+      "missingTitle": "Mancano ancora:",
+      "pages": "{{count}} pagina/e",
+      "published": "Versione pubblicata al RCS",
+      "toSign": "Da firmare",
+      "download": "Scarica"
+    },
     "legalForm": {
       "title": "Scegli la tua forma giuridica",
       "subtitle": "I passaggi, le informazioni e i documenti saranno adattati alla tua scelta.",
@@ -381,6 +393,7 @@
       "certificate_received": "Attestazione di deposito ricevuta"
     },
     "notes": {
+      "generateDone": "{{count}} documento/i generati.",
       "associates": "I conferimenti di tutti i soci devono corrispondere al capitale sociale. Questi dati confluiscono nello statuto e nell’elenco dei sottoscrittori.",
       "seatLocal": "La prova della sede (atto di proprietà o contratto di locazione notarile a nome della società) è a tuo carico — andrà caricata nel passaggio Documenti.",
       "statutes": "JurisWoo redige gli atti costitutivi adatti alla tua forma giuridica. I documenti creati da JurisWoo non devono essere caricati.",
@@ -481,6 +494,7 @@
       "delivered": "Consegnato"
     },
     "errors": {
+      "generateSaveFailed": "Non è stato possibile salvare le tue risposte, quindi non è stato generato alcun documento.",
       "associatesTotal": "Il totale dei conferimenti ({{total}} €) non corrisponde al capitale sociale ({{capital}} €).",
       "paymentRequired": "Il pagamento è necessario per procedere.",
       "mandateRequired": "La firma del mandato è necessaria per procedere.",

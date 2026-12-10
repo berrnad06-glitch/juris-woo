@@ -230,6 +230,18 @@
       "existingCase": "Su expediente conserva esta forma jurídica y sigue disponible: solo se han pausado las nuevas creaciones mientras terminamos esta opción."
     },
     "civility": { "m": "Señor", "mme": "Señora" },
+    "generated": {
+      "title": "Documentos generados por JurisWoo",
+      "subtitle": "Sus estatutos, la lista de suscriptores, la declaración de filiación y el mandato se redactan a partir de sus respuestas. Podrá revisarlos antes de firmar.",
+      "generate": "Generar mis documentos",
+      "regenerate": "Regenerar",
+      "working": "Generando…",
+      "missingTitle": "Todavía falta:",
+      "pages": "{{count}} página(s)",
+      "published": "Versión publicada en el RCS",
+      "toSign": "Para firmar",
+      "download": "Descargar"
+    },
     "legalForm": {
       "title": "Elige tu forma jurídica",
       "subtitle": "Los pasos, la información y los documentos se adaptarán a tu elección.",
@@ -381,6 +393,7 @@
       "certificate_received": "Certificado de depósito recibido"
     },
     "notes": {
+      "generateDone": "{{count}} documento(s) generados.",
       "associates": "Las aportaciones de todos los socios deben sumar el capital social. Estos datos se reflejan en los estatutos y en la lista de suscriptores.",
       "seatLocal": "El justificante del local (escritura de propiedad o contrato de alquiler notarial a nombre de la empresa) corre por tu cuenta — se subirá en el paso Documentos.",
       "statutes": "JurisWoo prepara el acta constitutiva de tu forma jurídica. Los documentos preparados por JurisWoo no necesitan subirse.",
@@ -481,6 +494,7 @@
       "delivered": "Entregado"
     },
     "errors": {
+      "generateSaveFailed": "No se pudieron guardar sus respuestas, por lo que no se generó ningún documento.",
       "associatesTotal": "El total de las aportaciones ({{total}} €) no coincide con el capital social ({{capital}} €).",
       "paymentRequired": "Se requiere el pago para continuar.",
       "mandateRequired": "Se requiere firmar el mandato para continuar.",
