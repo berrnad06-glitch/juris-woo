@@ -252,6 +252,7 @@
       "step": "الخطوة {{current}} من {{total}}"
     },
     "fields": {
+      "hostName": "اسم المضيف الكامل (إذا كنت مستضافًا لدى الغير)",
       "civility": "اللقب",
       "paidUpPercent": "نسبة رأس المال المحرر عند التأسيس",
       "depositaryBank": "البنك أو الموثق المودع لديه رأس المال",
@@ -540,7 +541,37 @@
       "AS": "Anonim Şirket",
       "Autre": ""
     },
+    "generation": {
+      "subtitle": "راجع كل مستند أُعدّ من إجاباتك، ثم وقّعها جميعًا دفعة واحدة.",
+      "signTitle": "التوقيع الإلكتروني على مستنداتك"
+    },
+    "partnerCount": {
+      "title": "كم عدد الشركاء؟",
+      "subtitle": "يحدد هذا الاختيار الشكل القانوني: شركة ذات شريك واحد أو متعددة الشركاء.",
+      "seul": "أنا بمفردي",
+      "seulDesc": "SASU أو EURL",
+      "plusieurs": "نحن عدة شركاء",
+      "plusieursDesc": "SAS أو SARL"
+    },
+    "tracking": {
+      "subtitle": "حالة ملفك. تُضاف المستندات تباعًا مع تقدّم الإجراء.",
+      "submitted": "الملف مكتمل",
+      "submittedDesc": "تم حفظ إجاباتك ومستنداتك.",
+      "signed": "تم توقيع المستندات",
+      "signedDesc": "تم توقيع عقودك وتفويض JurisWoo.",
+      "filed": "الإيداع لدى السجل",
+      "filedDesc": "تتولى JurisWoo إيداع الملف ونشر الإعلان القانوني.",
+      "registered": "تم تسجيل الشركة",
+      "registeredDesc": "يُرفع مستخرج Kbis هنا فور استلامه."
+    },
     "stepNames": {
+      "Associés": "الشركاء",
+      "Société": "الشركة",
+      "Siège social": "المقر الاجتماعي",
+      "Fiscalité": "النظام الضريبي",
+      "Pièces obligatoires": "المستندات المطلوبة",
+      "Génération": "إنشاء المستندات",
+      "Suivi du dossier": "متابعة الملف",
       "Projet": "المشروع",
       "Résidence": "الإقامة",
       "Forme juridique": "الشكل القانوني",

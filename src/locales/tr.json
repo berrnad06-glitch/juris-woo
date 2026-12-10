@@ -252,6 +252,7 @@
       "step": "Adım {{current}} / {{total}}"
     },
     "fields": {
+      "hostName": "Ev sahibinin adı soyadı (üçüncü kişinin yanında ikamet varsa)",
       "civility": "Hitap",
       "paidUpPercent": "Kuruluşta ödenen sermaye oranı",
       "depositaryBank": "Sermayeyi tutan banka veya noter",
@@ -540,7 +541,37 @@
       "AS": "Anonim Şirket",
       "Autre": ""
     },
+    "generation": {
+      "subtitle": "Yanıtlarınızdan hazırlanan her belgeyi gözden geçirin, sonra hepsini tek seferde imzalayın.",
+      "signTitle": "Belgelerinizin elektronik imzası"
+    },
+    "partnerCount": {
+      "title": "Kaç ortak olacaksınız?",
+      "subtitle": "Bu seçim hukuki şekli belirler: tek ortaklı veya çok ortaklı şirket.",
+      "seul": "Tek başımayım",
+      "seulDesc": "SASU veya EURL",
+      "plusieurs": "Birden fazlayız",
+      "plusieursDesc": "SAS veya SARL"
+    },
+    "tracking": {
+      "subtitle": "Dosyanızın durumu. Belgeler işlem ilerledikçe eklenir.",
+      "submitted": "Dosya tamam",
+      "submittedDesc": "Yanıtlarınız ve belgeleriniz kaydedildi.",
+      "signed": "Belgeler imzalandı",
+      "signedDesc": "Belgeleriniz ve JurisWoo vekâleti imzalandı.",
+      "filed": "Sicile tescil başvurusu",
+      "filedDesc": "JurisWoo dosyayı sunar ve resmi ilanı yayımlar.",
+      "registered": "Şirket tescil edildi",
+      "registeredDesc": "Kbis belgeniz geldiği anda buraya yüklenir."
+    },
     "stepNames": {
+      "Associés": "Ortaklar",
+      "Société": "Şirket",
+      "Siège social": "Merkez adresi",
+      "Fiscalité": "Vergi",
+      "Pièces obligatoires": "Zorunlu belgeler",
+      "Génération": "Belge oluşturma",
+      "Suivi du dossier": "Dosya takibi",
       "Projet": "Proje",
       "Résidence": "İkamet",
       "Forme juridique": "Şirket türü",

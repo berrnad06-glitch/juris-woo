@@ -252,6 +252,7 @@
       "step": "Passaggio {{current}} di {{total}}"
     },
     "fields": {
+      "hostName": "Nome e cognome dell’ospitante (se ospitato da terzi)",
       "civility": "Titolo",
       "paidUpPercent": "Quota di capitale versata alla costituzione",
       "depositaryBank": "Banca o notaio depositario del capitale",
@@ -540,7 +541,37 @@
       "AS": "Anonim Şirket",
       "Autre": ""
     },
+    "generation": {
+      "subtitle": "Rilegga ogni atto redatto dalle sue risposte, poi li firmi in una sola volta.",
+      "signTitle": "Firma elettronica dei suoi documenti"
+    },
+    "partnerCount": {
+      "title": "In quanti sarete?",
+      "subtitle": "Questa scelta determina la forma giuridica: società unipersonale o pluripersonale.",
+      "seul": "Sono da solo",
+      "seulDesc": "SASU o EURL",
+      "plusieurs": "Siamo in più",
+      "plusieursDesc": "SAS o SARL"
+    },
+    "tracking": {
+      "subtitle": "Lo stato della sua pratica. I documenti si aggiungono via via che la procedura avanza.",
+      "submitted": "Pratica completa",
+      "submittedDesc": "Le sue risposte e i suoi documenti sono salvati.",
+      "signed": "Documenti firmati",
+      "signedDesc": "I suoi atti e il mandato JurisWoo sono firmati.",
+      "filed": "Deposito presso il registro",
+      "filedDesc": "JurisWoo deposita la pratica e pubblica l’annuncio legale.",
+      "registered": "Società iscritta",
+      "registeredDesc": "Il suo Kbis sarà caricato qui appena ricevuto."
+    },
     "stepNames": {
+      "Associés": "Soci",
+      "Société": "Società",
+      "Siège social": "Sede legale",
+      "Fiscalité": "Fiscalità",
+      "Pièces obligatoires": "Documenti obbligatori",
+      "Génération": "Generazione",
+      "Suivi du dossier": "Stato della pratica",
       "Projet": "Progetto",
       "Résidence": "Residenza",
       "Forme juridique": "Forma giuridica",

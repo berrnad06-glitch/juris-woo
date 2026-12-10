@@ -252,6 +252,7 @@
       "step": "Étape {{current}} sur {{total}}"
     },
     "fields": {
+      "hostName": "Nom et prénom de l'hébergeur (si hébergé par un tiers)",
       "civility": "Civilité",
       "paidUpPercent": "Part du capital libérée à la constitution",
       "depositaryBank": "Banque ou notaire dépositaire du capital",
@@ -540,7 +541,37 @@
       "AS": "Anonim Şirket",
       "Autre": ""
     },
+    "generation": {
+      "subtitle": "Relisez chaque acte rédigé à partir de vos réponses, puis signez-les en une seule fois.",
+      "signTitle": "Signature électronique de vos documents"
+    },
+    "partnerCount": {
+      "title": "Combien serez-vous d'associés ?",
+      "subtitle": "Ce choix oriente la forme juridique : société unipersonnelle ou pluripersonnelle.",
+      "seul": "Je suis seul",
+      "seulDesc": "SASU ou EURL",
+      "plusieurs": "Nous sommes plusieurs",
+      "plusieursDesc": "SAS ou SARL"
+    },
+    "tracking": {
+      "subtitle": "Où en est votre dossier. Les documents s'ajoutent au fur et à mesure de la procédure.",
+      "submitted": "Dossier complet",
+      "submittedDesc": "Vos réponses et vos pièces sont enregistrées.",
+      "signed": "Documents signés",
+      "signedDesc": "Vos actes et le mandat JurisWoo sont signés.",
+      "filed": "Dépôt au greffe",
+      "filedDesc": "JurisWoo transmet le dossier au greffe et publie l'annonce légale.",
+      "registered": "Société immatriculée",
+      "registeredDesc": "Votre Kbis est déposé ici dès réception."
+    },
     "stepNames": {
+      "Associés": "Associés",
+      "Société": "Société",
+      "Siège social": "Siège social",
+      "Fiscalité": "Fiscalité",
+      "Pièces obligatoires": "Pièces obligatoires",
+      "Génération": "Génération",
+      "Suivi du dossier": "Suivi du dossier",
       "Projet": "Projet",
       "Résidence": "Résidence",
       "Forme juridique": "Forme juridique",

@@ -147,6 +147,24 @@ interface IncorpRow {
 // companyIncorporation.ts, because incorporation_cases rows already created
 // for those countries still have to render in the client, admin and lawyer
 // views. Re-adding a country is adding its entry back here.
+// France's "Associés" step. Canonical answer keys, French labels supplied
+// by i18n — same key/label split used everywhere else in this file.
+const PARTNER_COUNT_KEYS = ['seul', 'plusieurs'] as const;
+
+// Which legal forms each answer leads to. The client's reference
+// prototype narrows the form list this way so the client sees two cards
+// instead of four; a dossier that already has a form keeps it (see
+// formsForPartnerCount's caller).
+const FORMS_BY_PARTNER_COUNT: Record<string, string[]> = {
+  seul: ['SASU', 'EURL'],
+  plusieurs: ['SAS', 'SARL'],
+};
+
+// France's "Suivi du dossier" timeline. Display-only: the stage is derived
+// from what the dossier already records (mandate signed, deposit paid),
+// not stored as its own field, so it can never disagree with them.
+const TRACKING_STAGE_KEYS = ['submitted', 'signed', 'filed', 'registered'] as const;
+
 const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
   { country: 'France', flag: '🇫🇷' },
 ];
@@ -182,12 +200,21 @@ function getStepErrors(
     case 'residency':
       if (country === 'France' && !(answers['isResidentOfCreationCountry'] || '').trim()) e['residency'] = required;
       break;
+    // France only — drives which two forms the next step offers, so it
+    // has to be answered before the client can move on.
+    case 'partnerCount':
+      if (!(answers['partnerCount'] || '').trim()) e['partnerCount'] = required;
+      break;
     case 'legalForm':
       if (!legalForm) e['legalForm'] = required;
       break;
     case 'companyName':
       if (!(answers['company'] || '').trim()) e['company'] = required;
-      if (!(answers['address'] || '').trim()) e['address'] = required;
+      // France asks for the seat on its own "Siège social" step now, so
+      // the address is only required here for the countries whose
+      // "Dénomination & siège" step still collects both.
+      if (country !== 'France' && !(answers['address'] || '').trim()) e['address'] = required;
+      if (country === 'France' && !(answers['purpose'] || '').trim()) e['purpose'] = required;
       break;
     case 'seatLocal':
       if (!(answers['address'] || '').trim()) e['address'] = required;
@@ -250,6 +277,13 @@ function getStepErrors(
       if (country !== 'Turquie' && paymentStatus !== 'paid') e['payment'] = t('incorporation.errors.paymentRequired');
       break;
     case 'mandate':
+      if (mandateStatus !== 'signed') e['mandate'] = t('incorporation.errors.mandateRequired');
+      break;
+    // France's merged generate-and-sign step. The mandate is still the
+    // thing that has to be signed before JurisWoo can file anything, so
+    // the same gate applies — it is just reached on this screen now
+    // instead of on a step of its own.
+    case 'generation':
       if (mandateStatus !== 'signed') e['mandate'] = t('incorporation.errors.mandateRequired');
       break;
     case 'turkeyCompanyName':
@@ -1010,6 +1044,18 @@ export function CompanyIncorporationWizard() {
 
   if (loading) return null;
 
+  // Derived, never stored: the furthest stage the dossier has actually
+  // reached. Paying the deposit is what sends it to the greffe, and
+  // signing is what makes that possible — so those two facts are the
+  // whole timeline. "registered" is only true once the Kbis comes back,
+  // which nothing in the client app can assert, so that last stage stays
+  // ahead of the client until the back office records it.
+  // Computed before the paid-state early return below so both the
+  // editable flow and the read-only confirmation can show the same
+  // timeline from the same source.
+  const trackingStage: number =
+    paymentStatus === 'paid' ? 2 : mandateStatus === 'signed' ? 1 : 0;
+
   // Once paid, RLS blocks any further client update to this row — show a
   // compact read-only confirmation instead of the editable multi-step UI
   // (which would silently fail to save anyway). File uploads must happen
@@ -1042,6 +1088,20 @@ export function CompanyIncorporationWizard() {
                 <div>{t(`incorporation.status.${status}`)}</div>
               </div>
             </div>
+            {/* Same timeline the "Suivi du dossier" step shows. After
+                payment the editable wizard is gone, so without this the
+                client would have paid and then had nowhere to watch the
+                dossier move. */}
+            {country === 'France' && (
+              <ol className="jw-tracking" style={{ marginTop: 18 }}>
+                {TRACKING_STAGE_KEYS.map((key, i) => (
+                  <li className={`jw-tracking__step${i <= trackingStage ? ' on' : ''}`} key={key}>
+                    <b>{t(`incorporation.tracking.${key}`)}</b>
+                    <span>{t(`incorporation.tracking.${key}Desc`)}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
 
             {/* Deliverables stay reachable here permanently — this screen
                 is what "Créer mon entreprise" always shows once paid, so
@@ -1143,6 +1203,96 @@ export function CompanyIncorporationWizard() {
       </div>
     );
   }
+
+  // The SignWell signing block. France reaches it on its merged
+  // "Génération" step and the other countries on their own "Mandat
+  // JurisWoo" step, so it lives here rather than inside either branch —
+  // one signing flow, rendered in two places.
+  const mandateSigningUi = (
+    <>
+      {mandateStatus === 'signed' ? (
+        <div className="jw-notice" style={{ marginTop: 15 }}>
+          <p>{t('incorporation.mandate.signedConfirmation')}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+            {mandateSignedPath && (
+              <button
+                type="button"
+                className="upload-btn upload-btn--download"
+                onClick={() => downloadDoc(mandateSignedPath)}
+              >
+                <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                <span>{t('incorporation.mandate.downloadFrench')}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="upload-btn upload-btn--download"
+              onClick={downloadMandateEnglishTranslation}
+              disabled={englishDownloadPending}
+            >
+              <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+              <span>{englishDownloadPending ? '…' : t('incorporation.mandate.downloadEnglish')}</span>
+            </button>
+          </div>
+          <p className="jw-subcopy" style={{ marginTop: 6 }}>{t('incorporation.mandate.englishTranslationNote')}</p>
+        </div>
+      ) : signatureConfirming ? (
+        <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.mandate.confirming')}</div>
+      ) : signatureLink ? (
+        <div style={{ marginTop: 15 }}>
+          {signwellSdkLoadError ? (
+            <div style={{ minHeight: 650, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: 24 }}>
+              <p className="jw-subcopy" style={{ margin: 0, maxWidth: 420 }}>{t('incorporation.mandate.sdkLoadError')}</p>
+              <button
+                type="button"
+                className="jw-btn jw-btn-primary jw-btn-sm"
+                onClick={() => setSignwellSdkRetryToken(token => token + 1)}
+              >
+                {t('incorporation.mandate.retry')}
+              </button>
+            </div>
+          ) : (
+            <div id={SIGNWELL_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
+          )}
+        </div>
+      ) : (
+        <div style={{ marginTop: 15, maxWidth: 360 }}>
+          <button
+            type="button"
+            className="jw-btn jw-btn-primary jw-btn-sm"
+            onClick={handleStartSigning}
+            disabled={signaturePending}
+          >
+            {signaturePending ? '…' : t('incorporation.mandate.startSigning')}
+          </button>
+
+          {/* Dev-only escape hatch — never renders in a production
+              build (import.meta.env.DEV is statically false and
+              dead-code-eliminated there). Visually distinct on
+              purpose so it's never mistaken for a real action. */}
+          {import.meta.env.DEV && (
+            <button
+              type="button"
+              className="jw-btn jw-btn-sm"
+              style={{
+                marginTop: 10,
+                display: 'block',
+                background: '#7c2d12',
+                color: '#fed7aa',
+                border: '2px dashed #fb923c',
+              }}
+              onClick={handleDevBypassSignature}
+              disabled={signaturePending}
+            >
+              ⚠ {t('incorporation.mandate.devBypass')}
+            </button>
+          )}
+        </div>
+      )}
+
+      {stepErrors['mandate'] && <div className="jw-field-error" style={{ marginTop: 10 }}>{stepErrors['mandate']}</div>}
+    </>
+  );
 
   return (
     <div className="clt-wizard-wrap">
@@ -1313,7 +1463,18 @@ export function CompanyIncorporationWizard() {
                   </div>
                   <p className="jw-subcopy">{t(family.descKey)}</p>
                   <div className="jw-doctype-grid">
-                    {family.forms.map((form) => (
+                    {/* France narrows each family to the one form that
+                        matches the answer given on "Associés" — alone
+                        gets SASU/EURL, several gets SAS/SARL. A dossier
+                        that already holds the other form still shows it,
+                        so an in-progress case never loses its own form
+                        off the screen. */}
+                    {family.forms.filter((form) => (
+                      country !== 'France'
+                        || !answers['partnerCount']
+                        || form === legalForm
+                        || (FORMS_BY_PARTNER_COUNT[answers['partnerCount']] ?? []).includes(form)
+                    )).map((form) => (
                       <button
                         type="button"
                         key={form}
@@ -1458,12 +1619,22 @@ export function CompanyIncorporationWizard() {
               <div className="jw-form-grid">
                 <Field label={t('incorporation.fields.companyName')} full value={answers['company'] || ''} onChange={(v) => setAnswer('company', v)} error={stepErrors['company']} />
                 <Field label={t('incorporation.fields.tradeName')} value={answers['trade'] || ''} onChange={(v) => setAnswer('trade', v)} />
-                <Field label={t('incorporation.fields.purpose')} full value={answers['purpose'] || ''} onChange={(v) => setAnswer('purpose', v)} />
-                <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
-                <Field label={country === 'France' ? t('incorporation.fields.postalCode') : t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
-                <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                {/* France collects the activity here now — it used to be
+                    asked on "Projet", a step the simplified flow drops,
+                    and it belongs next to the corporate purpose it feeds
+                    anyway. */}
                 {country === 'France' && (
-                  <Field label={t('incorporation.fields.domiciliationMode')} value={answers['domiciliation'] || ''} onChange={(v) => setAnswer('domiciliation', v)} />
+                  <Field label={t('incorporation.fields.mainActivity')} full value={answers['activity'] || ''} onChange={(v) => setAnswer('activity', v)} />
+                )}
+                <Field label={t('incorporation.fields.purpose')} full value={answers['purpose'] || ''} onChange={(v) => setAnswer('purpose', v)} error={stepErrors['purpose']} />
+                {/* The seat moved to France's own "Siège social" step.
+                    The other countries still ask for it here. */}
+                {country !== 'France' && (
+                  <>
+                    <Field label={t('incorporation.fields.address')} full value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
+                    <Field label={t('incorporation.fields.wilaya')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                    <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                  </>
                 )}
                 {/* Article "Dénomination" prints the sigle when there is
                     one; article "Durée" prints the number of years. */}
@@ -1481,8 +1652,23 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
+                {/* France asks what KIND of seat first, because the
+                    answer decides which proof the client has to upload
+                    later: an attestation d'hébergement and the host's own
+                    ID, a domiciliation contract, or a lease. */}
+                {country === 'France' && (
+                  <>
+                    <Field label={t('incorporation.fields.domiciliationMode')} full value={answers['domiciliation'] || ''} onChange={(v) => setAnswer('domiciliation', v)} />
+                    <Field label={t('incorporation.fields.hostName')} value={answers['hostName'] || ''} onChange={(v) => setAnswer('hostName', v)} />
+                  </>
+                )}
                 <Field label={t('incorporation.fields.address')} full placeholder={country === 'Turquie' ? t('incorporation.placeholders.seatAddress') : ''} value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
-                {country === 'Turquie' ? (
+                {country === 'France' ? (
+                  <>
+                    <Field label={t('incorporation.fields.postalCode')} value={answers['zip'] || ''} onChange={(v) => setAnswer('zip', v)} />
+                    <Field label={t('incorporation.fields.city')} value={answers['headCity'] || ''} onChange={(v) => setAnswer('headCity', v)} />
+                  </>
+                ) : country === 'Turquie' ? (
                   // Source order for Turkey is Ville then Province/İl —
                   // Algeria's own branch below (Wilaya then Ville) is
                   // untouched.
@@ -1649,27 +1835,43 @@ export function CompanyIncorporationWizard() {
             </div>
           )}
 
-          {currentKind === 'statutes' && (
+          {/* France's new first fork: how many of you are there? The
+              answer alone decides unipersonnel vs pluripersonnel, so the
+              legal-form step after it can show two cards instead of four.
+              Stored as its own answer rather than derived from the form,
+              because it is asked before the form is chosen. */}
+          {currentKind === 'partnerCount' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{t('incorporation.partnerCount.title')}</h4>
+              <p className="jw-subcopy">{t('incorporation.partnerCount.subtitle')}</p>
+              <div className="jw-doctype-grid">
+                {PARTNER_COUNT_KEYS.map((key) => (
+                  <button
+                    type="button"
+                    key={key}
+                    className={`jw-doctype-card${answers['partnerCount'] === key ? ' on' : ''}`}
+                    onClick={() => setAnswer('partnerCount', key)}
+                  >
+                    <span className="jw-doctype-card__name">{t(`incorporation.partnerCount.${key}`)}</span>
+                    <span className="jw-doctype-card__desc">{t(`incorporation.partnerCount.${key}Desc`)}</span>
+                  </button>
+                ))}
+              </div>
+              {stepErrors['partnerCount'] && <div className="jw-field-error">{stepErrors['partnerCount']}</div>}
+            </div>
+          )}
+
+          {/* France's merged generate-and-sign step. What used to be
+              Statuts, Annonce légale and Mandat JurisWoo — three screens
+              that each described one piece of the same paperwork — is one
+              screen: here are the acts we drafted, read them, sign them. */}
+          {currentKind === 'generation' && (
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
+              <p className="jw-subcopy">{t('incorporation.generation.subtitle')}</p>
               <div className="jw-notice">{t('incorporation.notes.statutes')}</div>
-            </div>
-          )}
-
-          {currentKind === 'announcement' && (
-            <div className="jw-pane">
-              <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-notice">{t('incorporation.notes.announcement')}</div>
-            </div>
-          )}
 
-          {currentKind === 'documents' && (
-            <div className="jw-pane">
-              <h4 className="jw-h4">{stepTitle}</h4>
-              <p className="jw-subcopy">{t('incorporation.notes.documentsIntro')}</p>
-              {country === 'France' && (
-                <div className="jw-notice">{translateGuichetUniqueDisclaimer(t)}</div>
-              )}
               {/* Documents JurisWoo writes for the client. Separate from
                   the checklist below, which is what the client uploads:
                   these are produced from the answers already given, and
@@ -1753,6 +1955,64 @@ export function CompanyIncorporationWizard() {
                     </div>
                   )}
                 </section>
+              )}
+
+              <section className="jw-generated" style={{ marginTop: 16 }}>
+                <div className="jw-generated__head">
+                  <div>
+                    <h5 className="jw-generated__title">{t('incorporation.generation.signTitle')}</h5>
+                    <p className="jw-subcopy">{t('incorporation.notes.mandate')}</p>
+                  </div>
+                </div>
+                {mandateSigningUi}
+              </section>
+            </div>
+          )}
+
+          {/* France's merged Dépôt + Finalisation. One timeline the
+              client reads, instead of two screens that each described
+              part of the same wait. */}
+          {currentKind === 'tracking' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <p className="jw-subcopy">{t('incorporation.tracking.subtitle')}</p>
+              <div className="jw-notice">
+                <b>{t('incorporation.payment.company')}:</b> {answers['company'] || '—'}<br />
+                <b>{t('incorporation.payment.form')}:</b> {legalFormDisplayName(legalForm)}<br />
+                <b>{t('incorporation.payment.country')}:</b> {translateCountryName(country, t)}
+              </div>
+              <ol className="jw-tracking">
+                {TRACKING_STAGE_KEYS.map((key, i) => (
+                  <li className={`jw-tracking__step${i <= trackingStage ? ' on' : ''}`} key={key}>
+                    <b>{t(`incorporation.tracking.${key}`)}</b>
+                    <span>{t(`incorporation.tracking.${key}Desc`)}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="jw-notice">{t('incorporation.notes.registryOffice')}</div>
+            </div>
+          )}
+
+          {currentKind === 'statutes' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.statutes')}</div>
+            </div>
+          )}
+
+          {currentKind === 'announcement' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <div className="jw-notice">{t('incorporation.notes.announcement')}</div>
+            </div>
+          )}
+
+          {currentKind === 'documents' && (
+            <div className="jw-pane">
+              <h4 className="jw-h4">{stepTitle}</h4>
+              <p className="jw-subcopy">{t('incorporation.notes.documentsIntro')}</p>
+              {country === 'France' && (
+                <div className="jw-notice">{translateGuichetUniqueDisclaimer(t)}</div>
               )}
 
               <p className="jw-subcopy" style={{ marginTop: 8 }}>{t('incorporation.notes.uploadConstraints')}</p>
@@ -2090,87 +2350,7 @@ export function CompanyIncorporationWizard() {
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-notice">{t('incorporation.notes.mandate')}</div>
 
-              {mandateStatus === 'signed' ? (
-                <div className="jw-notice" style={{ marginTop: 15 }}>
-                  <p>{t('incorporation.mandate.signedConfirmation')}</p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
-                    {mandateSignedPath && (
-                      <button
-                        type="button"
-                        className="upload-btn upload-btn--download"
-                        onClick={() => downloadDoc(mandateSignedPath)}
-                      >
-                        <Download size={13} className="upload-btn__icon" aria-hidden="true" />
-                        <span>{t('incorporation.mandate.downloadFrench')}</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      className="upload-btn upload-btn--download"
-                      onClick={downloadMandateEnglishTranslation}
-                      disabled={englishDownloadPending}
-                    >
-                      <Download size={13} className="upload-btn__icon" aria-hidden="true" />
-                      <span>{englishDownloadPending ? '…' : t('incorporation.mandate.downloadEnglish')}</span>
-                    </button>
-                  </div>
-                  <p className="jw-subcopy" style={{ marginTop: 6 }}>{t('incorporation.mandate.englishTranslationNote')}</p>
-                </div>
-              ) : signatureConfirming ? (
-                <div className="jw-notice" style={{ marginTop: 15 }}>{t('incorporation.mandate.confirming')}</div>
-              ) : signatureLink ? (
-                <div style={{ marginTop: 15 }}>
-                  {signwellSdkLoadError ? (
-                    <div style={{ minHeight: 650, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: 24 }}>
-                      <p className="jw-subcopy" style={{ margin: 0, maxWidth: 420 }}>{t('incorporation.mandate.sdkLoadError')}</p>
-                      <button
-                        type="button"
-                        className="jw-btn jw-btn-primary jw-btn-sm"
-                        onClick={() => setSignwellSdkRetryToken(token => token + 1)}
-                      >
-                        {t('incorporation.mandate.retry')}
-                      </button>
-                    </div>
-                  ) : (
-                    <div id={SIGNWELL_IFRAME_CONTAINER_ID} style={{ minHeight: 650, width: '100%' }} />
-                  )}
-                </div>
-              ) : (
-                <div style={{ marginTop: 15, maxWidth: 360 }}>
-                  <button
-                    type="button"
-                    className="jw-btn jw-btn-primary jw-btn-sm"
-                    onClick={handleStartSigning}
-                    disabled={signaturePending}
-                  >
-                    {signaturePending ? '…' : t('incorporation.mandate.startSigning')}
-                  </button>
-
-                  {/* Dev-only escape hatch — never renders in a production
-                      build (import.meta.env.DEV is statically false and
-                      dead-code-eliminated there). Visually distinct on
-                      purpose so it's never mistaken for a real action. */}
-                  {import.meta.env.DEV && (
-                    <button
-                      type="button"
-                      className="jw-btn jw-btn-sm"
-                      style={{
-                        marginTop: 10,
-                        display: 'block',
-                        background: '#7c2d12',
-                        color: '#fed7aa',
-                        border: '2px dashed #fb923c',
-                      }}
-                      onClick={handleDevBypassSignature}
-                      disabled={signaturePending}
-                    >
-                      ⚠ {t('incorporation.mandate.devBypass')}
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {stepErrors['mandate'] && <div className="jw-field-error" style={{ marginTop: 10 }}>{stepErrors['mandate']}</div>}
+              {mandateSigningUi}
             </div>
           )}
 

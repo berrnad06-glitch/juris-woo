@@ -252,6 +252,7 @@
       "step": "Paso {{current}} de {{total}}"
     },
     "fields": {
+      "hostName": "Nombre y apellidos del alojador (si está alojado por un tercero)",
       "civility": "Tratamiento",
       "paidUpPercent": "Parte del capital desembolsada en la constitución",
       "depositaryBank": "Banco o notario depositario del capital",
@@ -540,7 +541,37 @@
       "AS": "Anonim Şirket",
       "Autre": ""
     },
+    "generation": {
+      "subtitle": "Revise cada documento redactado a partir de sus respuestas y fírmelos de una sola vez.",
+      "signTitle": "Firma electrónica de sus documentos"
+    },
+    "partnerCount": {
+      "title": "¿Cuántos socios serán?",
+      "subtitle": "Esta elección determina la forma jurídica: sociedad unipersonal o pluripersonal.",
+      "seul": "Estoy solo",
+      "seulDesc": "SASU o EURL",
+      "plusieurs": "Somos varios",
+      "plusieursDesc": "SAS o SARL"
+    },
+    "tracking": {
+      "subtitle": "Estado de su expediente. Los documentos se añaden a medida que avanza el procedimiento.",
+      "submitted": "Expediente completo",
+      "submittedDesc": "Sus respuestas y sus documentos están guardados.",
+      "signed": "Documentos firmados",
+      "signedDesc": "Sus actos y el mandato JurisWoo están firmados.",
+      "filed": "Depósito en el registro",
+      "filedDesc": "JurisWoo presenta el expediente y publica el anuncio legal.",
+      "registered": "Sociedad inscrita",
+      "registeredDesc": "Su Kbis se publicará aquí en cuanto lo recibamos."
+    },
     "stepNames": {
+      "Associés": "Socios",
+      "Société": "Sociedad",
+      "Siège social": "Domicilio social",
+      "Fiscalité": "Fiscalidad",
+      "Pièces obligatoires": "Documentos obligatorios",
+      "Génération": "Generación",
+      "Suivi du dossier": "Seguimiento del expediente",
       "Projet": "Proyecto",
       "Résidence": "Residencia",
       "Forme juridique": "Forma jurídica",

@@ -1412,6 +1412,43 @@ p.jw-sub {
 /* Documents JurisWoo generates, on the Documents step. Set apart from the
    upload checklist below it, because these are produced rather than
    collected and the difference matters to the client. */
+/* "Suivi du dossier" timeline. Stages the dossier has already passed are
+   full strength with a filled marker; the ones still ahead are dimmed, so
+   the client can see at a glance where the file stops. Dimming alone is
+   not the signal — the marker changes shape too, for anyone who can't
+   distinguish the two opacities. */
+.jw-tracking { list-style: none; margin: 16px 0 0; padding: 0; }
+.jw-tracking__step {
+  position: relative;
+  padding: 0 0 18px 28px;
+  border-left: 2px solid var(--jw-border);
+  opacity: 0.45;
+}
+.jw-tracking__step:last-child { border-left-color: transparent; padding-bottom: 0; }
+.jw-tracking__step::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--jw-border);
+  background: var(--jw-bg, #fff);
+}
+.jw-tracking__step.on { opacity: 1; }
+.jw-tracking__step.on::before {
+  content: '✓';
+  border-color: var(--jw-teal, #0f766e);
+  background: var(--jw-teal, #0f766e);
+  color: #fff;
+  font-size: 10px;
+  line-height: 10px;
+  text-align: center;
+}
+.jw-tracking__step b { display: block; font-size: 14px; font-weight: 600; color: var(--jw-text); }
+.jw-tracking__step span { display: block; font-size: 13px; color: var(--jw-muted, #64748b); margin-top: 2px; }
+
 .jw-generated {
   border: 1px solid var(--jw-border);
   border-radius: 14px;

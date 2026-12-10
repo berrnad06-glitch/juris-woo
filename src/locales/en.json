@@ -264,6 +264,7 @@
       "step": "Step {{current}} of {{total}}"
     },
     "fields": {
+      "hostName": "Host's full name (if hosted by a third party)",
       "civility": "Title",
       "paidUpPercent": "Share of capital paid up at incorporation",
       "depositaryBank": "Bank or notary holding the capital",
@@ -552,7 +553,37 @@
       "AS": "Anonim Şirket",
       "Autre": ""
     },
+    "generation": {
+      "subtitle": "Review each document we drafted from your answers, then sign them all at once.",
+      "signTitle": "Electronic signature of your documents"
+    },
+    "partnerCount": {
+      "title": "How many of you will there be?",
+      "subtitle": "This choice decides the legal form: a single-owner or a multi-owner company.",
+      "seul": "I'm on my own",
+      "seulDesc": "SASU or EURL",
+      "plusieurs": "There are several of us",
+      "plusieursDesc": "SAS or SARL"
+    },
+    "tracking": {
+      "subtitle": "Where your file stands. Documents are added as the procedure moves on.",
+      "submitted": "File complete",
+      "submittedDesc": "Your answers and supporting documents are saved.",
+      "signed": "Documents signed",
+      "signedDesc": "Your deeds and the JurisWoo mandate are signed.",
+      "filed": "Filed with the registry",
+      "filedDesc": "JurisWoo files the case and publishes the legal notice.",
+      "registered": "Company registered",
+      "registeredDesc": "Your Kbis is posted here as soon as it arrives."
+    },
     "stepNames": {
+      "Associés": "Shareholders",
+      "Société": "Company",
+      "Siège social": "Registered office",
+      "Fiscalité": "Tax",
+      "Pièces obligatoires": "Required documents",
+      "Génération": "Documents & signature",
+      "Suivi du dossier": "Case tracking",
       "Projet": "Project",
       "Résidence": "Residency",
       "Forme juridique": "Legal form",
