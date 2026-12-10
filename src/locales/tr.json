@@ -221,6 +221,15 @@
       "title": "Fransa'da mı ikamet ediyorsunuz?",
       "subtitle": "Bu cevap, dosyanıza uygulanacak JurisWoo teklifini belirler — her şeyden önce bu soruyu yanıtlayın."
     },
+    "family": {
+      "sas": { "title": "SAS / SASU şirketinizi kurun", "desc": "Fransa'da ikamet eden veya etmeyenler için. Ana sözleşme, ortak listesi, beyanlar ve vekaletname otomatik oluşturulur." },
+      "sarl": { "title": "SARL / EURL şirketinizi kurun", "desc": "Fransa'da ikamet eden veya etmeyenler için. Bu seçenek yakında açılacak." },
+      "individual": { "title": "Şahıs şirketinizi kurun", "desc": "Sermayesiz şahıs şirketi veya mikro girişim." },
+      "inConstruction": "Yapım aşamasında",
+      "inConstructionHint": "Bu hukuki yapı henüz açık değil. Açıldığında haber vermemiz için bize ulaşın.",
+      "existingCase": "Dosyanız bu hukuki yapıyı korur ve erişilebilir kalır: yalnızca yeni kuruluşlar bu seçeneği tamamlayana kadar durdurulmuştur."
+    },
+    "civility": { "m": "Bay", "mme": "Bayan" },
     "legalForm": {
       "title": "Şirket türünüzü seçin",
       "subtitle": "Adımlar, bilgiler ve belgeler seçiminize göre uyarlanacaktır.",
@@ -231,6 +240,22 @@
       "step": "Adım {{current}} / {{total}}"
     },
     "fields": {
+      "civility": "Hitap",
+      "paidUpPercent": "Kuruluşta ödenen sermaye oranı",
+      "depositaryBank": "Sermayeyi tutan banka veya noter",
+      "yearEnd": "Hesap dönemi sonu",
+      "firstYearEnd": "İlk hesap dönemi sonu",
+      "acronym": "Kısaltma (isteğe bağlı)",
+      "durationYears": "Şirketin süresi (yıl)",
+      "associates": "Ortaklar ve sermaye payları",
+      "associateFirstName": "Ad",
+      "associateLastName": "Soyad",
+      "associateContribution": "Sermaye payı (€)",
+      "associateNationality": "Uyruk",
+      "associateBirthDate": "Doğum tarihi",
+      "associateBirthPlace": "Doğum yeri",
+      "associateAddress": "Ev adresi",
+      "associateIsDirector": "Şirket yöneticisi",
       "projectName": "Proje adı",
       "mainActivity": "Ana faaliyet",
       "activityDescription": "Detaylı faaliyet açıklaması",
@@ -356,6 +381,7 @@
       "certificate_received": "Yatırma belgesi alındı"
     },
     "notes": {
+      "associates": "Tüm ortakların payları sermayeye eşit olmalıdır. Bu bilgiler ana sözleşmeye ve ortak listesine aktarılır.",
       "seatLocal": "İşyeri belgesi (tapu senedi veya şirket adına noter onaylı kira sözleşmesi) size aittir — Belgeler adımında yüklenecektir.",
       "statutes": "JurisWoo, şirket türünüze uygun kuruluş sözleşmesini hazırlar. JurisWoo tarafından hazırlanan belgelerin yüklenmesine gerek yoktur.",
       "announcement": "JurisWoo, gerekli yasal ilanı hazırlar ve takip eder.",
@@ -455,6 +481,7 @@
       "delivered": "Teslim edildi"
     },
     "errors": {
+      "associatesTotal": "Payların toplamı ({{total}} €) sermaye ({{capital}} €) ile uyuşmuyor.",
       "paymentRequired": "Devam etmeden önce ödeme yapılması gerekiyor.",
       "mandateRequired": "Devam etmeden önce vekaletnamenin imzalanması gerekiyor.",
       "documentsRequired": "Devam etmeden önce gerekli tüm belgeleri yükleyin.",
@@ -462,6 +489,8 @@
       "uploadTooLarge": "Dosya, izin verilen azami boyut olan 10 MB'ı aşıyor."
     },
     "actions": {
+      "addAssociate": "Ortak ekle",
+      "removeAssociate": "Kaldır",
       "source": "Kaynak",
       "startNew": "← Yeni bir kuruluş başlat",
       "download": "İndir"

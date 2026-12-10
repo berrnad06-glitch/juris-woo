@@ -221,6 +221,15 @@
       "title": "Risiede in Francia?",
       "subtitle": "Questa risposta determina l'offerta JurisWoo applicabile al suo fascicolo — risponda prima di qualsiasi altra domanda."
     },
+    "family": {
+      "sas": { "title": "Crea la tua SAS / SASU", "desc": "Residente o non residente in Francia. Statuto, elenco dei sottoscrittori, dichiarazioni e mandato generati automaticamente." },
+      "sarl": { "title": "Crea la tua SARL / EURL", "desc": "Residente o non residente in Francia. Questa formula aprirà a breve." },
+      "individual": { "title": "Crea la tua impresa individuale", "desc": "Impresa individuale o microimpresa, senza capitale sociale." },
+      "inConstruction": "In costruzione",
+      "inConstructionHint": "Questa forma giuridica non è ancora aperta. Contattaci per essere avvisato.",
+      "existingCase": "La tua pratica mantiene questa forma giuridica e resta accessibile: sono sospese solo le nuove costituzioni mentre completiamo questa formula."
+    },
+    "civility": { "m": "Signor", "mme": "Signora" },
     "legalForm": {
       "title": "Scegli la tua forma giuridica",
       "subtitle": "I passaggi, le informazioni e i documenti saranno adattati alla tua scelta.",
@@ -231,6 +240,22 @@
       "step": "Passaggio {{current}} di {{total}}"
     },
     "fields": {
+      "civility": "Titolo",
+      "paidUpPercent": "Quota di capitale versata alla costituzione",
+      "depositaryBank": "Banca o notaio depositario del capitale",
+      "yearEnd": "Chiusura dell'esercizio sociale",
+      "firstYearEnd": "Chiusura del primo esercizio",
+      "acronym": "Sigla (facoltativa)",
+      "durationYears": "Durata della società (anni)",
+      "associates": "Soci e conferimenti",
+      "associateFirstName": "Nome",
+      "associateLastName": "Cognome",
+      "associateContribution": "Conferimento (€)",
+      "associateNationality": "Nazionalità",
+      "associateBirthDate": "Data di nascita",
+      "associateBirthPlace": "Luogo di nascita",
+      "associateAddress": "Indirizzo personale",
+      "associateIsDirector": "Amministratore della società",
       "projectName": "Nome del progetto",
       "mainActivity": "Attività principale",
       "activityDescription": "Descrizione dettagliata dell'attività",
@@ -356,6 +381,7 @@
       "certificate_received": "Attestazione di deposito ricevuta"
     },
     "notes": {
+      "associates": "I conferimenti di tutti i soci devono corrispondere al capitale sociale. Questi dati confluiscono nello statuto e nell’elenco dei sottoscrittori.",
       "seatLocal": "La prova della sede (atto di proprietà o contratto di locazione notarile a nome della società) è a tuo carico — andrà caricata nel passaggio Documenti.",
       "statutes": "JurisWoo redige gli atti costitutivi adatti alla tua forma giuridica. I documenti creati da JurisWoo non devono essere caricati.",
       "announcement": "JurisWoo predispone e segue la pubblicità legale obbligatoria.",
@@ -455,6 +481,7 @@
       "delivered": "Consegnato"
     },
     "errors": {
+      "associatesTotal": "Il totale dei conferimenti ({{total}} €) non corrisponde al capitale sociale ({{capital}} €).",
       "paymentRequired": "Il pagamento è necessario per procedere.",
       "mandateRequired": "La firma del mandato è necessaria per procedere.",
       "documentsRequired": "Carica tutti i documenti richiesti prima di continuare.",
@@ -462,6 +489,8 @@
       "uploadTooLarge": "Il file supera la dimensione massima consentita di 10 MB."
     },
     "actions": {
+      "addAssociate": "Aggiungi un socio",
+      "removeAssociate": "Rimuovi",
       "source": "Fonte",
       "startNew": "← Avvia una nuova costituzione",
       "download": "Scarica"

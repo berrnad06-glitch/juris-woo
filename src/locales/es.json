@@ -221,6 +221,15 @@
       "title": "¿Reside usted en Francia?",
       "subtitle": "Esta respuesta determina la oferta de JurisWoo aplicable a su expediente — respóndala antes que cualquier otra pregunta."
     },
+    "family": {
+      "sas": { "title": "Cree su SAS / SASU", "desc": "Residente o no residente en Francia. Estatutos, lista de suscriptores, declaraciones y mandato generados automáticamente." },
+      "sarl": { "title": "Cree su SARL / EURL", "desc": "Residente o no residente en Francia. Esta opción se abrirá próximamente." },
+      "individual": { "title": "Cree su empresa individual", "desc": "Empresa individual o microempresa, sin capital social." },
+      "inConstruction": "En construcción",
+      "inConstructionHint": "Esta forma jurídica aún no está abierta. Contáctenos para avisarle cuando lo esté.",
+      "existingCase": "Su expediente conserva esta forma jurídica y sigue disponible: solo se han pausado las nuevas creaciones mientras terminamos esta opción."
+    },
+    "civility": { "m": "Señor", "mme": "Señora" },
     "legalForm": {
       "title": "Elige tu forma jurídica",
       "subtitle": "Los pasos, la información y los documentos se adaptarán a tu elección.",
@@ -231,6 +240,22 @@
       "step": "Paso {{current}} de {{total}}"
     },
     "fields": {
+      "civility": "Tratamiento",
+      "paidUpPercent": "Parte del capital desembolsada en la constitución",
+      "depositaryBank": "Banco o notario depositario del capital",
+      "yearEnd": "Cierre del ejercicio social",
+      "firstYearEnd": "Cierre del primer ejercicio",
+      "acronym": "Siglas (opcional)",
+      "durationYears": "Duración de la sociedad (años)",
+      "associates": "Socios y aportaciones",
+      "associateFirstName": "Nombre",
+      "associateLastName": "Apellidos",
+      "associateContribution": "Aportación (€)",
+      "associateNationality": "Nacionalidad",
+      "associateBirthDate": "Fecha de nacimiento",
+      "associateBirthPlace": "Lugar de nacimiento",
+      "associateAddress": "Domicilio personal",
+      "associateIsDirector": "Administrador de la sociedad",
       "projectName": "Nombre del proyecto",
       "mainActivity": "Actividad principal",
       "activityDescription": "Descripción detallada de la actividad",
@@ -356,6 +381,7 @@
       "certificate_received": "Certificado de depósito recibido"
     },
     "notes": {
+      "associates": "Las aportaciones de todos los socios deben sumar el capital social. Estos datos se reflejan en los estatutos y en la lista de suscriptores.",
       "seatLocal": "El justificante del local (escritura de propiedad o contrato de alquiler notarial a nombre de la empresa) corre por tu cuenta — se subirá en el paso Documentos.",
       "statutes": "JurisWoo prepara el acta constitutiva de tu forma jurídica. Los documentos preparados por JurisWoo no necesitan subirse.",
       "announcement": "JurisWoo prepara y da seguimiento a la publicación legal requerida.",
@@ -455,6 +481,7 @@
       "delivered": "Entregado"
     },
     "errors": {
+      "associatesTotal": "El total de las aportaciones ({{total}} €) no coincide con el capital social ({{capital}} €).",
       "paymentRequired": "Se requiere el pago para continuar.",
       "mandateRequired": "Se requiere firmar el mandato para continuar.",
       "documentsRequired": "Sube todos los documentos requeridos antes de continuar.",
@@ -462,6 +489,8 @@
       "uploadTooLarge": "El archivo supera el tamaño máximo permitido de 10 MB."
     },
     "actions": {
+      "addAssociate": "Añadir un socio",
+      "removeAssociate": "Quitar",
       "source": "Fuente",
       "startNew": "← Iniciar una nueva constitución",
       "download": "Descargar"

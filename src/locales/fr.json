@@ -221,6 +221,15 @@
       "title": "Résidez-vous en France ?",
       "subtitle": "Cette réponse détermine l'offre JurisWoo applicable à votre dossier — répondez-y avant toute autre question."
     },
+    "family": {
+      "sas": { "title": "Créez votre SAS / SASU", "desc": "Résident ou non-résident en France. Statuts, liste des souscripteurs, attestations et mandat générés automatiquement." },
+      "sarl": { "title": "Créez votre SARL / EURL", "desc": "Résident ou non-résident en France. Cette formule ouvrira prochainement." },
+      "individual": { "title": "Créez votre entreprise individuelle", "desc": "Entreprise individuelle ou micro-entreprise, sans capital social." },
+      "inConstruction": "En construction",
+      "inConstructionHint": "Cette forme juridique n'est pas encore ouverte. Contactez-nous pour être prévenu de son ouverture.",
+      "existingCase": "Votre dossier conserve cette forme juridique et reste accessible : seules les nouvelles créations sont suspendues le temps de finaliser cette formule."
+    },
+    "civility": { "m": "Monsieur", "mme": "Madame" },
     "legalForm": {
       "title": "Choisissez votre forme juridique",
       "subtitle": "Les étapes, informations et documents seront adaptés à votre choix.",
@@ -231,6 +240,22 @@
       "step": "Étape {{current}} sur {{total}}"
     },
     "fields": {
+      "civility": "Civilité",
+      "paidUpPercent": "Part du capital libérée à la constitution",
+      "depositaryBank": "Banque ou notaire dépositaire du capital",
+      "yearEnd": "Clôture de l'exercice social",
+      "firstYearEnd": "Clôture du premier exercice",
+      "acronym": "Sigle (facultatif)",
+      "durationYears": "Durée de la société (années)",
+      "associates": "Associés et apports",
+      "associateFirstName": "Prénom",
+      "associateLastName": "Nom",
+      "associateContribution": "Apport (€)",
+      "associateNationality": "Nationalité",
+      "associateBirthDate": "Date de naissance",
+      "associateBirthPlace": "Lieu de naissance",
+      "associateAddress": "Adresse personnelle",
+      "associateIsDirector": "Dirigeant de la société",
       "projectName": "Nom du projet",
       "mainActivity": "Activité principale",
       "activityDescription": "Description précise de l'activité",
@@ -356,6 +381,7 @@
       "certificate_received": "Attestation de dépôt reçue"
     },
     "notes": {
+      "associates": "Les apports de tous les associés doivent totaliser le capital social. Ces informations sont reprises dans les statuts et la liste des souscripteurs.",
       "seatLocal": "Le justificatif du local (acte de propriété ou contrat de location notarié au nom de la société) reste à votre charge — il sera à téléverser à l'étape Documents.",
       "statutes": "JurisWoo prépare les actes constitutifs adaptés à votre forme. Les documents créés par JurisWoo ne sont pas à téléverser.",
       "announcement": "JurisWoo prépare et suit la publicité légale requise.",
@@ -455,6 +481,7 @@
       "delivered": "Livré"
     },
     "errors": {
+      "associatesTotal": "Le total des apports ({{total}} €) ne correspond pas au capital social ({{capital}} €).",
       "paymentRequired": "Le paiement est requis pour continuer.",
       "mandateRequired": "La signature du mandat est requise pour continuer.",
       "documentsRequired": "Veuillez téléverser tous les documents requis avant de continuer.",
@@ -462,6 +489,8 @@
       "uploadTooLarge": "Le fichier dépasse la taille maximale autorisée de 10 Mo."
     },
     "actions": {
+      "addAssociate": "Ajouter un associé",
+      "removeAssociate": "Retirer",
       "source": "Source",
       "startNew": "← Démarrer une nouvelle création",
       "download": "Télécharger"

@@ -643,6 +643,78 @@ export const LEGAL_FORMS_BY_COUNTRY: Record<IncorporationCountry, LegalForm[]> =
   Turquie: ['LtdSti', 'AS', 'Autre'],
 };
 
+// Client, 2026-12-10: the France picker is presented as blocks rather than
+// a flat list of six cards — "creat your SAS/SASU for resident and not
+// resident and another bloque for creat your SARL/EURL ... (in
+// construction)". SAS/SASU ships now; SARL/EURL is shown so the offer is
+// visible but cannot be started, because the generator has no statuts
+// model for those two forms yet (only the prototype's 17-article text,
+// which is not filing-grade — see
+// supabase/functions/generate-incorporation-documents/statuts.ts).
+//
+// `inConstruction` is the single switch: remove it once the client sends
+// the SARL/EURL models and the generator carries them. Nothing else needs
+// to change — the forms stay in LEGAL_FORMS_BY_COUNTRY throughout, so
+// incorporation_cases rows already created for them keep rendering.
+export type FormFamilyKey = 'sas' | 'sarl' | 'individual';
+
+export interface FormFamily {
+  key: FormFamilyKey;
+  forms: LegalForm[];
+  /** i18n key for the block's heading, e.g. "Créez votre SAS / SASU". */
+  titleKey: string;
+  descKey: string;
+  inConstruction?: boolean;
+}
+
+export const FRANCE_FORM_FAMILIES: FormFamily[] = [
+  {
+    key: 'sas',
+    forms: ['SASU', 'SAS'],
+    titleKey: 'incorporation.family.sas.title',
+    descKey: 'incorporation.family.sas.desc',
+  },
+  {
+    key: 'sarl',
+    forms: ['EURL', 'SARL'],
+    titleKey: 'incorporation.family.sarl.title',
+    descKey: 'incorporation.family.sarl.desc',
+    inConstruction: true,
+  },
+  {
+    key: 'individual',
+    forms: ['EI', 'Micro'],
+    titleKey: 'incorporation.family.individual.title',
+    descKey: 'incorporation.family.individual.desc',
+  },
+];
+
+/** The families offered for a country; only France is grouped today. */
+export function formFamiliesFor(country: IncorporationCountry): FormFamily[] {
+  if (country !== 'France') {
+    return [
+      {
+        key: 'sas',
+        forms: LEGAL_FORMS_BY_COUNTRY[country],
+        titleKey: 'incorporation.legalForm.title',
+        descKey: 'incorporation.legalForm.subtitle',
+      },
+    ];
+  }
+  return FRANCE_FORM_FAMILIES;
+}
+
+/** True when the form is visible but not yet open for new dossiers. */
+export function isFormInConstruction(
+  country: IncorporationCountry,
+  form: string | null | undefined,
+): boolean {
+  if (!form) return false;
+  return formFamiliesFor(country).some(
+    (family) => family.inConstruction === true && (family.forms as string[]).includes(form),
+  );
+}
+
 // Short one-liner per legal form shown on its picker card. Deliberately
 // generic/non-numeric — this map is shared between France and Algeria for
 // EURL/SARL (same LegalForm code, different country-specific capital

@@ -233,6 +233,15 @@
       "title": "Do you reside in France?",
       "subtitle": "This answer determines the JurisWoo offer that applies to your file — answer it before anything else."
     },
+    "family": {
+      "sas": { "title": "Create your SAS / SASU", "desc": "Resident or non-resident in France. Articles of association, subscriber list, declarations and mandate generated for you." },
+      "sarl": { "title": "Create your SARL / EURL", "desc": "Resident or non-resident in France. This option is opening soon." },
+      "individual": { "title": "Create your sole trader business", "desc": "Sole trader or micro-entrepreneur, with no share capital." },
+      "inConstruction": "In construction",
+      "inConstructionHint": "This legal form is not open yet. Contact us to be told when it opens.",
+      "existingCase": "Your case keeps this legal form and stays available: only new incorporations are paused while we finish this option."
+    },
+    "civility": { "m": "Mr", "mme": "Mrs" },
     "legalForm": {
       "title": "Choose your legal form",
       "subtitle": "The steps, information, and documents will be adapted to your choice.",
@@ -243,6 +252,22 @@
       "step": "Step {{current}} of {{total}}"
     },
     "fields": {
+      "civility": "Title",
+      "paidUpPercent": "Share of capital paid up at incorporation",
+      "depositaryBank": "Bank or notary holding the capital",
+      "yearEnd": "Financial year end",
+      "firstYearEnd": "End of the first financial year",
+      "acronym": "Acronym (optional)",
+      "durationYears": "Duration of the company (years)",
+      "associates": "Partners and contributions",
+      "associateFirstName": "First name",
+      "associateLastName": "Surname",
+      "associateContribution": "Contribution (€)",
+      "associateNationality": "Nationality",
+      "associateBirthDate": "Date of birth",
+      "associateBirthPlace": "Place of birth",
+      "associateAddress": "Home address",
+      "associateIsDirector": "Director of the company",
       "projectName": "Project name",
       "mainActivity": "Main activity",
       "activityDescription": "Detailed activity description",
@@ -368,6 +393,7 @@
       "certificate_received": "Deposit certificate received"
     },
     "notes": {
+      "associates": "Every partner’s contribution must add up to the share capital. These details are carried into the articles of association and the subscriber list.",
       "seatLocal": "The proof of premises (title deed or notarized lease in the company's name) is your responsibility — it will be uploaded at the Documents step.",
       "statutes": "JurisWoo prepares the incorporation deed for your legal form. Documents prepared by JurisWoo do not need to be uploaded.",
       "announcement": "JurisWoo prepares and follows up on the required legal publication.",
@@ -467,6 +493,7 @@
       "delivered": "Delivered"
     },
     "errors": {
+      "associatesTotal": "Contributions total {{total}} €, which does not match the share capital of {{capital}} €.",
       "paymentRequired": "Payment is required before continuing.",
       "mandateRequired": "Signing the mandate is required before continuing.",
       "documentsRequired": "Please upload all required documents before continuing.",
@@ -474,6 +501,8 @@
       "uploadTooLarge": "The file exceeds the maximum allowed size of 10MB."
     },
     "actions": {
+      "addAssociate": "Add a partner",
+      "removeAssociate": "Remove",
       "source": "Source",
       "startNew": "← Start a new incorporation",
       "download": "Download"
