@@ -13,7 +13,8 @@ workflow before anything is delivered to a client.
 
 ## Portals
 
-The app has three separate front-ends sharing one document store:
+The app has three separate front-ends sharing 
+one document store:
 
 - `/` — public marketing site, pricing, and the client signup/wizard flow
 - `/dashboard` — client portal (submit documents, track status, billing)
