@@ -1371,6 +1371,120 @@ p.jw-sub {
   border-color: var(--jw-accent);
   background: var(--jw-success-soft);
 }
+
+/* Legal-form blocks (France): SAS/SASU, SARL/EURL, entreprise
+   individuelle. A block marked "en construction" stays visible and
+   readable — the client asked for the offer to be shown, not hidden —
+   but its cards do not respond to hover or click. */
+.jw-form-family + .jw-form-family {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--jw-border);
+}
+.jw-form-family__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.jw-form-family__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--jw-text);
+}
+.jw-form-family__badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--jw-border);
+  color: var(--jw-muted);
+  white-space: nowrap;
+}
+.jw-doctype-card--soon {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Documents JurisWoo generates, on the Documents step. Set apart from the
+   upload checklist below it, because these are produced rather than
+   collected and the difference matters to the client. */
+.jw-generated {
+  border: 1px solid var(--jw-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.jw-generated__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.jw-generated__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--jw-text);
+}
+.jw-generated__missing {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.jw-generated__missing li {
+  margin-bottom: 3px;
+}
+.jw-notice--warn {
+  border-color: var(--jw-warn, #d9a441);
+}
+
+/* Founder repeater on the Capital step. One card per associate, because
+   the statuts name each of them and split the capital between them. */
+.jw-associate-row {
+  border: 1px solid var(--jw-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.jw-associate-row__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.jw-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--jw-text);
+  cursor: pointer;
+}
+.jw-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--jw-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.jw-link-btn:hover {
+  color: var(--jw-text);
+}
+.jw-doctype-card--soon:hover {
+  border-color: var(--jw-border);
+  transform: none;
+}
 .jw-doctype-card__name {
   font-size: 14px;
   font-weight: 600;

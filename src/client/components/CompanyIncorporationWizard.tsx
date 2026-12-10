@@ -7,6 +7,8 @@ import { supabase } from '../../lib/supabaseClient';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import {
   LEGAL_FORMS_BY_COUNTRY,
+  formFamiliesFor,
+  isFormInConstruction,
   FRANCE_PLANS,
   FRANCE_TIER_DISPLAY,
   determineFrancePlan,
@@ -49,6 +51,11 @@ import {
   type IncorporationDoc,
 } from '../../shared/lib/companyIncorporation';
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
+import {
+  callGenerateIncorporationDocuments,
+  canGenerateDocuments,
+  type GeneratedPack,
+} from '../../shared/lib/incorporationDocuments';
 import { callCreateIncorporationCheckout } from '../../shared/lib/incorporationCheckout';
 // Left in place, unused — create-yousign-request/yousign-webhook are kept
 // as a rollback path, same no-deletion pattern as everywhere else in this
@@ -188,9 +195,26 @@ function getStepErrors(
     case 'directors':
       if (!(answers['director'] || '').trim()) e['director'] = required;
       if (!(answers['role'] || '').trim()) e['role'] = required;
+      // France generates documents, and every gendered word in them —
+      // né/née, Président/Présidente, soussigné/soussignée — comes off
+      // this one answer. Guessing it from the first name is not something
+      // a filed document should rest on.
+      if (country === 'France' && !(answers['civility'] || '').trim()) e['civility'] = required;
       break;
     case 'capital':
       if (!(answers['capital'] || '').trim()) e['capital'] = required;
+      if (country === 'France') {
+        if (!(answers['paidUpPercent'] || '').trim()) e['paidUpPercent'] = required;
+        if (!(answers['depositaryBank'] || '').trim()) e['depositaryBank'] = required;
+      }
+      break;
+    case 'taxActivity':
+      // Both print in the "Exercice social" article; without them the
+      // statuts come out with a blank where a date belongs.
+      if (country === 'France') {
+        if (!(answers['yearEnd'] || '').trim()) e['yearEnd'] = required;
+        if (!(answers['firstYearEnd'] || '').trim()) e['firstYearEnd'] = required;
+      }
       break;
     case 'beneficialOwners':
       if (!(answers['uboName'] || '').trim()) e['uboName'] = required;
@@ -281,6 +305,129 @@ function Field({
 // Micro, the sole entrepreneur signs). Same answer keys either way so
 // buildMandatePdf (create-yousign-request edge function) reads a single
 // consistent shape regardless of legal form.
+// ── Fields the generated statuts need ────────────────────────────────────
+// Added 2026-12-10. Every one of these appears in the client's own statuts
+// model and had no question behind it, so the generator was returning them
+// in `missing` (see generate-incorporation-documents/statuts.ts). They are
+// France-only: no other country's workflow generates documents.
+
+/** Financial-year ends the statuts template knows how to phrase. */
+const YEAR_END_OPTIONS = ['31 décembre', '31 mars', '30 juin', '30 septembre'] as const;
+
+/** Paid-up fractions allowed at incorporation. SAS/SASU may pay up 50%, SARL/EURL 20%. */
+const PAID_UP_OPTIONS = ['100', '50', '20'] as const;
+
+interface AssociateAnswer {
+  firstName: string;
+  lastName: string;
+  contribution: string;
+  address: string;
+  nationality: string;
+  birthDate: string;
+  birthPlace: string;
+  isDirector: boolean;
+}
+
+const EMPTY_ASSOCIATE: AssociateAnswer = {
+  firstName: '',
+  lastName: '',
+  contribution: '',
+  address: '',
+  nationality: '',
+  birthDate: '',
+  birthPlace: '',
+  isDirector: false,
+};
+
+/**
+ * Associates are stored as JSON under a single answer key, because
+ * `answers` is a flat Record<string, string> everywhere else — in the DB
+ * row, in the edge functions and in the admin/lawyer views. Giving each
+ * founder its own key would mean teaching all of those about a variable
+ * number of columns.
+ */
+function parseAssociates(raw: string | undefined): AssociateAnswer[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((entry) => ({ ...EMPTY_ASSOCIATE, ...(entry as Partial<AssociateAnswer>) }));
+  } catch {
+    // A hand-edited or truncated value must not take the wizard down; the
+    // founder list is re-enterable and the validator will ask for it.
+    return [];
+  }
+}
+
+function AssociatesField({
+  answers,
+  setAnswer,
+  t,
+  singleAssociate,
+}: {
+  answers: Answers;
+  setAnswer: (key: string, value: string) => void;
+  t: TFunction;
+  singleAssociate: boolean;
+}) {
+  const rows = parseAssociates(answers['associates']);
+  const list = rows.length ? rows : [{ ...EMPTY_ASSOCIATE, isDirector: true }];
+  const write = (next: AssociateAnswer[]) => setAnswer('associates', JSON.stringify(next));
+  const update = (index: number, patch: Partial<AssociateAnswer>) =>
+    write(list.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+
+  const total = list.reduce((sum, row) => sum + (Number(row.contribution) || 0), 0);
+  const capital = Number(answers['capital']) || 0;
+  const mismatch = capital > 0 && total > 0 && total !== capital;
+
+  return (
+    <div className="jw-field full">
+      <label className="jw-label">{t('incorporation.fields.associates')}</label>
+      <p className="jw-note">{t('incorporation.notes.associates')}</p>
+      {list.map((row, index) => (
+        <div className="jw-associate-row" key={index}>
+          <div className="jw-form-grid">
+            <Field label={t('incorporation.fields.associateFirstName')} value={row.firstName} onChange={(v) => update(index, { firstName: v })} />
+            <Field label={t('incorporation.fields.associateLastName')} value={row.lastName} onChange={(v) => update(index, { lastName: v })} />
+            <Field label={t('incorporation.fields.associateContribution')} type="number" value={row.contribution} onChange={(v) => update(index, { contribution: v })} />
+            <Field label={t('incorporation.fields.associateNationality')} value={row.nationality} onChange={(v) => update(index, { nationality: v })} />
+            <Field label={t('incorporation.fields.associateBirthDate')} type="date" value={row.birthDate} onChange={(v) => update(index, { birthDate: v })} />
+            <Field label={t('incorporation.fields.associateBirthPlace')} value={row.birthPlace} onChange={(v) => update(index, { birthPlace: v })} />
+            <Field label={t('incorporation.fields.associateAddress')} full value={row.address} onChange={(v) => update(index, { address: v })} />
+          </div>
+          <div className="jw-associate-row__foot">
+            <label className="jw-checkbox">
+              <input
+                type="checkbox"
+                checked={row.isDirector}
+                onChange={(e) =>
+                  write(list.map((r, i) => ({ ...r, isDirector: i === index ? e.target.checked : false })))
+                }
+              />
+              <span>{t('incorporation.fields.associateIsDirector')}</span>
+            </label>
+            {list.length > 1 && (
+              <button type="button" className="jw-link-btn" onClick={() => write(list.filter((_, i) => i !== index))}>
+                {t('incorporation.actions.removeAssociate')}
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+      {!singleAssociate && (
+        <button type="button" className="jw-btn jw-btn-ghost jw-btn-sm" onClick={() => write([...list, { ...EMPTY_ASSOCIATE }])}>
+          {t('incorporation.actions.addAssociate')}
+        </button>
+      )}
+      {mismatch && (
+        <div className="jw-field-error">
+          {t('incorporation.errors.associatesTotal', { total, capital })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MandatePersonFields({
   answers,
   setAnswer,
@@ -295,6 +442,15 @@ function MandatePersonFields({
   const role = answers['role'] || '';
   return (
     <>
+      <div className="jw-field">
+        <label className="jw-label">{t('incorporation.fields.civility')}</label>
+        <select className="jw-select" value={answers['civility'] || ''} onChange={(e) => setAnswer('civility', e.target.value)}>
+          <option value="">{t('wizard.select')}</option>
+          <option value="M">{t('incorporation.civility.m')}</option>
+          <option value="Mme">{t('incorporation.civility.mme')}</option>
+        </select>
+        {errors['civility'] && <div className="jw-field-error">{errors['civility']}</div>}
+      </div>
       <Field label={t('incorporation.fields.directorName')} full value={answers['director'] || ''} onChange={(v) => setAnswer('director', v)} error={errors['director']} />
       <div className="jw-field">
         <label className="jw-label">{t('incorporation.fields.role')}</label>
@@ -382,6 +538,12 @@ export function CompanyIncorporationWizard() {
   const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  // Generated document pack (France, SAS/SASU/SARL/EURL). Held in state
+  // rather than persisted: it is cheap to rebuild, and rebuilding is the
+  // right thing to do anyway once the client corrects an answer.
+  const [generatedPack, setGeneratedPack] = useState<GeneratedPack | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [generateError, setGenerateError] = useState('');
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   useEffect(() => {
@@ -469,6 +631,27 @@ export function CompanyIncorporationWizard() {
       .from('company_incorporation_requests')
       .update({ ...patch, updated_at: new Date().toISOString() })
       .eq('id', id);
+  }
+
+  /**
+   * Same write as `persist`, but reports whether it landed. Document
+   * generation reads the stored row, so it has to know the row is current
+   * before it builds anything — unlike the autosave, where a failed write
+   * just means trying again on the next change.
+   */
+  async function persistAnswersNow(): Promise<boolean> {
+    const id = await ensureRequestId();
+    if (!id) return false;
+    const { error } = await supabase
+      .from('company_incorporation_requests')
+      .update({
+        answers,
+        legal_form: legalForm,
+        current_step_index: stepIndex,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', id);
+    return !error;
   }
 
   function setAnswer(key: string, value: string) {
@@ -606,6 +789,34 @@ export function CompanyIncorporationWizard() {
   async function downloadDoc(path: string) {
     const url = await getIncorporationDocSignedUrl(path);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  // Builds the statuts and the rest of the pack from the answers already
+  // in the dossier. Saving first, because the edge function reads the
+  // stored row rather than anything posted from here — generating from a
+  // row that is one edit behind would hand the client a document that
+  // does not match what they just typed.
+  async function handleGenerateDocuments() {
+    const id = await ensureRequestId();
+    if (!id) return;
+    setGenerating(true);
+    setGenerateError('');
+    const saved = await persistAnswersNow();
+    if (!saved) {
+      setGenerating(false);
+      setGenerateError(t('incorporation.errors.generateSaveFailed'));
+      return;
+    }
+    const result = await callGenerateIncorporationDocuments(id);
+    setGenerating(false);
+    if (!result.ok) {
+      setGenerateError(result.message);
+      return;
+    }
+    setGeneratedPack(result.pack);
+    if (result.pack.missing.length === 0) {
+      toast.success(t('incorporation.notes.generateDone', { count: result.pack.documents.length }));
+    }
   }
 
   // English informational translation of the (already French-signed)
@@ -1090,19 +1301,53 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{t('incorporation.legalForm.title')}</h4>
               <p className="jw-subcopy">{t('incorporation.legalForm.subtitle')}</p>
-              <div className="jw-doctype-grid">
-                {LEGAL_FORMS_BY_COUNTRY[country].map((form) => (
-                  <button
-                    type="button"
-                    key={form}
-                    className={`jw-doctype-card${legalForm === form ? ' on' : ''}`}
-                    onClick={() => handleChooseForm(form)}
-                  >
-                    <span className="jw-doctype-card__name">{legalFormDisplayName(form)}</span>
-                    <span className="jw-doctype-card__desc">{translateLegalFormDescription(form, t)}</span>
-                  </button>
-                ))}
-              </div>
+              {formFamiliesFor(country).map((family) => (
+                <section className="jw-form-family" key={family.key}>
+                  <div className="jw-form-family__head">
+                    <h5 className="jw-form-family__title">{t(family.titleKey)}</h5>
+                    {family.inConstruction && (
+                      <span className="jw-form-family__badge">
+                        {t('incorporation.family.inConstruction')}
+                      </span>
+                    )}
+                  </div>
+                  <p className="jw-subcopy">{t(family.descKey)}</p>
+                  <div className="jw-doctype-grid">
+                    {family.forms.map((form) => (
+                      <button
+                        type="button"
+                        key={form}
+                        disabled={family.inConstruction}
+                        aria-disabled={family.inConstruction}
+                        title={
+                          family.inConstruction
+                            ? t('incorporation.family.inConstructionHint')
+                            : undefined
+                        }
+                        className={`jw-doctype-card${legalForm === form ? ' on' : ''}${
+                          family.inConstruction ? ' jw-doctype-card--soon' : ''
+                        }`}
+                        onClick={() => {
+                          if (family.inConstruction) return;
+                          handleChooseForm(form);
+                        }}
+                      >
+                        <span className="jw-doctype-card__name">{legalFormDisplayName(form)}</span>
+                        <span className="jw-doctype-card__desc">
+                          {translateLegalFormDescription(form, t)}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+              {/* A dossier started before SARL/EURL was closed keeps its
+                  form and keeps working — it is only new picks that are
+                  blocked — but the client should be told why their form
+                  no longer appears selectable. */}
+              {isFormInConstruction(country, legalForm) && (
+                <div className="jw-note">{t('incorporation.family.existingCase')}</div>
+              )}
               {stepErrors['legalForm'] && <div className="jw-field-error">{stepErrors['legalForm']}</div>}
 
               {/* Regulated-activity stays here (not on the standalone
@@ -1220,6 +1465,14 @@ export function CompanyIncorporationWizard() {
                 {country === 'France' && (
                   <Field label={t('incorporation.fields.domiciliationMode')} value={answers['domiciliation'] || ''} onChange={(v) => setAnswer('domiciliation', v)} />
                 )}
+                {/* Article "Dénomination" prints the sigle when there is
+                    one; article "Durée" prints the number of years. */}
+                {country === 'France' && (
+                  <Field label={t('incorporation.fields.acronym')} value={answers['acronym'] || ''} onChange={(v) => setAnswer('acronym', v)} />
+                )}
+                {country === 'France' && (
+                  <Field label={t('incorporation.fields.durationYears')} type="number" placeholder="99" value={answers['durationYears'] || ''} onChange={(v) => setAnswer('durationYears', v)} />
+                )}
               </div>
             </div>
           )}
@@ -1289,6 +1542,32 @@ export function CompanyIncorporationWizard() {
                     ))}
                   </select>
                 </div>
+                {/* Both of these are printed verbatim in the statuts and in
+                    the liste des souscripteurs, so they are asked rather
+                    than assumed. */}
+                {country === 'France' && (
+                  <div className="jw-field">
+                    <label className="jw-label">{t('incorporation.fields.paidUpPercent')}</label>
+                    <select className="jw-select" value={answers['paidUpPercent'] || ''} onChange={(e) => setAnswer('paidUpPercent', e.target.value)}>
+                      <option value="">{t('wizard.select')}</option>
+                      {PAID_UP_OPTIONS.map((pct) => (
+                        <option key={pct} value={pct}>{`${pct} %`}</option>
+                      ))}
+                    </select>
+                    {stepErrors['paidUpPercent'] && <div className="jw-field-error">{stepErrors['paidUpPercent']}</div>}
+                  </div>
+                )}
+                {country === 'France' && (
+                  <Field label={t('incorporation.fields.depositaryBank')} value={answers['depositaryBank'] || ''} onChange={(v) => setAnswer('depositaryBank', v)} error={stepErrors['depositaryBank']} />
+                )}
+                {country === 'France' && (
+                  <AssociatesField
+                    answers={answers}
+                    setAnswer={setAnswer}
+                    t={t}
+                    singleAssociate={legalForm === 'SASU' || legalForm === 'EURL'}
+                  />
+                )}
               </div>
               {/* Contribution type isn't its own field — this codebase
                   collects cash/in-kind as two amounts rather than a
@@ -1335,6 +1614,23 @@ export function CompanyIncorporationWizard() {
                     ))}
                   </select>
                 </div>
+                {/* Article "Exercice social" needs both: the recurring
+                    closing date and the end of the first, shorter year. */}
+                {country === 'France' && (
+                  <div className="jw-field">
+                    <label className="jw-label">{t('incorporation.fields.yearEnd')}</label>
+                    <select className="jw-select" value={answers['yearEnd'] || ''} onChange={(e) => setAnswer('yearEnd', e.target.value)}>
+                      <option value="">{t('wizard.select')}</option>
+                      {YEAR_END_OPTIONS.map((d) => (
+                        <option key={d} value={d}>{d}</option>
+                      ))}
+                    </select>
+                    {stepErrors['yearEnd'] && <div className="jw-field-error">{stepErrors['yearEnd']}</div>}
+                  </div>
+                )}
+                {country === 'France' && (
+                  <Field label={t('incorporation.fields.firstYearEnd')} type="date" value={answers['firstYearEnd'] || ''} onChange={(v) => setAnswer('firstYearEnd', v)} error={stepErrors['firstYearEnd']} />
+                )}
                 <Field label={t('incorporation.fields.taxMainActivity')} full value={answers['taxMainActivity'] || ''} onChange={(v) => setAnswer('taxMainActivity', v)} />
                 <Field label={t('incorporation.fields.forecastRevenue')} type="number" value={answers['forecastRevenue'] || ''} onChange={(v) => setAnswer('forecastRevenue', v)} />
               </div>
@@ -1374,6 +1670,91 @@ export function CompanyIncorporationWizard() {
               {country === 'France' && (
                 <div className="jw-notice">{translateGuichetUniqueDisclaimer(t)}</div>
               )}
+              {/* Documents JurisWoo writes for the client. Separate from
+                  the checklist below, which is what the client uploads:
+                  these are produced from the answers already given, and
+                  regenerating after an edit replaces the stored copy. */}
+              {canGenerateDocuments(country, legalForm) && (
+                <section className="jw-generated">
+                  <div className="jw-generated__head">
+                    <div>
+                      <h5 className="jw-generated__title">{t('incorporation.generated.title')}</h5>
+                      <p className="jw-subcopy">{t('incorporation.generated.subtitle')}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="jw-btn jw-btn-primary jw-btn-sm"
+                      onClick={() => void handleGenerateDocuments()}
+                      disabled={generating}
+                    >
+                      {generating ? (
+                        <>
+                          <Loader2 size={13} className="jw-btn-spinner" aria-hidden="true" />
+                          <span>{t('incorporation.generated.working')}</span>
+                        </>
+                      ) : (
+                        <span>
+                          {generatedPack
+                            ? t('incorporation.generated.regenerate')
+                            : t('incorporation.generated.generate')}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+
+                  {generateError && <div className="jw-field-error">{generateError}</div>}
+
+                  {/* Missing answers are listed rather than summarised:
+                      "incomplete" is not actionable, "no depositary bank"
+                      is. The documents are still produced, with a rule
+                      where the value belongs, so the client can see the
+                      shape of what they will sign. */}
+                  {generatedPack && generatedPack.missing.length > 0 && (
+                    <div className="jw-notice jw-notice--warn">
+                      <strong>{t('incorporation.generated.missingTitle')}</strong>
+                      <ul className="jw-generated__missing">
+                        {generatedPack.missing.map((field, i) => (
+                          <li key={`${field.key}-${i}`}>{field.label}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {generatedPack && (
+                    <div className="clt-doc-checklist">
+                      {generatedPack.documents.map((doc) => (
+                        <div className="clt-doc-checklist__row" key={doc.id}>
+                          <div className="clt-doc-checklist__info">
+                            <span className="clt-doc-checklist__name">{doc.label}</span>
+                            <span className="clt-doc-checklist__desc">
+                              {t('incorporation.generated.pages', { count: doc.pageCount })}
+                              {doc.published ? ` · ${t('incorporation.generated.published')}` : ''}
+                            </span>
+                          </div>
+                          <div className="clt-doc-checklist__actions">
+                            {doc.signedByClient && (
+                              <span className="clt-status clt-status--incorp-client">
+                                {t('incorporation.generated.toSign')}
+                              </span>
+                            )}
+                            {doc.path && (
+                              <button
+                                type="button"
+                                className="upload-btn upload-btn--upload"
+                                onClick={() => void downloadDoc(doc.path as string)}
+                              >
+                                <Download size={13} className="upload-btn__icon" aria-hidden="true" />
+                                <span>{t('incorporation.generated.download')}</span>
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+
               <p className="jw-subcopy" style={{ marginTop: 8 }}>{t('incorporation.notes.uploadConstraints')}</p>
               {uploadError && <div className="jw-field-error">{uploadError}</div>}
               {stepErrors['documents'] && <div className="jw-field-error">{stepErrors['documents']}</div>}
