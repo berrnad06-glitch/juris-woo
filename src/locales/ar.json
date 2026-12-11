@@ -219,7 +219,12 @@
     },
     "residency": {
       "title": "هل تقيم في فرنسا؟",
-      "subtitle": "تحدد هذه الإجابة عرض JurisWoo المطبق على ملفك — يُرجى الإجابة عنها قبل أي سؤال آخر."
+      "subtitle": "تحدد هذه الإجابة عرض JurisWoo المطبق على ملفك — يُرجى الإجابة عنها قبل أي سؤال آخر.",
+        "inFrance": "أقيم في فرنسا",
+        "inFranceDesc": "مقيم ضريبيًا ومحل إقامة في فرنسا",
+        "abroad": "أقيم في الخارج",
+        "abroadDesc": "غير مقيم: أؤسس الشركة وأديرها من الخارج",
+        "nationalityHint": "مع محل إقامتك، تحدد المستندات التي ستُطلب منك."
     },
     "family": {
       "sas": { "title": "أنشئ شركتك SAS / SASU", "desc": "للمقيمين وغير المقيمين في فرنسا. يتم إنشاء النظام الأساسي وقائمة المكتتبين والإقرارات والتوكيل تلقائياً." },
@@ -332,7 +337,11 @@
       "foreignAddress": "عنوان الإقامة في الخارج",
       "frAddress": "عنوان الإقامة في فرنسا",
       "residenceStatus": "تصريح / وضعية الإقامة (إن وجدت)",
-      "capitalDepositStatus": "حالة إيداع رأس المال"
+      "capitalDepositStatus": "حالة إيداع رأس المال",
+        "founderNationality": "جنسيتك",
+        "directorFatherName": "اسم الأب ولقبه",
+        "directorMotherMaidenName": "اسم الأم ولقبها قبل الزواج",
+        "filiationHint": "مطلوب لإقرار النسب (المادة A.123-51 من القانون التجاري)."
     },
     "placeholders": {
       "projectName": "مثال: شركة استشارات دولية",
@@ -705,7 +714,10 @@
       "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "مشروط — فقط في حال استخدام محل مهني منفصل عن السكن",
       "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "مشروط — فقط إذا كان لدى صاحب المشروع عقد CAPE",
       "Conditionnel — uniquement si une déclaration a été établie": "مشروط — فقط إذا تم تحرير إقرار بذلك"
-    }
+    },
+      "nationality": {"fr": "فرنسية", "ue": "الاتحاد الأوروبي / المنطقة الاقتصادية / سويسرا", "other": "جنسية أخرى"},
+      "seat": {"domicile": "في محل إقامة المدير", "domicileDesc": "ممكن في فرنسا (المادة L.123-11-1)", "domiciliation": "شركة عنونة", "domiciliationDesc": "عقد مع مزوّد معتمد", "local": "محل تجاري", "localDesc": "عقد إيجار تجاري أو مهني"},
+      "tax": {"isDesc": "النظام الافتراضي لـ SAS / SASU", "irDesc": "خيار مؤقت، بشروط (المادة 239 bis AB)"}
   },
   "enterpriseInquiry": {
     "title": "تواصل مع المبيعات — للمؤسسات",

@@ -219,7 +219,12 @@
     },
     "residency": {
       "title": "¿Reside usted en Francia?",
-      "subtitle": "Esta respuesta determina la oferta de JurisWoo aplicable a su expediente — respóndala antes que cualquier otra pregunta."
+      "subtitle": "Esta respuesta determina la oferta de JurisWoo aplicable a su expediente — respóndala antes que cualquier otra pregunta.",
+        "inFrance": "Resido en Francia",
+        "inFranceDesc": "Residente fiscal y domicilio en Francia",
+        "abroad": "Resido en el extranjero",
+        "abroadDesc": "No residente: creo y dirijo la sociedad desde el extranjero",
+        "nationalityHint": "Junto con su residencia, determina los documentos que se le pedirán."
     },
     "family": {
       "sas": { "title": "Cree su SAS / SASU", "desc": "Residente o no residente en Francia. Estatutos, lista de suscriptores, declaraciones y mandato generados automáticamente." },
@@ -332,7 +337,11 @@
       "foreignAddress": "Dirección de residencia en el extranjero",
       "frAddress": "Dirección de residencia en Francia",
       "residenceStatus": "Permiso / situación de residencia (si procede)",
-      "capitalDepositStatus": "Estado del depósito de capital"
+      "capitalDepositStatus": "Estado del depósito de capital",
+        "founderNationality": "Su nacionalidad",
+        "directorFatherName": "Nombre y apellidos del padre",
+        "directorMotherMaidenName": "Nombre y apellido de soltera de la madre",
+        "filiationHint": "Exigido para la declaración de filiación (art. A.123-51 C. com.)."
     },
     "placeholders": {
       "projectName": "Ej. Empresa de consultoría internacional",
@@ -705,7 +714,10 @@
       "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Condicional — solo si se utiliza un local profesional distinto del domicilio",
       "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Condicional — solo si el empresario cuenta con un contrato CAPE",
       "Conditionnel — uniquement si une déclaration a été établie": "Condicional — solo si se estableció una declaración"
-    }
+    },
+      "nationality": {"fr": "Francesa", "ue": "UE / EEE / Suiza", "other": "Otra nacionalidad"},
+      "seat": {"domicile": "En el domicilio del administrador", "domicileDesc": "Posible en Francia (art. L.123-11-1 C. com.)", "domiciliation": "Empresa de domiciliación", "domiciliationDesc": "Contrato con un proveedor autorizado", "local": "Local comercial", "localDesc": "Arrendamiento comercial o profesional"},
+      "tax": {"isDesc": "Régimen por defecto para SAS / SASU", "irDesc": "Opción temporal, sujeta a condiciones (art. 239 bis AB CGI)"}
   },
   "enterpriseInquiry": {
     "title": "Contactar con ventas — Enterprise",

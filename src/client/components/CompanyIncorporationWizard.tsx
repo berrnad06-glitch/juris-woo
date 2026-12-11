@@ -66,6 +66,7 @@ import { callCreateYousignRequest } from '../../shared/lib/yousignMandate';
 import { callCreateSignwellRequest } from '../../shared/lib/signwellMandate';
 import { callDownloadMandateTranslationEnglish } from '../../shared/lib/mandateTranslation';
 import { requestDeletion } from '../../shared/lib/deletionRequests';
+import { residenceCategoryOf } from '../../shared/lib/requiredDocs';
 
 // Yousign SDK loader — dead code, kept unused for the same rollback reason
 // as the import above. Not wired into any effect below anymore.
@@ -238,6 +239,11 @@ function getStepErrors(
     // early-step field.
     case 'residency':
       if (country === 'France' && !(answers['isResidentOfCreationCountry'] || '').trim()) e['residency'] = required;
+      // Nationality is not cosmetic: with residency it picks which of the
+      // four "Pieces obligatoires" categories applies, and so which
+      // documents the client is asked for. An unanswered one would
+      // silently fall back to the resident/EU list.
+      if (country === 'France' && !(answers['founderNationality'] || '').trim()) e['founderNationality'] = required;
       break;
     // France only — drives which two forms the next step offers, so it
     // has to be answered before the client can move on.
@@ -266,6 +272,10 @@ function getStepErrors(
       // this one answer. Guessing it from the first name is not something
       // a filed document should rest on.
       if (country === 'France' && !(answers['civility'] || '').trim()) e['civility'] = required;
+      // Both print in the attestation de filiation (art. A.123-51 C.
+      // com.). Leaving them blank is what produced unfilable documents.
+      if (country === 'France' && !(answers['directorFatherName'] || '').trim()) e['directorFatherName'] = required;
+      if (country === 'France' && !(answers['directorMotherMaidenName'] || '').trim()) e['directorMotherMaidenName'] = required;
       break;
     case 'capital':
       if (!(answers['capital'] || '').trim()) e['capital'] = required;
@@ -348,6 +358,7 @@ function Field({
   type = 'text',
   full = false,
   error,
+  hint,
 }: {
   label: string;
   value: string;
@@ -356,10 +367,13 @@ function Field({
   type?: string;
   full?: boolean;
   error?: string | undefined;
+  /** Short note under the label, for fields whose reason is not obvious. */
+  hint?: string | undefined;
 }) {
   return (
     <div className={`jw-field${full ? ' full' : ''}`}>
       <label className="jw-label">{label}</label>
+      {hint ? <p className="jw-field-hint">{hint}</p> : null}
       <input
         className="jw-input"
         type={type}
@@ -572,6 +586,59 @@ function CommonOptionSelect({
           <option key={key} value={key}>{translateCommonOption(key, t)}</option>
         ))}
       </select>
+    </div>
+  );
+}
+
+// Pick-one cards, the shape the client's espace-client model uses for its
+// simple questions (residence, nationality, seat type, tax regime) instead
+// of a dropdown: each option carries a short explanation, so the client
+// chooses without having to know what the words mean. One option per card,
+// rendered as real radios so keyboard and screen-reader users get the
+// grouping for free.
+function ChoiceCards({
+  name,
+  label,
+  hint,
+  value,
+  onChange,
+  options,
+  error,
+}: {
+  name: string;
+  label: string;
+  hint?: string | undefined;
+  value: string;
+  onChange: (v: string) => void;
+  options: { value: string; title: string; desc?: string | undefined }[];
+  error?: string | undefined;
+}) {
+  return (
+    <div className="jw-field jw-field--full">
+      <span className="jw-label">{label}</span>
+      {hint ? <p className="jw-subcopy">{hint}</p> : null}
+      <div className="jw-choices" role="radiogroup" aria-label={label}>
+        {options.map((o) => (
+          <label
+            key={o.value}
+            className={`jw-choice${value === o.value ? ' on' : ''}`}
+          >
+            <input
+              type="radio"
+              name={name}
+              className="jw-choice__input"
+              value={o.value}
+              checked={value === o.value}
+              onChange={() => onChange(o.value)}
+            />
+            <span className="jw-choice__body">
+              <span className="jw-choice__title">{o.title}</span>
+              {o.desc ? <span className="jw-choice__desc">{o.desc}</span> : null}
+            </span>
+          </label>
+        ))}
+      </div>
+      {error ? <div className="jw-field-error">{error}</div> : null}
     </div>
   );
 }
@@ -905,7 +972,16 @@ export function CompanyIncorporationWizard() {
       setGenerateError(t('incorporation.errors.generateSaveFailed'));
       return;
     }
-    const result = await callGenerateIncorporationDocuments(id);
+    // Filiation travels in the request body, not in `answers` — the edge
+    // function reads it from there (see generate-incorporation-documents/
+    // index.ts). Without this the attestation renders "______________"
+    // where both parents' names belong.
+    const result = await callGenerateIncorporationDocuments(id, {
+      filiation: {
+        fatherName: answers['directorFatherName'] || '',
+        motherMaidenName: answers['directorMotherMaidenName'] || '',
+      },
+    });
     setGenerating(false);
     if (!result.ok) {
       setGenerateError(result.message);
@@ -1529,19 +1605,51 @@ export function CompanyIncorporationWizard() {
               <h4 className="jw-h4">{t('incorporation.residency.title')}</h4>
               <p className="jw-subcopy">{t('incorporation.residency.subtitle')}</p>
               <div className="jw-form-grid">
-                <CommonOptionSelect
+                {/* The client's model asks this as two cards, not a
+                    dropdown, and pairs it with nationality — together they
+                    decide which of the four "Pieces obligatoires"
+                    categories the dossier falls into (see
+                    residenceCategoryOf in requiredDocs.ts). */}
+                <ChoiceCards
+                  name="residence"
                   label={t('incorporation.fields.isResidentOfCreationCountry')}
                   value={answers['isResidentOfCreationCountry'] || ''}
                   onChange={(v) => setAnswer('isResidentOfCreationCountry', v)}
-                  options={YES_NO_OPTION_KEYS}
-                  t={t}
+                  error={stepErrors['residency']}
+                  options={[
+                    {
+                      value: 'yes',
+                      title: t('incorporation.residency.inFrance'),
+                      desc: t('incorporation.residency.inFranceDesc'),
+                    },
+                    {
+                      value: 'no',
+                      title: t('incorporation.residency.abroad'),
+                      desc: t('incorporation.residency.abroadDesc'),
+                    },
+                  ]}
+                />
+                <ChoiceCards
+                  name="nationality"
+                  label={t('incorporation.fields.founderNationality')}
+                  hint={t('incorporation.residency.nationalityHint')}
+                  value={answers['founderNationality'] || ''}
+                  onChange={(v) => setAnswer('founderNationality', v)}
+                  error={stepErrors['founderNationality']}
+                  options={[
+                    { value: 'fr', title: t('incorporation.nationality.fr') },
+                    { value: 'ue', title: t('incorporation.nationality.ue') },
+                    { value: 'autre', title: t('incorporation.nationality.other') },
+                  ]}
                 />
               </div>
-              {stepErrors['residency'] && <div className="jw-field-error">{stepErrors['residency']}</div>}
 
+              {/* Address still depends on the residency answer — the model
+                  collects it later, but the statuts need it, so it stays.
+                  The founder's e-mail and phone are gone: the model does
+                  not ask for them, the account already carries the e-mail,
+                  and nothing downstream ever read either one. */}
               <div className="jw-form-grid" style={{ marginTop: 16 }}>
-                <Field label={t('incorporation.fields.founderEmail')} type="email" value={answers['founderEmail'] || ''} onChange={(v) => setAnswer('founderEmail', v)} />
-                <Field label={t('incorporation.fields.founderPhone')} type="tel" value={answers['founderPhone'] || ''} onChange={(v) => setAnswer('founderPhone', v)} />
                 {answers['isResidentOfCreationCountry'] === 'no' && (
                   <>
                     <Field label={t('incorporation.fields.founderResidenceCountry')} value={answers['founderResidenceCountry'] || ''} onChange={(v) => setAnswer('founderResidenceCountry', v)} />
@@ -1764,8 +1872,37 @@ export function CompanyIncorporationWizard() {
                     ID, a domiciliation contract, or a lease. */}
                 {country === 'France' && (
                   <>
-                    <Field label={t('incorporation.fields.domiciliationMode')} full value={answers['domiciliation'] || ''} onChange={(v) => setAnswer('domiciliation', v)} />
-                    <Field label={t('incorporation.fields.hostName')} value={answers['hostName'] || ''} onChange={(v) => setAnswer('hostName', v)} />
+                    {/* The model asks the seat as three cards. It was a
+                        free-text box, which meant the answer that decides
+                        which proof the client must upload later was
+                        whatever they happened to type. */}
+                    <ChoiceCards
+                      name="seatType"
+                      label={t('incorporation.fields.domiciliationMode')}
+                      value={answers['domiciliation'] || ''}
+                      onChange={(v) => setAnswer('domiciliation', v)}
+                      options={[
+                        {
+                          value: 'domicile',
+                          title: t('incorporation.seat.domicile'),
+                          desc: t('incorporation.seat.domicileDesc'),
+                        },
+                        {
+                          value: 'domiciliation',
+                          title: t('incorporation.seat.domiciliation'),
+                          desc: t('incorporation.seat.domiciliationDesc'),
+                        },
+                        {
+                          value: 'local',
+                          title: t('incorporation.seat.local'),
+                          desc: t('incorporation.seat.localDesc'),
+                        },
+                      ]}
+                    />
+                    {/* Only the director's-home option needs a host. */}
+                    {answers['domiciliation'] === 'domicile' && (
+                      <Field label={t('incorporation.fields.hostName')} value={answers['hostName'] || ''} onChange={(v) => setAnswer('hostName', v)} />
+                    )}
                   </>
                 )}
                 <Field label={t('incorporation.fields.address')} full placeholder={country === 'Turquie' ? t('incorporation.placeholders.seatAddress') : ''} value={answers['address'] || ''} onChange={(v) => setAnswer('address', v)} error={stepErrors['address']} />
@@ -1800,6 +1937,30 @@ export function CompanyIncorporationWizard() {
               <div className="jw-form-grid">
                 <MandatePersonFields answers={answers} setAnswer={setAnswer} errors={stepErrors} t={t} />
                 <Field label={t('incorporation.fields.ownership')} value={answers['ownership'] || ''} onChange={(v) => setAnswer('ownership', v)} />
+                {/* Filiation. The attestation de filiation / declaration de
+                    non-condamnation (art. A.123-51 C. com.) names both
+                    parents, and the generator has always had fields for
+                    them — nothing ever filled them, so every attestation
+                    came out with "______________" on both lines and could
+                    not be filed. Collected here, next to the director they
+                    belong to, and passed to the generator on Generation. */}
+                {country === 'France' && (
+                  <>
+                    <Field
+                      label={t('incorporation.fields.directorFatherName')}
+                      hint={t('incorporation.fields.filiationHint')}
+                      value={answers['directorFatherName'] || ''}
+                      onChange={(v) => setAnswer('directorFatherName', v)}
+                      error={stepErrors['directorFatherName']}
+                    />
+                    <Field
+                      label={t('incorporation.fields.directorMotherMaidenName')}
+                      value={answers['directorMotherMaidenName'] || ''}
+                      onChange={(v) => setAnswer('directorMotherMaidenName', v)}
+                      error={stepErrors['directorMotherMaidenName']}
+                    />
+                  </>
+                )}
               </div>
             </div>
           )}
@@ -1888,15 +2049,40 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{stepTitle}</h4>
               <div className="jw-form-grid">
-                <div className="jw-field">
-                  <label className="jw-label">{t('incorporation.fields.taxRegime')}</label>
-                  <select className="jw-select" value={answers['taxRegime'] || ''} onChange={(e) => setAnswer('taxRegime', e.target.value)}>
-                    <option value="">{t('wizard.select')}</option>
-                    {TAX_REGIME_KEYS.map((key) => (
-                      <option key={key} value={key}>{translateTaxRegime(key, t)}</option>
-                    ))}
-                  </select>
-                </div>
+                {/* France sees the model's two cards; the option KEYS are
+                    unchanged ('is' / 'ir_option'), so stored answers and
+                    the generated statuts read exactly as before. Other
+                    countries keep the full select, 'tbd' included. */}
+                {country === 'France' ? (
+                  <ChoiceCards
+                    name="taxRegime"
+                    label={t('incorporation.fields.taxRegime')}
+                    value={answers['taxRegime'] || ''}
+                    onChange={(v) => setAnswer('taxRegime', v)}
+                    options={[
+                      {
+                        value: 'is',
+                        title: translateTaxRegime('is', t),
+                        desc: t('incorporation.tax.isDesc'),
+                      },
+                      {
+                        value: 'ir_option',
+                        title: translateTaxRegime('ir_option', t),
+                        desc: t('incorporation.tax.irDesc'),
+                      },
+                    ]}
+                  />
+                ) : (
+                  <div className="jw-field">
+                    <label className="jw-label">{t('incorporation.fields.taxRegime')}</label>
+                    <select className="jw-select" value={answers['taxRegime'] || ''} onChange={(e) => setAnswer('taxRegime', e.target.value)}>
+                      <option value="">{t('wizard.select')}</option>
+                      {TAX_REGIME_KEYS.map((key) => (
+                        <option key={key} value={key}>{translateTaxRegime(key, t)}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <div className="jw-field">
                   <label className="jw-label">{t('incorporation.fields.vatRegime')}</label>
                   <select className="jw-select" value={answers['vatRegime'] || ''} onChange={(e) => setAnswer('vatRegime', e.target.value)}>
@@ -2120,6 +2306,25 @@ export function CompanyIncorporationWizard() {
               {country === 'France' && (
                 <div className="jw-notice">{translateGuichetUniqueDisclaimer(t)}</div>
               )}
+              {/* The model's "liste adaptee resident / non-resident": say
+                  which of the four categories this dossier falls into, and
+                  what that means for the client. This is what the
+                  nationality answer on step 1 is FOR — without it the
+                  checklist gives no hint that a non-EU founder is asked
+                  for different pieces. The upload list below is unchanged
+                  and still keyed on the legal form's workflow. */}
+              {country === 'France' && (() => {
+                const cat = residenceCategoryOf(
+                  answers['isResidentOfCreationCountry'],
+                  answers['founderNationality'],
+                );
+                return (
+                  <div className="clt-pieces-cat" style={{ marginTop: 12 }}>
+                    <span className="clt-pieces-cat__label">{t(`dashboard.pieces.cat.${cat}`)}</span>
+                    <p className="clt-pieces-cat__note">{t(`dashboard.pieces.catNote.${cat}`)}</p>
+                  </div>
+                );
+              })()}
 
               <p className="jw-subcopy" style={{ marginTop: 8 }}>{t('incorporation.notes.uploadConstraints')}</p>
               {uploadError && <div className="jw-field-error">{uploadError}</div>}

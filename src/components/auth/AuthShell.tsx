@@ -8,7 +8,6 @@ import {
   Zap,
   Globe2,
   Building2,
-  Search,
   Star,
   ArrowLeft,
   Lock,
@@ -53,15 +52,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 <span>{t("auth.panel.f1_desc")}</span>
               </div>
             </li>
-            <li>
-              <div className="jw-auth-panel__feat-icon">
-                <Search size={16} aria-hidden="true" />
-              </div>
-              <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f2_title")}</strong>
-                <span>{t("auth.panel.f2_desc")}</span>
-              </div>
-            </li>
+            {/* "Veille juridique" (f2) is deliberately absent — client,
+                2026-12-11: the service is no longer offered, and this
+                panel was the last place a client still saw it advertised.
+                Its auth.panel.f2_* strings are left in the locale files
+                so putting the block back is just this markup. */}
             <li>
               <div className="jw-auth-panel__feat-icon">
                 <Building2 size={16} aria-hidden="true" />

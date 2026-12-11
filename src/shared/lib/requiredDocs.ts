@@ -144,3 +144,23 @@ export function requiredDocsFor(category: ResidenceCategory): RequiredDoc[] {
 
   return docs;
 }
+
+/**
+ * The model's own category formula, kept here so the wizard's "Pieces
+ * obligatoires" step and the standalone reference page can never disagree:
+ *
+ *   cat = residence==='FR' ? (nat==='autre' ? 'res-hue' : 'res')
+ *                          : (nat==='autre' ? 'nr-hue' : 'nr-ue')
+ *
+ * Only "autre" (non-EU) nationality changes the answer; French and EU/EEA/
+ * Swiss nationals land in the same list.
+ */
+export function residenceCategoryOf(
+  residentOfFrance: string | null | undefined,
+  nationality: string | null | undefined,
+): ResidenceCategory {
+  const resident = (residentOfFrance ?? '').trim() === 'yes';
+  const outsideEu = (nationality ?? '').trim() === 'autre';
+  if (resident) return outsideEu ? 'res-hue' : 'res';
+  return outsideEu ? 'nr-hue' : 'nr-ue';
+}

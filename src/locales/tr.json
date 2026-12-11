@@ -219,7 +219,12 @@
     },
     "residency": {
       "title": "Fransa'da mı ikamet ediyorsunuz?",
-      "subtitle": "Bu cevap, dosyanıza uygulanacak JurisWoo teklifini belirler — her şeyden önce bu soruyu yanıtlayın."
+      "subtitle": "Bu cevap, dosyanıza uygulanacak JurisWoo teklifini belirler — her şeyden önce bu soruyu yanıtlayın.",
+        "inFrance": "Fransa'da yaşıyorum",
+        "inFranceDesc": "Fransa'da vergi mukimi ve ikametgah",
+        "abroad": "Yurt dışında yaşıyorum",
+        "abroadDesc": "Yerleşik değilim: şirketi yurt dışından kurup yönetiyorum",
+        "nationalityHint": "İkametinizle birlikte, sizden istenecek belgeleri belirler."
     },
     "family": {
       "sas": { "title": "SAS / SASU şirketinizi kurun", "desc": "Fransa'da ikamet eden veya etmeyenler için. Ana sözleşme, ortak listesi, beyanlar ve vekaletname otomatik oluşturulur." },
@@ -332,7 +337,11 @@
       "foreignAddress": "Yurt dışındaki ikamet adresi",
       "frAddress": "Fransa'daki ikamet adresi",
       "residenceStatus": "Oturma izni / durumu (varsa)",
-      "capitalDepositStatus": "Sermaye yatırma durumu"
+      "capitalDepositStatus": "Sermaye yatırma durumu",
+        "founderNationality": "Vatandaşlığınız",
+        "directorFatherName": "Babanın adı ve soyadı",
+        "directorMotherMaidenName": "Annenin adı ve kızlık soyadı",
+        "filiationHint": "Soybağı beyanı için gereklidir (art. A.123-51 Ticaret Kanunu)."
     },
     "placeholders": {
       "projectName": "Örn. Uluslararası danışmanlık şirketi",
@@ -705,7 +714,10 @@
       "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Koşullu — yalnızca ikametgahtan ayrı bir işyeri kullanılıyorsa",
       "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Koşullu — yalnızca girişimcinin bir CAPE sözleşmesi varsa",
       "Conditionnel — uniquement si une déclaration a été établie": "Koşullu — yalnızca böyle bir beyan düzenlenmişse"
-    }
+    },
+      "nationality": {"fr": "Fransız", "ue": "AB / AEA / İsviçre", "other": "Diğer vatandaşlık"},
+      "seat": {"domicile": "Yöneticinin ikametgahında", "domicileDesc": "Fransa'da mümkündür (art. L.123-11-1 Ticaret Kanunu)", "domiciliation": "Adres hizmeti şirketi", "domiciliationDesc": "Yetkili sağlayıcı ile sözleşme", "local": "Ticari iş yeri", "localDesc": "Ticari veya mesleki kira sözleşmesi"},
+      "tax": {"isDesc": "SAS / SASU için varsayılan rejim", "irDesc": "Geçici seçenek, koşullara tabi (art. 239 bis AB CGI)"}
   },
   "enterpriseInquiry": {
     "title": "Satış ile iletişime geçin — Kurumsal",

@@ -10717,3 +10717,39 @@ p.jw-sub {
   }
   .clt-hero-banner__actions { flex-wrap: wrap; }
 }
+
+/* ---------------------------------------------------------------
+   Pick-one cards for the incorporation wizard's simple questions,
+   from the client's espace-client model. Real radios underneath.
+   --------------------------------------------------------------- */
+.jw-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
+.jw-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--jw-line, #e6ebf0);
+  border-radius: 14px;
+  background: var(--jw-card, #fff);
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.jw-choice:hover { border-color: #1c7a63; }
+.jw-choice.on {
+  border-color: #1c7a63;
+  background: rgba(28, 122, 99, .06);
+  box-shadow: 0 0 0 1px #1c7a63 inset;
+}
+.jw-choice__input { margin: 3px 0 0; accent-color: #1c7a63; flex: 0 0 auto; }
+.jw-choice__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.jw-choice__title { font-size: 14px; font-weight: 650; color: var(--jw-ink, #11303d); }
+.jw-choice__desc { font-size: 12.5px; line-height: 1.5; color: var(--jw-muted, #5d7480); }
+
+/* Short note under a wizard field label, for fields whose reason is not
+   obvious from the label alone (e.g. why filiation is asked for). */
+.jw-field-hint {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--jw-muted, #5d7480);
+}

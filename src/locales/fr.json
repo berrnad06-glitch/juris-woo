@@ -219,7 +219,12 @@
     },
     "residency": {
       "title": "Résidez-vous en France ?",
-      "subtitle": "Cette réponse détermine l'offre JurisWoo applicable à votre dossier — répondez-y avant toute autre question."
+      "subtitle": "Cette réponse détermine l'offre JurisWoo applicable à votre dossier — répondez-y avant toute autre question.",
+        "inFrance": "Je réside en France",
+        "inFranceDesc": "Résident fiscal et domicile en France",
+        "abroad": "Je réside à l'étranger",
+        "abroadDesc": "Non-résident : je crée et dirige la société depuis l'étranger",
+        "nationalityHint": "Avec votre lieu de résidence, elle détermine les pièces qui vous seront demandées."
     },
     "family": {
       "sas": { "title": "Créez votre SAS / SASU", "desc": "Résident ou non-résident en France. Statuts, liste des souscripteurs, attestations et mandat générés automatiquement." },
@@ -332,7 +337,11 @@
       "foreignAddress": "Adresse de résidence à l'étranger",
       "frAddress": "Adresse de résidence en France",
       "residenceStatus": "Titre / situation de séjour (si concerné)",
-      "capitalDepositStatus": "Statut du dépôt de capital"
+      "capitalDepositStatus": "Statut du dépôt de capital",
+        "founderNationality": "Votre nationalité",
+        "directorFatherName": "Nom et prénom du père",
+        "directorMotherMaidenName": "Nom de naissance et prénom de la mère",
+        "filiationHint": "Exigé pour la déclaration de filiation (art. A.123-51 C. com.)."
     },
     "placeholders": {
       "projectName": "Ex. Société de conseil international",
@@ -696,7 +705,10 @@
       "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé",
       "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE",
       "Conditionnel — uniquement si une déclaration a été établie": "Conditionnel — uniquement si une déclaration a été établie"
-    }
+    },
+      "nationality": {"fr": "Française", "ue": "UE / EEE / Suisse", "other": "Autre nationalité"},
+      "seat": {"domicile": "Au domicile du dirigeant", "domicileDesc": "Possible en France (art. L.123-11-1 C. com.)", "domiciliation": "Société de domiciliation", "domiciliationDesc": "Contrat de domiciliation agréée", "local": "Local commercial", "localDesc": "Bail commercial ou professionnel"},
+      "tax": {"isDesc": "Régime par défaut pour les SAS / SASU", "irDesc": "Option temporaire, sous conditions (art. 239 bis AB CGI)"}
   },
   "enterpriseInquiry": {
     "title": "Contacter les ventes — Entreprise",

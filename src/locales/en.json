@@ -231,7 +231,12 @@
     },
     "residency": {
       "title": "Do you reside in France?",
-      "subtitle": "This answer determines the JurisWoo offer that applies to your file — answer it before anything else."
+      "subtitle": "This answer determines the JurisWoo offer that applies to your file — answer it before anything else.",
+        "inFrance": "I live in France",
+        "inFranceDesc": "Tax resident and home address in France",
+        "abroad": "I live abroad",
+        "abroadDesc": "Non-resident: I set up and run the company from abroad",
+        "nationalityHint": "Together with where you live, this decides which documents you will be asked for."
     },
     "family": {
       "sas": { "title": "Create your SAS / SASU", "desc": "Resident or non-resident in France. Articles of association, subscriber list, declarations and mandate generated for you." },
@@ -344,7 +349,11 @@
       "foreignAddress": "Foreign residential address",
       "frAddress": "French residential address",
       "residenceStatus": "Residence permit / status (if applicable)",
-      "capitalDepositStatus": "Capital deposit status"
+      "capitalDepositStatus": "Capital deposit status",
+        "founderNationality": "Your nationality",
+        "directorFatherName": "Father's first name and surname",
+        "directorMotherMaidenName": "Mother's first name and maiden name",
+        "filiationHint": "Required for the declaration of filiation (art. A.123-51 Commercial Code)."
     },
     "placeholders": {
       "projectName": "E.g. International consulting company",
@@ -717,7 +726,10 @@
       "Conditionnel — uniquement si un local professionnel distinct du domicile est utilisé": "Conditional — only if separate business premises distinct from the home address are used",
       "Conditionnel — uniquement si l’entrepreneur dispose d’un contrat CAPE": "Conditional — only if the entrepreneur has a CAPE contract",
       "Conditionnel — uniquement si une déclaration a été établie": "Conditional — only if one was established"
-    }
+    },
+      "nationality": {"fr": "French", "ue": "EU / EEA / Swiss", "other": "Other nationality"},
+      "seat": {"domicile": "At the director's home", "domicileDesc": "Allowed in France (art. L.123-11-1 Commercial Code)", "domiciliation": "Domiciliation company", "domiciliationDesc": "Contract with an approved provider", "local": "Commercial premises", "localDesc": "Commercial or professional lease"},
+      "tax": {"isDesc": "Default regime for SAS / SASU", "irDesc": "Temporary option, conditions apply (art. 239 bis AB French Tax Code)"}
   },
   "enterpriseInquiry": {
     "title": "Contact sales — Enterprise",

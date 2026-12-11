@@ -219,7 +219,12 @@
     },
     "residency": {
       "title": "Risiede in Francia?",
-      "subtitle": "Questa risposta determina l'offerta JurisWoo applicabile al suo fascicolo — risponda prima di qualsiasi altra domanda."
+      "subtitle": "Questa risposta determina l'offerta JurisWoo applicabile al suo fascicolo — risponda prima di qualsiasi altra domanda.",
+        "inFrance": "Risiedo in Francia",
+        "inFranceDesc": "Residente fiscale e domicilio in Francia",
+        "abroad": "Risiedo all'estero",
+        "abroadDesc": "Non residente: costituisco e dirigo la società dall'estero",
+        "nationalityHint": "Insieme alla residenza, determina i documenti che ti verranno richiesti."
     },
     "family": {
       "sas": { "title": "Crea la tua SAS / SASU", "desc": "Residente o non residente in Francia. Statuto, elenco dei sottoscrittori, dichiarazioni e mandato generati automaticamente." },
@@ -332,7 +337,11 @@
       "foreignAddress": "Indirizzo di residenza all'estero",
       "frAddress": "Indirizzo di residenza in Francia",
       "residenceStatus": "Permesso / status di soggiorno (se applicabile)",
-      "capitalDepositStatus": "Stato del deposito del capitale"
+      "capitalDepositStatus": "Stato del deposito del capitale",
+        "founderNationality": "La tua cittadinanza",
+        "directorFatherName": "Nome e cognome del padre",
+        "directorMotherMaidenName": "Nome e cognome da nubile della madre",
+        "filiationHint": "Richiesto per la dichiarazione di filiazione (art. A.123-51 C. com.)."
     },
     "placeholders": {
       "projectName": "Es. Società di consulenza internazionale",
@@ -722,7 +731,10 @@
       "Paiement": "Pagamento sicuro del servizio e delle spese amministrative di registrazione.",
       "Dépôt": "Invio della pratica completa al Registro delle Imprese e agli enti competenti.",
       "Finalisation": "Ottenimento del certificato di iscrizione camerale e avvio dell'attività."
-    }
+    },
+      "nationality": {"fr": "Francese", "ue": "UE / SEE / Svizzera", "other": "Altra cittadinanza"},
+      "seat": {"domicile": "Al domicilio dell'amministratore", "domicileDesc": "Possibile in Francia (art. L.123-11-1 C. com.)", "domiciliation": "Società di domiciliazione", "domiciliationDesc": "Contratto con un fornitore autorizzato", "local": "Locale commerciale", "localDesc": "Contratto di locazione commerciale"},
+      "tax": {"isDesc": "Regime predefinito per SAS / SASU", "irDesc": "Opzione temporanea, a condizioni (art. 239 bis AB CGI)"}
   },
   "enterpriseInquiry": {
     "title": "Richiesta Enterprise",
