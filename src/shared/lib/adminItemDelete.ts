@@ -28,7 +28,7 @@ export interface ItemDeletionSummary {
 export async function fetchItemDeletionSummary(
   itemType: DeleteItemType,
   itemId: string,
-  basics: { status: string; paymentStatus?: 'unpaid' | 'paid' },
+  basics: { status: string; paymentStatus?: 'unpaid' | 'deposit_paid' | 'paid' },
 ): Promise<ItemDeletionSummary> {
   const fkColumn = itemType === 'document' ? 'document_id' : 'incorporation_id';
   const [pmResult, incorpResult] = await Promise.all([
@@ -47,7 +47,8 @@ export async function fetchItemDeletionSummary(
     if (basics.status === 'delivered') reasons.push('delivered_document');
     if (basics.status === 'approved') reasons.push('approved_document');
   } else {
-    if (basics.paymentStatus === 'paid') reasons.push('paid_incorporation');
+    // A charged deposit blocks deletion just as a full payment does.
+    if (basics.paymentStatus === 'paid' || basics.paymentStatus === 'deposit_paid') reasons.push('paid_incorporation');
     if (basics.status === 'delivered') reasons.push('delivered_incorporation');
     if (mandateSignatureStatus === 'signed') reasons.push('signed_mandate');
   }
@@ -59,4 +60,15 @@ export async function fetchItemDeletionSummary(
     important: reasons.length > 0,
     reasons,
   };
+}
+
+// Staff-facing payment states for a dossier. 'deposit_paid' is the state
+// between the two instalments (client, 2026-12-11) — it must never render
+// as "unpaid", which is what a plain paid/unpaid ternary would do.
+export type IncorporationPaymentStatus = 'unpaid' | 'deposit_paid' | 'paid';
+
+export function incorporationPaymentLabelKey(status: IncorporationPaymentStatus): string {
+  if (status === 'paid') return 'admin.incorporation.paid';
+  if (status === 'deposit_paid') return 'admin.incorporation.depositPaid';
+  return 'admin.incorporation.unpaid';
 }

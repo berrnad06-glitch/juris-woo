@@ -792,6 +792,17 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
     ({ key }) => hasParties || key !== "parties",
   );
 
+  // Position of the current step among the visible ones. Counting those
+  // at or before it, rather than indexOf, keeps the bar sane in the brief
+  // moment when currentStep is a step that has just been filtered out.
+  const progressPos = Math.max(
+    0,
+    visibleSteps.filter(({ i }) => i <= currentStep).length - 1,
+  );
+  const progressPercent = Math.round(
+    ((progressPos + 1) / visibleSteps.length) * 100,
+  );
+
   return (
     <section className="jw-section" id="wizard" style={{ padding: "40px 0" }}>
       <div className="jw-container">
@@ -805,26 +816,47 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
             <h3>{t("wizard.aside.title")}</h3>
             <p>{t("wizard.aside.subtitle")}</p>
             <div className="jw-step-pills">
-              {visibleSteps.map(({ key, i }) => (
+              {visibleSteps.map(({ key, i }, idx) => {
+                const n = idx + 1;
+                return (
                 <button
                   type="button"
                   key={key}
                   className={`jw-step-pill${i === currentStep ? " on" : ""}`}
                   onClick={() => attemptNavigateTo(i)}
                 >
-                  {t(`wizard.steps.${key}`)}
+                  {n}. {t(`wizard.steps.${key}`)}
                 </button>
-              ))}
+                );
+              })}
             </div>
           </aside>
 
           <div className="jw-wizard-card fade-up" style={{ transitionDelay: "0.1s" }}>
             <h2>{t("wizard.card.title")}</h2>
             <p className="jw-note-md">{t("wizard.card.subtitle")}</p>
-            <div className="jw-progress lg" style={{ margin: "16px 0 20px" }}>
-              {visibleSteps.map(({ i }) => (
-                <i key={i} className={i <= currentStep ? "on" : ""} />
-              ))}
+            {/* Same progress control as "Créer mon entreprise" (client,
+                2026-12-11: the two services are to look like one product).
+                Counted over visibleSteps, not raw indexes — the parties
+                step is skipped for single-party documents, and numbering
+                by raw index would show gaps and a total that never
+                arrives. */}
+            <div className="jw-progress-continuous" style={{ margin: "16px 0 20px" }}>
+              <div className="jw-progress-continuous__head">
+                <span>
+                  {t("wizard.progress.step", {
+                    current: progressPos + 1,
+                    total: visibleSteps.length,
+                  })}
+                </span>
+                <b>{progressPercent}%</b>
+              </div>
+              <div className="jw-progress-continuous__track">
+                <div
+                  className="jw-progress-continuous__fill"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
             </div>
 
             {currentStep === STEP_JURISDICTION && (
