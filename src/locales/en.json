@@ -482,6 +482,8 @@
       "complexDesc": "Regulated activity, a particular structure, or complex foreign documents."
     },
     "payment": {
+      "instalments": "Paid in two instalments: {{deposit}} today, {{balance}} on delivery.",
+      "payDeposit": "Pay {{amount}} now",
       "title": "Payment",
       "subtitle": "Payment happens once your file is ready.",
       "form": "Legal form",
@@ -494,6 +496,10 @@
       "turkeyPricingPending": "Pricing to be confirmed — payment will be enabled once Turkey pricing is finalized. You can continue your file in the meantime."
     },
     "finalization": {
+      "statusDepositPaid": "Deposit paid — dossier in progress",
+      "balanceDue": "Balance to pay: {{amount}}",
+      "payBalance": "Pay the balance",
+      "balanceNotYetDue": "The balance of {{amount}} falls due once your dossier is delivered.",
       "title": "Finalization",
       "subtitle": "Your file has reached its final step.",
       "status": "Status",
@@ -962,6 +968,9 @@
     }
   },
   "wizard": {
+    "progress": {
+      "step": "Step {{current}} of {{total}}"
+    },
     "sectionTitle": "Complete the form to generate your document",
     "sectionSubtitle": "This wizard collects everything needed. No account check until the final Generate step — explore freely.",
     "aside": {
@@ -969,11 +978,11 @@
       "subtitle": "A short, readable, reassuring flow for SMEs."
     },
     "steps": {
-      "jurisdiction": "1. Jurisdiction",
-      "need": "2. Need",
-      "parties": "3. Parties",
-      "context": "4. Context",
-      "validation": "5. Validation"
+      "jurisdiction": "Jurisdiction",
+      "need": "Need",
+      "parties": "Parties",
+      "context": "Context",
+      "validation": "Validation"
     },
     "errors": {
       "required": "This field is required."
@@ -2130,6 +2139,7 @@
       "legalForm": "Legal form",
       "payment": "Payment",
       "paid": "Paid",
+      "depositPaid": "Deposit paid",
       "unpaid": "Unpaid",
       "assignedTo": "Assigned to",
       "manage": "Manage →",

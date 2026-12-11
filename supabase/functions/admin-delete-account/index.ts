@@ -203,7 +203,9 @@ Deno.serve(async (req: Request) => {
       if (incorporations.some((r: { mandate_signature_status: string }) => r.mandate_signature_status === "signed")) {
         reasons.push("signed_mandate");
       }
-      if (incorporations.some((r: { payment_status: string }) => r.payment_status === "paid")) {
+      // "deposit_paid" counts here too: the opening instalment has been
+      // charged, so the dossier is as un-deletable as a fully paid one.
+      if (incorporations.some((r: { payment_status: string }) => r.payment_status === "paid" || r.payment_status === "deposit_paid")) {
         reasons.push("paid_incorporation");
       }
       if (documents.some((r: { status: string }) => r.status === "delivered")) reasons.push("delivered_document");

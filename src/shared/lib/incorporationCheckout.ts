@@ -1,3 +1,4 @@
+import type { PaymentPhase } from './companyIncorporation';
 import { supabase } from '../../lib/supabaseClient';
 import { extractFunctionErrorMessage } from './documentTransition';
 
@@ -6,9 +7,16 @@ export type IncorporationCheckoutResult = { ok: true; url: string } | { ok: fals
 // Calls supabase/functions/create-incorporation-checkout — same one-time
 // Stripe Checkout pattern as callCreateDocumentCheckout, for a single
 // company_incorporation_requests row.
-export async function callCreateIncorporationCheckout(requestId: string): Promise<IncorporationCheckoutResult> {
+export async function callCreateIncorporationCheckout(
+  requestId: string,
+  // Which instalment to take. The fee is split in two (client,
+  // 2026-12-11); the edge function re-derives the amount and re-checks
+  // that this instalment is actually due, so passing a phase here asks
+  // for a payment rather than authorising one.
+  phase: PaymentPhase = 'deposit',
+): Promise<IncorporationCheckoutResult> {
   const { data, error } = await supabase.functions.invoke('create-incorporation-checkout', {
-    body: { requestId },
+    body: { requestId, phase },
   });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };
   if (typeof data?.url !== 'string') return { ok: false, message: 'No checkout URL returned.' };

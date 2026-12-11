@@ -11,6 +11,7 @@ import {
 } from '../../../shared/lib/companyIncorporation';
 import { getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../../shared/lib/incorporationUpload';
 import { PartnerMandateLawyerCard } from '../../../shared/components/PartnerMandateLawyerCard';
+import { incorporationPaymentLabelKey } from '../../../shared/lib/adminItemDelete';
 
 export const Route = createFileRoute('/lawyer/incorporation-cases/$id')({
   component: IncorporationCaseDetail,
@@ -28,7 +29,7 @@ interface Row {
   answers: Record<string, string>;
   uploaded_docs: Record<string, DocMetaWithStaff>;
   status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
-  payment_status: 'unpaid' | 'paid';
+  payment_status: 'unpaid' | 'deposit_paid' | 'paid';
 }
 
 const STATUS_ORDER: Row['status'][] = ['in_progress', 'submitted', 'in_review', 'delivered'];
@@ -113,7 +114,7 @@ function IncorporationCaseDetail() {
         <div className="jw-summary">
           <div className="jw-summary-row">
             <span>{t('admin.incorporation.payment')}</span>
-            <div>{row.payment_status === 'paid' ? t('admin.incorporation.paid') : t('admin.incorporation.unpaid')}</div>
+            <div>{t(incorporationPaymentLabelKey(row.payment_status))}</div>
           </div>
           <div className="jw-summary-row">
             <span>{t('lawyer.table.status')}</span>

@@ -1202,6 +1202,33 @@ export const FRANCE_TIER_DISPLAY: { plan: FrancePlanKey; nameKey: string; descKe
   { plan: '1690', nameKey: 'complex', descKey: 'complexDesc' },
 ];
 
+// The fee is taken in two instalments (client, 2026-12-11): half to open
+// the dossier, half once it is delivered. One function owns the
+// arithmetic so the wizard, the checkout function and the webhook can
+// never disagree about what is owed — the balance is derived by
+// subtraction rather than halved a second time, so an odd number of cents
+// lands on the deposit instead of vanishing.
+export const DEPOSIT_PERCENT = 50;
+
+export interface PaymentSplit {
+  depositCents: number;
+  balanceCents: number;
+}
+
+export function splitPaymentCents(totalCents: number): PaymentSplit {
+  const safeTotal = Math.max(0, Math.round(totalCents));
+  const depositCents = Math.ceil((safeTotal * DEPOSIT_PERCENT) / 100);
+  return { depositCents, balanceCents: safeTotal - depositCents };
+}
+
+export type PaymentPhase = 'deposit' | 'balance';
+
+/** What this phase costs, for a dossier whose full price is totalCents. */
+export function amountForPhase(totalCents: number, phase: PaymentPhase): number {
+  const split = splitPaymentCents(totalCents);
+  return phase === 'deposit' ? split.depositCents : split.balanceCents;
+}
+
 export const ALGERIA_PACK: IncorporationPlanOption = {
   key: 'algeria_pack',
   priceCents: 249000,

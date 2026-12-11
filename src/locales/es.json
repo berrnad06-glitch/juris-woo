@@ -470,6 +470,8 @@
       "complexDesc": "Actividad regulada, estructura particular o documentos extranjeros complejos."
     },
     "payment": {
+      "instalments": "Pago en dos plazos: {{deposit}} hoy y {{balance}} en la entrega.",
+      "payDeposit": "Pagar {{amount}} ahora",
       "title": "Pago",
       "subtitle": "El pago se realiza una vez preparado el expediente.",
       "form": "Forma jurídica",
@@ -482,6 +484,10 @@
       "turkeyPricingPending": "Tarificación por confirmar — el pago se activará una vez validadas las tarifas de Turquía. Mientras tanto, puedes continuar con tu expediente."
     },
     "finalization": {
+      "statusDepositPaid": "Anticipo pagado — expediente en curso",
+      "balanceDue": "Saldo pendiente: {{amount}}",
+      "payBalance": "Pagar el saldo",
+      "balanceNotYetDue": "El saldo de {{amount}} se abonará cuando se entregue su expediente.",
       "title": "Finalización",
       "subtitle": "Tu expediente ha llegado a su última etapa.",
       "status": "Estado",
@@ -950,6 +956,9 @@
     }
   },
   "wizard": {
+    "progress": {
+      "step": "Paso {{current}} de {{total}}"
+    },
     "sectionTitle": "Completa el formulario para generar tu documento",
     "sectionSubtitle": "Este asistente recopila todo lo necesario. No hay verificación de cuenta hasta el paso final de generación — explora libremente.",
     "aside": {
@@ -957,11 +966,11 @@
       "subtitle": "Un recorrido breve, claro y tranquilizador para pymes."
     },
     "steps": {
-      "jurisdiction": "1. Jurisdicción",
-      "need": "2. Necesidad",
-      "parties": "3. Partes",
-      "context": "4. Contexto",
-      "validation": "5. Validación"
+      "jurisdiction": "Jurisdicción",
+      "need": "Necesidad",
+      "parties": "Partes",
+      "context": "Contexto",
+      "validation": "Validación"
     },
     "errors": {
       "required": "Este campo es obligatorio."
@@ -2118,6 +2127,7 @@
       "legalForm": "Forma jurídica",
       "payment": "Pago",
       "paid": "Pagado",
+      "depositPaid": "Anticipo pagado",
       "unpaid": "Sin pagar",
       "assignedTo": "Asignado a",
       "manage": "Gestionar →",
