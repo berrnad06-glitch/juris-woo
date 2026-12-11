@@ -6,7 +6,6 @@ import {
   Sparkles,
   ShieldCheck,
   Zap,
-  Globe2,
   Building2,
   Star,
   ArrowLeft,
@@ -15,7 +14,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
 import { WP_LINKS } from "../../constants/wpLinks";
-import { SUPPORTED_COUNTRIES } from "../../constants/wizardOptions";
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -75,25 +73,14 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 <span>{t("auth.panel.f4_desc")}</span>
               </div>
             </li>
-            <li>
-              <div className="jw-auth-panel__feat-icon">
-                <Globe2 size={16} aria-hidden="true" />
-              </div>
-              <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f5_title")}</strong>
-                <span>{t("auth.panel.f5_desc")}</span>
-              </div>
-            </li>
+            {/* "International" (f5) and the country tags that followed it
+                are deliberately absent — client, 2026-12-12: the sign-in
+                page should speak only to the France offer his model
+                covers. The wizard still supports the other countries;
+                only this panel stopped advertising them. The f5 strings
+                and SUPPORTED_COUNTRIES are untouched, so restoring the
+                block is just this markup. */}
           </ul>
-
-          <div className="jw-auth-panel__countries" aria-label="Countries covered">
-            {SUPPORTED_COUNTRIES.map((c) => (
-              <span className="jw-auth-panel__country-tag" key={c.country}>
-                <span aria-hidden="true">{c.flag}</span>{" "}
-                {t(`wizard.countries.${c.country}`, { defaultValue: c.country })}
-              </span>
-            ))}
-          </div>
 
           {/* Live floating preview badge */}
           <div className="jw-auth-preview-badge">

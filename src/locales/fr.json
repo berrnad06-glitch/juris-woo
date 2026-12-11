@@ -218,8 +218,8 @@
       "subtitle": "JurisWoo adapte les étapes, les documents et les tarifs au pays sélectionné."
     },
     "residency": {
-      "title": "Résidez-vous en France ?",
-      "subtitle": "Cette réponse détermine l'offre JurisWoo applicable à votre dossier — répondez-y avant toute autre question.",
+      "title": "Quelle est votre situation ?",
+      "subtitle": "La liste des pièces obligatoires dépend du lieu de résidence du dirigeant et de sa nationalité.",
         "inFrance": "Je réside en France",
         "inFranceDesc": "Résident fiscal et domicile en France",
         "abroad": "Je réside à l'étranger",
@@ -523,7 +523,11 @@
       "removeAssociate": "Retirer",
       "source": "Source",
       "startNew": "← Démarrer une nouvelle création",
-      "download": "Télécharger"
+      "download": "Télécharger",
+        "fillExample": "Remplir avec un exemple",
+        "fillExampleConfirm": "Cela remplacera toutes vos réponses par des données d'exemple. Continuer ?",
+        "restart": "Recommencer",
+        "restartConfirm": "Cela effacera toutes vos réponses. Le dossier lui-même est conservé. Continuer ?"
     },
     "mandate": {
       "startSigning": "Signer le mandat",
@@ -729,7 +733,7 @@
     "brand": "JurisWoo",
     "panel": {
       "heading": "Votre plateforme juridique pour les entreprises.",
-      "sub": "Générez, faites réviser et gérez vos documents juridiques, suivez l'actualité légale et créez votre entreprise — avec un seul interlocuteur.",
+      "sub": "Générez, faites réviser et gérez vos documents juridiques et créez votre entreprise — avec un interlocuteur unique.",
       "f1_title": "Documents juridiques",
       "f1_desc": "Créez, personnalisez et gérez vos contrats et actes conformes au droit français.",
       "f2_title": "Veille juridique",

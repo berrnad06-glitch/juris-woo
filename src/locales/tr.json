@@ -218,8 +218,8 @@
       "subtitle": "JurisWoo, adımları, belgeleri ve fiyatlandırmayı seçtiğiniz ülkeye göre uyarlar."
     },
     "residency": {
-      "title": "Fransa'da mı ikamet ediyorsunuz?",
-      "subtitle": "Bu cevap, dosyanıza uygulanacak JurisWoo teklifini belirler — her şeyden önce bu soruyu yanıtlayın.",
+      "title": "Durumunuz nedir?",
+      "subtitle": "Zorunlu belgelerin listesi yöneticinin ikametgahına ve vatandaşlığına göre değişir.",
         "inFrance": "Fransa'da yaşıyorum",
         "inFranceDesc": "Fransa'da vergi mukimi ve ikametgah",
         "abroad": "Yurt dışında yaşıyorum",
@@ -523,7 +523,11 @@
       "removeAssociate": "Kaldır",
       "source": "Kaynak",
       "startNew": "← Yeni bir kuruluş başlat",
-      "download": "İndir"
+      "download": "İndir",
+        "fillExample": "Örnekle doldur",
+        "fillExampleConfirm": "Bu, girdiğiniz tüm bilgileri örnek verilerle değiştirir. Devam edilsin mi?",
+        "restart": "Baştan başla",
+        "restartConfirm": "Bu, tüm yanıtlarınızı siler. Dosya korunur. Devam edilsin mi?"
     },
     "mandate": {
       "startSigning": "Vekaletnameyi imzala",
@@ -738,7 +742,7 @@
     "brand": "JurisWoo",
     "panel": {
       "heading": "İşletmeler için hukuk platformunuz.",
-      "sub": "Hukuki belgelerinizi oluşturun, inceleyin ve yönetin, hukuki gelişmeleri takip edin ve şirketinizi kurun — tek bir muhatapla.",
+      "sub": "Hukuki belgelerinizi oluşturun, inceletin ve yönetin, şirketinizi kurun — tek bir muhatapla.",
       "f1_title": "Hukuki belgeler",
       "f1_desc": "Yürürlükteki mevzuata uygun sözleşmeler ve anlaşmalar oluşturun, özelleştirin ve yönetin.",
       "f2_title": "Hukuki izleme",

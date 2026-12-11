@@ -218,8 +218,8 @@
       "subtitle": "JurisWoo adatta i passaggi, i documenti e le tariffe al Paese selezionato."
     },
     "residency": {
-      "title": "Risiede in Francia?",
-      "subtitle": "Questa risposta determina l'offerta JurisWoo applicabile al suo fascicolo — risponda prima di qualsiasi altra domanda.",
+      "title": "Qual è la tua situazione?",
+      "subtitle": "L'elenco dei documenti obbligatori dipende dal luogo di residenza dell'amministratore e dalla sua cittadinanza.",
         "inFrance": "Risiedo in Francia",
         "inFranceDesc": "Residente fiscale e domicilio in Francia",
         "abroad": "Risiedo all'estero",
@@ -523,7 +523,11 @@
       "removeAssociate": "Rimuovi",
       "source": "Fonte",
       "startNew": "← Avvia una nuova costituzione",
-      "download": "Scarica"
+      "download": "Scarica",
+        "fillExample": "Compila con un esempio",
+        "fillExampleConfirm": "Questo sostituirà tutte le tue risposte con dati di esempio. Continuare?",
+        "restart": "Ricomincia",
+        "restartConfirm": "Questo cancellerà tutte le tue risposte. La pratica viene conservata. Continuare?"
     },
     "mandate": {
       "startSigning": "Firma il mandato",
@@ -755,7 +759,7 @@
     "brand": "JurisWoo",
     "panel": {
       "heading": "La tua piattaforma legale per le imprese.",
-      "sub": "Genera, fai revisionare e gestisci i tuoi documenti legali, segui l'attualità legale e costituisci la tua azienda — con un unico interlocutore.",
+      "sub": "Genera, fai revisionare e gestisci i tuoi documenti legali e costituisci la tua azienda — con un unico interlocutore.",
       "f1_title": "Documenti legali",
       "f1_desc": "Crea, personalizza e gestisci contratti e atti conformi alla legislazione vigente.",
       "f2_title": "Monitoraggio legale",

@@ -230,8 +230,8 @@
       "subtitle": "JurisWoo adapts the steps, documents, and pricing to the country you choose."
     },
     "residency": {
-      "title": "Do you reside in France?",
-      "subtitle": "This answer determines the JurisWoo offer that applies to your file — answer it before anything else.",
+      "title": "What is your situation?",
+      "subtitle": "The list of required documents depends on where the director lives and on their nationality.",
         "inFrance": "I live in France",
         "inFranceDesc": "Tax resident and home address in France",
         "abroad": "I live abroad",
@@ -535,7 +535,11 @@
       "removeAssociate": "Remove",
       "source": "Source",
       "startNew": "← Start a new incorporation",
-      "download": "Download"
+      "download": "Download",
+        "fillExample": "Fill with an example",
+        "fillExampleConfirm": "This replaces everything you have entered with sample data. Continue?",
+        "restart": "Start over",
+        "restartConfirm": "This clears every answer in this case. The case itself is kept. Continue?"
     },
     "mandate": {
       "startSigning": "Sign the mandate",
@@ -750,7 +754,7 @@
     "brand": "JurisWoo",
     "panel": {
       "heading": "Your legal platform for businesses.",
-      "sub": "Generate, review and manage your legal documents, keep up with legal news and start your business — all with a single point of contact.",
+      "sub": "Generate, review and manage your legal documents and start your business — all with a single point of contact.",
       "f1_title": "Legal documents",
       "f1_desc": "Create, customize and manage contracts and agreements compliant with applicable laws.",
       "f2_title": "Legal monitoring",

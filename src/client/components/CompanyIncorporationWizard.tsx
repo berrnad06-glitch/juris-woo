@@ -819,6 +819,80 @@ export function CompanyIncorporationWizard() {
     return !error;
   }
 
+  /** The sample dossier from the client's model: a non-resident Algerian
+   *  founder creating a SAS in Nice with a second associate. Kept as the
+   *  model has it so the walk-through he demos matches ours step for
+   *  step — including the pieces it triggers (passport, foreign address
+   *  proof, sworn translations). Values use this wizard's own option keys,
+   *  not the model's, so every select lands on a real choice. */
+  function exampleAnswers(): Answers {
+    return {
+      isResidentOfCreationCountry: 'no',
+      founderNationality: 'autre',
+      founderResidenceCountry: 'Algérie',
+      foreignAddress: '24 rue Larbi Ben M’hidi, Alger',
+      partnerCount: 'plusieurs',
+      company: 'Atlas Conseil',
+      activity: 'Conseil aux entreprises',
+      purpose: 'Conseil aux entreprises',
+      durationYears: '99',
+      depositaryBank: 'Banque Exemple, agence Nice Masséna',
+      domiciliation: 'domiciliation',
+      address: '12 avenue Jean Médecin',
+      zip: '06000',
+      headCity: 'Nice',
+      civility: 'M',
+      director: 'Karim Benali',
+      role: 'president',
+      birthDate: '1985-03-14',
+      birthPlace: 'Oran (Algérie)',
+      nationality: 'algérienne',
+      directorAddress: '24 rue Larbi Ben M’hidi, Alger',
+      directorFatherName: 'Ahmed Benali',
+      directorMotherMaidenName: 'Fatima Haddad',
+      capital: '10000',
+      paidUpPercent: '50',
+      taxRegime: 'is',
+      vatRegime: 'simplified_real',
+      yearEnd: '31 décembre',
+      firstYearEnd: '2027-12-31',
+      associates: JSON.stringify([
+        {
+          firstName: 'Karim', lastName: 'Benali', contribution: '6000',
+          address: '24 rue Larbi Ben M’hidi, Alger, Algérie',
+          nationality: 'algérienne', birthDate: '1985-03-14',
+          birthPlace: 'Oran (Algérie)', isDirector: true,
+        },
+        {
+          firstName: 'Sofia', lastName: 'Martin', contribution: '4000',
+          address: '8 rue de France, 06000 Nice',
+          nationality: 'française', birthDate: '1990-06-02',
+          birthPlace: 'Nice', isDirector: false,
+        },
+      ]),
+    };
+  }
+
+  /** True once the client has typed anything worth protecting. */
+  function hasAnswers() {
+    return Object.values(answers).some((v) => (v ?? '').trim() !== '');
+  }
+
+  function handleFillExample() {
+    if (hasAnswers() && !window.confirm(t('incorporation.actions.fillExampleConfirm'))) return;
+    setAnswers(exampleAnswers());
+    setLegalForm('SAS');
+    setStepErrors({});
+  }
+
+  function handleRestart() {
+    if (hasAnswers() && !window.confirm(t('incorporation.actions.restartConfirm'))) return;
+    setAnswers({});
+    setLegalForm(null);
+    setStepIndex(0);
+    setStepErrors({});
+  }
+
   function setAnswer(key: string, value: string) {
     setAnswers((a) => ({ ...a, [key]: value }));
     setStepErrors((errs) => {
@@ -1490,17 +1564,45 @@ export function CompanyIncorporationWizard() {
           <h2 className="jw-h2">{t('incorporation.title')}</h2>
           <p className="jw-h2-sub">{t('incorporation.subtitle')}</p>
         </div>
-        {requestId && (
-          <button
-            type="button"
-            className="jw-btn jw-btn-outline jw-btn-sm"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.35)', flexShrink: 0 }}
-            onClick={() => setConfirmDeleteOpen(true)}
-          >
-            <Trash2 size={13} aria-hidden="true" />
-            <span>{t('incorporation.deletion.deleteCase')}</span>
-          </button>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', flexShrink: 0 }}>
+          {/* The client's model puts these two beside the title. "Remplir
+              avec un exemple" loads a complete sample dossier so he can
+              walk the 13 steps without typing; "Recommencer" empties the
+              answers but keeps the dossier (deleting it is the separate
+              red button). Both overwrite what is already entered, so each
+              asks first when the dossier is not blank — the model wipes
+              silently, which is fine in a static prototype but not here,
+              where the answers are a real client's. */}
+          {country === 'France' && (
+            <>
+              <button
+                type="button"
+                className="jw-btn jw-btn-outline jw-btn-sm"
+                onClick={handleFillExample}
+              >
+                {t('incorporation.actions.fillExample')}
+              </button>
+              <button
+                type="button"
+                className="jw-btn jw-btn-outline jw-btn-sm"
+                onClick={handleRestart}
+              >
+                {t('incorporation.actions.restart')}
+              </button>
+            </>
+          )}
+          {requestId && (
+            <button
+              type="button"
+              className="jw-btn jw-btn-outline jw-btn-sm"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.35)' }}
+              onClick={() => setConfirmDeleteOpen(true)}
+            >
+              <Trash2 size={13} aria-hidden="true" />
+              <span>{t('incorporation.deletion.deleteCase')}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {confirmDeleteOpen && (
