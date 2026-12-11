@@ -35,6 +35,7 @@ import { Route as DashboardDocumentsRouteImport } from './routes/dashboard/docum
 import { Route as DashboardMonitoringRouteImport } from './routes/dashboard/monitoring'
 import { Route as DashboardMyCompanyRouteImport } from './routes/dashboard/my-company'
 import { Route as DashboardNewRouteImport } from './routes/dashboard/new'
+import { Route as DashboardPiecesRouteImport } from './routes/dashboard/pieces'
 import { Route as LawyerIndexRouteImport } from './routes/lawyer/index'
 import { Route as LawyerCompletedRouteImport } from './routes/lawyer/completed'
 import { Route as LawyerMyCasesRouteImport } from './routes/lawyer/my-cases'
@@ -183,6 +184,11 @@ const DashboardNewRoute = DashboardNewRouteImport.update({
   path: '/new',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardPiecesRoute = DashboardPiecesRouteImport.update({
+  id: '/pieces',
+  path: '/pieces',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const LawyerIndexRoute = LawyerIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -295,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/monitoring': typeof DashboardMonitoringRoute
   '/dashboard/my-company': typeof DashboardMyCompanyRoute
   '/dashboard/new': typeof DashboardNewRoute
+  '/dashboard/pieces': typeof DashboardPiecesRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
   '/admin/': typeof AdminIndexRoute
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/dashboard/monitoring': typeof DashboardMonitoringRoute
   '/dashboard/my-company': typeof DashboardMyCompanyRoute
   '/dashboard/new': typeof DashboardNewRoute
+  '/dashboard/pieces': typeof DashboardPiecesRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
   '/admin': typeof AdminIndexRoute
@@ -381,6 +389,7 @@ export interface FileRoutesById {
   '/dashboard/monitoring': typeof DashboardMonitoringRoute
   '/dashboard/my-company': typeof DashboardMyCompanyRoute
   '/dashboard/new': typeof DashboardNewRoute
+  '/dashboard/pieces': typeof DashboardPiecesRoute
   '/lawyer/completed': typeof LawyerCompletedRoute
   '/lawyer/my-cases': typeof LawyerMyCasesRoute
   '/admin/': typeof AdminIndexRoute
@@ -427,6 +436,7 @@ export interface FileRouteTypes {
     | '/dashboard/monitoring'
     | '/dashboard/my-company'
     | '/dashboard/new'
+    | '/dashboard/pieces'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
     | '/admin/'
@@ -468,6 +478,7 @@ export interface FileRouteTypes {
     | '/dashboard/monitoring'
     | '/dashboard/my-company'
     | '/dashboard/new'
+    | '/dashboard/pieces'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
     | '/admin'
@@ -512,6 +523,7 @@ export interface FileRouteTypes {
     | '/dashboard/monitoring'
     | '/dashboard/my-company'
     | '/dashboard/new'
+    | '/dashboard/pieces'
     | '/lawyer/completed'
     | '/lawyer/my-cases'
     | '/admin/'
@@ -729,6 +741,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardNewRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/pieces': {
+      id: '/dashboard/pieces'
+      path: '/pieces'
+      fullPath: '/dashboard/pieces'
+      preLoaderRoute: typeof DashboardPiecesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/lawyer/': {
       id: '/lawyer/'
       path: '/'
@@ -892,6 +911,7 @@ interface DashboardRouteChildren {
   DashboardMonitoringRoute: typeof DashboardMonitoringRoute
   DashboardMyCompanyRoute: typeof DashboardMyCompanyRoute
   DashboardNewRoute: typeof DashboardNewRoute
+  DashboardPiecesRoute: typeof DashboardPiecesRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardVerificationIdRoute: typeof DashboardVerificationIdRoute
   DashboardVerificationIndexRoute: typeof DashboardVerificationIndexRoute
@@ -905,6 +925,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardMonitoringRoute: DashboardMonitoringRoute,
   DashboardMyCompanyRoute: DashboardMyCompanyRoute,
   DashboardNewRoute: DashboardNewRoute,
+  DashboardPiecesRoute: DashboardPiecesRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardVerificationIdRoute: DashboardVerificationIdRoute,
   DashboardVerificationIndexRoute: DashboardVerificationIndexRoute,

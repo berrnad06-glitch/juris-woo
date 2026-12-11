@@ -5,11 +5,9 @@ import {
   PlusCircle,
   FileText,
   ShieldCheck,
-  Settings,
   ArrowLeft,
   LogOut,
   Building2,
-  Briefcase,
 } from 'lucide-react';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
@@ -22,19 +20,24 @@ import { WP_LINKS } from '../../constants/wpLinks';
 // and built it for real (recurring subscription, real alerts) — it's back
 // below as a fully functional item, not a locked placeholder. "Mes
 // démarches" remains deliberately absent — still a known gap, not guessed.
+// The client's model (JurisWoo-espace-client, 2026-12-11) defines the whole
+// menu: Tableau de bord, Creer mon entreprise, Creer un document, Mes
+// documents, Pieces obligatoires -- five entries, in that order. Anything
+// not in his model is absent here BY DESIGN, not by oversight:
+//   - "Veille juridique"      (client, 2026-12-11: no longer offered)
+//   - "Mon entreprise"        (/dashboard/my-company)
+//   - "Verification locale"   (/dashboard/verification)
+// Only the way in is gone in each case -- every route, its data and its
+// edge functions are untouched, so restoring one is just a line here.
+// "Mon espace" is not a menu entry in his model either, but it is NOT
+// orphaned: /dashboard/account stays reachable from the user chip in the
+// top bar and from the footer link below.
 const navItems = [
   { to: '/dashboard', label: 'dashboard.sidebar.overview', icon: LayoutDashboard, exact: true },
   { to: '/dashboard/company', label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
-  { to: '/dashboard/my-company', label: 'dashboard.sidebar.myCompany', icon: Briefcase, exact: false },
-  // "Veille juridique" is deliberately absent (client, 2026-12-11: the
-  // client space is to offer document creation and company creation, and
-  // nothing else). Only the way in is gone — /dashboard/monitoring, its
-  // subscription, alerts and edge functions are all untouched, so putting
-  // the entry back here is the whole of restoring it.
   { to: '/dashboard/new', label: 'dashboard.sidebar.newDocument', icon: PlusCircle, exact: false },
   { to: '/dashboard/documents', label: 'dashboard.sidebar.myDocuments', icon: FileText, exact: false },
-  { to: '/dashboard/verification', label: 'dashboard.sidebar.verification', icon: ShieldCheck, exact: false },
-  { to: '/dashboard/account', label: 'dashboard.sidebar.account', icon: Settings, exact: false },
+  { to: '/dashboard/pieces', label: 'dashboard.sidebar.requiredDocs', icon: ShieldCheck, exact: false },
 ];
 
 interface ClientSidebarProps {

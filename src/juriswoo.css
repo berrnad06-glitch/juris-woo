@@ -6462,8 +6462,16 @@ p.jw-sub {
    Legal Monitoring's locked placeholder is gone, so a 2-column grid reads
    better than 3 columns with empty space. */
 .clt-hub-grid--services {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 640px;
+  /* Three services now, laid out three across as the client's model has
+     them: company creation, documents, required documents. */
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 980px;
+}
+@media (max-width: 900px) {
+  .clt-hub-grid--services { grid-template-columns: repeat(2, 1fr); max-width: 640px; }
+}
+@media (max-width: 560px) {
+  .clt-hub-grid--services { grid-template-columns: 1fr; }
 }
 .clt-hub-tile {
   background: var(--jw-white);
@@ -10550,4 +10558,162 @@ p.jw-sub {
   .adm-mon-tabs-nav {
     flex-wrap: wrap;
   }
+}
+
+/* ---------------------------------------------------------------
+   "Votre parcours de creation" — the four-stage strip on the client
+   dashboard, from the client's espace-client model (2026-12-11).
+   Four across on desktop, stacking to one column on a phone.
+   --------------------------------------------------------------- */
+.clt-journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.clt-journey__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--jw-card, #fff);
+  border: 1px solid var(--jw-line, #e6ebf0);
+  border-radius: 14px;
+}
+.clt-journey__num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0f3b4c, #1c7a63);
+}
+.clt-journey__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.clt-journey__label { font-size: 14px; font-weight: 650; color: var(--jw-ink, #11303d); }
+.clt-journey__desc { font-size: 12.5px; line-height: 1.45; color: var(--jw-muted, #5d7480); }
+
+/* Secondary hero action — the model offers both services side by side.
+   The client hero banner is light, so this reads as dark-on-light; white
+   text here renders invisible against it. */
+.clt-hero-btn--ghost {
+  background: #fff;
+  border: 1px solid var(--jw-line, #d8e2e8);
+  color: var(--jw-ink, #11303d);
+  box-shadow: none;
+}
+.clt-hero-btn--ghost:hover {
+  background: #f3f8f7;
+  border-color: #1c7a63;
+  color: #15614e;
+}
+
+@media (max-width: 900px) {
+  .clt-journey { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .clt-journey { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------
+   "Pieces obligatoires" — the standalone reference page from the
+   client's espace-client model: pick a form, see what is asked for.
+   --------------------------------------------------------------- */
+.clt-pieces-intro {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--jw-muted, #5d7480);
+  max-width: 76ch;
+}
+.clt-pieces-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.clt-pieces-tab {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--jw-line, #e6ebf0);
+  background: var(--jw-card, #fff);
+  color: var(--jw-ink, #11303d);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.clt-pieces-tab:hover { border-color: #1c7a63; }
+.clt-pieces-tab.is-active {
+  background: linear-gradient(135deg, #0f3b4c, #1c7a63);
+  border-color: transparent;
+  color: #fff;
+}
+.clt-pieces-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.clt-pieces-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid var(--jw-line, #e6ebf0);
+  border-radius: 12px;
+  background: var(--jw-card, #fff);
+}
+.clt-pieces-item__icon { flex: 0 0 auto; color: #1c7a63; margin-top: 1px; display: inline-flex; }
+.clt-pieces-item__body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.clt-pieces-item__name { font-size: 14px; font-weight: 600; color: var(--jw-ink, #11303d); }
+.clt-pieces-item__desc { font-size: 12.5px; line-height: 1.5; color: var(--jw-muted, #5d7480); }
+.clt-pieces-badge {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  background: rgba(28, 122, 99, .12);
+  color: #15614e;
+}
+.clt-pieces-badge.is-cond { background: rgba(176, 122, 20, .14); color: #8a5c08; }
+.clt-pieces-note {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--jw-muted, #5d7480);
+  max-width: 76ch;
+}
+@media (max-width: 560px) {
+  .clt-pieces-badge { align-self: flex-start; }
+}
+
+/* Selected-category explainer on the Pieces obligatoires page. */
+.clt-pieces-cat {
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(28, 122, 99, .07);
+  border: 1px solid rgba(28, 122, 99, .18);
+}
+.clt-pieces-cat__label { display: block; font-size: 13.5px; font-weight: 700; color: #15614e; margin-bottom: 3px; }
+.clt-pieces-cat__note { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--jw-muted, #5d7480); }
+/* Pieces the client does not have to chase read calmer than the ones they do. */
+.clt-pieces-badge.is-auto { background: rgba(17, 48, 61, .08); color: #2b4a57; }
+
+/* The hero used to stack only below 900px, which measures the VIEWPORT —
+   but the dashboard's content column is the viewport minus an expanded
+   sidebar (~230px). With two hero actions instead of one, that left the
+   title wrapping a word per line on a 1024px screen. Stack earlier so the
+   copy keeps a readable measure whenever the sidebar is open. */
+@media (max-width: 1180px) {
+  .clt-hero-banner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .clt-hero-banner__content,
+  .clt-hero-banner__actions {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .clt-hero-banner__actions { flex-wrap: wrap; }
 }

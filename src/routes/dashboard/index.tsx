@@ -17,7 +17,6 @@ import {
   Building2,
 } from 'lucide-react';
 import { useClient } from '../../client/context/ClientContext';
-import { useClientAuth } from '../../shared/context/AuthContext';
 import { StatusBadge, ResumePaymentAction } from './documents';
 
 export const Route = createFileRoute('/dashboard/')({
@@ -38,7 +37,6 @@ const TEMPLATE_CONFIGS = [
 
 function DashboardOverview() {
   const { t } = useTranslation();
-  const { user } = useClientAuth();
   const { documents } = useClient();
 
   const quickTemplates = TEMPLATE_CONFIGS.map(cfg => ({
@@ -51,7 +49,6 @@ function DashboardOverview() {
   const finalized = documents.filter(d => d.status === 'approved' || d.status === 'delivered').length;
   const inVerification = documents.filter(d => IN_VERIFICATION.includes(d.status)).length;
 
-  const firstName = user?.name?.split(' ')[0] ?? '';
   const recentDocs = documents.slice(0, 4);
 
   return (
@@ -65,21 +62,50 @@ function DashboardOverview() {
               <span>{t('dashboard.overview.heroBadge', 'AI-Powered & Certified Lawyers')}</span>
             </span>
           </div>
+          {/* The client's model leads the dashboard with company creation,
+              not a greeting — the greeting already sits in the top bar. */}
           <h1 className="clt-hero-banner__title">
-            {firstName ? `${t('dashboard.topbar.greeting')}, ${firstName}` : t('dashboard.overview.title')}
+            {t('dashboard.overview.heroTitle')}
           </h1>
           <p className="clt-hero-banner__sub">
-            {t('dashboard.overview.subtitle')}
+            {t('dashboard.overview.heroSub')}
           </p>
         </div>
         <div className="clt-hero-banner__actions">
-          <Link to="/dashboard/new" className="clt-hero-btn">
+          <Link to="/dashboard/company" className="clt-hero-btn">
+            <Building2 size={16} aria-hidden="true" />
+            <span>{t('dashboard.overview.createCompanyCta')}</span>
+            <ArrowRight size={15} className="clt-hero-btn__icon" aria-hidden="true" />
+          </Link>
+          <Link to="/dashboard/new" className="clt-hero-btn clt-hero-btn--ghost">
             <PlusCircle size={16} aria-hidden="true" />
             <span>{t('dashboard.overview.createCta')}</span>
-            <ArrowRight size={15} className="clt-hero-btn__icon" aria-hidden="true" />
           </Link>
         </div>
       </div>
+
+      {/* 1b. "Votre parcours de creation" — the four stages of a dossier,
+          straight from the client's model. Static by design: it explains
+          the service before a dossier exists, so it holds no state. */}
+      <section className="clt-section">
+        <div className="clt-section-header">
+          <h2 className="clt-section-title">
+            <Building2 size={16} className="clt-section-title-icon" aria-hidden="true" />
+            <span>{t('dashboard.journey.title')}</span>
+          </h2>
+        </div>
+        <ol className="clt-journey">
+          {[1, 2, 3, 4].map((n) => (
+            <li key={n} className="clt-journey__step">
+              <span className="clt-journey__num">{n}</span>
+              <div className="clt-journey__body">
+                <span className="clt-journey__label">{t(`dashboard.journey.s${n}Title`)}</span>
+                <span className="clt-journey__desc">{t(`dashboard.journey.s${n}Desc`)}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* 2. Services section (Phase 3 fix: a section within the real
           Dashboard, not a page that replaces it — per Abdullah's Slack
@@ -95,6 +121,18 @@ function DashboardOverview() {
           </h2>
         </div>
         <div className="clt-hub-grid clt-hub-grid--services">
+          <Link to="/dashboard/company" className="clt-hub-tile">
+            <div className="clt-hub-tile__icon">
+              <Building2 size={24} aria-hidden="true" />
+            </div>
+            <h3 className="clt-hub-tile__title">{t('dashboard.hub.company.title')}</h3>
+            <p className="clt-hub-tile__desc">{t('dashboard.hub.company.desc')}</p>
+            <div className="clt-hub-tile__footer">
+              <span>{t('dashboard.hub.enter')}</span>
+              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
+            </div>
+          </Link>
+
           <Link to="/dashboard/documents" className="clt-hub-tile">
             <div className="clt-hub-tile__icon">
               <FileText size={24} aria-hidden="true" />
@@ -107,12 +145,12 @@ function DashboardOverview() {
             </div>
           </Link>
 
-          <Link to="/dashboard/company" className="clt-hub-tile">
+          <Link to="/dashboard/pieces" className="clt-hub-tile">
             <div className="clt-hub-tile__icon">
-              <Building2 size={24} aria-hidden="true" />
+              <ShieldCheck size={24} aria-hidden="true" />
             </div>
-            <h3 className="clt-hub-tile__title">{t('dashboard.hub.company.title')}</h3>
-            <p className="clt-hub-tile__desc">{t('dashboard.hub.company.desc')}</p>
+            <h3 className="clt-hub-tile__title">{t('dashboard.hub.pieces.title')}</h3>
+            <p className="clt-hub-tile__desc">{t('dashboard.hub.pieces.desc')}</p>
             <div className="clt-hub-tile__footer">
               <span>{t('dashboard.hub.enter')}</span>
               <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />

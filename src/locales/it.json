@@ -2446,7 +2446,8 @@
       "companyIncorporation": "Crea la mia azienda",
       "myCompany": "La mia azienda",
       "legalMonitoring": "Veille juridique",
-      "comingSoon": "Presto"
+      "comingSoon": "Presto",
+      "requiredDocs": "Documenti obbligatori"
     },
     "topbar": {
       "greeting": "Buongiorno"
@@ -2467,7 +2468,8 @@
       "monitoring": {
         "title": "Veille juridique",
         "desc": "Resta al passo con i cambiamenti normativi che riguardano la tua attività."
-      }
+      },
+        "pieces": {"title": "Documenti obbligatori", "desc": "Cosa devi fornire in base alla tua residenza e cittadinanza."}
     },
     "monitoring": {
       "title": "Monitoraggio legale & normativo",
@@ -2636,7 +2638,10 @@
           "title": "Contratto Freelance & Collaboratore",
           "desc": "Formalizza le prestazioni indipendenti, i diritti di proprietà intellettuale e le scadenze."
         }
-      }
+      },
+      "heroTitle": "Crea la tua società in Francia, che tu vi risieda o no.",
+      "heroSub": "Un questionario guidato, l'elenco esatto dei documenti in base alla tua situazione e i tuoi atti generati automaticamente: statuto, dichiarazione di non condanna, annuncio legale, procura.",
+      "createCompanyCta": "Crea la mia società"
     },
     "verification": {
       "pageTitle": "Verifica legale",
@@ -2804,7 +2809,14 @@
         "description": "Descrizione dell’attività",
         "selectPlaceholder": "Seleziona…"
       }
-    }
+    },
+    "journey": {"title": "Il tuo percorso di costituzione", "s1Title": "Questionario", "s1Desc": "Residenza, forma, soci, capitale", "s2Title": "Documenti obbligatori", "s2Desc": "Elenco adattato a residente / non residente", "s3Title": "Atti generati", "s3Desc": "Statuto, non condanna, annuncio legale…", "s4Title": "Deposito", "s4Desc": "Sportello unico INPI, poi Kbis"},
+    "pieces": {"title": "Documenti obbligatori per categoria", "intro": "Costituzione di una società commerciale in Francia (SAS, SASU, SARL, EURL). Scegli una categoria per vedere cosa viene richiesto.", "pickCategory": "Scegli una categoria", "startCta": "Inizia il mio fascicolo",
+        "catShort": {"res": "Residente, FR / UE", "res-hue": "Residente, extra UE", "nr-ue": "Non residente, UE", "nr-hue": "Non residente, extra UE"},
+        "cat": {"res": "Residente in Francia (cittadinanza francese o UE)", "res-hue": "Residente in Francia, extra UE", "nr-ue": "Non residente (cittadinanza francese, UE / SEE / svizzera)", "nr-hue": "Non residente, extra UE"},
+        "catNote": {"res": "Residente in Francia: per l'amministratore bastano un documento d'identità e un giustificativo di domicilio di meno di 3 mesi.", "res-hue": "Residente extra UE: è richiesto un permesso di soggiorno valido che consenta di esercitare un'attività commerciale o di dirigere una società in Francia.", "nr-ue": "Non residente: la sede deve essere fissata in Francia (domiciliazione o locale). I giustificativi stranieri devono essere tradotti in francese.", "nr-hue": "Non residente extra UE: nessun permesso di soggiorno è richiesto per dirigere la società dall'estero. Un visto o permesso diventa necessario se vi trasferite in Francia per gestirla. Prevedete traduzioni giurate e controlli bancari rafforzati."},
+        "source": {"generated": "Generato", "byJurisWoo": "Fornito da JurisWoo", "toProvide": "Da fornire", "uploadOrJurisWoo": "Da caricare, o tramite JurisWoo", "dependsOnOffice": "Secondo la sede", "later": "Più tardi", "optional": "Facoltativo"},
+        "note": "Questo è lo stesso elenco utilizzato dal percorso di costituzione. I documenti contrassegnati «Generato» o «Fornito da JurisWoo» sono prodotti o ottenuti per te; gli altri devi fornirli tu."}
   },
   "common": {
     "confirm": "Conferma",

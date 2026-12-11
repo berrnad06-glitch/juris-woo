@@ -2391,7 +2391,8 @@
       "companyIncorporation": "Şirketimi kur",
       "myCompany": "Şirketim",
       "legalMonitoring": "Hukuki izleme",
-      "comingSoon": "Yakında"
+      "comingSoon": "Yakında",
+      "requiredDocs": "Zorunlu belgeler"
     },
     "topbar": {
       "greeting": "Merhaba"
@@ -2412,7 +2413,8 @@
       "monitoring": {
         "title": "Hukuki İzleme",
         "desc": "İşletmenizi etkileyen mevzuat değişikliklerinin önünde kalın."
-      }
+      },
+        "pieces": {"title": "Zorunlu belgeler", "desc": "İkametiniz ve vatandaşlığınıza göre sağlamanız gerekenler."}
     },
     "monitoring": {
       "title": "Hukuki İzleme",
@@ -2581,7 +2583,10 @@
           "title": "Serbest Çalışan ve Yüklenici",
           "desc": "Bağımsız yüklenici kapsamlarını, fikri mülkiyet haklarını ve son tarihleri resmileştirin."
         }
-      }
+      },
+      "heroTitle": "Fransa'da ister orada yaşayın ister yaşamayın, şirketinizi kurun.",
+      "heroSub": "Rehberli bir anket, durumunuza göre tam belge listesi ve otomatik oluşturulan belgeleriniz: ana sözleşme, sabıkasızlık beyanı, yasal ilan, vekaletname.",
+      "createCompanyCta": "Şirketimi kur"
     },
     "verification": {
       "pageTitle": "Yerel doğrulama",
@@ -2749,7 +2754,14 @@
         "description": "Faaliyet açıklaması",
         "selectPlaceholder": "Seçin…"
       }
-    }
+    },
+    "journey": {"title": "Kuruluş yolculuğunuz", "s1Title": "Anket", "s1Desc": "İkamet, hukuki form, ortaklar, sermaye", "s2Title": "Zorunlu belgeler", "s2Desc": "Yerleşik / yerleşik olmayan durumuna göre liste", "s3Title": "Oluşturulan belgeler", "s3Desc": "Ana sözleşme, sabıkasızlık, yasal ilan…", "s4Title": "Tescil", "s4Desc": "INPI tek durak, ardından Kbis"},
+    "pieces": {"title": "Kategoriye göre zorunlu belgeler", "intro": "Fransa'da ticari şirket kuruluşu (SAS, SASU, SARL, EURL). Nelerin istendiğini görmek için bir kategori seçin.", "pickCategory": "Bir kategori seçin", "startCta": "Dosyamı başlat",
+        "catShort": {"res": "Yerleşik, FR / AB", "res-hue": "Yerleşik, AB dışı", "nr-ue": "Yerleşik olmayan, AB", "nr-hue": "Yerleşik olmayan, AB dışı"},
+        "cat": {"res": "Fransa'da yerleşik (Fransız veya AB vatandaşlığı)", "res-hue": "Fransa'da yerleşik, AB dışı", "nr-ue": "Yerleşik olmayan (Fransız, AB / AEA / İsviçre vatandaşlığı)", "nr-hue": "Yerleşik olmayan, AB dışı"},
+        "catNote": {"res": "Fransa'da yerleşik: yönetici için geçerli bir kimlik ve 3 aydan eski olmayan bir adres belgesi yeterlidir.", "res-hue": "AB dışı yerleşik: Fransa'da ticari faaliyet yürütmeye veya şirket yönetmeye izin veren geçerli bir oturma izni gereklidir.", "nr-ue": "Yerleşik olmayan: merkez Fransa'da olmalıdır (adres hizmeti veya iş yeri). Yabancı belgeler Fransızcaya çevrilmelidir.", "nr-hue": "AB dışı yerleşik olmayan: şirketi yurt dışından yönetmek için oturma izni gerekmez. Fransa'ya yerleşip işletecekseniz vize veya oturma izni gerekir. Yeminli çeviri ve daha sıkı banka incelemesi bekleyin."},
+        "source": {"generated": "Oluşturuldu", "byJurisWoo": "JurisWoo tarafından sağlanır", "toProvide": "Sağlanacak", "uploadOrJurisWoo": "Yükleyin veya JurisWoo aracılığıyla", "dependsOnOffice": "Merkeze göre", "later": "Daha sonra", "optional": "İsteğe bağlı"},
+        "note": "Bu liste, kuruluş sürecinde kullanılan listenin aynısıdır. «Oluşturuldu» veya «JurisWoo tarafından sağlanır» işaretli belgeler sizin için hazırlanır; diğerlerini siz sağlarsınız."}
   },
   "common": {
     "confirm": "Onayla",

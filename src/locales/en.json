@@ -2403,7 +2403,8 @@
       "companyIncorporation": "Create my company",
       "myCompany": "My Company",
       "legalMonitoring": "Legal monitoring",
-      "comingSoon": "Soon"
+      "comingSoon": "Soon",
+      "requiredDocs": "Required documents"
     },
     "topbar": {
       "greeting": "Hello"
@@ -2424,7 +2425,8 @@
       "monitoring": {
         "title": "Legal Monitoring",
         "desc": "Stay ahead of regulatory changes affecting your business."
-      }
+      },
+        "pieces": {"title": "Required documents", "desc": "What you need to provide, based on your residence and nationality."}
     },
     "monitoring": {
       "title": "Legal Monitoring",
@@ -2593,7 +2595,10 @@
           "title": "Freelance & Contractor",
           "desc": "Formalize independent contractor scopes, IP rights, and deadlines."
         }
-      }
+      },
+      "heroTitle": "Create your company in France, whether you live there or not.",
+      "heroSub": "A guided questionnaire, the exact list of documents for your situation, and your deeds generated automatically: articles of association, declaration of non-conviction, legal notice, power of attorney.",
+      "createCompanyCta": "Create my company"
     },
     "verification": {
       "pageTitle": "Local verification",
@@ -2761,7 +2766,14 @@
         "description": "Activity description",
         "selectPlaceholder": "Select…"
       }
-    }
+    },
+    "journey": {"title": "Your incorporation journey", "s1Title": "Questionnaire", "s1Desc": "Residence, legal form, partners, capital", "s2Title": "Required documents", "s2Desc": "List adapted to resident / non-resident", "s3Title": "Deeds generated", "s3Desc": "Articles, non-conviction, legal notice…", "s4Title": "Filing", "s4Desc": "INPI one-stop shop, then Kbis"},
+    "pieces": {"title": "Required documents by category", "intro": "Incorporating a commercial company in France (SAS, SASU, SARL, EURL). Choose a category to see what is required.", "pickCategory": "Choose a category", "startCta": "Start my file",
+        "catShort": {"res": "Resident, FR / EU", "res-hue": "Resident, non-EU", "nr-ue": "Non-resident, EU", "nr-hue": "Non-resident, non-EU"},
+        "cat": {"res": "Resident in France (French or EU nationality)", "res-hue": "Resident in France, from outside the EU", "nr-ue": "Non-resident (French, EU / EEA / Swiss nationality)", "nr-hue": "Non-resident, from outside the EU"},
+        "catNote": {"res": "Resident in France: a valid ID and a proof of address less than 3 months old are enough for the director.", "res-hue": "Resident from outside the EU: a valid residence permit allowing commercial activity or the running of a company in France is required.", "nr-ue": "Non-resident: the registered office must be in France (domiciliation or premises). Foreign supporting documents must be translated into French.", "nr-hue": "Non-resident from outside the EU: no residence permit is required to run the company from abroad. A visa or permit becomes necessary if you move to France to operate it. Expect sworn translations and closer bank scrutiny."},
+        "source": {"generated": "Generated", "byJurisWoo": "Provided by JurisWoo", "toProvide": "To provide", "uploadOrJurisWoo": "Upload, or via JurisWoo", "dependsOnOffice": "Depends on the office", "later": "Later", "optional": "Optional"},
+        "note": "This is the same list the incorporation flow uses. Items marked “Generated” or “Provided by JurisWoo” are produced or obtained for you; the rest are yours to provide."}
   },
   "common": {
     "confirm": "Confirm",

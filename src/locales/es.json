@@ -2391,7 +2391,8 @@
       "companyIncorporation": "Crear mi empresa",
       "myCompany": "Mi empresa",
       "legalMonitoring": "Vigilancia legal",
-      "comingSoon": "Próximamente"
+      "comingSoon": "Próximamente",
+      "requiredDocs": "Documentos obligatorios"
     },
     "hub": {
       "title": "Tus servicios JurisWoo",
@@ -2409,7 +2410,8 @@
       "monitoring": {
         "title": "Vigilancia legal",
         "desc": "Mantente al día de los cambios normativos que afectan a tu actividad."
-      }
+      },
+        "pieces": {"title": "Documentos obligatorios", "desc": "Lo que debe aportar según su residencia y su nacionalidad."}
     },
     "monitoring": {
       "title": "Vigilancia legal",
@@ -2578,7 +2580,10 @@
           "title": "Contrato Freelance y Contratistas",
           "desc": "Formalice proyectos independientes, derechos de PI y plazos."
         }
-      }
+      },
+      "heroTitle": "Cree su empresa en Francia, resida allí o no.",
+      "heroSub": "Un cuestionario guiado, la lista exacta de documentos según su situación y sus actos generados automáticamente: estatutos, declaración de no condena, anuncio legal, poder de formalidades.",
+      "createCompanyCta": "Crear mi empresa"
     },
     "verification": {
       "pageTitle": "Verificación local",
@@ -2749,7 +2754,14 @@
         "description": "Descripción de la actividad",
         "selectPlaceholder": "Seleccionar…"
       }
-    }
+    },
+    "journey": {"title": "Su proceso de creación", "s1Title": "Cuestionario", "s1Desc": "Residencia, forma, socios, capital", "s2Title": "Documentos obligatorios", "s2Desc": "Lista adaptada a residente / no residente", "s3Title": "Actos generados", "s3Desc": "Estatutos, no condena, anuncio legal…", "s4Title": "Presentación", "s4Desc": "Ventanilla única INPI, luego Kbis"},
+    "pieces": {"title": "Documentos obligatorios por categoría", "intro": "Creación de una sociedad mercantil en Francia (SAS, SASU, SARL, EURL). Elija una categoría para ver lo que se solicita.", "pickCategory": "Elija una categoría", "startCta": "Comenzar mi expediente",
+        "catShort": {"res": "Residente, FR / UE", "res-hue": "Residente, fuera de la UE", "nr-ue": "No residente, UE", "nr-hue": "No residente, fuera de la UE"},
+        "cat": {"res": "Residente en Francia (nacionalidad francesa o de la UE)", "res-hue": "Residente en Francia, de fuera de la UE", "nr-ue": "No residente (nacionalidad francesa, UE / EEE / suiza)", "nr-hue": "No residente, de fuera de la UE"},
+        "catNote": {"res": "Residente en Francia: para el administrador bastan un documento de identidad y un justificante de domicilio de menos de 3 meses.", "res-hue": "Residente de fuera de la UE: se exige un permiso de residencia en vigor que permita ejercer una actividad comercial o dirigir una sociedad en Francia.", "nr-ue": "No residente: el domicilio social debe fijarse en Francia (domiciliación o local). Los justificantes extranjeros deben traducirse al francés.", "nr-hue": "No residente de fuera de la UE: no se exige permiso de residencia para dirigir la sociedad desde el extranjero. Un visado o permiso será necesario si se instala en Francia para explotarla. Prevea traducciones juradas y un control bancario reforzado."},
+        "source": {"generated": "Generado", "byJurisWoo": "Aportado por JurisWoo", "toProvide": "A aportar", "uploadOrJurisWoo": "Subir, o a través de JurisWoo", "dependsOnOffice": "Según el domicilio social", "later": "Más adelante", "optional": "Opcional"},
+        "note": "Esta es la misma lista que utiliza el proceso de creación. Los documentos marcados «Generado» o «Aportado por JurisWoo» se producen u obtienen por usted; el resto debe aportarlos usted."}
   },
   "common": {
     "confirm": "Confirmar",

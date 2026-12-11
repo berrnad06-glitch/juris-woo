@@ -2382,7 +2382,8 @@
       "companyIncorporation": "Créer mon entreprise",
       "myCompany": "Mon entreprise",
       "legalMonitoring": "Veille juridique",
-      "comingSoon": "Bientôt"
+      "comingSoon": "Bientôt",
+      "requiredDocs": "Pièces obligatoires"
     },
     "topbar": {
       "greeting": "Bonjour"
@@ -2403,7 +2404,8 @@
       "monitoring": {
         "title": "Veille juridique",
         "desc": "Restez informé des évolutions réglementaires qui concernent votre activité."
-      }
+      },
+        "pieces": {"title": "Pièces obligatoires", "desc": "Ce qu'il faut fournir selon votre résidence et votre nationalité."}
     },
     "monitoring": {
       "title": "Veille juridique",
@@ -2572,7 +2574,10 @@
           "title": "Contrat Freelance & Prestataire",
           "desc": "Formalisez les missions indépendantes, la propriété intellectuelle et les délais."
         }
-      }
+      },
+      "heroTitle": "Créez votre société en France, que vous y résidiez ou non.",
+      "heroSub": "Un questionnaire guidé, la liste exacte des pièces selon votre situation, et vos actes générés automatiquement : statuts, déclaration de non-condamnation, annonce légale, pouvoir de formalités.",
+      "createCompanyCta": "Créer mon entreprise"
     },
     "verification": {
       "pageTitle": "Vérification locale",
@@ -2740,7 +2745,14 @@
         "description": "Description de l’activité",
         "selectPlaceholder": "Sélectionner…"
       }
-    }
+    },
+    "journey": {"title": "Votre parcours de création", "s1Title": "Questionnaire", "s1Desc": "Résidence, forme, associés, capital", "s2Title": "Pièces obligatoires", "s2Desc": "Liste adaptée résident / non-résident", "s3Title": "Actes générés", "s3Desc": "Statuts, non-condamnation, annonce légale…", "s4Title": "Dépôt", "s4Desc": "Guichet unique INPI, puis Kbis"},
+    "pieces": {"title": "Pièces obligatoires par catégorie", "intro": "Création d'une société commerciale en France (SAS, SASU, SARL, EURL). Choisissez une catégorie pour voir ce qui est demandé.", "pickCategory": "Choisissez une catégorie", "startCta": "Commencer mon dossier",
+        "catShort": {"res": "Résident France / UE", "res-hue": "Résident, hors UE", "nr-ue": "Non-résident UE", "nr-hue": "Non-résident hors UE"},
+        "cat": {"res": "Résident en France (nationalité française ou UE)", "res-hue": "Résident en France, hors UE", "nr-ue": "Non-résident (nationalité française, UE / EEE / Suisse)", "nr-hue": "Non-résident hors UE"},
+        "catNote": {"res": "Résident en France : pièce d'identité et justificatif de domicile de moins de 3 mois suffisent pour le dirigeant.", "res-hue": "Résident hors UE : un titre de séjour en cours de validité permettant d'exercer une activité commerciale ou de diriger une société en France est exigé.", "nr-ue": "Non-résident : le siège doit être fixé en France (domiciliation ou local). Les justificatifs étrangers doivent être traduits en français.", "nr-hue": "Non-résident hors UE : aucun titre de séjour n'est requis pour diriger la société depuis l'étranger. Un visa ou titre de séjour devient nécessaire si vous venez vous installer en France pour l'exploiter. Prévoyez des traductions assermentées et une vigilance bancaire renforcée."},
+        "source": {"generated": "Générée", "byJurisWoo": "Fournie par JurisWoo", "toProvide": "À fournir", "uploadOrJurisWoo": "À déposer ou via JurisWoo", "dependsOnOffice": "Selon le siège", "later": "Plus tard", "optional": "Facultatif"},
+        "note": "Cette liste est celle utilisée par le parcours de création. Les pièces « Générée » et « Fournie par JurisWoo » sont produites ou obtenues pour vous ; les autres sont à fournir."}
   },
   "common": {
     "confirm": "Confirmer",
