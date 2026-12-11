@@ -15,7 +15,6 @@ import {
   FileText,
   Clock,
   Building2,
-  Radar,
 } from 'lucide-react';
 import { useClient } from '../../client/context/ClientContext';
 import { useClientAuth } from '../../shared/context/AuthContext';
@@ -120,17 +119,9 @@ function DashboardOverview() {
             </div>
           </Link>
 
-          <Link to="/dashboard/monitoring" className="clt-hub-tile">
-            <div className="clt-hub-tile__icon">
-              <Radar size={24} aria-hidden="true" />
-            </div>
-            <h3 className="clt-hub-tile__title">{t('dashboard.hub.monitoring.title')}</h3>
-            <p className="clt-hub-tile__desc">{t('dashboard.hub.monitoring.desc')}</p>
-            <div className="clt-hub-tile__footer">
-              <span>{t('dashboard.hub.enter')}</span>
-              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
-            </div>
-          </Link>
+          {/* The "Veille juridique" tile is deliberately absent — see the
+              matching note in ClientSidebar. The client space offers two
+              services now: documents and company creation. */}
         </div>
       </section>
 

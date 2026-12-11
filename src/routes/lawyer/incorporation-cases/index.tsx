@@ -14,7 +14,7 @@ interface Row {
   country: string;
   legal_form: string | null;
   status: string;
-  payment_status: 'unpaid' | 'paid';
+  payment_status: 'unpaid' | 'deposit_paid' | 'paid';
   created_at: string;
   answers: Record<string, string> | null;
 }

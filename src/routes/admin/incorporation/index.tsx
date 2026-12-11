@@ -12,7 +12,7 @@ import { TableSkeleton } from '../../../shared/components/TableSkeleton';
 import { PartnerMandateSigningModal } from '../../../shared/components/PartnerMandateSigningModal';
 import { DeleteItemModal } from '../../../shared/components/DeleteItemModal';
 import { callCreatePartnerMandateRequest } from '../../../shared/lib/partnerMandate';
-import { fetchItemDeletionSummary, type ItemDeletionSummary } from '../../../shared/lib/adminItemDelete';
+import { fetchItemDeletionSummary, incorporationPaymentLabelKey, type ItemDeletionSummary } from '../../../shared/lib/adminItemDelete';
 import { adminDeleteItem } from '../../../shared/lib/deletionRequests';
 
 export const Route = createFileRoute('/admin/incorporation/')({
@@ -25,7 +25,7 @@ interface Row {
   legal_form: string | null;
   plan: string | null;
   price_cents: number | null;
-  payment_status: 'unpaid' | 'paid';
+  payment_status: 'unpaid' | 'deposit_paid' | 'paid';
   status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
   assigned_staff_id: string | null;
   created_at: string;
@@ -232,6 +232,7 @@ function AdminIncorporation() {
         >
           <option value="all">{t('admin.incorporation.allPayments')}</option>
           <option value="paid">{t('admin.incorporation.paid')}</option>
+          <option value="deposit_paid">{t('admin.incorporation.depositPaid')}</option>
           <option value="unpaid">{t('admin.incorporation.unpaid')}</option>
         </select>
 
@@ -324,7 +325,7 @@ function AdminIncorporation() {
                   <td data-label={t('admin.incorporation.payment')}>
                     <div className="adm-incorp-payment">
                       <span className={`adm-payment-badge adm-payment-badge--${row.payment_status}`}>
-                        {row.payment_status === 'paid' ? t('admin.incorporation.paid') : t('admin.incorporation.unpaid')}
+                        {t(incorporationPaymentLabelKey(row.payment_status))}
                       </span>
                       {row.price_cents !== null && <span>{(row.price_cents / 100).toFixed(2)} €</span>}
                     </div>

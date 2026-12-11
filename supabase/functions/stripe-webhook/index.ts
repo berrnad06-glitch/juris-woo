@@ -686,25 +686,68 @@ Deno.serve(async (req: Request) => {
           );
           break;
         }
-        // Idempotency: Stripe can redeliver this event.
-        if (incorp.payment_status === "paid") {
+        // The fee is taken in two instalments (client, 2026-12-11). Which
+        // one this is comes from the session's own metadata; a session
+        // written before the split carries no phase, and was the whole
+        // fee, so it still settles the dossier outright.
+        const phase = session.metadata?.["phase"] === "balance"
+          ? "balance"
+          : session.metadata?.["phase"] === "deposit"
+            ? "deposit"
+            : "full";
+
+        // Idempotency: Stripe can redeliver this event. Each instalment is
+        // checked against the state it alone advances, so a redelivered
+        // deposit cannot overwrite a balance that has since been paid.
+        const alreadyApplied = phase === "deposit"
+          ? incorp.payment_status !== "unpaid"
+          : incorp.payment_status === "paid";
+        if (alreadyApplied) {
           console.warn(
-            `[stripe-webhook] company_incorporation checkout.session.completed for request ${requestId} already paid — skipping (session ${session.id})`,
+            `[stripe-webhook] company_incorporation checkout.session.completed for request ${requestId} already recorded as ${incorp.payment_status} (phase ${phase}) — skipping (session ${session.id})`,
           );
           break;
         }
 
+        const paidCents = session.amount_total ?? null;
+        const nowIso = new Date().toISOString();
+        // price_cents is the dossier's full price, so only a payment that
+        // IS the full price may set it. An instalment records itself in
+        // its own column and leaves the headline price alone.
+        const incorpUpdate: Record<string, unknown> = phase === "deposit"
+          ? {
+            payment_status: "deposit_paid",
+            deposit_paid_cents: paidCents,
+            deposit_paid_at: nowIso,
+            // The dossier's full fee, carried on the session rather than
+            // inferred by doubling the deposit — which would be wrong on
+            // any odd-cent total.
+            price_cents: Number.isFinite(Number(session.metadata?.["total_cents"]))
+              ? Number(session.metadata?.["total_cents"])
+              : null,
+            status: "submitted",
+            updated_at: nowIso,
+          }
+          : phase === "balance"
+          ? {
+            payment_status: "paid",
+            balance_paid_cents: paidCents,
+            balance_paid_at: nowIso,
+            updated_at: nowIso,
+          }
+          : {
+            payment_status: "paid",
+            price_cents: paidCents,
+            status: "submitted",
+            updated_at: nowIso,
+          };
+
         const { error: incorpUpdateError } = await admin
           .from("company_incorporation_requests")
-          .update({
-            payment_status: "paid",
-            price_cents: session.amount_total ?? null,
-            status: "submitted",
-            updated_at: new Date().toISOString(),
-          })
+          .update(incorpUpdate)
           .eq("id", requestId);
         if (incorpUpdateError) {
-          console.error(`[stripe-webhook] Failed to record payment for incorporation request ${requestId}: ${incorpUpdateError.message}`);
+          console.error(`[stripe-webhook] Failed to record ${phase} payment for incorporation request ${requestId}: ${incorpUpdateError.message}`);
         }
 
         // Phase 26: auto-fill "My Company" once incorporation is paid —

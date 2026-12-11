@@ -14,6 +14,7 @@ import {
   getIncorporationDocSignedUrl,
   type UploadedDocMeta,
 } from '../../../shared/lib/incorporationUpload';
+import { incorporationPaymentLabelKey } from '../../../shared/lib/adminItemDelete';
 
 export const Route = createFileRoute('/admin/incorporation/$id')({
   component: AdminIncorporationCase,
@@ -28,7 +29,7 @@ interface Row {
   answers: Record<string, string>;
   uploaded_docs: Record<string, UploadedDocMeta>;
   status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
-  payment_status: 'unpaid' | 'paid';
+  payment_status: 'unpaid' | 'deposit_paid' | 'paid';
   profiles: { name: string; email: string } | null;
 }
 
@@ -130,8 +131,11 @@ function AdminIncorporationCase() {
           <div className="jw-summary-row">
             <span>{t('admin.incorporation.payment')}</span>
             <div>
-              {row.payment_status === 'paid'
-                ? `${t('admin.incorporation.paid')}${row.price_cents !== null ? ` · ${(row.price_cents / 100).toFixed(2)} €` : ''}`
+              {/* The amount shown is the dossier's full fee. On a
+                  deposit-paid dossier only half of it has been taken so
+                  far, which is what the label beside it says. */}
+              {row.payment_status !== 'unpaid'
+                ? `${t(incorporationPaymentLabelKey(row.payment_status))}${row.price_cents !== null ? ` · ${(row.price_cents / 100).toFixed(2)} €` : ''}`
                 : t('admin.incorporation.unpaid')}
             </div>
           </div>

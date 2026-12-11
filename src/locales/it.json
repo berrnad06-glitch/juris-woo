@@ -470,6 +470,8 @@
       "complexDesc": "Attività regolamentata, struttura particolare o documenti esteri complessi."
     },
     "payment": {
+      "instalments": "Pagamento in due rate: {{deposit}} oggi e {{balance}} alla consegna.",
+      "payDeposit": "Paga {{amount}} ora",
       "title": "Pagamento",
       "subtitle": "Il pagamento interviene dopo le fasi di preparazione.",
       "form": "Forma",
@@ -482,6 +484,10 @@
       "turkeyPricingPending": "Tariffe da confermare — il pagamento sarà attivato una volta finalizzate le tariffe per la Turchia. Nel frattempo puoi continuare la tua pratica."
     },
     "finalization": {
+      "statusDepositPaid": "Acconto versato — pratica in corso",
+      "balanceDue": "Saldo da pagare: {{amount}}",
+      "payBalance": "Paga il saldo",
+      "balanceNotYetDue": "Il saldo di {{amount}} sarà dovuto alla consegna della pratica.",
       "title": "Finalizzazione",
       "subtitle": "La tua pratica è giunta all'ultima fase.",
       "status": "Stato",
@@ -967,6 +973,9 @@
     }
   },
   "wizard": {
+    "progress": {
+      "step": "Passaggio {{current}} di {{total}}"
+    },
     "sectionTitle": "Completa il modulo per generare il tuo documento",
     "sectionSubtitle": "Questa procedura guidata raccoglie tutte le informazioni necessarie. Nessuna verifica dell'account fino al passaggio finale di generazione — esplora liberamente.",
     "aside": {
@@ -981,9 +990,9 @@
       "terms": "Condizioni",
       "clauses": "Clausole",
       "review": "Riepilogo",
-      "need": "2. Esigenza",
-      "context": "4. Contesto",
-      "validation": "5. Convalida"
+      "need": "Esigenza",
+      "context": "Contesto",
+      "validation": "Convalida"
     },
     "errors": {
       "required": "Questo campo è obbligatorio."
@@ -2152,6 +2161,7 @@
       "legalForm": "Forma giuridica",
       "payment": "Pagamento",
       "paid": "Pagato",
+      "depositPaid": "Acconto versato",
       "unpaid": "Non pagato",
       "assignedTo": "Assegnato a",
       "manage": "Gestisci →",

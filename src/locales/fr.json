@@ -470,6 +470,8 @@
       "complexDesc": "Activité réglementée, montage particulier ou documents étrangers complexes."
     },
     "payment": {
+      "instalments": "Paiement en deux fois : {{deposit}} aujourd'hui, {{balance}} à la livraison.",
+      "payDeposit": "Payer {{amount}} maintenant",
       "title": "Paiement",
       "subtitle": "Le paiement intervient après les étapes de préparation.",
       "form": "Forme",
@@ -482,6 +484,10 @@
       "turkeyPricingPending": "Tarification à confirmer — le paiement sera activé une fois les tarifs Turquie validés. Vous pouvez continuer votre dossier."
     },
     "finalization": {
+      "statusDepositPaid": "Acompte réglé — dossier en cours",
+      "balanceDue": "Solde à régler : {{amount}}",
+      "payBalance": "Payer le solde",
+      "balanceNotYetDue": "Le solde de {{amount}} sera à régler à la livraison de votre dossier.",
       "title": "Finalisation",
       "subtitle": "Votre dossier arrive à sa dernière étape.",
       "status": "Statut",
@@ -941,6 +947,9 @@
     }
   },
   "wizard": {
+    "progress": {
+      "step": "Étape {{current}} sur {{total}}"
+    },
     "sectionTitle": "Complétez le formulaire pour générer votre document",
     "sectionSubtitle": "Cet assistant recueille toutes les informations nécessaires. Aucune vérification de compte avant l'étape finale de génération — explorez librement.",
     "aside": {
@@ -948,11 +957,11 @@
       "subtitle": "Un parcours court, clair et rassurant pour les PME."
     },
     "steps": {
-      "jurisdiction": "1. Juridiction",
-      "need": "2. Besoin",
-      "parties": "3. Parties",
-      "context": "4. Contexte",
-      "validation": "5. Validation"
+      "jurisdiction": "Juridiction",
+      "need": "Besoin",
+      "parties": "Parties",
+      "context": "Contexte",
+      "validation": "Validation"
     },
     "errors": {
       "required": "Ce champ est requis."
@@ -2109,6 +2118,7 @@
       "legalForm": "Forme juridique",
       "payment": "Paiement",
       "paid": "Payé",
+      "depositPaid": "Acompte payé",
       "unpaid": "Non payé",
       "assignedTo": "Assigné à",
       "manage": "Gérer →",

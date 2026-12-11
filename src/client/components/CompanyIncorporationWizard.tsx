@@ -49,6 +49,8 @@ import {
   type IncorporationCountry,
   type StepKind,
   type IncorporationDoc,
+  splitPaymentCents,
+  type PaymentPhase,
 } from '../../shared/lib/companyIncorporation';
 import { uploadIncorporationDoc, getIncorporationDocSignedUrl, type UploadedDocMeta } from '../../shared/lib/incorporationUpload';
 import {
@@ -134,7 +136,7 @@ interface IncorpRow {
   uploaded_docs: UploadedDocs;
   plan: string | null;
   price_cents: number | null;
-  payment_status: 'unpaid' | 'paid';
+  payment_status: 'unpaid' | 'deposit_paid' | 'paid';
   status: 'in_progress' | 'submitted' | 'in_review' | 'delivered';
   mandate_signature_status: 'unsigned' | 'pending' | 'signed';
   mandate_signed_doc_path: string | null;
@@ -155,8 +157,13 @@ const PARTNER_COUNT_KEYS = ['seul', 'plusieurs'] as const;
 // prototype narrows the form list this way so the client sees two cards
 // instead of four; a dossier that already has a form keeps it (see
 // formsForPartnerCount's caller).
+// EI and Micro belong under 'seul': a sole trader is by definition on
+// their own, and leaving them out hid every card in the "entreprise
+// individuelle" family while still drawing its heading — an empty
+// section offering nothing. They are absent from 'plusieurs' because
+// a sole trader with co-founders is not a thing.
 const FORMS_BY_PARTNER_COUNT: Record<string, string[]> = {
-  seul: ['SASU', 'EURL'],
+  seul: ['SASU', 'EURL', 'EI', 'Micro'],
   plusieurs: ['SAS', 'SARL'],
 };
 
@@ -164,6 +171,38 @@ const FORMS_BY_PARTNER_COUNT: Record<string, string[]> = {
 // from what the dossier already records (mandate signed, deposit paid),
 // not stored as its own field, so it can never disagree with them.
 const TRACKING_STAGE_KEYS = ['submitted', 'signed', 'filed', 'registered'] as const;
+
+// France narrows the legal-form cards to those matching the answer given
+// on "Associés" — alone gets SASU/EURL/EI/Micro, several gets SAS/SARL.
+// A dossier that already holds a form keeps showing it whatever the
+// answer, so an in-progress case never loses its own form off the
+// screen. Every other country shows its full list.
+function visibleFormsFor(
+  forms: string[],
+  country: IncorporationCountry,
+  partnerCount: string | undefined,
+  legalForm: string | null,
+): string[] {
+  if (country !== 'France' || !partnerCount) return forms;
+  const allowed = FORMS_BY_PARTNER_COUNT[partnerCount];
+  if (!allowed) return forms;
+  return forms.filter((form) => form === legalForm || allowed.includes(form));
+}
+
+// A saved step index is only meaningful against the step list it was
+// saved under. Whenever that list changes shape — as France's did going
+// from 16 steps to 13 — stored indexes from before the change can fall
+// off the end. Everything that reads a stored index goes through here.
+function clampStepIndex(
+  index: number | null | undefined,
+  country: IncorporationCountry,
+  legalForm: string | null,
+): number {
+  const total = getSteps(country, legalForm).length;
+  if (total === 0) return 0;
+  if (!Number.isFinite(index as number)) return 0;
+  return Math.min(Math.max(Math.trunc(index as number), 0), total - 1);
+}
 
 const COUNTRY_CARDS: { country: IncorporationCountry; flag: string }[] = [
   { country: 'France', flag: '🇫🇷' },
@@ -180,7 +219,7 @@ function getStepErrors(
   legalForm: string | null,
   country: IncorporationCountry,
   plan: string | null,
-  paymentStatus: 'unpaid' | 'paid',
+  paymentStatus: 'unpaid' | 'deposit_paid' | 'paid',
   mandateStatus: 'unsigned' | 'pending' | 'signed',
   t: TFunction,
   docs: IncorporationDoc[] = [],
@@ -274,7 +313,7 @@ function getStepErrors(
       // Turkey: pricing is deferred (no Stripe product yet) — the step
       // shows "pricing to be confirmed" instead of a real charge, so it
       // must never block progress to Finalisation.
-      if (country !== 'Turquie' && paymentStatus !== 'paid') e['payment'] = t('incorporation.errors.paymentRequired');
+      if (country !== 'Turquie' && paymentStatus === 'unpaid') e['payment'] = t('incorporation.errors.paymentRequired');
       break;
     case 'mandate':
       if (mandateStatus !== 'signed') e['mandate'] = t('incorporation.errors.mandateRequired');
@@ -550,7 +589,7 @@ export function CompanyIncorporationWizard() {
   const [uploadedDocs, setUploadedDocs] = useState<UploadedDocs>({});
   const [plan, setPlan] = useState<string | null>(null);
   const [priceCents, setPriceCents] = useState<number | null>(null);
-  const [paymentStatus, setPaymentStatus] = useState<'unpaid' | 'paid'>('unpaid');
+  const [paymentStatus, setPaymentStatus] = useState<'unpaid' | 'deposit_paid' | 'paid'>('unpaid');
   const [status, setStatus] = useState<IncorpRow['status']>('in_progress');
   const [stepErrors, setStepErrors] = useState<Record<string, string>>({});
   const [checkoutPending, setCheckoutPending] = useState(false);
@@ -599,12 +638,37 @@ export function CompanyIncorporationWizard() {
         // "Download" for the Mandate step on what the client thought was a
         // brand-new case) — treat it exactly like having no prior requests
         // at all and start fresh instead.
-        if (data && (data as IncorpRow).status === 'in_progress') {
+        // Resume a draft, and also any dossier that has been paid for.
+        // The guard used to be status === 'in_progress' alone, which was
+        // right about not reloading a finished case into an EDITABLE
+        // wizard but wrong about what happens next: payment sets status
+        // to 'submitted', and the return trip from Stripe is a full page
+        // load, so the paid dossier was never read back and the client
+        // landed on a blank step 1 of a dossier they had just paid for.
+        // A paid row renders the read-only summary screen below, never
+        // the editable wizard, so loading it is safe — and now necessary,
+        // since the closing instalment is paid from that screen.
+        const resumable =
+          data &&
+          ((data as IncorpRow).status === 'in_progress' ||
+            (data as IncorpRow).payment_status !== 'unpaid');
+        if (resumable) {
           const row = data as IncorpRow;
           setRequestId(row.id);
           setCountry(row.country);
           setLegalForm(row.legal_form);
-          setStepIndex(row.current_step_index);
+          // Clamped, not trusted. France went from 16 steps to 13, so a
+          // dossier saved before that carries an index that can point
+          // past the end of the list it now belongs to. Restoring it raw
+          // left the client on a step that resolved to nothing, with a
+          // progress bar reading "16 of 13" — which reads as "my dossier
+          // is broken", or worse, as "nothing changed".
+          // Clamping into range is enough on its own: moving forward
+          // re-validates every step in between (see the loop in goTo)
+          // and drops the client back on the first one still missing an
+          // answer, so a resumed dossier can't skip a question the new
+          // flow asks but the old one didn't.
+          setStepIndex(clampStepIndex(row.current_step_index, row.country, row.legal_form));
           setAnswers(row.answers || {});
           setUploadedDocs(row.uploaded_docs || {});
           setPlan(row.plan);
@@ -806,12 +870,12 @@ export function CompanyIncorporationWizard() {
     pendingUploadIndex.current = null;
   }
 
-  async function handlePay() {
+  async function handlePay(phase: PaymentPhase = 'deposit') {
     const id = await ensureRequestId();
     if (!id) return;
     setCheckoutPending(true);
     setCheckoutError('');
-    const result = await callCreateIncorporationCheckout(id);
+    const result = await callCreateIncorporationCheckout(id, phase);
     if (!result.ok) {
       setCheckoutPending(false);
       setCheckoutError(result.message);
@@ -1053,15 +1117,29 @@ export function CompanyIncorporationWizard() {
   // Computed before the paid-state early return below so both the
   // editable flow and the read-only confirmation can show the same
   // timeline from the same source.
+  // The dossier's full price: the stored price_cents once something has
+  // been paid, otherwise the tier's list price. Instalments are derived
+  // from it in one place so the payment step and the balance screen can
+  // never quote different halves.
+  const totalCents: number | null =
+    priceCents ??
+    (country === 'Algérie'
+      ? ALGERIA_PACK.priceCents
+      : plan
+        ? (FRANCE_PLANS[plan as keyof typeof FRANCE_PLANS]?.priceCents ?? null)
+        : null);
+  const instalments = splitPaymentCents(totalCents ?? 0);
+  const formatEuros = (cents: number) => `${(cents / 100).toFixed(2)} €`;
+
   const trackingStage: number =
-    paymentStatus === 'paid' ? 2 : mandateStatus === 'signed' ? 1 : 0;
+    paymentStatus !== 'unpaid' ? 2 : mandateStatus === 'signed' ? 1 : 0;
 
   // Once paid, RLS blocks any further client update to this row — show a
   // compact read-only confirmation instead of the editable multi-step UI
   // (which would silently fail to save anyway). File uploads must happen
   // during the Documents step, always earlier in every workflow than
   // Formule/Paiement (see AUDIT_12 §2.1), so this isn't a real gap.
-  if (paymentStatus === 'paid') {
+  if (paymentStatus === 'deposit_paid' || paymentStatus === 'paid') {
     const priceLabel = priceCents !== null ? `${(priceCents / 100).toFixed(2)} €` : '—';
     return (
       <div className="clt-wizard-wrap">
@@ -1085,9 +1163,42 @@ export function CompanyIncorporationWizard() {
               </div>
               <div className="jw-summary-row">
                 <span>{t('incorporation.finalization.status')}</span>
-                <div>{t(`incorporation.status.${status}`)}</div>
+                <div>
+                  {paymentStatus === 'deposit_paid'
+                    ? t('incorporation.finalization.statusDepositPaid')
+                    : t(`incorporation.status.${status}`)}
+                </div>
               </div>
             </div>
+
+            {/* The closing instalment. It is only offered once the dossier
+                is delivered — the edge function enforces the same rule, so
+                this is the prompt, not the permission. Before delivery the
+                client is told what is still owed rather than shown a
+                button that would be refused. */}
+            {paymentStatus === 'deposit_paid' && totalCents !== null && (
+              <div className="jw-notice" style={{ marginTop: 18, textAlign: 'left' }}>
+                {status === 'delivered' ? (
+                  <>
+                    <b>{t('incorporation.finalization.balanceDue', { amount: formatEuros(instalments.balanceCents) })}</b>
+                    {checkoutError && <div className="jw-auth-error" style={{ marginTop: 10 }}>{checkoutError}</div>}
+                    <div style={{ textAlign: 'right', marginTop: 12 }}>
+                      <button
+                        className="jw-btn jw-btn-primary"
+                        onClick={() => void handlePay('balance')}
+                        disabled={checkoutPending}
+                      >
+                        {checkoutPending
+                          ? t('incorporation.payment.redirecting')
+                          : t('incorporation.finalization.payBalance')}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  t('incorporation.finalization.balanceNotYetDue', { amount: formatEuros(instalments.balanceCents) })
+                )}
+              </div>
+            )}
             {/* Same timeline the "Suivi du dossier" step shows. After
                 payment the editable wizard is gone, so without this the
                 client would have paid and then had nowhere to watch the
@@ -1451,7 +1562,13 @@ export function CompanyIncorporationWizard() {
             <div className="jw-pane">
               <h4 className="jw-h4">{t('incorporation.legalForm.title')}</h4>
               <p className="jw-subcopy">{t('incorporation.legalForm.subtitle')}</p>
-              {formFamiliesFor(country).map((family) => (
+              {formFamiliesFor(country).map((family) => ({
+                family,
+                forms: visibleFormsFor(family.forms, country, answers['partnerCount'], legalForm),
+              // A family the filter empties is not drawn at all. Without
+              // this a heading and its description render above nothing,
+              // which reads as a section that failed to load.
+              })).filter(({ forms }) => forms.length > 0).map(({ family, forms }) => (
                 <section className="jw-form-family" key={family.key}>
                   <div className="jw-form-family__head">
                     <h5 className="jw-form-family__title">{t(family.titleKey)}</h5>
@@ -1463,18 +1580,7 @@ export function CompanyIncorporationWizard() {
                   </div>
                   <p className="jw-subcopy">{t(family.descKey)}</p>
                   <div className="jw-doctype-grid">
-                    {/* France narrows each family to the one form that
-                        matches the answer given on "Associés" — alone
-                        gets SASU/EURL, several gets SAS/SARL. A dossier
-                        that already holds the other form still shows it,
-                        so an in-progress case never loses its own form
-                        off the screen. */}
-                    {family.forms.filter((form) => (
-                      country !== 'France'
-                        || !answers['partnerCount']
-                        || form === legalForm
-                        || (FORMS_BY_PARTNER_COUNT[answers['partnerCount']] ?? []).includes(form)
-                    )).map((form) => (
+                    {forms.map((form) => (
                       <button
                         type="button"
                         key={form}
@@ -2458,10 +2564,26 @@ export function CompanyIncorporationWizard() {
                 <br />
                 <b>{t('incorporation.payment.company')}:</b> {answers['company'] || answers['project'] || t('incorporation.payment.toBeCompleted')}
               </div>
+              {/* Client, 2026-12-11: half to open the dossier, half on
+                  delivery. Both figures are shown before the button, so
+                  what is being charged now and what is still owed are
+                  never a surprise at the Stripe page. */}
+              {totalCents !== null && (
+                <p className="jw-subcopy" style={{ marginTop: 12 }}>
+                  {t('incorporation.payment.instalments', {
+                    deposit: formatEuros(instalments.depositCents),
+                    balance: formatEuros(instalments.balanceCents),
+                  })}
+                </p>
+              )}
               {checkoutError && <div className="jw-auth-error" style={{ marginTop: 12 }}>{checkoutError}</div>}
               <div style={{ textAlign: 'right', marginTop: 15 }}>
-                <button className="jw-btn jw-btn-primary" onClick={handlePay} disabled={checkoutPending}>
-                  {checkoutPending ? t('incorporation.payment.redirecting') : t('incorporation.payment.payNow')}
+                <button className="jw-btn jw-btn-primary" onClick={() => void handlePay('deposit')} disabled={checkoutPending}>
+                  {checkoutPending
+                    ? t('incorporation.payment.redirecting')
+                    : totalCents !== null
+                      ? t('incorporation.payment.payDeposit', { amount: formatEuros(instalments.depositCents) })
+                      : t('incorporation.payment.payNow')}
                 </button>
               </div>
             </div>

@@ -10,7 +10,6 @@ import {
   LogOut,
   Building2,
   Briefcase,
-  Radar,
 } from 'lucide-react';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { PLAN_NAMES } from '../../shared/lib/planConstants';
@@ -27,7 +26,11 @@ const navItems = [
   { to: '/dashboard', label: 'dashboard.sidebar.overview', icon: LayoutDashboard, exact: true },
   { to: '/dashboard/company', label: 'dashboard.sidebar.companyIncorporation', icon: Building2, exact: false },
   { to: '/dashboard/my-company', label: 'dashboard.sidebar.myCompany', icon: Briefcase, exact: false },
-  { to: '/dashboard/monitoring', label: 'dashboard.sidebar.legalMonitoring', icon: Radar, exact: false },
+  // "Veille juridique" is deliberately absent (client, 2026-12-11: the
+  // client space is to offer document creation and company creation, and
+  // nothing else). Only the way in is gone — /dashboard/monitoring, its
+  // subscription, alerts and edge functions are all untouched, so putting
+  // the entry back here is the whole of restoring it.
   { to: '/dashboard/new', label: 'dashboard.sidebar.newDocument', icon: PlusCircle, exact: false },
   { to: '/dashboard/documents', label: 'dashboard.sidebar.myDocuments', icon: FileText, exact: false },
   { to: '/dashboard/verification', label: 'dashboard.sidebar.verification', icon: ShieldCheck, exact: false },

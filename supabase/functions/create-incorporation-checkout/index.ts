@@ -35,22 +35,57 @@ interface IncorporationRow {
 // changes. Tier is fully determined client-side by residency + legal form
 // (see determineFrancePlan) — this function only resolves the already-
 // chosen `plan` key to its Stripe price, same as before.
-const FRANCE_PLANS: Record<string, { priceCents: number; stripePriceId: string }> = {
-  "790": { priceCents: 79000, stripePriceId: "price_1UIrOp3p35nLtrvwXClFk12F" }, // Resident, SASU/EURL
-  "990": { priceCents: 99000, stripePriceId: "price_1UIrQa3p35nLtrvwvTDh1Zjy" }, // Resident, SAS/SARL
-  "1290": { priceCents: 129000, stripePriceId: "price_1UIrS83p35nLtrvw6GqPPDTn" }, // Non-resident
-  "1690": { priceCents: 169000, stripePriceId: "price_1UIrTk3p35nLtrvw8AqoiBWh" }, // Complex dossier
+type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string };
+
+const FRANCE_PLANS: Record<string, PlanPrice> = {
+  "790": { priceCents: 79000, stripePriceId: "price_1UIrOp3p35nLtrvwXClFk12F", stripeProductId: "prod_VJUNxbeKXy6eG6" }, // Resident, SASU/EURL
+  "990": { priceCents: 99000, stripePriceId: "price_1UIrQa3p35nLtrvwvTDh1Zjy", stripeProductId: "prod_VJUPdYRjTtmMR5" }, // Resident, SAS/SARL
+  "1290": { priceCents: 129000, stripePriceId: "price_1UIrS83p35nLtrvw6GqPPDTn", stripeProductId: "prod_VJURZbpE0VNoIK" }, // Non-resident
+  "1690": { priceCents: 169000, stripePriceId: "price_1UIrTk3p35nLtrvw8AqoiBWh", stripeProductId: "prod_VJUSaypQsfLXc0" }, // Complex dossier
 };
 // The "Complex dossier" tier — kept as its own constant so the Complex-tier
 // checkout branch below can be found/swapped independently of the France
 // pricing table itself.
 const COMPLEX_FRANCE_PLAN_KEY = "1690";
-const ALGERIA_PACK = { priceCents: 249000, stripePriceId: "price_1UAXu23p35nLtrvwlZvQNrrM" };
+const ALGERIA_PACK: PlanPrice = { priceCents: 249000, stripePriceId: "price_1UAXu23p35nLtrvwlZvQNrrM", stripeProductId: "prod_VAthXJPewhMPV2" };
 
-function resolvePrice(country: string, plan: string | null): { priceCents: number; stripePriceId: string } | null {
+function resolvePrice(country: string, plan: string | null): PlanPrice | null {
   if (country === "Algérie") return ALGERIA_PACK;
   if (!plan) return null;
   return FRANCE_PLANS[plan] ?? null;
+}
+
+// ── Instalments ─────────────────────────────────────────────────────────
+// The fee is taken in two (client, 2026-12-11): half to open the dossier,
+// half once it is delivered. Same arithmetic as splitPaymentCents in
+// src/shared/lib/companyIncorporation.ts — the balance is derived by
+// subtraction so an odd cent lands on the deposit rather than vanishing.
+// Duplicated rather than imported for the same reason the price table
+// above is: edge functions can't reach into src/.
+type PaymentPhase = "deposit" | "balance";
+
+function amountForPhase(totalCents: number, phase: PaymentPhase): number {
+  const safeTotal = Math.max(0, Math.round(totalCents));
+  const depositCents = Math.ceil(safeTotal / 2);
+  return phase === "deposit" ? depositCents : safeTotal - depositCents;
+}
+
+// A Checkout line item for one instalment. The configured Stripe price is
+// the full fee, so an instalment can't use it — but it still points at the
+// same product, so the client's invoice and Stripe's own reporting keep
+// naming the tier they bought rather than an anonymous amount.
+function instalmentLineItem(
+  price: PlanPrice,
+  phase: PaymentPhase,
+): Stripe.Checkout.SessionCreateParams.LineItem {
+  return {
+    quantity: 1,
+    price_data: {
+      currency: "eur",
+      product: price.stripeProductId,
+      unit_amount: amountForPhase(price.priceCents, phase),
+    },
+  };
 }
 
 // ── Complex-tier checkout (isolated on purpose) ─────────────────────────
@@ -64,32 +99,44 @@ function resolvePrice(country: string, plan: string | null): { priceCents: numbe
 // table above.
 async function createComplexTierCheckoutSession(
   stripe: Stripe,
-  params: { customerId: string; price: { stripePriceId: string }; origin: string; incorp: IncorporationRow; clientId: string },
+  params: { customerId: string; price: PlanPrice; origin: string; incorp: IncorporationRow; clientId: string; phase: PaymentPhase },
 ): Promise<Stripe.Checkout.Session> {
-  const { customerId, price, origin, incorp, clientId } = params;
+  const { customerId, price, origin, incorp, clientId, phase } = params;
   return await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
-    line_items: [{ price: price.stripePriceId, quantity: 1 }],
-    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}`,
-    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}`,
-    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, tier: "complex" },
+    line_items: [instalmentLineItem(price, phase)],
+    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}&phase=${phase}`,
+    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}&phase=${phase}`,
+    // phase is what the webhook keys the two instalments off; without it
+    // a redelivered deposit event and a genuine balance payment are
+    // indistinguishable.
+    // total_cents is the dossier's FULL fee, not this instalment's: the
+    // webhook needs it to record the price once, at deposit time, since
+    // neither instalment's amount_total is the price of the dossier.
+    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents), tier: "complex" },
     invoice_creation: { enabled: true },
   });
 }
 
 async function createStandardCheckoutSession(
   stripe: Stripe,
-  params: { customerId: string; price: { stripePriceId: string }; origin: string; incorp: IncorporationRow; clientId: string },
+  params: { customerId: string; price: PlanPrice; origin: string; incorp: IncorporationRow; clientId: string; phase: PaymentPhase },
 ): Promise<Stripe.Checkout.Session> {
-  const { customerId, price, origin, incorp, clientId } = params;
+  const { customerId, price, origin, incorp, clientId, phase } = params;
   return await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
-    line_items: [{ price: price.stripePriceId, quantity: 1 }],
-    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}`,
-    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}`,
-    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId },
+    line_items: [instalmentLineItem(price, phase)],
+    success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}&phase=${phase}`,
+    cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}&phase=${phase}`,
+    // phase is what the webhook keys the two instalments off; without it
+    // a redelivered deposit event and a genuine balance payment are
+    // indistinguishable.
+    // total_cents is the dossier's FULL fee, not this instalment's: the
+    // webhook needs it to record the price once, at deposit time, since
+    // neither instalment's amount_total is the price of the dossier.
+    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents) },
     invoice_creation: { enabled: true },
   });
 }
@@ -115,7 +162,7 @@ Deno.serve(async (req: Request) => {
   if (userError || !userData?.user) return json({ error: "Invalid session" }, 401);
   const caller = userData.user;
 
-  let body: { requestId?: string };
+  let body: { requestId?: string; phase?: string };
   try {
     body = await req.json();
   } catch {
@@ -123,6 +170,10 @@ Deno.serve(async (req: Request) => {
   }
   const { requestId } = body;
   if (!requestId) return json({ error: "requestId is required" }, 400);
+  // Defaulting to "deposit" keeps older clients working: before the split
+  // they sent no phase at all, and the opening instalment is what they
+  // meant.
+  const phase: PaymentPhase = body.phase === "balance" ? "balance" : "deposit";
 
   const admin = createClient(supabaseUrl, serviceKey);
 
@@ -137,8 +188,23 @@ Deno.serve(async (req: Request) => {
   if (incorp.client_id !== caller.id) {
     return json({ error: "Forbidden — not your incorporation request" }, 403);
   }
-  if (incorp.payment_status !== "unpaid") {
-    return json({ error: "This request has already been paid." }, 409);
+  // Each instalment has exactly one state it may be taken from, so a
+  // double-click, a stale tab or a replayed request cannot charge twice.
+  if (phase === "deposit" && incorp.payment_status !== "unpaid") {
+    return json({ error: "The opening instalment for this request has already been paid." }, 409);
+  }
+  if (phase === "balance") {
+    if (incorp.payment_status === "paid") {
+      return json({ error: "This request has already been paid in full." }, 409);
+    }
+    if (incorp.payment_status !== "deposit_paid") {
+      return json({ error: "Pay the opening instalment before the balance." }, 409);
+    }
+    // The balance is due on delivery. Without this the client could be
+    // charged the second half while the dossier is still being worked on.
+    if (incorp.status !== "delivered") {
+      return json({ error: "The balance is due once the dossier is delivered." }, 409);
+    }
   }
   if (!incorp.legal_form) {
     return json({ error: "Choose a legal form before checking out." }, 400);
@@ -175,7 +241,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const origin = req.headers.get("origin") || "https://www.juriswoo.my";
-  const sessionParams = { customerId, price, origin, incorp, clientId: profile.id };
+  const sessionParams = { customerId, price, origin, incorp, clientId: profile.id, phase };
   const session =
     incorp.country === "France" && incorp.plan === COMPLEX_FRANCE_PLAN_KEY
       ? await createComplexTierCheckoutSession(stripe, sessionParams)

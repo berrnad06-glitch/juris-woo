@@ -470,6 +470,8 @@
       "complexDesc": "Düzenlemeye tabi faaliyet, özel bir yapı veya karmaşık yabancı belgeler."
     },
     "payment": {
+      "instalments": "İki taksitte ödeme: bugün {{deposit}}, teslimde {{balance}}.",
+      "payDeposit": "Şimdi {{amount}} öde",
       "title": "Ödeme",
       "subtitle": "Ödeme, dosyanız hazır olduğunda gerçekleştirilir.",
       "form": "Şirket türü",
@@ -482,6 +484,10 @@
       "turkeyPricingPending": "Fiyatlandırma onay bekliyor — Türkiye fiyatları kesinleştiğinde ödeme etkinleştirilecektir. Bu sırada dosyanıza devam edebilirsiniz."
     },
     "finalization": {
+      "statusDepositPaid": "Ön ödeme alındı — dosya işlemde",
+      "balanceDue": "Ödenecek bakiye: {{amount}}",
+      "payBalance": "Bakiyeyi öde",
+      "balanceNotYetDue": "{{amount}} tutarındaki bakiye, dosyanız teslim edildiğinde ödenecektir.",
       "title": "Sonlandırma",
       "subtitle": "Dosyanız son aşamasına ulaştı.",
       "status": "Durum",
@@ -950,6 +956,9 @@
     }
   },
   "wizard": {
+    "progress": {
+      "step": "Adım {{current}} / {{total}}"
+    },
     "sectionTitle": "Belgenizi oluşturmak için formu doldurun",
     "sectionSubtitle": "Bu sihirbaz gerekli tüm bilgileri toplar. Son \"Oluştur\" adımına kadar hesap kontrolü yapılmaz — özgürce keşfedebilirsiniz.",
     "aside": {
@@ -957,11 +966,11 @@
       "subtitle": "KOBİ'ler için kısa, anlaşılır ve güven veren bir akış."
     },
     "steps": {
-      "jurisdiction": "1. Yargı bölgesi",
-      "need": "2. İhtiyaç",
-      "parties": "3. Taraflar",
-      "context": "4. Bağlam",
-      "validation": "5. Onay"
+      "jurisdiction": "Yargı bölgesi",
+      "need": "İhtiyaç",
+      "parties": "Taraflar",
+      "context": "Bağlam",
+      "validation": "Onay"
     },
     "errors": {
       "required": "Bu alan zorunludur."
@@ -2118,6 +2127,7 @@
       "legalForm": "Şirket türü",
       "payment": "Ödeme",
       "paid": "Ödendi",
+      "depositPaid": "Ön ödeme alındı",
       "unpaid": "Ödenmedi",
       "assignedTo": "Atanan kişi",
       "manage": "Yönet →",
