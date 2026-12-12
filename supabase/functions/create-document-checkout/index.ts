@@ -7,6 +7,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@17";
 
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -49,31 +50,31 @@ const DOCUMENT_PRICED_COUNTRIES = ["France", "Spain", "Germany", "Italy", "Turke
 type DocumentPricedCountry = (typeof DOCUMENT_PRICED_COUNTRIES)[number];
 const DOCUMENT_COUNTRY_PRICES: Record<DocumentCategory, Record<DocumentPricedCountry, DocumentPriceOption>> = {
   standard: {
-    France: { priceCents: 17900, stripePriceId: "price_1UIt223p35nLtrvwVJuRvaOC" },
-    Spain: { priceCents: 17900, stripePriceId: "price_1UItGZ3p35nLtrvwxCEwOii3" },
-    Germany: { priceCents: 20900, stripePriceId: "price_1UItH03p35nLtrvwVKZtypLt" },
-    Italy: { priceCents: 19900, stripePriceId: "price_1UItHR3p35nLtrvwiuAiDRHf" },
-    Turkey: { priceCents: 18900, stripePriceId: "price_1UItHp3p35nLtrvw9clTHsHK" },
-    Monaco: { priceCents: 28900, stripePriceId: "price_1UItIF3p35nLtrvwsdkoZeMe" },
-    UAE: { priceCents: 23900, stripePriceId: "price_1UItIg3p35nLtrvwQntN6KHY" },
+    France: { priceCents: 8900, stripePriceId: "price_1UIt223p35nLtrvwVJuRvaOC" },
+    Spain: { priceCents: 8900, stripePriceId: "price_1UItGZ3p35nLtrvwxCEwOii3" },
+    Germany: { priceCents: 8900, stripePriceId: "price_1UItH03p35nLtrvwVKZtypLt" },
+    Italy: { priceCents: 8900, stripePriceId: "price_1UItHR3p35nLtrvwiuAiDRHf" },
+    Turkey: { priceCents: 8900, stripePriceId: "price_1UItHp3p35nLtrvw9clTHsHK" },
+    Monaco: { priceCents: 8900, stripePriceId: "price_1UItIF3p35nLtrvwsdkoZeMe" },
+    UAE: { priceCents: 8900, stripePriceId: "price_1UItIg3p35nLtrvwQntN6KHY" },
   },
   personalized: {
-    France: { priceCents: 21900, stripePriceId: "price_1UItOa3p35nLtrvwxeF9jsVi" },
-    Spain: { priceCents: 21900, stripePriceId: "price_1UItOx3p35nLtrvw9hAv2ImK" },
-    Germany: { priceCents: 24900, stripePriceId: "price_1UItQ73p35nLtrvwDvq4ffR0" },
-    Italy: { priceCents: 23900, stripePriceId: "price_1UItQg3p35nLtrvwWH1ZueJR" },
-    Turkey: { priceCents: 22900, stripePriceId: "price_1UItR43p35nLtrvwbVmrZMl1" },
-    Monaco: { priceCents: 32900, stripePriceId: "price_1UItRV3p35nLtrvwceTn0UZW" },
-    UAE: { priceCents: 27900, stripePriceId: "price_1UItRv3p35nLtrvwEhctZ0t8" },
+    France: { priceCents: 12900, stripePriceId: "price_1UItOa3p35nLtrvwxeF9jsVi" },
+    Spain: { priceCents: 12900, stripePriceId: "price_1UItOx3p35nLtrvw9hAv2ImK" },
+    Germany: { priceCents: 12900, stripePriceId: "price_1UItQ73p35nLtrvwDvq4ffR0" },
+    Italy: { priceCents: 12900, stripePriceId: "price_1UItQg3p35nLtrvwWH1ZueJR" },
+    Turkey: { priceCents: 12900, stripePriceId: "price_1UItR43p35nLtrvwbVmrZMl1" },
+    Monaco: { priceCents: 12900, stripePriceId: "price_1UItRV3p35nLtrvwceTn0UZW" },
+    UAE: { priceCents: 12900, stripePriceId: "price_1UItRv3p35nLtrvwEhctZ0t8" },
   },
   complex: {
-    France: { priceCents: 28900, stripePriceId: "price_1UItWc3p35nLtrvw8LaKtaPk" },
-    Spain: { priceCents: 28900, stripePriceId: "price_1UItWz3p35nLtrvw7stbvzAU" },
-    Germany: { priceCents: 31900, stripePriceId: "price_1UItXN3p35nLtrvwFFyKd92Z" },
-    Italy: { priceCents: 30900, stripePriceId: "price_1UItXg3p35nLtrvwKEheNOxn" },
-    Turkey: { priceCents: 29900, stripePriceId: "price_1UItY03p35nLtrvw1BfFu9Sq" },
-    Monaco: { priceCents: 39900, stripePriceId: "price_1UItYK3p35nLtrvwBSMRmm1d" },
-    UAE: { priceCents: 34900, stripePriceId: "price_1UItYi3p35nLtrvwSToR72n7" },
+    France: { priceCents: 19900, stripePriceId: "price_1UItWc3p35nLtrvw8LaKtaPk" },
+    Spain: { priceCents: 19900, stripePriceId: "price_1UItWz3p35nLtrvw7stbvzAU" },
+    Germany: { priceCents: 19900, stripePriceId: "price_1UItXN3p35nLtrvwFFyKd92Z" },
+    Italy: { priceCents: 19900, stripePriceId: "price_1UItXg3p35nLtrvwKEheNOxn" },
+    Turkey: { priceCents: 19900, stripePriceId: "price_1UItY03p35nLtrvw1BfFu9Sq" },
+    Monaco: { priceCents: 19900, stripePriceId: "price_1UItYK3p35nLtrvwBSMRmm1d" },
+    UAE: { priceCents: 19900, stripePriceId: "price_1UItYi3p35nLtrvwSToR72n7" },
   },
 };
 // "Other jurisdiction" — no country-specific fee, base price only.
@@ -228,6 +229,8 @@ Deno.serve(async (req: Request) => {
         currency: "eur",
         product: typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id,
         unit_amount: promo.unit_cents * 2,
+        // Prix promo TTC : 1 € tout compris, Stripe Tax en extrait la TVA.
+        tax_behavior: "inclusive",
       },
     };
   }
@@ -235,6 +238,19 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") || "https://www.juriswoo.my";
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
+    // VAT computed by Stripe Tax from the customer's country and VAT number
+    // (France 20%, EU businesses reverse charge, outside EU 0%).
+    automatic_tax: { enabled: true },
+    tax_id_collection: { enabled: true },
+    billing_address_collection: "required",
+    customer_update: { address: "auto", name: "auto" },
+    consent_collection: { terms_of_service: "required" },
+    custom_text: {
+      terms_of_service_acceptance: {
+        message:
+          "J'accepte les [CGV](https://juriswoo.com/cgv/). Si je suis un particulier, je demande expressément que JurisWoo commence la prestation avant la fin du délai de rétractation de 14 jours, et je reconnais perdre mon droit de rétractation une fois la prestation entièrement exécutée (art. L. 221-28 du Code de la consommation).",
+      },
+    },
     customer: customerId,
     line_items: [lineItem],
     success_url: `${origin}/dashboard/documents?checkout=success&doc=${doc.id}`,
@@ -249,6 +265,7 @@ Deno.serve(async (req: Request) => {
     // Invoice (with PDF) for every document payment going forward, same
     // as subscriptions already got — list-invoices needs no changes.
     invoice_creation: { enabled: true },
+    allow_promotion_codes: true,
   });
 
   return json({ url: session.url });
