@@ -16,6 +16,7 @@ import {
 } from "../../../shared/lib/creationMaquetteApi";
 import { listDossierFiles, legacyToMk, safeFileName } from "../../../shared/lib/creationDossier";
 import "./creation.css";
+import { uiT } from "../../../shared/i18n/uiAutoTranslate";
 
 // « Créer mon entreprise » : le parcours de la maquette du client, branché sur
 // le vrai dossier (company_incorporation_requests), le stockage des pièces,
@@ -243,7 +244,7 @@ export function CreationEntreprise() {
       rootRef.current,
       {
         save: scheduleSave,
-        confirm: (msg: string) => window.confirm(msg),
+        confirm: (msg: string) => window.confirm(uiT(msg)),
         async upload(pieceId: string, file: File) {
           const id = await ensureRow();
           if (!id) return { ok: false, message: "dossier introuvable" };

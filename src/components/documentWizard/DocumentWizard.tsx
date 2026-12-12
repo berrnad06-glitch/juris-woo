@@ -21,6 +21,7 @@ import {
   type Field,
 } from "./config";
 import "./documentWizard.css";
+import { UiTranslated } from "../../shared/i18n/UiTranslated";
 
 /* Parcours « Créer un document » v2 : 6 étapes, questions propres à chaque
    document (config.ts) et adaptées au pays du droit applicable. L'envoi
@@ -687,7 +688,7 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
   }
 
   return (
-    <section className="jwd">
+    <UiTranslated as="section" className="jwd">
       <div className="jwd-wrap">
         <div className="jwd-top">
           <div>
@@ -1215,6 +1216,6 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
           onClose={() => setInquiryOpen(false)}
         />
       )}
-    </section>
+    </UiTranslated>
   );
 }

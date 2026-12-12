@@ -6,6 +6,7 @@ import { ClientProvider } from '../client/context/ClientContext';
 import { ClientSidebar } from '../client/components/ClientSidebar';
 import { ClientTopBar } from '../client/components/ClientTopBar';
 import '../i18n';
+import { UiTranslated } from '../shared/i18n/UiTranslated';
 
 export const Route = createFileRoute('/dashboard')({
   component: DashboardRoot,
@@ -39,9 +40,9 @@ function ClientGate() {
         <ClientSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="clt-main">
           <ClientTopBar onMenuClick={() => setSidebarOpen(v => !v)} />
-          <div className="clt-content">
+          <UiTranslated className="clt-content">
             <Outlet />
-          </div>
+          </UiTranslated>
         </div>
       </div>
     </ClientProvider>
