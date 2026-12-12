@@ -61,9 +61,8 @@ const ALGERIA_PACK: PlanPrice = { priceCents: 249000, stripePriceId: "price_1UAX
 //     (notaire, annonce, RCS, bénéficiaires effectifs, domiciliation 12 mois).
 //   1er paiement : 50 % des honoraires + 100 % des frais ; solde : 50 % des honoraires.
 const MK_HONO_HT: Record<string, { cents: number; name: string }> = {
-  "r-ess": { cents: 9900, name: "Formule Essentiel (résident)" },
-  "r-std": { cents: 14900, name: "Formule Standard (résident)" },
-  "r-pre": { cents: 24900, name: "Formule Premium (résident)" },
+  "r-std": { cents: 9900, name: "Formule Standard (résident)" },
+  "r-pre": { cents: 19900, name: "Formule Premium (résident)" },
   "n-uni": { cents: 40000, name: "Formule non-résident" },
 };
 const FEES = { notaire: 36000, annonceSASU: 17040, annonceSAS: 23880, rcs: 3745, be: 2141, domic: 14256 };

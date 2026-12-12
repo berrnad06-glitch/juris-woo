@@ -51,7 +51,7 @@ const PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
 const pick = (v, list, d) => (list.includes(v) ? v : d);
 const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
 const ACT_KEYS = ['Conseil aux entreprises', 'Commerce en ligne', 'Import-export', 'Services informatiques', 'Location meublée / immobilier', 'Autre'];
-const FORMULE_IDS = ['r-ess', 'r-std', 'r-pre', 'n-uni'];
+const FORMULE_IDS = ['r-std', 'r-pre', 'n-uni'];
 
 /** Relit un état venu de la base sans lui faire confiance. */
 export function sanitize(raw) {
@@ -305,9 +305,8 @@ function docListe() { const c = capital(), lib = +S.liberation, act = isSAS() ? 
  <p>Le présent état, qui constate la souscription de ${c.toLocaleString('fr-FR')} ${act} de la société, ainsi que le versement de la somme de ${eur(tot)} correspondant à la libération des apports en numéraire, dans les proportions visées ci-dessus, est certifié exact, sincère et véritable par le ${DIRT()} désigné dans les statuts constitutifs de la société.</p><p>Fait à ${B(S.siege.ville)}, le ${today()}</p><p>En un (1) exemplaire.</p><div class="sig"><div>${esc(dirName())}, ${uni() ? 'Associé unique' : DIRT()}${sigImg()}</div></div>`; }
 function docDomicile() { return `<h1>ATTESTATION DE DOMICILIATION</h1><p class="c">Article L.123-11-1 du Code de commerce</p><p>Je soussigné${S.dir.civ === 'Mme' ? 'e' : ''}, <b>${esc(dirName())}</b>, futur ${DIRT()} de la société <b>${esc(S.soc.denom)}</b> en cours de constitution, atteste que le siège de cette société est fixé à mon domicile, situé ${B(siegeAdr())}.</p><p>Je certifie qu’aucune disposition législative ni stipulation contractuelle (bail, règlement de copropriété) ne s’y oppose ou, à défaut, que cette domiciliation est limitée à la durée prévue par la loi.</p><p style="margin-top:28px">Fait à ${B(S.siege.ville)}, le ${today()}</p><div class="sig"><div>${esc(dirName())}${sigImg()}</div></div>`; }
 
-export const FORM_RES = [{ id: 'r-ess', n: 'Essentiel', p: 99, d: 'Vos documents générés, JurisWoo dépose le dossier', ul: ['Statuts et actes générés automatiquement', 'Signature électronique de tous les documents', 'Publication de l’annonce légale et dépôt au guichet unique', 'Suivi en ligne jusqu’au Kbis'] },
-  { id: 'r-std', n: 'Standard', p: 149, d: 'Avec vérification par un juriste', tag: 'Recommandé', ul: ['Tout Essentiel', 'Vérification du dossier par un juriste partenaire', 'Correction des pièces avant le dépôt', 'Support par e-mail'] },
-  { id: 'r-pre', n: 'Premium', p: 249, d: 'Accompagnement prioritaire', ul: ['Tout Standard', 'Traitement prioritaire du dossier', 'Rendez-vous de 30 min avec un juriste', 'Aide à l’ouverture du compte bancaire professionnel'] }];
+export const FORM_RES = [{ id: 'r-std', n: 'Standard', p: 99, d: 'Création clé en main, vérifiée par un juriste', tag: 'Recommandé', ul: ['Statuts et actes générés automatiquement', 'Signature électronique de tous les documents', 'Vérification du dossier par un juriste partenaire', 'Publication de l’annonce légale et dépôt au guichet unique', 'Suivi en ligne jusqu’au Kbis'] },
+  { id: 'r-pre', n: 'Premium', p: 199, d: 'Accompagnement prioritaire', ul: ['Tout Standard', 'Traitement prioritaire du dossier', 'Rendez-vous de 30 min avec un juriste', 'Aide à l’ouverture du compte bancaire professionnel'] }];
 export const FORM_NR = [{ id: 'n-uni', n: 'Formule non-résident', p: 400, d: 'Création complète à distance, frais de création compris', tag: 'Tout compris', ul: ['Dépôt du capital chez le notaire partenaire', 'Domiciliation du siège à Paris pendant 12 mois', 'Annonce légale, immatriculation au RCS et bénéficiaires effectifs', 'Statuts et actes signés électroniquement, suivi jusqu’au Kbis'] }];
 const FORMULES_FOR = () => (S.residence === 'ETR' ? FORM_NR : FORM_RES);
 // Non-résidents : formule unique, honoraires 400 € HT sans TVA + frais de création. Résidents : honoraires TTC (TVA 20 %) + frais légaux.
@@ -318,7 +317,7 @@ export const FEES = { notaire: 36000, annonceSASU: 17040, annonceSAS: 23880, rcs
 /** Décomposition du prix (en centimes) : honoraires, frais, premier paiement, solde au Kbis. */
 export function priceBreakdown(st) {
   const s = st || S; const nr = s.residence === 'ETR';
-  const f = (nr ? FORM_NR : FORM_RES).find((x) => x.id === s.formule) || (nr ? FORM_NR[0] : FORM_RES[1]);
+  const f = (nr ? FORM_NR : FORM_RES).find((x) => x.id === s.formule) || (nr ? FORM_NR[0] : FORM_RES[0]);
   const honoHT = Math.round(f.p * 100), honoTotal = nr ? honoHT : Math.round(honoHT * 1.2);
   const sas = s.forme === 'SAS';
   const lines = [];
@@ -341,7 +340,7 @@ export const OPTIONS = { domic: { l: 'Domiciliation du siège à Paris (IDOMYOU,
 const optState = (k) => (k === 'domic' ? 'first' : SRV.admin.optPaid[k] ? 'paid' : 'sent');
 const unpaidOpts = () => Object.keys(OPTIONS).filter((k) => S.files[k] === '__jw' && OPTIONS[k].p && optState(k) === 'sent');
 export const SUIVI = [['Dossier reçu', 'Premier paiement réglé, pièces et actes réceptionnés'], ['Société en formation', 'Vérification de vos statuts, pièces et informations par un juriste JurisWoo'], ['Mandat contresigné par JurisWoo', 'Le mandat est signé par les deux parties'], ['Annonce légale publiée', 'JurisWoo publie l’avis et transmet l’attestation de parution'], ['Dossier déposé au guichet unique (INPI)', 'JurisWoo transmet les synthèses du guichet unique'], ['Kbis disponible', 'Solde des honoraires réglé, extrait Kbis remis']];
-const fml = () => FORMULES_FOR().find((x) => x.id === S.formule) || FORMULES_FOR()[1];
+const fml = () => FORMULES_FOR().find((x) => x.id === S.formule) || FORMULES_FOR()[0];
 function docMandat() { const D = DIRT() + (S.dir.civ === 'Mme' && DIRT() === 'Président' ? 'e' : '');
   return `<h1>MANDAT</h1><p>Je soussigné${S.dir.civ === 'Mme' ? 'e' : ''},</p>
  <p>${esc(dirName()) || B('')}, ${D} de la société ${B(S.soc.denom)}, reconnais que la société JurisWoo agit en mon nom et pour mon compte dans le cadre des formalités d’immatriculation de la société ${B(S.soc.denom)}.</p>
