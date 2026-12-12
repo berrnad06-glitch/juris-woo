@@ -48,6 +48,7 @@ function applyPromo(price: PlanPrice, promo: PromoRow | null): PlanPrice {
   return {
     ...price,
     productName: `${price.productName ?? "Création de société"} — code promo ${promo.code}`,
+    tax: undefined, // code promo de test : une seule ligne, sans détail TVA
     priceCents: promo.unit_cents * 2,
     depositCents: promo.unit_cents,
     balanceCents: promo.unit_cents,
@@ -60,7 +61,11 @@ function applyPromo(price: PlanPrice, promo: PromoRow | null): PlanPrice {
 // changes. Tier is fully determined client-side by residency + legal form
 // (see determineFrancePlan) — this function only resolves the already-
 // chosen `plan` key to its Stripe price, same as before.
-type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string; productName?: string; depositCents?: number; balanceCents?: number };
+// tax : détail utilisé pour des factures qui font apparaître la TVA
+// (honoraires JurisWoo HT + TVA 20 % pour les résidents, HT sans TVA pour les
+// non-résidents) et les débours (frais de tiers TTC, refacturés à l'identique).
+type TaxDetail = { nr: boolean; formule: string; honoHT: number; frais: [string, number][] };
+type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string; productName?: string; depositCents?: number; balanceCents?: number; tax?: TaxDetail };
 
 const FRANCE_PLANS: Record<string, PlanPrice> = {
   "790": { priceCents: 79000, stripePriceId: "price_1UIrOp3p35nLtrvwXClFk12F", stripeProductId: "prod_VJUNxbeKXy6eG6" }, // Resident, SASU/EURL
@@ -100,17 +105,25 @@ function mkPrice(incorp: IncorporationRow): PlanPrice | null {
   const nr = plan.startsWith("n-");
   const honoTotal = nr ? hono.cents : Math.round(hono.cents * 1.2);
   // Non-résidents : prix unique (731,82 € de frais), quelle que soit la forme (décision du 12/12/2026).
-  let frais = (!nr && incorp.legal_form === "SAS" ? FEES.annonceSAS : FEES.annonceSASU) + FEES.rcs + FEES.be;
-  if (nr) frais += FEES.notaire + FEES.domic;
-  else if (mk.siege?.type === "domiciliation" && mk.files?.["domic"] === "__jw") frais += FEES.domic;
-  const half = Math.ceil(honoTotal / 2);
+  const lines: [string, number][] = [];
+  if (nr) lines.push(["Dépôt de capital (honoraires du notaire)", FEES.notaire]);
+  lines.push([`Annonce légale de constitution${nr ? "" : ` ${incorp.legal_form === "SAS" ? "SAS" : "SASU"}`}`, !nr && incorp.legal_form === "SAS" ? FEES.annonceSAS : FEES.annonceSASU]);
+  lines.push(["Immatriculation au RCS", FEES.rcs], ["Déclaration des bénéficiaires effectifs", FEES.be]);
+  if (nr || (mk.siege?.type === "domiciliation" && mk.files?.["domic"] === "__jw")) lines.push(["Domiciliation 12 mois (IDOMYOU)", FEES.domic]);
+  const frais = lines.reduce((a, l) => a + l[1], 0);
+  // Moitié des honoraires calculée sur le HT, TVA appliquée par Stripe sur
+  // chaque moitié : mêmes montants que priceBreakdown() pour 99/199/400 €.
+  const halfHT = Math.ceil(hono.cents / 2);
+  const ttc = (ht: number) => (nr ? ht : ht + Math.round(ht * 0.2));
+  const half = ttc(halfHT);
   return {
     priceCents: honoTotal + frais,
     stripePriceId: "",
     stripeProductId: "",
     productName: `Création ${incorp.legal_form ?? "de société"} — ${hono.name}`,
     depositCents: half + frais,
-    balanceCents: honoTotal - half,
+    balanceCents: ttc(hono.cents - halfHT),
+    tax: { nr, formule: hono.name, honoHT: hono.cents, frais: lines },
   };
 }
 
@@ -165,6 +178,62 @@ function instalmentLineItem(
   };
 }
 
+// ── Factures avec TVA apparente ───────────────────────────────────────
+// Résidents : honoraires JurisWoo HT + taux « TVA 20 % » (Stripe affiche le
+// montant de TVA sur le reçu et la facture). Non-résidents : honoraires HT,
+// sans taux, avec la mention « TVA non applicable ». Frais de tiers : lignes
+// de débours au montant TTC payé, sans TVA ajoutée par JurisWoo.
+async function vatRateId(stripe: Stripe): Promise<string> {
+  const list = await stripe.taxRates.list({ active: true, limit: 100 });
+  const hit = list.data.find((r) => r.percentage === 20 && !r.inclusive && r.country === "FR" && r.display_name === "TVA");
+  if (hit) return hit.id;
+  const created = await stripe.taxRates.create({ display_name: "TVA", percentage: 20, inclusive: false, country: "FR", jurisdiction: "FR", description: "TVA France 20 % (honoraires JurisWoo)" });
+  return created.id;
+}
+
+async function lineItemsFor(stripe: Stripe, price: PlanPrice, phase: PaymentPhase): Promise<Stripe.Checkout.SessionCreateParams.LineItem[]> {
+  const t = price.tax;
+  if (!t) return [instalmentLineItem(price, phase)];
+  const halfHT = Math.ceil(t.honoHT / 2);
+  const honoHT = phase === "deposit" ? halfHT : t.honoHT - halfHT;
+  const label = phase === "deposit" ? "50 % à la commande" : "solde de 50 % à la remise du Kbis";
+  const hono: Stripe.Checkout.SessionCreateParams.LineItem = {
+    quantity: 1,
+    price_data: {
+      currency: "eur",
+      product_data: { name: `Honoraires JurisWoo — ${t.formule} (${label}) — ${t.nr ? "HT, TVA non applicable" : "HT, TVA 20 % en sus"}` },
+      unit_amount: honoHT,
+    },
+  };
+  if (!t.nr) hono.tax_rates = [await vatRateId(stripe)];
+  const items = [hono];
+  if (phase === "deposit") {
+    for (const [l, c] of t.frais) {
+      items.push({ quantity: 1, price_data: { currency: "eur", product_data: { name: `Débours — ${l} (montant TTC refacturé à l'identique)` }, unit_amount: c } });
+    }
+  }
+  return items;
+}
+
+function invoiceDataFor(price: PlanPrice, incorp: IncorporationRow, phase: PaymentPhase): Stripe.Checkout.SessionCreateParams.InvoiceCreation {
+  const t = price.tax;
+  if (!t) return { enabled: true };
+  const tva = t.nr
+    ? "TVA non applicable aux honoraires JurisWoo : prestation réputée réalisée hors de France (client établi hors de France)."
+    : "Honoraires JurisWoo : TVA française 20 % appliquée (montant indiqué sur la facture).";
+  const deb = "Débours : frais de tiers (notaire, domiciliation, annonce légale, greffe) réglés au nom et pour le compte du client, refacturés à l'euro près au montant TTC payé, sans TVA ajoutée par JurisWoo.";
+  const fields = [{ name: "TVA", value: t.nr ? "Non applicable (client non-résident)" : "20 % sur les honoraires JurisWoo" }];
+  if (phase === "deposit") fields.push({ name: "Débours", value: "Frais de tiers TTC, refacturés à l'identique" });
+  return {
+    enabled: true,
+    invoice_data: {
+      description: `Création ${incorp.legal_form ?? "de société"} — ${phase === "deposit" ? "paiement à la commande" : "solde à la remise du Kbis"}`,
+      custom_fields: fields,
+      footer: phase === "deposit" ? `${tva}\n${deb}` : tva,
+    },
+  };
+}
+
 // ── Complex-tier checkout (isolated on purpose) ─────────────────────────
 // The client hasn't confirmed yet whether the Complex dossier tier (1690€)
 // should go through direct Stripe payment (current behavior, identical to
@@ -182,7 +251,7 @@ async function createComplexTierCheckoutSession(
   return await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
-    line_items: [instalmentLineItem(price, phase)],
+    line_items: await lineItemsFor(stripe, price, phase),
     success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}&phase=${phase}`,
     cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}&phase=${phase}`,
     // phase is what the webhook keys the two instalments off; without it
@@ -192,7 +261,7 @@ async function createComplexTierCheckoutSession(
     // webhook needs it to record the price once, at deposit time, since
     // neither instalment's amount_total is the price of the dossier.
     metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents), tier: "complex", promo_code: promo?.code ?? "" },
-    invoice_creation: { enabled: true },
+    invoice_creation: invoiceDataFor(price, incorp, phase),
   });
 }
 
@@ -204,7 +273,7 @@ async function createStandardCheckoutSession(
   return await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
-    line_items: [instalmentLineItem(price, phase)],
+    line_items: await lineItemsFor(stripe, price, phase),
     success_url: `${origin}/dashboard/company?checkout=success&req=${incorp.id}&phase=${phase}`,
     cancel_url: `${origin}/dashboard/company?checkout=cancelled&req=${incorp.id}&phase=${phase}`,
     // phase is what the webhook keys the two instalments off; without it
@@ -214,7 +283,7 @@ async function createStandardCheckoutSession(
     // webhook needs it to record the price once, at deposit time, since
     // neither instalment's amount_total is the price of the dossier.
     metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents), promo_code: promo?.code ?? "" },
-    invoice_creation: { enabled: true },
+    invoice_creation: invoiceDataFor(price, incorp, phase),
   });
 }
 

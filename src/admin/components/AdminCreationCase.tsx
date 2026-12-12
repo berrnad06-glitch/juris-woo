@@ -143,13 +143,27 @@ export function AdminCreationCase({ id }: { id: string }) {
     return suivi >= 4 ? "delivered" : suivi >= 1 ? "in_review" : "submitted";
   }
 
+  // Mail au client à chaque étape validée et au dépôt du Kbis
+  // (fonction incorporation-notify). Un échec d'envoi ne bloque rien.
+  async function notifyClient(event: "stage" | "kbis", stage?: number) {
+    const { data, error } = await supabase.functions.invoke("incorporation-notify", {
+      body: { requestId: id, event, stage },
+    });
+    if (error || !(data as { sent?: boolean } | null)?.sent) {
+      setMsg("Enregistré, mais le mail au client n'a pas pu être envoyé.");
+    } else {
+      setMsg(event === "kbis" ? "✓ Kbis déposé — le client a été prévenu par e-mail." : "✓ Étape validée — le client a été prévenu par e-mail.");
+    }
+  }
+
   async function setStage(n: number) {
     if (!paid) return;
     const target = Math.min(Math.max(n, 0), 4);
     const next = { ...srv.admin, suivi: target };
     if (target >= 2 && !next.jwSign) next.jwSign = nowStr();
     setBusy("stage");
-    await saveAdmin(next, { status: statusFor(target) });
+    const ok = await saveAdmin(next, { status: statusFor(target) });
+    if (ok && target > srv.admin.suivi && target >= 1) await notifyClient("stage", target);
     setBusy("");
   }
 
@@ -200,7 +214,8 @@ export function AdminCreationCase({ id }: { id: string }) {
     const { data: old } = await supabase.storage.from(INCORPORATION_BUCKET).list(folder);
     const stale = (old ?? []).map((o) => `${folder}/${o.name}`).filter((p) => p !== path);
     if (stale.length) await supabase.storage.from(INCORPORATION_BUCKET).remove(stale);
-    await saveAdmin({ ...srv.admin, jwAt: { ...srv.admin.jwAt, [docId]: nowStr() } });
+    const ok = await saveAdmin({ ...srv.admin, jwAt: { ...srv.admin.jwAt, [docId]: nowStr() } });
+    if (ok && docId === "kbis") await notifyClient("kbis");
     setBusy("");
   }
 
@@ -232,7 +247,10 @@ export function AdminCreationCase({ id }: { id: string }) {
         ← Retour aux dossiers
       </Link>
       {msg && (
-        <div className="jw-auth-error" style={{ marginBottom: 12 }}>
+        <div
+          className={msg.startsWith("✓") ? "note" : "jw-auth-error"}
+          style={{ marginBottom: 12, ...(msg.startsWith("✓") ? { color: "#0f766e" } : {}) }}
+        >
           {msg}
         </div>
       )}

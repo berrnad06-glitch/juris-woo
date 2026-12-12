@@ -127,13 +127,13 @@ function PricingPage() {
               {[
                 {
                   key: "resStd",
-                  price: FORM_RES.find((f) => f.id === "r-std")?.p ?? 99,
+                  price: (FORM_RES.find((f) => f.id === "r-std")?.p ?? 99) * 1.2,
                   tax: "vat",
                   fees: "resFees",
                 },
                 {
                   key: "resPre",
-                  price: FORM_RES.find((f) => f.id === "r-pre")?.p ?? 199,
+                  price: (FORM_RES.find((f) => f.id === "r-pre")?.p ?? 199) * 1.2,
                   tax: "vat",
                   fees: "resFees",
                 },
@@ -146,7 +146,7 @@ function PricingPage() {
                 >
                   <h3>{t(`pricing.incorporation.mk.${plan.key}`)}</h3>
                   <div className="jwp-price">
-                    <b>€{plan.price}</b>
+                    <b>€{Number.isInteger(plan.price) ? plan.price : plan.price.toFixed(2)}</b>
                   </div>
                   <p className="jwp-tax-note">{t(`pricing.incorporation.mk.${plan.tax}`)}</p>
                   <p className="jwp-tax-note">{t(`pricing.incorporation.mk.${plan.fees}`)}</p>
