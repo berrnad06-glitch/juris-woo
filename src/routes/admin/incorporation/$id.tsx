@@ -15,6 +15,7 @@ import {
   type UploadedDocMeta,
 } from '../../../shared/lib/incorporationUpload';
 import { incorporationPaymentLabelKey } from '../../../shared/lib/adminItemDelete';
+import { AdminCreationCase } from '../../../admin/components/AdminCreationCase';
 
 export const Route = createFileRoute('/admin/incorporation/$id')({
   component: AdminIncorporationCase,
@@ -108,6 +109,9 @@ function AdminIncorporationCase() {
       </div>
     );
   }
+
+  // Dossier ouvert avec le parcours repris de la maquette : vue de suivi dédiée.
+  if (row.answers?.['mk']) return <AdminCreationCase id={row.id} />;
 
   const workflow = getWorkflow(row.country, row.legal_form);
 

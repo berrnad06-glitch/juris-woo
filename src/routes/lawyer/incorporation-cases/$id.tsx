@@ -120,7 +120,7 @@ function IncorporationCaseDetail() {
             <span>{t('lawyer.table.status')}</span>
             <div>{t(`incorporation.status.${row.status}`)}</div>
           </div>
-          {Object.entries(row.answers || {}).map(([key, value]) => (
+          {Object.entries(row.answers || {}).filter(([key]) => key !== 'mk' && key !== 'mk_admin').map(([key, value]) => (
             value ? (
               <div className="jw-summary-row" key={key}>
                 <span>{key}</span>
