@@ -1,368 +1,231 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
-  FileClock,
-  CheckCircle2,
-  ShieldCheck,
-  PlusCircle,
   ArrowRight,
-  Sparkles,
-  Shield,
-  FileSignature,
-  Users,
-  Briefcase,
-  ChevronRight,
-  FileText,
-  Clock,
   Building2,
-} from 'lucide-react';
-import { useClient } from '../../client/context/ClientContext';
-import { StatusBadge, ResumePaymentAction } from './documents';
+  FileText,
+  FolderOpen,
+  ShieldCheck,
+  FilePlus2,
+  Clock,
+} from "lucide-react";
+import { useClient } from "../../client/context/ClientContext";
+import { useClientAuth } from "../../shared/context/AuthContext";
+import { supabase } from "../../lib/supabaseClient";
+import { StatusBadge, ResumePaymentAction } from "./documents";
+import "./home.css";
 
-export const Route = createFileRoute('/dashboard/')({
-  component: DashboardOverview,
+/* Accueil de l'espace client (déc. 2026) : une page simple en trois temps.
+   1. Les deux parcours : créer mon entreprise, créer un document.
+   2. Mon espace : où sont rangés les documents et le dossier d'entreprise.
+   3. À suivre : les derniers documents et ce qui attend une action. */
+
+export const Route = createFileRoute("/dashboard/")({
+  component: DashboardHome,
 });
 
-const IN_PROGRESS: readonly string[] = [
-  'received', 'generating', 'generated', 'submitted', 'pending_review', 'in_review', 'escalated',
-];
-const IN_VERIFICATION: readonly string[] = ['submitted', 'pending_review', 'in_review', 'escalated'];
+type Dossier = { payment_status: string; status: string } | null;
 
-const TEMPLATE_CONFIGS = [
-  { key: 'nda', icon: Shield },
-  { key: 'service', icon: FileSignature },
-  { key: 'partnership', icon: Users },
-  { key: 'freelance', icon: Briefcase },
-] as const;
+function dossierLabel(d: Dossier, t: (k: string, v: string) => string): string {
+  if (!d) return t("dashboard.home.company.none", "Aucun dossier pour le moment");
+  if (d.payment_status === "paid") return t("dashboard.home.company.done", "Dossier finalisé");
+  if (d.payment_status === "deposit_paid")
+    return t("dashboard.home.company.processing", "Dossier en cours de traitement par JurisWoo");
+  return t("dashboard.home.company.draft", "Dossier commencé, à compléter");
+}
 
-function DashboardOverview() {
+function DashboardHome() {
   const { t } = useTranslation();
   const { documents } = useClient();
+  const { user } = useClientAuth();
+  const [dossier, setDossier] = useState<Dossier>(null);
+  const [dossierLoaded, setDossierLoaded] = useState(false);
 
-  const quickTemplates = TEMPLATE_CONFIGS.map(cfg => ({
-    title: t(`dashboard.overview.templates.${cfg.key}.title`),
-    desc: t(`dashboard.overview.templates.${cfg.key}.desc`),
-    icon: cfg.icon,
-  }));
+  useEffect(() => {
+    if (!user) return;
+    void supabase
+      .from("company_incorporation_requests")
+      .select("payment_status, status, created_at")
+      .eq("client_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .then(({ data }) => {
+        setDossier((data?.[0] as Dossier) ?? null);
+        setDossierLoaded(true);
+      });
+  }, [user]);
 
-  const inProgress = documents.filter(d => IN_PROGRESS.includes(d.status)).length;
-  const finalized = documents.filter(d => d.status === 'approved' || d.status === 'delivered').length;
-  const inVerification = documents.filter(d => IN_VERIFICATION.includes(d.status)).length;
-
-  const recentDocs = documents.slice(0, 4);
+  const firstName = (user?.name || "").trim().split(/\s+/)[0] || "";
+  const toPay = documents.filter((d) => d.status === "pending_payment");
+  const ready = documents.filter((d) => d.status === "approved" || d.status === "delivered").length;
+  const recent = documents.slice(0, 3);
 
   return (
-    <div className="clt-dashboard">
-      {/* 1. Hero Welcome Banner */}
-      <div className="clt-hero-banner">
-        <div className="clt-hero-banner__content">
-          <div className="clt-hero-banner__badge-row">
-            <span className="clt-hero-banner__badge">
-              <Sparkles size={13} aria-hidden="true" />
-              <span>{t('dashboard.overview.heroBadge', 'AI-Powered & Certified Lawyers')}</span>
+    <div className="jwh">
+      <header className="jwh-hello">
+        <h1>
+          {firstName
+            ? t("dashboard.home.helloName", "Bonjour {{name}}", { name: firstName })
+            : t("dashboard.home.hello", "Bonjour")}
+        </h1>
+        <p>{t("dashboard.home.question", "Que souhaitez-vous faire aujourd'hui ?")}</p>
+      </header>
+
+      {/* 1. Les deux parcours */}
+      <section className="jwh-paths" aria-label={t("dashboard.home.pathsLabel", "Vos parcours")}>
+        <Link to="/dashboard/company" className="jwh-path">
+          <span className="jwh-path__icon">
+            <Building2 size={26} aria-hidden="true" />
+          </span>
+          <span className="jwh-path__title">
+            {t("dashboard.home.company.title", "Créer mon entreprise")}
+          </span>
+          <span className="jwh-path__desc">
+            {t(
+              "dashboard.home.company.desc",
+              "Création de votre société en France, entièrement en ligne : statuts, dépôt du capital, annonce légale et immatriculation, jusqu'au Kbis.",
+            )}
+          </span>
+          {dossierLoaded && <span className="jwh-path__status">{dossierLabel(dossier, t)}</span>}
+          <span className="jwh-path__cta">
+            {dossier
+              ? t("dashboard.home.company.resume", "Reprendre mon dossier")
+              : t("dashboard.home.company.start", "Commencer")}
+            <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
+
+        <Link to="/dashboard/new" className="jwh-path">
+          <span className="jwh-path__icon">
+            <FilePlus2 size={26} aria-hidden="true" />
+          </span>
+          <span className="jwh-path__title">
+            {t("dashboard.home.document.title", "Créer un document")}
+          </span>
+          <span className="jwh-path__desc">
+            {t(
+              "dashboard.home.document.desc",
+              "Contrats, statuts, procès-verbaux, CGV, documents RGPD… rédigés selon le droit du pays choisi et vérifiés par un professionnel du droit.",
+            )}
+          </span>
+          <span className="jwh-path__status">
+            {t("dashboard.home.document.delay", "Livraison sous 72 h")}
+          </span>
+          <span className="jwh-path__cta">
+            {t("dashboard.home.document.start", "Créer un document")}
+            <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
+      </section>
+
+      {/* 2. Mon espace : où tout est rangé */}
+      <section className="jwh-section">
+        <h2>{t("dashboard.home.space.title", "Mon espace")}</h2>
+        <div className="jwh-space">
+          <Link to="/dashboard/documents" className="jwh-tile">
+            <FileText size={20} aria-hidden="true" />
+            <span className="jwh-tile__body">
+              <b>{t("dashboard.home.space.documents", "Mes documents")}</b>
+              <small>
+                {documents.length === 0
+                  ? t(
+                      "dashboard.home.space.documentsNone",
+                      "Vos documents générés apparaîtront ici",
+                    )
+                  : t(
+                      ready > 0
+                        ? "dashboard.home.space.documentsReady"
+                        : "dashboard.home.space.documentsCount",
+                      ready > 0
+                        ? "{{total}} document{{s}} · {{ready}} prêt{{rs}} à télécharger"
+                        : "{{total}} document{{s}} en cours",
+                      {
+                        total: documents.length,
+                        s: documents.length > 1 ? "s" : "",
+                        ready,
+                        rs: ready > 1 ? "s" : "",
+                      },
+                    )}
+              </small>
             </span>
-          </div>
-          {/* The client's model leads the dashboard with company creation,
-              not a greeting — the greeting already sits in the top bar. */}
-          <h1 className="clt-hero-banner__title">
-            {t('dashboard.overview.heroTitle')}
-          </h1>
-          <p className="clt-hero-banner__sub">
-            {t('dashboard.overview.heroSub')}
-          </p>
-        </div>
-        <div className="clt-hero-banner__actions">
-          <Link to="/dashboard/company" className="clt-hero-btn">
-            <Building2 size={16} aria-hidden="true" />
-            <span>{t('dashboard.overview.createCompanyCta')}</span>
-            <ArrowRight size={15} className="clt-hero-btn__icon" aria-hidden="true" />
+            <ArrowRight size={16} className="jwh-tile__arrow" aria-hidden="true" />
           </Link>
-          <Link to="/dashboard/new" className="clt-hero-btn clt-hero-btn--ghost">
-            <PlusCircle size={16} aria-hidden="true" />
-            <span>{t('dashboard.overview.createCta')}</span>
+          <Link to="/dashboard/company" className="jwh-tile">
+            <FolderOpen size={20} aria-hidden="true" />
+            <span className="jwh-tile__body">
+              <b>{t("dashboard.home.space.companyFile", "Dossier de mon entreprise")}</b>
+              <small>
+                {t(
+                  "dashboard.home.space.companyFileDesc",
+                  "Statuts, actes signés, attestations et Kbis",
+                )}
+              </small>
+            </span>
+            <ArrowRight size={16} className="jwh-tile__arrow" aria-hidden="true" />
           </Link>
-        </div>
-      </div>
-
-      {/* 1b. "Votre parcours de creation" — the four stages of a dossier,
-          straight from the client's model. Static by design: it explains
-          the service before a dossier exists, so it holds no state. */}
-      <section className="clt-section">
-        <div className="clt-section-header">
-          <h2 className="clt-section-title">
-            <Building2 size={16} className="clt-section-title-icon" aria-hidden="true" />
-            <span>{t('dashboard.journey.title')}</span>
-          </h2>
-        </div>
-        <ol className="clt-journey">
-          {[1, 2, 3, 4].map((n) => (
-            <li key={n} className="clt-journey__step">
-              <span className="clt-journey__num">{n}</span>
-              <div className="clt-journey__body">
-                <span className="clt-journey__label">{t(`dashboard.journey.s${n}Title`)}</span>
-                <span className="clt-journey__desc">{t(`dashboard.journey.s${n}Desc`)}</span>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 2. Services section (Phase 3 fix: a section within the real
-          Dashboard, not a page that replaces it — per Abdullah's Slack
-          clarification). Legal Monitoring tile was removed back then —
-          never confirmed to build, so not shown at all rather than kept
-          as a locked placeholder. Phase 24 confirmed and built it for
-          real; the tile is back below, fully functional. */}
-      <section className="clt-section">
-        <div className="clt-section-header">
-          <h2 className="clt-section-title">
-            <Sparkles size={16} className="clt-section-title-icon" aria-hidden="true" />
-            <span>{t('dashboard.hub.title')}</span>
-          </h2>
-        </div>
-        <div className="clt-hub-grid clt-hub-grid--services">
-          <Link to="/dashboard/company" className="clt-hub-tile">
-            <div className="clt-hub-tile__icon">
-              <Building2 size={24} aria-hidden="true" />
-            </div>
-            <h3 className="clt-hub-tile__title">{t('dashboard.hub.company.title')}</h3>
-            <p className="clt-hub-tile__desc">{t('dashboard.hub.company.desc')}</p>
-            <div className="clt-hub-tile__footer">
-              <span>{t('dashboard.hub.enter')}</span>
-              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
-            </div>
+          <Link to="/dashboard/pieces" className="jwh-tile">
+            <ShieldCheck size={20} aria-hidden="true" />
+            <span className="jwh-tile__body">
+              <b>{t("dashboard.home.space.pieces", "Pièces obligatoires")}</b>
+              <small>
+                {t(
+                  "dashboard.home.space.piecesDesc",
+                  "Pièce d'identité, justificatifs et pièces à fournir",
+                )}
+              </small>
+            </span>
+            <ArrowRight size={16} className="jwh-tile__arrow" aria-hidden="true" />
           </Link>
-
-          <Link to="/dashboard/documents" className="clt-hub-tile">
-            <div className="clt-hub-tile__icon">
-              <FileText size={24} aria-hidden="true" />
-            </div>
-            <h3 className="clt-hub-tile__title">{t('dashboard.hub.documents.title')}</h3>
-            <p className="clt-hub-tile__desc">{t('dashboard.hub.documents.desc')}</p>
-            <div className="clt-hub-tile__footer">
-              <span>{t('dashboard.hub.enter')}</span>
-              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
-            </div>
-          </Link>
-
-          <Link to="/dashboard/pieces" className="clt-hub-tile">
-            <div className="clt-hub-tile__icon">
-              <ShieldCheck size={24} aria-hidden="true" />
-            </div>
-            <h3 className="clt-hub-tile__title">{t('dashboard.hub.pieces.title')}</h3>
-            <p className="clt-hub-tile__desc">{t('dashboard.hub.pieces.desc')}</p>
-            <div className="clt-hub-tile__footer">
-              <span>{t('dashboard.hub.enter')}</span>
-              <ArrowRight size={14} className="clt-hub-tile__arrow" aria-hidden="true" />
-            </div>
-          </Link>
-
-          {/* The "Veille juridique" tile is deliberately absent — see the
-              matching note in ClientSidebar. The client space offers two
-              services now: documents and company creation. */}
         </div>
       </section>
 
-      {/* 3. Interactive KPI Stat Cards */}
-      <div className="clt-overview-stats">
-        <Link
-          to="/dashboard/documents"
-          className="clt-overview-card clt-overview-card--progress"
-          title={t('dashboard.sidebar.myDocuments')}
-        >
-          <div className="clt-overview-card__header">
-            <div className="clt-overview-card__icon-wrap">
-              <FileClock size={22} aria-hidden="true" />
-            </div>
-            <div className="clt-overview-card__action-indicator">
-              <ChevronRight size={15} aria-hidden="true" />
-            </div>
-          </div>
-          <div className="clt-overview-card__main">
-            <span className="clt-overview-card__kpi">{inProgress}</span>
-            <span className="clt-overview-card__label">{t('dashboard.overview.card1Label')}</span>
-            <p className="clt-overview-card__body">
-              {inProgress === 1
-                ? t('dashboard.overview.card1BodyOne')
-                : t('dashboard.overview.card1BodyMany', { count: inProgress })}
-            </p>
-          </div>
-        </Link>
-
-        <Link
-          to="/dashboard/documents"
-          className="clt-overview-card clt-overview-card--finalized"
-          title={t('dashboard.sidebar.myDocuments')}
-        >
-          <div className="clt-overview-card__header">
-            <div className="clt-overview-card__icon-wrap">
-              <CheckCircle2 size={22} aria-hidden="true" />
-            </div>
-            <div className="clt-overview-card__action-indicator">
-              <ChevronRight size={15} aria-hidden="true" />
-            </div>
-          </div>
-          <div className="clt-overview-card__main">
-            <span className="clt-overview-card__kpi">{finalized}</span>
-            <span className="clt-overview-card__label">{t('dashboard.overview.card2Label')}</span>
-            <p className="clt-overview-card__body">{t('dashboard.overview.card2Body')}</p>
-          </div>
-        </Link>
-
-        <Link
-          to="/dashboard/verification"
-          className="clt-overview-card clt-overview-card--verification"
-          title={t('dashboard.sidebar.verification')}
-        >
-          <div className="clt-overview-card__header">
-            <div className="clt-overview-card__icon-wrap">
-              <ShieldCheck size={22} aria-hidden="true" />
-            </div>
-            <div className="clt-overview-card__action-indicator">
-              <ChevronRight size={15} aria-hidden="true" />
-            </div>
-          </div>
-          <div className="clt-overview-card__main">
-            <span className="clt-overview-card__kpi">{inVerification}</span>
-            <span className="clt-overview-card__label">{t('dashboard.overview.card3Label')}</span>
-            <p className="clt-overview-card__body">
-              {inVerification === 1
-                ? t('dashboard.overview.card3BodyOne')
-                : t('dashboard.overview.card3BodyMany', { count: inVerification })}
-            </p>
-          </div>
-        </Link>
-      </div>
-
-      {/* 4. Quick Start Templates Grid */}
-      <section className="clt-section">
-        <div className="clt-section-header">
-          <h2 className="clt-section-title">
-            <Sparkles size={16} className="clt-section-title-icon" aria-hidden="true" />
-            <span>{t('dashboard.overview.popularTemplates', 'Popular Legal Templates')}</span>
-          </h2>
-          <Link to="/dashboard/new" className="clt-recent-head__link">
-            <span>{t('dashboard.overview.exploreAll', 'Explore all documents')}</span>
-            <ArrowRight size={13} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="clt-templates-grid">
-          {quickTemplates.map(tmpl => {
-            const Icon = tmpl.icon;
-            return (
-              <Link key={tmpl.title} to="/dashboard/new" className="clt-template-card">
-                <div className="clt-template-card__icon">
-                  <Icon size={19} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="clt-template-card__title">{tmpl.title}</h3>
-                  <p className="clt-template-card__desc">{tmpl.desc}</p>
-                </div>
-                <div className="clt-template-card__footer">
-                  <span>{t('dashboard.overview.startDrafting', 'Start drafting')}</span>
-                  <ArrowRight size={12} className="clt-template-card__arrow" aria-hidden="true" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 5. Recent Documents Section */}
-      <section className="clt-section">
-        <div className="clt-section-header">
-          <h2 className="clt-section-title">
-            <Clock size={16} className="clt-section-title-icon" aria-hidden="true" />
-            <span>{t('dashboard.documents.title')}</span>
-          </h2>
-          {documents.length > 0 && (
-            <Link to="/dashboard/documents" className="clt-recent-head__link">
-              <span>{t('dashboard.overview.viewAll', { count: documents.length, defaultValue: `View all (${documents.length})` })}</span>
-              <ArrowRight size={13} aria-hidden="true" />
-            </Link>
-          )}
-        </div>
-
-        {recentDocs.length === 0 ? (
-          <div className="clt-empty">
-            <div className="clt-empty__icon">
-              <FileText size={26} aria-hidden="true" />
-            </div>
-            <p className="clt-empty__title">{t('dashboard.documents.empty')}</p>
-            <p className="clt-empty__sub">{t('dashboard.documents.emptySubtitle')}</p>
-            <Link to="/dashboard/new" className="jw-btn jw-btn-primary jw-btn-sm" style={{ marginTop: 18 }}>
-              <PlusCircle size={15} aria-hidden="true" />
-              <span>{t('dashboard.documents.newRequest')}</span>
+      {/* 3. À suivre */}
+      {documents.length > 0 && (
+        <section className="jwh-section">
+          <div className="jwh-section__head">
+            <h2>
+              {toPay.length
+                ? t("dashboard.home.follow.titleAction", "À finaliser")
+                : t("dashboard.home.follow.title", "Mes derniers documents")}
+            </h2>
+            <Link to="/dashboard/documents" className="jwh-link">
+              {t("dashboard.home.follow.all", "Tout voir")}{" "}
+              <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
-        ) : (
-          <div className="clt-table-wrap">
-            <table className="clt-table clt-table--cards">
-              <thead>
-                <tr>
-                  <th>{t('dashboard.documents.type')}</th>
-                  <th>{t('dashboard.documents.jurisdiction')}</th>
-                  <th>{t('dashboard.documents.submitted')}</th>
-                  <th>{t('dashboard.documents.status')}</th>
-                  <th>{t('dashboard.documents.actions')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentDocs.map(doc => {
-                  const isDelivered = doc.status === 'delivered' || doc.status === 'approved';
-                  const isVerifying = IN_VERIFICATION.includes(doc.status);
-                  return (
-                    <tr key={doc.id}>
-                      <td data-label={t('dashboard.documents.type')}>
-                        <div className="clt-doc-type-wrap">
-                          <div className="clt-doc-icon">
-                            <FileText size={16} aria-hidden="true" />
-                          </div>
-                          <div className="clt-doc-type">
-                            <strong>{doc.document_type}</strong>
-                            <span className="clt-doc-parties">
-                              {doc.parties.party_a}
-                              {doc.parties.party_b ? ` · ${doc.parties.party_b}` : ''}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-                      <td data-label={t('dashboard.documents.jurisdiction')}>{doc.jurisdiction}</td>
-                      <td data-label={t('dashboard.documents.submitted')}>
-                        {new Date(doc.created_at).toLocaleDateString()}
-                      </td>
-                      <td data-label={t('dashboard.documents.status')}>
-                        <StatusBadge status={doc.status} />
-                      </td>
-                      <td data-label={t('dashboard.documents.actions')} className="clt-table__actions-cell">
-                        {doc.status === 'pending_payment' ? (
-                          <ResumePaymentAction doc={doc} />
-                        ) : isVerifying ? (
-                          <Link
-                            to="/dashboard/verification/$id"
-                            params={{ id: doc.id }}
-                            className="clt-track-btn"
-                          >
-                            <ShieldCheck size={14} aria-hidden="true" />
-                            <span>{t('dashboard.documents.track')}</span>
-                          </Link>
-                        ) : (
-                          <Link
-                            to="/dashboard/documents"
-                            className="jw-btn jw-btn-outline jw-btn-sm"
-                          >
-                            <span>{isDelivered ? t('dashboard.documents.open') : t('dashboard.documents.track')}</span>
-                          </Link>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+          <ul className="jwh-list">
+            {(toPay.length ? toPay.slice(0, 3) : recent).map((doc) => (
+              <li key={doc.id} className="jwh-row">
+                <span className="jwh-row__icon">
+                  <FileText size={16} aria-hidden="true" />
+                </span>
+                <span className="jwh-row__main">
+                  <b>{doc.document_type}</b>
+                  <small>
+                    <Clock size={12} aria-hidden="true" />{" "}
+                    {new Date(doc.created_at).toLocaleDateString()} · {doc.jurisdiction}
+                  </small>
+                </span>
+                <span className="jwh-row__status">
+                  <StatusBadge status={doc.status} />
+                </span>
+                <span className="jwh-row__action">
+                  {doc.status === "pending_payment" ? (
+                    <ResumePaymentAction doc={doc} />
+                  ) : (
+                    <Link to="/dashboard/documents" className="jwh-btn">
+                      {doc.status === "approved" || doc.status === "delivered"
+                        ? t("dashboard.documents.open", "Ouvrir")
+                        : t("dashboard.documents.track", "Suivre")}
+                    </Link>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
