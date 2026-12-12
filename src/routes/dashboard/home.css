@@ -337,3 +337,15 @@ button.jwh-tile {
 .jwh-contact--sent .jwh-btn {
   align-self: flex-start;
 }
+
+.jwh-path__art {
+  display: block;
+  height: 140px;
+  margin: -8px -8px 4px;
+  border-radius: 14px;
+  background: #f3f7fc;
+  padding: 10px;
+}
+.jwh-path:hover .jwh-path__art {
+  background: #ebf3f9;
+}

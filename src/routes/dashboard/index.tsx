@@ -77,8 +77,8 @@ function DashboardHome() {
       {/* 1. Les deux parcours */}
       <section className="jwh-paths" aria-label={t("dashboard.home.pathsLabel", "Vos parcours")}>
         <Link to="/dashboard/company" className="jwh-path">
-          <span className="jwh-path__icon">
-            <Building2 size={26} aria-hidden="true" />
+          <span className="jwh-path__art">
+            <CompanyArt />
           </span>
           <span className="jwh-path__title">
             {t("dashboard.home.company.title", "Créer mon entreprise")}
@@ -99,8 +99,8 @@ function DashboardHome() {
         </Link>
 
         <Link to="/dashboard/new" className="jwh-path">
-          <span className="jwh-path__icon">
-            <FilePlus2 size={26} aria-hidden="true" />
+          <span className="jwh-path__art">
+            <DocumentArt />
           </span>
           <span className="jwh-path__title">
             {t("dashboard.home.document.title", "Créer un document")}
@@ -342,5 +342,110 @@ function ContactPanel({ name, email }: { name: string; email: string }) {
         {t("dashboard.home.contact.note", "Réponse par e-mail sous 72 h.")}
       </small>
     </div>
+  );
+}
+
+/* Illustrations des deux parcours (SVG dessinés pour JurisWoo, aux couleurs
+   de la plateforme : bleu marine #0F2A44, vert canard #0E7C7B). */
+function CompanyArt() {
+  return (
+    <svg viewBox="0 0 240 140" width="100%" height="100%" aria-hidden="true">
+      <ellipse cx="120" cy="128" rx="96" ry="7" fill="#d6e2ef" />
+      <rect x="40" y="70" width="44" height="58" rx="3" fill="#cfe7e5" />
+      {[78, 92, 106].map((y) => (
+        <g key={y}>
+          <rect x="48" y={y} width="10" height="8" rx="1.5" fill="#fff" />
+          <rect x="66" y={y} width="10" height="8" rx="1.5" fill="#fff" />
+        </g>
+      ))}
+      <rect x="84" y="24" width="72" height="104" rx="4" fill="#0f2a44" />
+      <rect x="84" y="24" width="72" height="10" rx="4" fill="#1b3b5c" />
+      {[44, 60, 76, 92].map((y) => (
+        <g key={y}>
+          {[94, 110, 126, 142].map((x) => (
+            <rect
+              key={x}
+              x={x - 2}
+              y={y}
+              width="10"
+              height="10"
+              rx="1.5"
+              fill={(x + y) % 3 === 0 ? "#7fd1c7" : "#e8f1fb"}
+            />
+          ))}
+        </g>
+      ))}
+      <rect x="110" y="108" width="20" height="20" rx="2" fill="#0e7c7b" />
+      <circle cx="126" cy="118" r="1.4" fill="#fff" />
+      <rect x="118" y="10" width="2" height="14" fill="#0f2a44" />
+      <path d="M120 10h16l-4 4 4 4h-16z" fill="#0e7c7b" />
+      <rect x="156" y="84" width="40" height="44" rx="3" fill="#e1ebf6" />
+      {[92, 106].map((y) => (
+        <g key={y}>
+          <rect x="163" y={y} width="10" height="8" rx="1.5" fill="#fff" />
+          <rect x="179" y={y} width="10" height="8" rx="1.5" fill="#fff" />
+        </g>
+      ))}
+      <circle cx="212" cy="104" r="12" fill="#0e7c7b" opacity="0.85" />
+      <circle cx="204" cy="112" r="9" fill="#2a9d8f" />
+      <rect x="210" y="112" width="3" height="16" fill="#1b3b5c" />
+      <circle cx="28" cy="110" r="9" fill="#2a9d8f" />
+      <rect x="27" y="116" width="2.5" height="12" fill="#1b3b5c" />
+    </svg>
+  );
+}
+
+function DocumentArt() {
+  return (
+    <svg viewBox="0 0 240 140" width="100%" height="100%" aria-hidden="true">
+      <ellipse cx="120" cy="128" rx="90" ry="7" fill="#d6e2ef" />
+      <rect
+        x="62"
+        y="22"
+        width="92"
+        height="104"
+        rx="6"
+        fill="#dbe6f2"
+        transform="rotate(-6 108 74)"
+      />
+      <rect
+        x="78"
+        y="14"
+        width="92"
+        height="112"
+        rx="6"
+        fill="#fff"
+        stroke="#c9d6e4"
+        strokeWidth="1.5"
+      />
+      <rect x="90" y="28" width="46" height="7" rx="3.5" fill="#0f2a44" />
+      {[44, 54, 64, 74, 84].map((y, i) => (
+        <rect key={y} x="90" y={y} width={i === 4 ? 40 : 68} height="4" rx="2" fill="#c9d6e4" />
+      ))}
+      <path
+        d="M92 108c6-8 10 4 16-3s8 2 14-2"
+        fill="none"
+        stroke="#0f2a44"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <circle cx="150" cy="104" r="14" fill="#0e7c7b" />
+      <circle cx="150" cy="104" r="9.5" fill="none" stroke="#fff" strokeWidth="1.5" />
+      <path
+        d="M145 104l3.5 3.5 6.5-7"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M143 116l-4 12 7-4 4 6 3-12" fill="#0b6564" />
+      <g transform="rotate(38 192 70)">
+        <rect x="186" y="30" width="12" height="70" rx="3" fill="#0f2a44" />
+        <rect x="186" y="30" width="12" height="12" rx="3" fill="#0e7c7b" />
+        <path d="M186 100h12l-6 12z" fill="#e8c27a" />
+        <path d="M190.5 108h3l-1.5 4z" fill="#0f2a44" />
+      </g>
+    </svg>
   );
 }
