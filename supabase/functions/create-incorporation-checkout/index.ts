@@ -35,7 +35,7 @@ interface IncorporationRow {
 // changes. Tier is fully determined client-side by residency + legal form
 // (see determineFrancePlan) — this function only resolves the already-
 // chosen `plan` key to its Stripe price, same as before.
-type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string; productName?: string };
+type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string; productName?: string; taxLabel?: string };
 
 const FRANCE_PLANS: Record<string, PlanPrice> = {
   "790": { priceCents: 79000, stripePriceId: "price_1UIrOp3p35nLtrvwXClFk12F", stripeProductId: "prod_VJUNxbeKXy6eG6" }, // Resident, SASU/EURL
@@ -50,8 +50,8 @@ const COMPLEX_FRANCE_PLAN_KEY = "1690";
 const ALGERIA_PACK: PlanPrice = { priceCents: 249000, stripePriceId: "price_1UAXu23p35nLtrvwlZvQNrrM", stripeProductId: "prod_VAthXJPewhMPV2" };
 
 // Formules du parcours « Créer mon entreprise » repris de la maquette du
-// client (2026-12-12). Prix HT de la prestation JurisWoo ; le client règle le
-// TTC (TVA 20 %), en deux fois. Même table que FORM_RES / FORM_NR dans
+// client (2026-12-12). Prix HT de la prestation JurisWoo ; le résident règle le
+// TTC (TVA 20 %), le non-résident le HT, en deux fois. Même table que FORM_RES / FORM_NR dans
 // src/shared/lib/creationMaquette.ts — à garder alignées. Ces formules n'ont
 // pas de prix Stripe préenregistré : le montant est porté par price_data.
 // Les anciennes clés (790/990/1290/1690) restent valables pour les dossiers
@@ -69,7 +69,11 @@ function resolvePrice(country: string, plan: string | null): PlanPrice | null {
   if (country === "Algérie") return ALGERIA_PACK;
   if (!plan) return null;
   const mk = MK_PLANS[plan];
-  if (mk) return { priceCents: Math.round(mk.htCents * 1.2), stripePriceId: "", stripeProductId: "", productName: mk.name };
+  // Résidents : TTC (TVA 20 %). Non-résidents (n-*) : facturés HT, sans TVA (décision du 12/12/2026).
+  if (mk) {
+    const nonResident = plan.startsWith("n-");
+    return { priceCents: nonResident ? mk.htCents : Math.round(mk.htCents * 1.2), stripePriceId: "", stripeProductId: "", productName: mk.name, taxLabel: nonResident ? "HT" : "TTC" };
+  }
   return FRANCE_PLANS[plan] ?? null;
 }
 
@@ -103,7 +107,7 @@ function instalmentLineItem(
       quantity: 1,
       price_data: {
         currency: "eur",
-        product_data: { name: `${price.productName ?? "Création de société"} — ${label} (TTC)` },
+        product_data: { name: `${price.productName ?? "Création de société"} — ${label} (${price.taxLabel ?? "TTC"})` },
         unit_amount,
       },
     };

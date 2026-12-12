@@ -258,7 +258,7 @@ export function AdminCreationCase({ id }: { id: string }) {
             <span>Formule</span>
             <div>
               {view.formule
-                ? `${view.formule.n} — ${view.formule.p.toLocaleString("fr-FR")} € HT (${(view.formule.p * 1.2).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} € TTC)`
+                ? `${view.formule.n} — ${view.formule.p.toLocaleString("fr-FR")} € HT${s.residence === "ETR" ? " (non-résident : facturé HT, sans TVA)" : ` (${(view.formule.p * 1.2).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} € TTC)`}`
                 : "—"}
             </div>
           </div>
