@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { WizardSection } from '../../components/WizardSection';
+import { DocumentWizard } from '../../components/documentWizard/DocumentWizard';
 import { useFadeUp } from '../../hooks/useFadeUp';
 import { useClientAuth } from '../../shared/context/AuthContext';
 import { useClient } from '../../client/context/ClientContext';
@@ -35,7 +35,7 @@ function NewDocument() {
 
   return (
     <div className="clt-wizard-wrap">
-      <WizardSection
+      <DocumentWizard
         auth={{
           mode: 'dashboard',
           plan: user.plan,
