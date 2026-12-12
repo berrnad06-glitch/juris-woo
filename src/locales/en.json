@@ -752,6 +752,7 @@
   },
   "auth": {
     "brand": "JurisWoo",
+    "mk": {"pill": "Company formation · Legal documents", "h1a": "Set up your company and generate your legal documents, ", "h1b": "yourself", "lead": "Two distinct services, brought together in one client space.", "s1": "Company formation, resident or non-resident", "s2": "Legal document generation", "s2d": "Service agreements, NDAs, formal notices… generated automatically from your answers, then checked by a legal professional partnering with JurisWoo.", "countries": "The 7 countries covered by JurisWoo for company formation", "c": ["France", "Monaco", "Spain", "Italy", "United Kingdom", "Turkey", "United Arab Emirates"], "prot": "Certified protection", "protd": "GDPR compliant · Selected partner legal professionals · Secure e-signature", "back": "Back to site"},
     "panel": {
       "heading": "Your legal platform for businesses.",
       "sub": "Generate, review and manage your legal documents and start your business — all with a single point of contact.",
@@ -773,13 +774,13 @@
     },
     "login": {
       "title": "Welcome back",
-      "subtitle": "Sign in to your account",
+      "subtitle": "Sign in to your client space",
       "submit": "Sign in",
       "loading": "Signing in…",
       "forgot": "Forgot your password?",
       "or": "or",
-      "createAccount": "Create an account",
-      "applyAsLawyer": "Apply as a lawyer →",
+      "createAccount": "Create my account and my company",
+      "applyAsLawyer": "Become a JurisWoo partner jurist →",
       "successTitle": "You're in!",
       "successSubtitle": "Redirecting…"
     },

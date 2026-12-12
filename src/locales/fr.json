@@ -731,6 +731,7 @@
   },
   "auth": {
     "brand": "JurisWoo",
+    "mk": {"pill": "Création d’entreprise · Documents juridiques", "h1a": "Créez votre entreprise et générez vos documents juridiques, ", "h1b": "vous-même", "lead": "Deux services distincts, réunis dans un seul espace client.", "s1": "Création d’entreprise, résident ou non-résident", "s2": "Génération de documents juridiques", "s2d": "Contrats de prestation, accords de confidentialité, mises en demeure… générés automatiquement à partir de vos réponses, puis vérifiés par un professionnel du droit partenaire de JurisWoo.", "countries": "Les 7 pays couverts par JurisWoo pour la création d’entreprise", "c": ["France", "Monaco", "Espagne", "Italie", "Royaume-Uni", "Turquie", "Émirats arabes unis"], "prot": "Protection certifiée", "protd": "Conforme RGPD · Professionnels du droit partenaires sélectionnés · Signature électronique sécurisée", "back": "Retour au site"},
     "panel": {
       "heading": "Votre plateforme juridique pour les entreprises.",
       "sub": "Générez, faites réviser et gérez vos documents juridiques et créez votre entreprise — avec un interlocuteur unique.",
@@ -752,13 +753,13 @@
     },
     "login": {
       "title": "Bon retour",
-      "subtitle": "Connectez-vous à votre compte",
+      "subtitle": "Connectez-vous à votre espace client",
       "submit": "Se connecter",
       "loading": "Connexion…",
       "forgot": "Mot de passe oublié ?",
       "or": "ou",
-      "createAccount": "Créer un compte",
-      "applyAsLawyer": "Postuler en tant qu'avocat →",
+      "createAccount": "Créer mon compte et mon entreprise",
+      "applyAsLawyer": "Devenir juriste partenaire JurisWoo →",
       "successTitle": "Connexion réussie !",
       "successSubtitle": "Redirection…"
     },
@@ -780,7 +781,7 @@
       "successSubtitle": "Vérifiez votre email pour confirmer votre adresse, puis connectez-vous pour soumettre vos qualifications et documents pour examen."
     },
     "fields": {
-      "email": "Adresse email",
+      "email": "Adresse e-mail",
       "password": "Mot de passe",
       "confirmPassword": "Confirmer le mot de passe",
       "firstName": "Prénom",

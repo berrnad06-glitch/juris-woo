@@ -740,6 +740,7 @@
   },
   "auth": {
     "brand": "JurisWoo",
+    "mk": {"pill": "Creación de empresa · Documentos jurídicos", "h1a": "Cree su empresa y genere sus documentos jurídicos, ", "h1b": "usted mismo", "lead": "Dos servicios distintos, reunidos en un único espacio de cliente.", "s1": "Creación de empresa, residente o no residente", "s2": "Generación de documentos jurídicos", "s2d": "Contratos de prestación, acuerdos de confidencialidad, requerimientos… generados automáticamente a partir de sus respuestas y revisados por un profesional del derecho colaborador de JurisWoo.", "countries": "Los 7 países cubiertos por JurisWoo para la creación de empresas", "c": ["Francia", "Mónaco", "España", "Italia", "Reino Unido", "Turquía", "Emiratos Árabes Unidos"], "prot": "Protección certificada", "protd": "Conforme al RGPD · Profesionales del derecho seleccionados · Firma electrónica segura", "back": "Volver al sitio"},
     "panel": {
       "heading": "Su plataforma jurídica para empresas.",
       "sub": "Genere, revise y gestione sus documentos legales y cree su empresa — con un único interlocutor.",
@@ -761,13 +762,13 @@
     },
     "login": {
       "title": "Bienvenido de nuevo",
-      "subtitle": "Inicia sesión en tu cuenta",
+      "subtitle": "Acceda a su espacio de cliente",
       "submit": "Iniciar sesión",
       "loading": "Iniciando sesión…",
       "forgot": "¿Olvidaste tu contraseña?",
       "or": "o",
-      "createAccount": "Crear una cuenta",
-      "applyAsLawyer": "Solicitar como abogado →",
+      "createAccount": "Crear mi cuenta y mi empresa",
+      "applyAsLawyer": "Ser jurista colaborador de JurisWoo →",
       "successTitle": "¡Has entrado!",
       "successSubtitle": "Redirigiendo…"
     },

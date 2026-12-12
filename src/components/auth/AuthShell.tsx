@@ -1,122 +1,61 @@
 import { type ReactNode } from "react";
-import {
-  Check,
-  Eye,
-  EyeOff,
-  Sparkles,
-  ShieldCheck,
-  Zap,
-  Building2,
-  Star,
-  ArrowLeft,
-  Lock,
-} from "lucide-react";
+import { Check, Eye, EyeOff, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "../../shared/components/LanguageSwitcher";
 import { WP_LINKS } from "../../constants/wpLinks";
+import "./authMaquette.css";
 
+// Connexion / inscription au visuel de la maquette « JurisWoo espace client »
+// (client, 2026-12-12) : panneau marine à gauche, carte du formulaire à droite.
+// Les formulaires eux-mêmes (login, signup, mot de passe) ne changent pas.
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  const countries = t("auth.mk.c", { returnObjects: true }) as unknown;
   return (
-    <div className="jw-auth-split">
-      {/* Left brand showcase panel */}
-      <div className="jw-auth-panel">
-        <div className="jw-auth-panel__header">
-          <a href={WP_LINKS.home} className="jw-auth-panel__logo-link">
-            <img src="/juriswoo%20logo%20.jpeg" alt="JurisWoo" className="jw-auth-panel__logo" />
-            <div className="jw-auth-panel__brand-text">
-              <span className="jw-auth-panel__brand-name">JurisWoo</span>
-              <span className="jw-auth-panel__brand-tag">Legaltech</span>
-            </div>
-          </a>
-        </div>
-
-        <div className="jw-auth-panel__body">
-          <div className="jw-auth-panel__badge">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>{t("auth.panel.badge", "Anticipate · Develop · Secure")}</span>
+    <div className="jwm-auth">
+      <div className="jwm-lp">
+        <span className="jwm-pill">{t("auth.mk.pill")}</span>
+        <h1>
+          {t("auth.mk.h1a")}
+          <em>{t("auth.mk.h1b")}</em>.
+        </h1>
+        <p className="jwm-lead">{t("auth.mk.lead")}</p>
+        <div className="jwm-lsteps">
+          <div>
+            <i>1</i>
+            <p>
+              <b>{t("auth.mk.s1")}</b>
+              <span>{t("auth.panel.f3_desc")}</span>
+            </p>
           </div>
-
-          <h2 className="jw-auth-panel__heading">{t("auth.panel.heading")}</h2>
-          <p className="jw-auth-panel__sub">{t("auth.panel.sub")}</p>
-
-          <ul className="jw-auth-panel__features">
-            <li>
-              <div className="jw-auth-panel__feat-icon">
-                <Zap size={16} aria-hidden="true" />
-              </div>
-              <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f1_title")}</strong>
-                <span>{t("auth.panel.f1_desc")}</span>
-              </div>
-            </li>
-            {/* "Veille juridique" (f2) is deliberately absent — client,
-                2026-12-11: the service is no longer offered, and this
-                panel was the last place a client still saw it advertised.
-                Its auth.panel.f2_* strings are left in the locale files
-                so putting the block back is just this markup. */}
-            <li>
-              <div className="jw-auth-panel__feat-icon">
-                <Building2 size={16} aria-hidden="true" />
-              </div>
-              <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f3_title")}</strong>
-                <span>{t("auth.panel.f3_desc")}</span>
-              </div>
-            </li>
-            <li>
-              <div className="jw-auth-panel__feat-icon">
-                <ShieldCheck size={16} aria-hidden="true" />
-              </div>
-              <div className="jw-auth-panel__feat-text">
-                <strong>{t("auth.panel.f4_title")}</strong>
-                <span>{t("auth.panel.f4_desc")}</span>
-              </div>
-            </li>
-            {/* "International" (f5) and the country tags that followed it
-                are deliberately absent — client, 2026-12-12: the sign-in
-                page should speak only to the France offer his model
-                covers. The wizard still supports the other countries;
-                only this panel stopped advertising them. The f5 strings
-                and SUPPORTED_COUNTRIES are untouched, so restoring the
-                block is just this markup. */}
-          </ul>
-
-          {/* Live floating preview badge */}
-          <div className="jw-auth-preview-badge">
-            <div className="jw-auth-preview-badge__status">
-              <span className="jw-auth-preview-badge__pulse" />
-              <span>{t("auth.panel.protectionTitle")}</span>
-            </div>
-            <p className="jw-auth-preview-badge__text">
-              {t("auth.panel.protectionDesc")}
+          <div>
+            <i>2</i>
+            <p>
+              <b>{t("auth.mk.s2")}</b>
+              <span>{t("auth.mk.s2d")}</span>
             </p>
           </div>
         </div>
-
-        <div className="jw-auth-panel__footer">
-          <div className="jw-auth-panel__stars">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Star key={i} size={14} fill="#f59e0b" color="#f59e0b" />
-            ))}
-            <span>{t("auth.panel.rating")}</span>
-          </div>
+        <small>{t("auth.mk.countries")}</small>
+        <div className="jwm-chips">
+          {(Array.isArray(countries) ? (countries as string[]) : []).map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </div>
+        <div className="jwm-lbox">
+          <b>{t("auth.mk.prot")}</b>
+          {t("auth.mk.protd")}
         </div>
       </div>
 
-      {/* Right form panel */}
-      <div className="jw-auth-form-side">
-        <div className="jw-auth-top-nav">
-          <a href={WP_LINKS.home} className="jw-auth-back-btn">
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>Back to site</span>
+      <div className="jwm-lr">
+        <div className="jwm-bar2">
+          <a href={WP_LINKS.home} className="jwm-back">
+            ← {t("auth.mk.back")}
           </a>
           <LanguageSwitcher />
         </div>
-
-        <div className="jw-auth-card">
-          {children}
-        </div>
+        <div className="jw-auth-card">{children}</div>
       </div>
     </div>
   );

@@ -740,6 +740,7 @@
   },
   "auth": {
     "brand": "JurisWoo",
+    "mk": {"pill": "Şirket kuruluşu · Hukuki belgeler", "h1a": "Şirketinizi kurun ve hukuki belgelerinizi ", "h1b": "kendiniz hazırlayın", "lead": "İki ayrı hizmet, tek bir müşteri alanında.", "s1": "Şirket kuruluşu, yerleşik veya yerleşik olmayan", "s2": "Hukuki belge hazırlama", "s2d": "Hizmet sözleşmeleri, gizlilik sözleşmeleri, ihtarnameler… yanıtlarınızdan otomatik oluşturulur, ardından JurisWoo'nun partner hukukçusu tarafından kontrol edilir.", "countries": "JurisWoo'nun şirket kuruluşunda kapsadığı 7 ülke", "c": ["Fransa", "Monako", "İspanya", "İtalya", "Birleşik Krallık", "Türkiye", "Birleşik Arap Emirlikleri"], "prot": "Sertifikalı koruma", "protd": "KVKK/GDPR uyumlu · Seçilmiş partner hukukçular · Güvenli e-imza", "back": "Siteye dön"},
     "panel": {
       "heading": "İşletmeler için hukuk platformunuz.",
       "sub": "Hukuki belgelerinizi oluşturun, inceletin ve yönetin, şirketinizi kurun — tek bir muhatapla.",
@@ -761,13 +762,13 @@
     },
     "login": {
       "title": "Tekrar hoş geldiniz",
-      "subtitle": "Hesabınıza giriş yapın",
+      "subtitle": "Müşteri alanınıza giriş yapın",
       "submit": "Giriş yap",
       "loading": "Giriş yapılıyor…",
       "forgot": "Şifrenizi mi unuttunuz?",
       "or": "veya",
-      "createAccount": "Hesap oluştur",
-      "applyAsLawyer": "Avukat olarak başvurun →",
+      "createAccount": "Hesabımı ve şirketimi oluştur",
+      "applyAsLawyer": "JurisWoo partner hukukçusu olun →",
       "successTitle": "Giriş başarılı!",
       "successSubtitle": "Yönlendiriliyorsunuz…"
     },

@@ -757,6 +757,7 @@
   },
   "auth": {
     "brand": "JurisWoo",
+    "mk": {"pill": "Costituzione d’impresa · Documenti legali", "h1a": "Crea la tua impresa e genera i tuoi documenti legali, ", "h1b": "da solo", "lead": "Due servizi distinti, riuniti in un unico spazio clienti.", "s1": "Costituzione d’impresa, residente o non residente", "s2": "Generazione di documenti legali", "s2d": "Contratti di servizio, accordi di riservatezza, diffide… generati automaticamente dalle tue risposte, poi verificati da un professionista del diritto partner di JurisWoo.", "countries": "I 7 paesi coperti da JurisWoo per la costituzione d’impresa", "c": ["Francia", "Monaco", "Spagna", "Italia", "Regno Unito", "Turchia", "Emirati Arabi Uniti"], "prot": "Protezione certificata", "protd": "Conforme al GDPR · Professionisti del diritto selezionati · Firma elettronica sicura", "back": "Torna al sito"},
     "panel": {
       "heading": "La tua piattaforma legale per le imprese.",
       "sub": "Genera, fai revisionare e gestisci i tuoi documenti legali e costituisci la tua azienda — con un unico interlocutore.",
@@ -778,13 +779,13 @@
     },
     "login": {
       "title": "Bentornato",
-      "subtitle": "Accedi al tuo account",
+      "subtitle": "Accedi al tuo spazio clienti",
       "submit": "Accedi",
       "loading": "Accesso in corso…",
       "forgot": "Password dimenticata?",
       "or": "oppure",
-      "createAccount": "Crea un account",
-      "applyAsLawyer": "Candidati come avvocato →",
+      "createAccount": "Crea il mio account e la mia impresa",
+      "applyAsLawyer": "Diventa giurista partner di JurisWoo →",
       "successTitle": "Accesso effettuato!",
       "successSubtitle": "Reindirizzamento…"
     },
