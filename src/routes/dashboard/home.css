@@ -252,3 +252,88 @@
   border-color: var(--teal);
   color: var(--teal);
 }
+
+button.jwh-tile {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+.jwh-tile--on {
+  border-color: var(--teal);
+}
+.jwh-contact {
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+}
+.jwh-contact__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.jwh-contact label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--navy);
+}
+.jwh-contact select,
+.jwh-contact textarea {
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  background: #fff;
+  color: var(--ink);
+}
+.jwh-contact textarea {
+  resize: vertical;
+}
+.jwh-contact select:focus,
+.jwh-contact textarea:focus {
+  outline: 2px solid var(--teal);
+  border-color: var(--teal);
+}
+.jwh-contact__err {
+  color: #b42318;
+  font-size: 13px;
+}
+.jwh-contact__note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.jwh-send {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--teal);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  min-height: 46px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.jwh-send:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.jwh-contact--sent {
+  background: var(--teal-l);
+  border-color: transparent;
+  color: #0a4f4e;
+}
+.jwh-contact--sent .jwh-btn {
+  align-self: flex-start;
+}

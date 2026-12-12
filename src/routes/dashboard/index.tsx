@@ -6,9 +6,10 @@ import {
   Building2,
   FileText,
   FolderOpen,
-  ShieldCheck,
   FilePlus2,
   Clock,
+  MessageSquare,
+  Send,
 } from "lucide-react";
 import { useClient } from "../../client/context/ClientContext";
 import { useClientAuth } from "../../shared/context/AuthContext";
@@ -41,6 +42,7 @@ function DashboardHome() {
   const { user } = useClientAuth();
   const [dossier, setDossier] = useState<Dossier>(null);
   const [dossierLoaded, setDossierLoaded] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -164,20 +166,26 @@ function DashboardHome() {
             </span>
             <ArrowRight size={16} className="jwh-tile__arrow" aria-hidden="true" />
           </Link>
-          <Link to="/dashboard/pieces" className="jwh-tile">
-            <ShieldCheck size={20} aria-hidden="true" />
+          <button
+            type="button"
+            className={`jwh-tile${contactOpen ? " jwh-tile--on" : ""}`}
+            onClick={() => setContactOpen((o) => !o)}
+            aria-expanded={contactOpen}
+          >
+            <MessageSquare size={20} aria-hidden="true" />
             <span className="jwh-tile__body">
-              <b>{t("dashboard.home.space.pieces", "Pièces obligatoires")}</b>
+              <b>{t("dashboard.home.space.contact", "Écrire à JurisWoo")}</b>
               <small>
                 {t(
-                  "dashboard.home.space.piecesDesc",
-                  "Pièce d'identité, justificatifs et pièces à fournir",
+                  "dashboard.home.space.contactDesc",
+                  "Une question ? Notre équipe vous répond sous 72 h",
                 )}
               </small>
             </span>
             <ArrowRight size={16} className="jwh-tile__arrow" aria-hidden="true" />
-          </Link>
+          </button>
         </div>
+        {contactOpen && <ContactPanel name={user?.name || ""} email={user?.email || ""} />}
       </section>
 
       {/* 3. À suivre */}
@@ -226,6 +234,113 @@ function DashboardHome() {
           </ul>
         </section>
       )}
+    </div>
+  );
+}
+
+/* « Écrire à JurisWoo » : le message part dans la table enterprise_inquiries
+   (insertion autorisée pour tout client connecté, lecture réservée à
+   l'admin), avec « Espace client — <sujet> » dans la colonne company.
+   L'admin les retrouve dans « Messages clients ». */
+export const CLIENT_MESSAGE_PREFIX = "Espace client — ";
+const SUBJECTS = [
+  "Création d'entreprise",
+  "Documents",
+  "Paiement et facturation",
+  "Autre question",
+];
+
+function ContactPanel({ name, email }: { name: string; email: string }) {
+  const { t } = useTranslation();
+  const [subject, setSubject] = useState(SUBJECTS[0] ?? "Autre question");
+  const [message, setMessage] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [err, setErr] = useState("");
+
+  async function send() {
+    if (!message.trim()) {
+      setErr(t("dashboard.home.contact.empty", "Écrivez votre message avant de l'envoyer."));
+      return;
+    }
+    setErr("");
+    setState("sending");
+    const { error } = await supabase.from("enterprise_inquiries").insert({
+      name: name || email,
+      email,
+      company: CLIENT_MESSAGE_PREFIX + subject,
+      message: message.trim(),
+    });
+    if (error) {
+      setState("error");
+      return;
+    }
+    setState("sent");
+    setMessage("");
+  }
+
+  if (state === "sent")
+    return (
+      <div className="jwh-contact jwh-contact--sent" role="status">
+        <b>{t("dashboard.home.contact.sentTitle", "Message envoyé")}</b>
+        <span>
+          {t(
+            "dashboard.home.contact.sentBody",
+            "Notre équipe vous répond par e-mail sous 72 h, à l'adresse {{email}}.",
+            { email },
+          )}
+        </span>
+        <button type="button" className="jwh-btn" onClick={() => setState("idle")}>
+          {t("dashboard.home.contact.another", "Écrire un autre message")}
+        </button>
+      </div>
+    );
+
+  return (
+    <div className="jwh-contact">
+      <div className="jwh-contact__row">
+        <label htmlFor="jwh-subject">{t("dashboard.home.contact.subject", "Sujet")}</label>
+        <select id="jwh-subject" value={subject} onChange={(e) => setSubject(e.target.value)}>
+          {SUBJECTS.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </div>
+      <div className="jwh-contact__row">
+        <label htmlFor="jwh-message">{t("dashboard.home.contact.message", "Votre message")}</label>
+        <textarea
+          id="jwh-message"
+          rows={5}
+          value={message}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            setErr("");
+          }}
+          placeholder={t(
+            "dashboard.home.contact.placeholder",
+            "Décrivez votre question ou votre demande.",
+          )}
+        />
+        {err && <span className="jwh-contact__err">{err}</span>}
+      </div>
+      {state === "error" && (
+        <span className="jwh-contact__err">
+          {t("dashboard.home.contact.error", "L'envoi a échoué. Réessayez dans un instant.")}
+        </span>
+      )}
+      <button
+        type="button"
+        className="jwh-send"
+        onClick={() => void send()}
+        disabled={state === "sending"}
+      >
+        <Send size={16} aria-hidden="true" />
+        {state === "sending"
+          ? t("dashboard.home.contact.sending", "Envoi…")
+          : t("dashboard.home.contact.send", "Envoyer le message")}
+      </button>
+      <small className="jwh-contact__note">
+        {t("dashboard.home.contact.note", "Réponse par e-mail sous 72 h.")}
+      </small>
     </div>
   );
 }

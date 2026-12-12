@@ -20,6 +20,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminClientMessagesRouteImport } from './routes/admin/client-messages'
 import { Route as AdminClientsRouteImport } from './routes/admin/clients'
 import { Route as AdminEnterpriseInquiriesRouteImport } from './routes/admin/enterprise-inquiries'
 import { Route as AdminEscalationsRouteImport } from './routes/admin/escalations'
@@ -106,6 +107,11 @@ const SignupRoute = SignupRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminClientMessagesRoute = AdminClientMessagesRouteImport.update({
+  id: '/client-messages',
+  path: '/client-messages',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminClientsRoute = AdminClientsRouteImport.update({
@@ -287,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/admin/client-messages': typeof AdminClientMessagesRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
@@ -329,6 +336,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/admin/client-messages': typeof AdminClientMessagesRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
@@ -375,6 +383,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/admin/client-messages': typeof AdminClientMessagesRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/enterprise-inquiries': typeof AdminEnterpriseInquiriesRoute
   '/admin/escalations': typeof AdminEscalationsRoute
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/signup'
+    | '/admin/client-messages'
     | '/admin/clients'
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
@@ -464,6 +474,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/signup'
+    | '/admin/client-messages'
     | '/admin/clients'
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/signup'
+    | '/admin/client-messages'
     | '/admin/clients'
     | '/admin/enterprise-inquiries'
     | '/admin/escalations'
@@ -634,6 +646,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/client-messages': {
+      id: '/admin/client-messages'
+      path: '/client-messages'
+      fullPath: '/admin/client-messages'
+      preLoaderRoute: typeof AdminClientMessagesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/clients': {
@@ -864,6 +883,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminClientMessagesRoute: typeof AdminClientMessagesRoute
   AdminClientsRoute: typeof AdminClientsRoute
   AdminEnterpriseInquiriesRoute: typeof AdminEnterpriseInquiriesRoute
   AdminEscalationsRoute: typeof AdminEscalationsRoute
@@ -883,6 +903,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminClientMessagesRoute: AdminClientMessagesRoute,
   AdminClientsRoute: AdminClientsRoute,
   AdminEnterpriseInquiriesRoute: AdminEnterpriseInquiriesRoute,
   AdminEscalationsRoute: AdminEscalationsRoute,

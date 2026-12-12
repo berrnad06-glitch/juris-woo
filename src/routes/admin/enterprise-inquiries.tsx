@@ -40,7 +40,8 @@ function EnterpriseInquiries() {
       setInquiries([]);
     } else {
       setError('');
-      setInquiries((data as Inquiry[] | null) ?? []);
+      // Les messages de l'espace client ont leur propre page (« Messages clients »).
+      setInquiries(((data as Inquiry[] | null) ?? []).filter(r => !r.company?.startsWith('Espace client — ')));
     }
     setLoading(false);
   }, []);
