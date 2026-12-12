@@ -99,6 +99,7 @@ export interface MkView {
   docs: MkDoc[];
   pieces: MkPiece[];
   hosted: boolean;
+  price: MkPrice | null;
 }
 
 export const mountCreation = M.mountCreation as (
@@ -114,7 +115,19 @@ export const sanitizeState = M.sanitize as (raw: unknown) => MkState;
 export const flatAnswers = M.flatAnswers as (state: unknown) => Record<string, string>;
 export const dossierView = M.dossierView as (state: unknown, server: MkServer) => MkView;
 export const printDocs = M.printDocs as (docs: { t: string; html: string }[]) => void;
-export const formulePriceCents = M.formulePriceCents as (id: string) => number | null;
+export interface MkPrice {
+  nr: boolean;
+  formule: { id: string; n: string; p: number };
+  honoHT: number;
+  honoTotal: number;
+  vat: number;
+  lines: [string, number][];
+  frais: number;
+  first: number;
+  second: number;
+  total: number;
+}
+export const formulePriceCents = M.formulePriceCents as (state: unknown) => number;
 export const SUIVI = M.SUIVI as [string, string][];
 export const OPTIONS = M.OPTIONS as Record<string, { l: string; p: number | null; d: string }>;
 export const FORM_RES = M.FORM_RES as { id: string; n: string; p: number }[];

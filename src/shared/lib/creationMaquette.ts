@@ -51,7 +51,7 @@ const PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
 const pick = (v, list, d) => (list.includes(v) ? v : d);
 const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
 const ACT_KEYS = ['Conseil aux entreprises', 'Commerce en ligne', 'Import-export', 'Services informatiques', 'Location meublée / immobilier', 'Autre'];
-const FORMULE_IDS = ['r-ess', 'r-std', 'r-pre', 'n-ess', 'n-std', 'n-all'];
+const FORMULE_IDS = ['r-ess', 'r-std', 'r-pre', 'n-uni'];
 
 /** Relit un état venu de la base sans lui faire confiance. */
 export function sanitize(raw) {
@@ -165,10 +165,11 @@ const STEPS = [
  ${OPT('fisc.regime', 'IS', 'Impôt sur les sociétés', eurl ? 'Sur option' : 'Régime par défaut')}${OPT('fisc.regime', 'IR', 'Impôt sur le revenu', eurl ? 'Régime par défaut' : 'Option temporaire (art. 239 bis AB CGI, sous conditions)')}</div>
  <div class="fg" style="margin-top:18px">${F('fisc.tva', 'Régime de TVA', { sel: ['franchise', 'réel simplifié', 'réel normal'] })}${F('fisc.cloture', 'Date de clôture des exercices', { sel: ['31 décembre', '31 mars', '30 juin', '30 septembre'] })}${F('fisc.premier', 'Clôture du premier exercice', { type: 'date', hint: 'Le premier exercice peut durer jusqu’à 24 mois environ.' })}</div>`; }, v: () => !!S.fisc.premier || 'Indiquez la clôture du premier exercice.' },
   { t: 'Pièces obligatoires', r: () => `<h2>Les documents de votre dossier</h2><p class="sub">Catégorie : <b>${CATS[cat()].label}</b>. Vous déposez vos pièces ; la plateforme génère les actes ; JurisWoo transmet les documents officiels au fil de la procédure.</p><p style="font-size:13px;color:var(--mute);margin:-12px 0 0">Formats acceptés : PDF, 10 Mo maximum par fichier.</p>${sections(dossier(cat(), true), 'step')}`,
-    v: () => { const m = dossier(cat(), true).filter((p) => p.k === 'client' && !p.opt && !p.later && !S.files[p.id]); return !m.length || 'Pièces manquantes : ' + m.map((p) => p.l).join(', ') + '.'; } },
-  { t: 'Formule', nx: 'Générer mes documents →', r: () => `<h2>Choisissez votre formule</h2><p class="sub">Formules ${S.residence === 'ETR' ? 'non-résident' : 'résident'}. Paiement en deux fois : 50 % à la commande, 50 % à la remise du Kbis. Sauf formule « Tout compris », les frais légaux (greffe, annonce légale) sont refacturés au coût réel.</p>
+    v: () => { const m = dossier(cat(), true).filter((p) => p.k === 'client' && !p.opt && !p.later && !p.incl && !S.files[p.id]); return !m.length || 'Pièces manquantes : ' + m.map((p) => p.l).join(', ') + '.'; } },
+  { t: 'Formule', nx: 'Générer mes documents →', r: () => { if (nrHT() && !S.formule) S.formule = 'n-uni'; return `<h2>${nrHT() ? 'Votre formule' : 'Choisissez votre formule'}</h2><p class="sub">${nrHT() ? 'Formule unique non-résident : création complète à distance, frais de création compris (notaire, annonce légale, greffe, domiciliation 12 mois). Honoraires JurisWoo facturés HT, sans TVA.' : 'Formules résident. Honoraires JurisWoo HT, TVA 20 % en sus. Les frais légaux (annonce légale, greffe) sont réglés au nom de votre société, à l’euro près.'} Paiement en deux fois : à la commande, 50 % des honoraires et la totalité des frais ; à la remise du Kbis, les 50 % d’honoraires restants.</p>
  <div class="opts">${FORMULES_FOR().map((f) => OPT('formule', f.id, `${f.n} — ${eur(f.p)} HT`, f.d, { tag: f.tag, ul: f.ul })).join('')}</div>
- <p style="font-size:13px;color:var(--mute);margin-top:12px">Options JurisWoo payées à part, par lien de paiement : dépôt du capital chez le notaire (290 € HT, soit 348 € TTC, inclus en « Tout compris »), domiciliation (17,88 € TTC/mois), traductions (sur devis).</p>`, v: () => (!!S.formule && FORMULES_FOR().some((f) => f.id === S.formule)) || 'Choisissez une formule.' },
+ ${priceTable(false)}
+ <p style="font-size:13px;color:var(--mute);margin-top:12px">${nrHT() ? 'Traductions assermentées : sur devis, si nécessaire.' : 'Option : domiciliation du siège par JurisWoo (12 mois, 142,56 € TTC), ajoutée au premier paiement si vous la demandez à l’étape « Pièces obligatoires ». Le capital se dépose sur le compte bancaire de votre choix.'}</p>`; }, v: () => (!!S.formule && FORMULES_FOR().some((f) => f.id === S.formule)) || 'Choisissez une formule.' },
   { t: 'Génération', nx: 'Continuer vers le paiement →', r: () => { checkSignFresh(); const d = genDocs(), toSign = d.filter((x) => SIGN_CLIENT.includes(x.id)); return `<h2>Documents générés par la plateforme</h2><p class="sub">${esc(S.soc.denom)} · ${S.forme} · capital ${eur(capital())}. Relisez chaque acte, puis signez-les électroniquement ci-dessous.</p>
  ${STALE ? '<div class="note w">Vos réponses ont changé depuis votre signature : relisez les documents mis à jour et signez à nouveau.</div>' : ''}
  <div class="docs">${d.map((x) => `<div class="doc"><div class="sheet">${x.html}</div><h3>${x.t}</h3><p>${x.d}</p><div class="acts"><button type="button" class="btn pri" data-view="${x.id}">Aperçu</button><button type="button" class="btn" data-pdf="${x.id}">Enregistrer</button></div></div>`).join('')}</div>
@@ -184,11 +185,10 @@ const STEPS = [
  <button type="button" class="btn" id="saveAll" style="margin-top:14px">Enregistrer tous les documents (PDF)</button></div>`; },
     after: () => { initPad('pad', 'padClear', 'padOk', (u) => { S.sign = u; S.signAt = nowStr(); S.signHash = signHash(); STALE = false; }); initPad('pad2', 'padClear2', 'padOk2', (u) => { S.hebSign = u; S.hebSignAt = nowStr(); }); },
     v: () => (!S.accept ? 'Cochez la case confirmant que vous avez lu les documents.' : !S.sign ? 'Signez vos documents puis cliquez sur « Signer les documents ».' : heb() && !S.hebSign ? 'L’attestation d’hébergement doit être signée par l’hébergeur.' : true) },
-  { t: 'Paiement', nx: 'Suivre mon dossier →', r: () => { const f = fml(), T = f.p * vatMul(); return `<h2>Paiement de l’acompte</h2><p class="sub">Récapitulatif de votre commande pour ${esc(S.soc.denom)}. Vous réglez 50 % maintenant ; le solde sera demandé à la remise du Kbis.</p>
- <div class="card" style="max-width:540px"><div style="display:flex;justify-content:space-between"><span>Formule ${f.n}</span><b>${eur(f.p)} HT</b></div>${nrHT() ? `<div style="display:flex;justify-content:space-between;color:var(--mute);margin-top:6px"><span>TVA</span><span>Non applicable (client non-résident)</span></div><div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><span>Total HT</span><b>${eur(T)}</b></div>` : `<div style="display:flex;justify-content:space-between;color:var(--mute);margin-top:6px"><span>TVA 20 %</span><span>${eur(f.p * 0.2)}</span></div><div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><span>Total TTC</span><b>${eur(T)}</b></div>`}
- <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:18px;color:var(--teal)"><span>Acompte à régler (50 %)</span><b>${eur(T / 2)}</b></div><div style="display:flex;justify-content:space-between;color:var(--mute);margin-top:4px"><span>Solde à la remise du Kbis (50 %)</span><span>${eur(T / 2)}</span></div><p style="font-size:13px;color:var(--mute)">${allIn() ? 'Notaire, annonce légale et frais de greffe inclus.' : 'Frais de greffe et d’annonce légale facturés en sus, au coût réel.'} Les options JurisWoo (notaire, domiciliation, traductions) sont réglées à part, par lien de paiement.</p></div>
- ${paid() ? `<div class="note"><b>Acompte de ${eur(T / 2)} confirmé ✓</b> — votre dossier est transmis à l’équipe JurisWoo.</div>` : SRV.returning ? '<div class="note">Paiement reçu par notre prestataire, confirmation en cours… Cette page se met à jour automatiquement.</div>' : `<div class="note">Paiement sécurisé par carte bancaire via Stripe. Vous serez redirigé vers la page de paiement puis ramené ici.</div><button type="button" class="btn pri" id="pay">Payer l’acompte de ${eur(T / 2)}</button>`}`; }, v: () => paid() || 'Réglez l’acompte pour continuer.' },
-  { t: 'Suivi du dossier', r: () => { const T = fml().p * vatMul(), last = SUIVI.length - 1, sv = suivi(); const st = SUIVI.map((s, k) => `<div style="${k <= sv ? '' : 'opacity:.45'}"><b>${k <= sv ? '✓ ' : ''}${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  { t: 'Paiement', nx: 'Suivre mon dossier →', r: () => { const P = priceBreakdown(); return `<h2>Paiement de l’acompte</h2><p class="sub">Récapitulatif de votre commande pour ${esc(S.soc.denom)}. Vous réglez maintenant 50 % des honoraires et la totalité des frais ; le solde des honoraires sera demandé à la remise du Kbis.</p>
+ ${priceTable(true)}
+ ${paid() ? `<div class="note"><b>Premier paiement de ${eur(P.first / 100)} confirmé ✓</b> — votre dossier est transmis à l’équipe JurisWoo.</div>` : SRV.returning ? '<div class="note">Paiement reçu par notre prestataire, confirmation en cours… Cette page se met à jour automatiquement.</div>' : `<div class="note">Paiement sécurisé par carte bancaire via Stripe. Vous serez redirigé vers la page de paiement puis ramené ici.</div><button type="button" class="btn pri" id="pay">Payer ${eur(P.first / 100)}</button>`}`; }, v: () => paid() || 'Réglez le premier paiement pour continuer.' },
+  { t: 'Suivi du dossier', r: () => { const T = (priceBreakdown().second / 100) * 2, last = SUIVI.length - 1, sv = suivi(); const st = SUIVI.map((s, k) => `<div style="${k <= sv ? '' : 'opacity:.45'}"><b>${k <= sv ? '✓ ' : ''}${s[0]}</b><span>${s[1]}</span></div>`).join('');
     const up = unpaidOpts(); const act = !paid() ? '<div class="note w" style="width:100%">Réglez l’acompte pour transmettre votre dossier à l’équipe JurisWoo.</div>' : up.length && sv >= 1 && sv < last - 1 ? `<div class="note w" style="width:100%">En attente du paiement de vos options JurisWoo : ${up.map((k) => esc(OPTIONS[k].l)).join(', ')}. Le lien de paiement vous est envoyé par e-mail par JurisWoo.</div>` : sv < last - 1 ? '<div class="note" style="width:100%">Votre dossier est entre les mains de l’équipe JurisWoo. Cette page est mise à jour à chaque étape de la procédure.</div>' : sv === last - 1 && !paid2() ? `<div class="note" style="width:100%">Votre dossier a été déposé au greffe. Réglez le solde de <b>${eur(T / 2)}</b> pour recevoir votre extrait Kbis.</div>${SRV.returning ? '<div class="note" style="width:100%">Paiement reçu, confirmation en cours…</div>' : `<button type="button" class="btn pri" id="pay2">Payer le solde de ${eur(T / 2)} et recevoir mon Kbis</button>`}` : paid2() && sv < last ? '<div class="note" style="width:100%">Solde réglé ✓ — votre extrait Kbis sera déposé ici dès sa réception du greffe.</div>' : '';
     return `<h2>${sv >= last ? 'Félicitations, votre société est immatriculée !' : 'Suivi de votre dossier'}</h2><p class="sub">${esc(S.soc.denom)} · ${S.forme} · étape ${sv + 1} sur ${SUIVI.length}</p>
  <div class="tl">${st}</div>
@@ -216,9 +216,9 @@ function dossier(c, ctx) {
   if (H) { A({ k: 'client', id: 'idHeb', l: `Pièce d’identité de l’hébergeur${ctx && S.siege.hebNom ? ' ' + S.siege.hebNom : ''}`, d: 'Si le siège est fixé chez un tiers qui vous héberge', cond: R && 'Si hébergé' });
     A({ k: 'client', id: 'domHeb', l: `Justificatif de domicile au nom de l’hébergeur${ctx && S.siege.hebNom ? ' ' + S.siege.hebNom : ''}`, d: 'De moins de 3 mois', cond: R && 'Si hébergé' }); }
   if (nr) A({ k: 'client', id: 'trad', l: 'Traductions assermentées', d: 'À déposer, ou à demander à JurisWoo', jwOk: 1 });
-  if (R || S.siege.type === 'domiciliation') A({ k: 'client', id: 'domic', l: 'Contrat de domiciliation', d: 'À déposer, ou domiciliation fournie par JurisWoo', jwOk: 1, cond: R && 'Si domiciliation' });
+  if (R || S.siege.type === 'domiciliation') A(nr && !R ? { k: 'client', id: 'domic', l: 'Contrat de domiciliation', d: 'Domiciliation fournie par JurisWoo (IDOMYOU, 12 mois), incluse dans votre formule', incl: 1 } : { k: 'client', id: 'domic', l: 'Contrat de domiciliation', d: 'À déposer, ou domiciliation fournie par JurisWoo', jwOk: 1, cond: R && 'Si domiciliation' });
   if (R || S.siege.type === 'local') A({ k: 'client', id: 'bail', l: 'Bail commercial ou titre de propriété', d: 'Justifiant l’occupation du local', cond: R && 'Si local' });
-  A({ k: 'client', id: 'depot', l: 'Attestation de dépôt des fonds', d: 'À déposer vous-même, ou dépôt du capital géré par JurisWoo', later: 1, jwOk: 1 });
+  A(nr && !R ? { k: 'client', id: 'depot', l: 'Attestation de dépôt des fonds', d: 'Dépôt du capital chez le notaire partenaire de JurisWoo, inclus dans votre formule. Vous versez le capital directement au notaire.', later: 1, incl: 1 } : { k: 'client', id: 'depot', l: 'Attestation de dépôt des fonds', d: R ? 'Délivrée par votre banque (résident) ou par le notaire partenaire (non-résident, inclus)' : 'Délivrée par votre banque après le dépôt du capital', later: 1 });
   if (c === 'nr-hue') A({ k: 'client', id: 'fonds', l: 'Justificatif de l’origine des fonds', d: 'Souvent demandé par la banque', opt: 1 });
   A({ k: 'client', id: 'regl', l: 'Diplôme, carte ou autorisation', d: 'Uniquement si l’activité est réglementée', opt: 1 });
   /* générés par la plateforme */
@@ -243,7 +243,7 @@ function dossier(c, ctx) {
 const SEC = { client: ['Documents à déposer par vous', 'Pièces justificatives'], gen: ['Documents générés par la plateforme', 'Rédigés automatiquement à partir de vos réponses'], jw: ['Documents transmis par JurisWoo', 'Ajoutés à votre dossier au fil de la procédure'] };
 const genReady = () => S.max >= 10;
 function badgeFor(p, mode) {
-  if (p.k === 'client') { const f = S.files[p.id]; if (f === '__jw' && OPTIONS[p.id]) { const s = optState(p.id); return s === 'incl' ? ['b-ok', 'Inclus dans « Tout compris »'] : s === 'paid' ? ['b-ok', 'Option payée'] : !paid() ? ['b-up', 'Demandé à JurisWoo'] : OPTIONS[p.id].p ? ['b-up', 'Lien de paiement envoyé'] : ['b-up', 'Devis en préparation']; } if (f === '__jw') return ['b-ok', 'Pris en charge par JurisWoo']; if (f) return ['b-ok', 'Reçu']; if (mode === 'ref' && p.cond) return ['b-opt', p.cond]; return p.opt ? ['b-opt', 'Facultatif'] : p.later && !p.jwOk ? ['b-opt', 'Plus tard'] : p.later ? ['b-opt', 'Plus tard ou via JurisWoo'] : p.jwOk ? ['b-up', 'À déposer ou via JurisWoo'] : ['b-up', 'À fournir']; }
+  if (p.k === 'client') { const f = S.files[p.id]; if (p.incl && mode !== 'ref' && f !== '__jw' && !(f && f !== '__jw')) return ['b-ok', 'Inclus dans votre formule']; if (f === '__jw' && OPTIONS[p.id]) { const s = optState(p.id); return s === 'first' ? ['b-ok', paid() ? 'Réglée avec le premier paiement' : 'Ajoutée au premier paiement'] : s === 'paid' ? ['b-ok', 'Option payée'] : !paid() ? ['b-up', 'Demandé à JurisWoo'] : ['b-up', 'Devis en préparation']; } if (f === '__jw') return ['b-ok', 'Pris en charge par JurisWoo']; if (f) return ['b-ok', 'Reçu']; if (mode === 'ref' && p.cond) return ['b-opt', p.cond]; return p.opt ? ['b-opt', 'Facultatif'] : p.later && !p.jwOk ? ['b-opt', 'Plus tard'] : p.later ? ['b-opt', 'Plus tard ou via JurisWoo'] : p.jwOk ? ['b-up', 'À déposer ou via JurisWoo'] : ['b-up', 'À fournir']; }
   if (p.k === 'gen') { if (mode === 'ref') return ['b-auto', (p.cond ? p.cond + ' · ' : '') + (p.id === 'heb' ? 'Signature de l’hébergeur' : SIGN_CLIENT.includes(p.id) ? 'Signature électronique' : 'Générée')]; if (!(mode === 'dossier' || genReady())) return ['b-auto', 'Générée, à signer électroniquement']; if (p.id === 'mandat' && jwSign()) return ['b-ok', 'Signé par les deux parties']; if (p.id === 'heb') return S.hebSign ? ['b-ok', 'Signé par l’hébergeur'] : ['b-up', 'Signature de l’hébergeur en attente']; return S.sign ? ['b-ok', 'Signé électroniquement'] : ['b-up', 'À signer']; }
   if (mode === 'ref') return ['b-auto', 'Fourni par JurisWoo'];
   return SRV.jwFiles[p.id] ? ['b-ok', (jwAt()[p.id] || SRV.jwFiles[p.id].at) ? 'Transmis le ' + (jwAt()[p.id] || isoToFr(SRV.jwFiles[p.id].at)) : 'Transmis'] : ['b-opt', 'En attente — ' + SUIVI[p.stage][0]];
@@ -253,13 +253,13 @@ function rowHTML(p, mode) { const b = badgeFor(p, mode), f = S.files[p.id]; let 
   if (mode !== 'ref') {
     if (p.k === 'client') { if (f && f !== '__jw') act += `<button type="button" class="up" data-cv="${p.id}" style="background:transparent">Voir</button>`;
       if (busy) act += '<span class="up" aria-live="polite">Envoi…</span>';
-      else if (!f || f === '__jw' || (mode === 'step' && !paid())) act += `<label class="up">${f && f !== '__jw' ? 'Remplacer' : 'Déposer'}<input type="file" accept="application/pdf" data-file="${p.id}"></label>`;
+      else if (!p.incl && (!f || f === '__jw' || (mode === 'step' && !paid()))) act += `<label class="up">${f && f !== '__jw' ? 'Remplacer' : 'Déposer'}<input type="file" accept="application/pdf" data-file="${p.id}"></label>`;
       if (p.jwOk && !paid() && (mode === 'step' || !f || f === '__jw')) act += `<button type="button" class="up" data-jw="${p.id}" style="background:transparent">${f === '__jw' ? 'Annuler la demande' : 'Je demande à JurisWoo'}</button>`; }
     if (p.k === 'gen' && mode === 'dossier') act += `<button type="button" class="up" data-view="${p.id}" style="background:transparent">Voir</button><button type="button" class="up" data-pdf="${p.id}" style="background:transparent">PDF</button>`;
     if (p.k === 'jw' && SRV.jwFiles[p.id]) act += `<button type="button" class="up" data-jv="${p.id}" style="background:transparent">Voir</button><button type="button" class="up" data-jv="${p.id}" data-p="1" style="background:transparent">PDF</button>`; }
   let opt = ''; const O = OPTIONS[p.id];
   if (mode !== 'ref' && p.k === 'client' && f === '__jw' && O) { const s = optState(p.id);
-    opt = `<div class="optbox"><b>Option JurisWoo : ${esc(O.l)}${O.p ? ' — ' + eur(O.p) + ' HT' : ''}</b><span>${esc(O.d)}</span>${s === 'incl' ? '<span>Inclus dans votre formule « Tout compris » : aucun paiement séparé.</span>' : s === 'paid' ? `<span>Payée le ${esc(SRV.admin.optPaid[p.id])} ✓</span>` : !paid() ? '<span>Le lien de paiement sécurisé vous sera envoyé par e-mail après le règlement de l’acompte.</span>' : O.p ? `<span>Lien de paiement sécurisé envoyé${SRV.admin.optSent[p.id] ? ' le ' + esc(SRV.admin.optSent[p.id]) : ''} à ${esc(S.dir.email || 'votre adresse e-mail')}.</span>` : ''}</div>`; }
+    opt = `<div class="optbox"><b>Option JurisWoo : ${esc(O.l)}${O.p ? ' — ' + eur(O.p) + ' TTC' : ''}</b><span>${esc(O.d)}</span>${s === 'first' ? `<span>${paid() ? 'Réglée avec votre premier paiement ✓' : 'Ajoutée à votre premier paiement.'}</span>` : s === 'paid' ? `<span>Payée le ${esc(SRV.admin.optPaid[p.id])} ✓</span>` : paid() ? `<span>Devis et lien de paiement envoyés${SRV.admin.optSent[p.id] ? ' le ' + esc(SRV.admin.optSent[p.id]) : ''} à ${esc(S.dir.email || 'votre adresse e-mail')}.</span>` : '<span>Le devis vous sera envoyé par e-mail sous 72 h après le premier paiement.</span>'}</div>`; }
   return `<li class="pi"><div><b>${esc(p.l)}</b><span>${esc(p.d)}</span>${opt}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="badge ${b[0]}">${esc(b[1])}</span>${act}</div></li>`; }
 function sections(list, mode) { return ['client', 'gen', 'jw'].map((k) => { const it = list.filter((p) => p.k === k); return it.length ? `<h3 style="font-size:18px;margin:22px 0 4px">${SEC[k][0]}</h3><p style="color:var(--mute);font-size:14px;margin:0 0 10px">${SEC[k][1]}</p><ul class="plist">${it.map((p) => rowHTML(p, mode)).join('')}</ul>` : ''; }).join(''); }
 
@@ -308,21 +308,39 @@ function docDomicile() { return `<h1>ATTESTATION DE DOMICILIATION</h1><p class="
 export const FORM_RES = [{ id: 'r-ess', n: 'Essentiel', p: 99, d: 'Vos documents générés, JurisWoo dépose le dossier', ul: ['Statuts et actes générés automatiquement', 'Signature électronique de tous les documents', 'Publication de l’annonce légale et dépôt au guichet unique', 'Suivi en ligne jusqu’au Kbis'] },
   { id: 'r-std', n: 'Standard', p: 149, d: 'Avec vérification par un juriste', tag: 'Recommandé', ul: ['Tout Essentiel', 'Vérification du dossier par un juriste partenaire', 'Correction des pièces avant le dépôt', 'Support par e-mail'] },
   { id: 'r-pre', n: 'Premium', p: 249, d: 'Accompagnement prioritaire', ul: ['Tout Standard', 'Traitement prioritaire du dossier', 'Rendez-vous de 30 min avec un juriste', 'Aide à l’ouverture du compte bancaire professionnel'] }];
-export const FORM_NR = [{ id: 'n-ess', n: 'Essentiel', p: 690, d: 'Création à distance, sans vous déplacer', ul: ['Questionnaire et pièces adaptés aux non-résidents', 'Statuts et actes générés, signés électroniquement', 'Vérification par un juriste partenaire', 'Annonce légale et dépôt au guichet unique'] },
-  { id: 'n-std', n: 'Standard', p: 990, d: 'Accompagnement complet à distance', tag: 'Recommandé', ul: ['Tout Essentiel', 'Contrôle d’identité (KYC) et des documents étrangers', 'Coordination avec le notaire et la domiciliation', 'Aide à l’ouverture du compte bancaire professionnel'] },
-  { id: 'n-all', n: 'Tout compris', p: 1490, d: 'Notaire et frais légaux inclus', ul: ['Tout Standard', 'Dépôt du capital chez le notaire partenaire inclus', 'Annonce légale et frais de greffe inclus', 'Traitement prioritaire et rendez-vous de 30 min avec un juriste'] }];
+export const FORM_NR = [{ id: 'n-uni', n: 'Formule non-résident', p: 400, d: 'Création complète à distance, frais de création compris', tag: 'Tout compris', ul: ['Dépôt du capital chez le notaire partenaire', 'Domiciliation du siège à Paris pendant 12 mois', 'Annonce légale, immatriculation au RCS et bénéficiaires effectifs', 'Statuts et actes signés électroniquement, suivi jusqu’au Kbis'] }];
 const FORMULES_FOR = () => (S.residence === 'ETR' ? FORM_NR : FORM_RES);
-const allIn = () => S.formule === 'n-all';
-// Non-résidents : prestation JurisWoo facturée HT, sans TVA (décision du 12/12/2026). Résidents : TTC (TVA 20 %).
+// Non-résidents : formule unique, honoraires 400 € HT sans TVA + frais de création. Résidents : honoraires TTC (TVA 20 %) + frais légaux.
 const nrHT = () => S.residence === 'ETR';
-const vatMul = () => (nrHT() ? 1 : 1.2);
-/* options payantes JurisWoo : un lien de paiement est envoyé quand le client les choisit */
-export const OPTIONS = { depot: { l: 'Dépôt du capital chez le notaire partenaire', p: 290, d: 'Honoraires du notaire (348 € TTC), refacturés à leur coût réel. Le capital, lui, est versé par vous directement au notaire.' },
-  domic: { l: 'Domiciliation du siège en France (12 mois)', p: 178.8, d: '17,88 € TTC par mois (14,90 € HT), facturés pour 12 mois.' },
+/* Frais de création (centimes TTC), d'après les feuilles de route JurisWoo du 11/12/2026.
+   À garder identiques dans supabase/functions/create-incorporation-checkout. */
+export const FEES = { notaire: 36000, annonceSASU: 17040, annonceSAS: 23880, rcs: 3745, be: 2141, domic: 14256 };
+/** Décomposition du prix (en centimes) : honoraires, frais, premier paiement, solde au Kbis. */
+export function priceBreakdown(st) {
+  const s = st || S; const nr = s.residence === 'ETR';
+  const f = (nr ? FORM_NR : FORM_RES).find((x) => x.id === s.formule) || (nr ? FORM_NR[0] : FORM_RES[1]);
+  const honoHT = Math.round(f.p * 100), honoTotal = nr ? honoHT : Math.round(honoHT * 1.2);
+  const sas = s.forme === 'SAS';
+  const lines = [];
+  if (nr) lines.push(['Dépôt de capital (honoraires du notaire)', FEES.notaire]);
+  lines.push([`Annonce légale de constitution ${sas ? 'SAS' : 'SASU'}`, sas ? FEES.annonceSAS : FEES.annonceSASU]);
+  lines.push(['Immatriculation au RCS', FEES.rcs], ['Déclaration des bénéficiaires effectifs', FEES.be]);
+  if (nr || (s.siege?.type === 'domiciliation' && s.files?.domic === '__jw')) lines.push(['Domiciliation 12 mois (IDOMYOU)', FEES.domic]);
+  const frais = lines.reduce((a, l) => a + l[1], 0), half = Math.ceil(honoTotal / 2);
+  return { nr, formule: f, honoHT, honoTotal, vat: honoTotal - honoHT, lines, frais, first: half + frais, second: honoTotal - half, total: honoTotal + frais };
+}
+function priceTable(full) { const P = priceBreakdown(); const row = (a, b, st = '') => `<div style="display:flex;justify-content:space-between;gap:12px;${st}"><span>${a}</span><b style="font-weight:${st.includes('teal') ? 700 : 600}">${b}</b></div>`;
+  return `<div class="card" style="max-width:560px;margin-top:16px;display:grid;gap:6px">${row(`Honoraires JurisWoo — ${esc(P.formule.n)}`, eur(P.honoHT / 100) + ' HT')}${P.nr ? row('TVA', 'Non applicable (client non-résident)', 'color:var(--mute)') : row('TVA 20 %', eur(P.vat / 100), 'color:var(--mute)')}
+ <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-size:14px;color:var(--mute)">${P.nr ? 'Frais de création' : 'Frais légaux'} (réglés au nom de la société, à l’euro près)</div>${P.lines.map((l) => row(esc(l[0]), eur(l[1] / 100), 'font-size:14px')).join('')}
+ ${row(P.nr ? 'Sous-total frais de création' : 'Sous-total frais légaux', eur(P.frais / 100), 'font-size:14px')}
+ <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px">${row('Total', eur(P.total / 100))}</div>
+ ${full || true ? `${row('À la commande : 50 % des honoraires + frais', eur(P.first / 100), 'font-size:18px;color:var(--teal)')}${row('À la remise du Kbis : 50 % des honoraires', eur(P.second / 100), 'color:var(--mute)')}` : ''}</div>`; }
+/* Options JurisWoo demandées à l'étape « Pièces obligatoires » */
+export const OPTIONS = { domic: { l: 'Domiciliation du siège à Paris (IDOMYOU, 12 mois)', p: 142.56, d: '9,90 € HT par mois en engagement annuel, réglés avec votre premier paiement.' },
   trad: { l: 'Traductions assermentées', p: null, d: 'Sur devis, selon le nombre de pages. Devis et lien de paiement envoyés sous 72 h.' } };
-const optState = (k) => (k === 'depot' && allIn() ? 'incl' : SRV.admin.optPaid[k] ? 'paid' : 'sent');
+const optState = (k) => (k === 'domic' ? 'first' : SRV.admin.optPaid[k] ? 'paid' : 'sent');
 const unpaidOpts = () => Object.keys(OPTIONS).filter((k) => S.files[k] === '__jw' && OPTIONS[k].p && optState(k) === 'sent');
-export const SUIVI = [['Dossier reçu', 'Acompte de 50 % réglé, pièces et actes réceptionnés'], ['Société en formation', 'Vérification de vos statuts, pièces et informations par un juriste JurisWoo'], ['Mandat contresigné par JurisWoo', 'Le mandat est signé par les deux parties'], ['Annonce légale publiée', 'JurisWoo publie l’avis et transmet l’attestation de parution'], ['Dossier déposé au guichet unique (INPI)', 'JurisWoo transmet les synthèses du guichet unique'], ['Kbis disponible', 'Solde de 50 % réglé, extrait Kbis remis']];
+export const SUIVI = [['Dossier reçu', 'Premier paiement réglé, pièces et actes réceptionnés'], ['Société en formation', 'Vérification de vos statuts, pièces et informations par un juriste JurisWoo'], ['Mandat contresigné par JurisWoo', 'Le mandat est signé par les deux parties'], ['Annonce légale publiée', 'JurisWoo publie l’avis et transmet l’attestation de parution'], ['Dossier déposé au guichet unique (INPI)', 'JurisWoo transmet les synthèses du guichet unique'], ['Kbis disponible', 'Solde des honoraires réglé, extrait Kbis remis']];
 const fml = () => FORMULES_FOR().find((x) => x.id === S.formule) || FORMULES_FOR()[1];
 function docMandat() { const D = DIRT() + (S.dir.civ === 'Mme' && DIRT() === 'Président' ? 'e' : '');
   return `<h1>MANDAT</h1><p>Je soussigné${S.dir.civ === 'Mme' ? 'e' : ''},</p>
@@ -413,7 +431,7 @@ function demoState() { return Object.assign(blank(), { residence: 'ETR', nat: 'a
   siege: { type: 'domiciliation', adresse: '12 avenue Jean Médecin', cp: '06000', ville: 'Nice', occup: 'Propriétaire', hebNom: '' },
   dir: { civ: 'M.', prenom: 'Karim', nom: 'Benali', naiss: '1985-03-14', lieu: 'Oran (Algérie)', nat: 'algérienne', adresse: '24 rue Larbi Ben M’hidi, Alger', pays: 'Algérie', pere: 'Ahmed Benali', mere: 'Fatima Haddad', email: 'k.benali@exemple.com' },
   assoc: [{ prenom: 'Karim', nom: 'Benali', adresse: '24 rue Larbi Ben M’hidi, Alger, Algérie', apport: '6000', dir: true }, { prenom: 'Sofia', nom: 'Martin', adresse: '8 rue de France, 06000 Nice', apport: '4000' }],
-  liberation: '50', fisc: { regime: 'IS', tva: 'réel simplifié', cloture: '31 décembre', premier: '2027-12-31' }, formule: 'n-std', files: { trad: '__jw', domic: '__jw' }, step: 8, max: 8 }); }
+  liberation: '50', fisc: { regime: 'IS', tva: 'réel simplifié', cloture: '31 décembre', premier: '2027-12-31' }, formule: 'n-uni', files: { trad: '__jw' }, step: 8, max: 8 }); }
 
 function mergeFiles() { for (const [k, v] of Object.entries(SRV.files)) if (S.files[k] !== '__jw') S.files[k] = v.name; for (const k of Object.keys(S.files)) if (S.files[k] !== '__jw' && !SRV.files[k]) delete S.files[k]; }
 
@@ -488,6 +506,7 @@ export function dossierView(state, server) {
       company: S.soc.denom, forme: S.forme, capital: S.forme ? capital() : 0, director: dirName(), siege: siegeAdr(),
       formule, docs: genDocs(), pieces: S.forme ? dossier(cat(), true) : [],
       hosted: heb(),
+      price: S.formule ? priceBreakdown() : null,
     };
   } finally { S = prevS; SRV = prevSRV; }
 }
@@ -496,7 +515,7 @@ export function dossierView(state, server) {
 export const STEP_TITLES = STEPS.map((s) => s.t);
 
 /** Plan et prix payé (centimes : TTC pour les résidents, HT pour les non-résidents) d'une formule — doit rester aligné avec create-incorporation-checkout. */
-export function formulePriceCents(id) { const r = FORM_RES.find((x) => x.id === id); if (r) return Math.round(r.p * 120); const n = FORM_NR.find((x) => x.id === id); return n ? Math.round(n.p * 100) : null; }
+export function formulePriceCents(state) { return priceBreakdown(sanitize(state)).total; }
 
 /** Champs « à plat » lus par d'autres écrans (Mes entreprises, mandats, juristes). */
 export function flatAnswers(state) {

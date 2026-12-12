@@ -27,6 +27,7 @@ interface IncorporationRow {
   plan: string | null;
   payment_status: string;
   status: string;
+  answers: Record<string, string> | null;
 }
 
 // Same values as src/shared/lib/companyIncorporation.ts (FRANCE_PLANS /
@@ -35,7 +36,7 @@ interface IncorporationRow {
 // changes. Tier is fully determined client-side by residency + legal form
 // (see determineFrancePlan) — this function only resolves the already-
 // chosen `plan` key to its Stripe price, same as before.
-type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string; productName?: string; taxLabel?: string };
+type PlanPrice = { priceCents: number; stripePriceId: string; stripeProductId: string; productName?: string; depositCents?: number; balanceCents?: number };
 
 const FRANCE_PLANS: Record<string, PlanPrice> = {
   "790": { priceCents: 79000, stripePriceId: "price_1UIrOp3p35nLtrvwXClFk12F", stripeProductId: "prod_VJUNxbeKXy6eG6" }, // Resident, SASU/EURL
@@ -50,31 +51,49 @@ const COMPLEX_FRANCE_PLAN_KEY = "1690";
 const ALGERIA_PACK: PlanPrice = { priceCents: 249000, stripePriceId: "price_1UAXu23p35nLtrvwlZvQNrrM", stripeProductId: "prod_VAthXJPewhMPV2" };
 
 // Formules du parcours « Créer mon entreprise » repris de la maquette du
-// client (2026-12-12). Prix HT de la prestation JurisWoo ; le résident règle le
-// TTC (TVA 20 %), le non-résident le HT, en deux fois. Même table que FORM_RES / FORM_NR dans
-// src/shared/lib/creationMaquette.ts — à garder alignées. Ces formules n'ont
-// pas de prix Stripe préenregistré : le montant est porté par price_data.
-// Les anciennes clés (790/990/1290/1690) restent valables pour les dossiers
-// ouverts avant le changement.
-const MK_PLANS: Record<string, { htCents: number; name: string }> = {
-  "r-ess": { htCents: 9900, name: "Création de société — Formule Essentiel (résident)" },
-  "r-std": { htCents: 14900, name: "Création de société — Formule Standard (résident)" },
-  "r-pre": { htCents: 24900, name: "Création de société — Formule Premium (résident)" },
-  "n-ess": { htCents: 69000, name: "Création de société — Formule Essentiel (non-résident)" },
-  "n-std": { htCents: 99000, name: "Création de société — Formule Standard (non-résident)" },
-  "n-all": { htCents: 149000, name: "Création de société — Formule Tout compris (non-résident)" },
+// client (2026-12-12), d'après les feuilles de route JurisWoo du 11/12/2026.
+// Même calcul que priceBreakdown() dans src/shared/lib/creationMaquette.ts —
+// à garder identiques. Pas de prix Stripe préenregistré : montants portés par
+// price_data. Les anciennes clés (790/990/1290/1690) restent valables.
+//   Résidents (r-*) : honoraires HT + TVA 20 % ; frais légaux (annonce, RCS,
+//     bénéficiaires effectifs) + domiciliation si demandée à JurisWoo.
+//   Non-résidents (n-uni) : honoraires 400 € HT sans TVA ; frais de création
+//     (notaire, annonce, RCS, bénéficiaires effectifs, domiciliation 12 mois).
+//   1er paiement : 50 % des honoraires + 100 % des frais ; solde : 50 % des honoraires.
+const MK_HONO_HT: Record<string, { cents: number; name: string }> = {
+  "r-ess": { cents: 9900, name: "Formule Essentiel (résident)" },
+  "r-std": { cents: 14900, name: "Formule Standard (résident)" },
+  "r-pre": { cents: 24900, name: "Formule Premium (résident)" },
+  "n-uni": { cents: 40000, name: "Formule non-résident" },
 };
+const FEES = { notaire: 36000, annonceSASU: 17040, annonceSAS: 23880, rcs: 3745, be: 2141, domic: 14256 };
 
-function resolvePrice(country: string, plan: string | null): PlanPrice | null {
-  if (country === "Algérie") return ALGERIA_PACK;
-  if (!plan) return null;
-  const mk = MK_PLANS[plan];
-  // Résidents : TTC (TVA 20 %). Non-résidents (n-*) : facturés HT, sans TVA (décision du 12/12/2026).
-  if (mk) {
-    const nonResident = plan.startsWith("n-");
-    return { priceCents: nonResident ? mk.htCents : Math.round(mk.htCents * 1.2), stripePriceId: "", stripeProductId: "", productName: mk.name, taxLabel: nonResident ? "HT" : "TTC" };
-  }
-  return FRANCE_PLANS[plan] ?? null;
+function mkPrice(incorp: IncorporationRow): PlanPrice | null {
+  const plan = incorp.plan ?? "";
+  const hono = MK_HONO_HT[plan];
+  if (!hono) return null;
+  let mk: { siege?: { type?: string }; files?: Record<string, string> } = {};
+  try { mk = JSON.parse(incorp.answers?.["mk"] ?? "{}"); } catch { mk = {}; }
+  const nr = plan.startsWith("n-");
+  const honoTotal = nr ? hono.cents : Math.round(hono.cents * 1.2);
+  let frais = (incorp.legal_form === "SAS" ? FEES.annonceSAS : FEES.annonceSASU) + FEES.rcs + FEES.be;
+  if (nr) frais += FEES.notaire + FEES.domic;
+  else if (mk.siege?.type === "domiciliation" && mk.files?.["domic"] === "__jw") frais += FEES.domic;
+  const half = Math.ceil(honoTotal / 2);
+  return {
+    priceCents: honoTotal + frais,
+    stripePriceId: "",
+    stripeProductId: "",
+    productName: `Création ${incorp.legal_form ?? "de société"} — ${hono.name}`,
+    depositCents: half + frais,
+    balanceCents: honoTotal - half,
+  };
+}
+
+function resolvePrice(incorp: IncorporationRow): PlanPrice | null {
+  if (incorp.country === "Algérie") return ALGERIA_PACK;
+  if (!incorp.plan) return null;
+  return mkPrice(incorp) ?? FRANCE_PLANS[incorp.plan] ?? null;
 }
 
 // ── Instalments ─────────────────────────────────────────────────────────
@@ -100,18 +119,18 @@ function instalmentLineItem(
   price: PlanPrice,
   phase: PaymentPhase,
 ): Stripe.Checkout.SessionCreateParams.LineItem {
-  const unit_amount = amountForPhase(price.priceCents, phase);
-  if (!price.stripeProductId) {
-    const label = phase === "deposit" ? "acompte 50 %" : "solde 50 %";
+  if (price.depositCents !== undefined && price.balanceCents !== undefined) {
+    const label = phase === "deposit" ? "à la commande (50 % des honoraires + frais de création)" : "solde des honoraires (remise du Kbis)";
     return {
       quantity: 1,
       price_data: {
         currency: "eur",
-        product_data: { name: `${price.productName ?? "Création de société"} — ${label} (${price.taxLabel ?? "TTC"})` },
-        unit_amount,
+        product_data: { name: `${price.productName ?? "Création de société"} — ${label}` },
+        unit_amount: phase === "deposit" ? price.depositCents : price.balanceCents,
       },
     };
   }
+  const unit_amount = amountForPhase(price.priceCents, phase);
   return {
     quantity: 1,
     price_data: {
@@ -213,7 +232,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: incorp, error: incorpError } = await admin
     .from("company_incorporation_requests")
-    .select("id, client_id, country, legal_form, plan, payment_status, status")
+    .select("id, client_id, country, legal_form, plan, payment_status, status, answers")
     .eq("id", requestId)
     .maybeSingle<IncorporationRow>();
   if (incorpError) return json({ error: incorpError.message }, 500);
@@ -250,7 +269,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Complete the residency and legal form questions before checking out." }, 400);
   }
 
-  const price = resolvePrice(incorp.country, incorp.plan);
+  const price = resolvePrice(incorp);
   if (!price) {
     return json({ error: `No Stripe price configured for ${incorp.country}${incorp.plan ? ` / ${incorp.plan}` : ""}.` }, 400);
   }

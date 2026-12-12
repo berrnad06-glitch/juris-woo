@@ -257,18 +257,28 @@ export function AdminCreationCase({ id }: { id: string }) {
           <div className="jw-summary-row">
             <span>Formule</span>
             <div>
-              {view.formule
-                ? `${view.formule.n} — ${view.formule.p.toLocaleString("fr-FR")} € HT${s.residence === "ETR" ? " (non-résident : facturé HT, sans TVA)" : ` (${(view.formule.p * 1.2).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} € TTC)`}`
-                : "—"}
+              {view.price ? (
+                <>
+                  {view.price.formule.n} — honoraires {eur(view.price.honoHT)} HT
+                  {view.price.nr ? " (sans TVA)" : ` (${eur(view.price.honoTotal)} TTC)`}
+                  <br />
+                  {view.price.lines.map(([l, c]) => `${l} : ${eur(c)}`).join(" · ")}
+                  <br />
+                  <b>Total {eur(view.price.total)}</b> — à la commande {eur(view.price.first)}, à la
+                  remise du Kbis {eur(view.price.second)}
+                </>
+              ) : (
+                "—"
+              )}
             </div>
           </div>
           <div className="jw-summary-row">
             <span>Paiement</span>
             <div>
               {paid2
-                ? `Payé en totalité (acompte ${eur(row.deposit_paid_cents)}, solde ${eur(row.balance_paid_cents)})`
+                ? `Payé en totalité (1er paiement ${eur(row.deposit_paid_cents)}, solde ${eur(row.balance_paid_cents)})`
                 : paid
-                  ? `Acompte de ${eur(row.deposit_paid_cents)} réglé — solde en attente`
+                  ? `1er paiement de ${eur(row.deposit_paid_cents)} réglé — solde en attente`
                   : "Non payé (dossier en cours de saisie par le client)"}
             </div>
           </div>
@@ -415,7 +425,9 @@ export function AdminCreationCase({ id }: { id: string }) {
             const f = srv.files[p.id];
             const asked = s.files[p.id] === "__jw";
             const opt = OPTIONS[p.id];
-            const included = p.id === "depot" && s.formule === "n-all";
+            // La domiciliation demandée à JurisWoo est réglée avec le premier paiement ;
+            // seules les traductions (sur devis) passent par un lien de paiement.
+            const included = p.id === "domic" || !!(p as { incl?: number }).incl;
             return (
               <div className="clt-doc-checklist__row" key={p.id}>
                 <div className="clt-doc-checklist__info">
@@ -424,12 +436,14 @@ export function AdminCreationCase({ id }: { id: string }) {
                     {f
                       ? `Reçu · ${f.name}`
                       : asked
-                        ? `Demandé à JurisWoo${opt ? ` — option ${opt.l}${included ? " (incluse dans « Tout compris »)" : opt.p ? ` (${opt.p.toLocaleString("fr-FR")} € HT)` : " (sur devis)"}` : ""}`
-                        : p.opt
-                          ? "Facultatif — non fourni"
-                          : p.later
-                            ? "À fournir plus tard"
-                            : "Non fourni"}
+                        ? `Demandé à JurisWoo${opt ? ` — ${opt.l}${included ? " (réglée avec le premier paiement)" : " (sur devis)"}` : ""}`
+                        : (p as { incl?: number }).incl
+                          ? "Inclus dans la formule non-résident (fourni par JurisWoo)"
+                          : p.opt
+                            ? "Facultatif — non fourni"
+                            : p.later
+                              ? "À fournir plus tard"
+                              : "Non fourni"}
                     {asked && opt && !included && srv.admin.optSent[p.id]
                       ? ` · lien envoyé le ${srv.admin.optSent[p.id]}`
                       : ""}
