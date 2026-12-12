@@ -75,7 +75,8 @@ function mkPrice(incorp: IncorporationRow): PlanPrice | null {
   try { mk = JSON.parse(incorp.answers?.["mk"] ?? "{}"); } catch { mk = {}; }
   const nr = plan.startsWith("n-");
   const honoTotal = nr ? hono.cents : Math.round(hono.cents * 1.2);
-  let frais = (incorp.legal_form === "SAS" ? FEES.annonceSAS : FEES.annonceSASU) + FEES.rcs + FEES.be;
+  // Non-résidents : prix unique (731,82 € de frais), quelle que soit la forme (décision du 12/12/2026).
+  let frais = (!nr && incorp.legal_form === "SAS" ? FEES.annonceSAS : FEES.annonceSASU) + FEES.rcs + FEES.be;
   if (nr) frais += FEES.notaire + FEES.domic;
   else if (mk.siege?.type === "domiciliation" && mk.files?.["domic"] === "__jw") frais += FEES.domic;
   const half = Math.ceil(honoTotal / 2);

@@ -322,7 +322,9 @@ export function priceBreakdown(st) {
   const sas = s.forme === 'SAS';
   const lines = [];
   if (nr) lines.push(['Dépôt de capital (honoraires du notaire)', FEES.notaire]);
-  lines.push([`Annonce légale de constitution ${sas ? 'SAS' : 'SASU'}`, sas ? FEES.annonceSAS : FEES.annonceSASU]);
+  // Non-résidents : prix unique (731,82 € de frais de création), quelle que soit la forme (décision du 12/12/2026).
+  if (nr) lines.push(['Annonce légale de constitution', FEES.annonceSASU]);
+  else lines.push([`Annonce légale de constitution ${sas ? 'SAS' : 'SASU'}`, sas ? FEES.annonceSAS : FEES.annonceSASU]);
   lines.push(['Immatriculation au RCS', FEES.rcs], ['Déclaration des bénéficiaires effectifs', FEES.be]);
   if (nr || (s.siege?.type === 'domiciliation' && s.files?.domic === '__jw')) lines.push(['Domiciliation 12 mois (IDOMYOU)', FEES.domic]);
   const frais = lines.reduce((a, l) => a + l[1], 0), half = Math.ceil(honoTotal / 2);
