@@ -119,7 +119,7 @@ Deno.serve(async (req: Request) => {
   if (userError || !userData?.user) return json({ error: "Invalid session" }, 401);
   const caller = userData.user;
 
-  let body: { documentId?: string };
+  let body: { documentId?: string; promoCode?: string };
   try {
     body = await req.json();
   } catch {
@@ -201,14 +201,45 @@ Deno.serve(async (req: Request) => {
   // client straight to the Track page (/dashboard/verification/$id)
   // instead of leaving them on My Documents. Same origin-fallback pattern
   // as create-checkout-session.
+  // Code promo (12/12/2026) : même table que la création d'entreprise. Un
+  // document se paie en une fois : il coûte 2 × unit_cents (1 € pour
+  // JWTEST1EUR), comme une création payée en deux versements de 0,50 €.
+  let promo: { code: string; unit_cents: number } | null = null;
+  const entered = (body.promoCode ?? "").trim().toUpperCase();
+  if (entered) {
+    const { data: p } = await admin
+      .from("promo_codes")
+      .select("code, unit_cents, active, max_uses, used_count, expires_at")
+      .eq("code", entered)
+      .maybeSingle<{ code: string; unit_cents: number; active: boolean; max_uses: number | null; used_count: number; expires_at: string | null }>();
+    const valid = !!p && p.active &&
+      (!p.expires_at || new Date(p.expires_at).getTime() > Date.now()) &&
+      (p.max_uses === null || p.used_count < p.max_uses);
+    if (!valid || !p) return json({ error: "Code promo invalide ou expiré." }, 400);
+    await admin.from("promo_codes").update({ used_count: p.used_count + 1 }).eq("code", p.code);
+    promo = { code: p.code, unit_cents: p.unit_cents };
+  }
+  let lineItem: Stripe.Checkout.SessionCreateParams.LineItem = { price: price.stripePriceId, quantity: 1 };
+  if (promo) {
+    const stripePrice = await stripe.prices.retrieve(price.stripePriceId);
+    lineItem = {
+      quantity: 1,
+      price_data: {
+        currency: "eur",
+        product: typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id,
+        unit_amount: promo.unit_cents * 2,
+      },
+    };
+  }
+
   const origin = req.headers.get("origin") || "https://www.juriswoo.my";
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
-    line_items: [{ price: price.stripePriceId, quantity: 1 }],
+    line_items: [lineItem],
     success_url: `${origin}/dashboard/documents?checkout=success&doc=${doc.id}`,
     cancel_url: `${origin}/dashboard/documents?checkout=cancelled&doc=${doc.id}`,
-    metadata: { kind: "document_generation", document_id: doc.id, client_id: profile.id },
+    metadata: { kind: "document_generation", document_id: doc.id, client_id: profile.id, promo_code: promo?.code ?? "" },
     // One-time (mode: 'payment') Checkout Sessions don't generate a real
     // Stripe Invoice by default — only subscription-mode sessions do
     // that automatically. Without this, list-invoices (which reads

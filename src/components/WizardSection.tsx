@@ -386,6 +386,8 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   // only runs from the webhook once payment actually confirms.
   const [checkoutPending, setCheckoutPending] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  // Code promo facultatif, vérifié côté serveur par create-document-checkout.
+  const [promoCode, setPromoCode] = useState("");
   // "Other jurisdiction" routes into the existing enterprise_inquiries
   // flow (EnterpriseInquiryModal) rather than a new inquiry mechanism —
   // same underlying need (something outside the standard catalog,
@@ -619,7 +621,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
   const startCheckout = async (documentId: string) => {
     setCheckoutPending(true);
     setCheckoutError("");
-    const result = await callCreateDocumentCheckout(documentId);
+    const result = await callCreateDocumentCheckout(documentId, promoCode.trim());
     if (!result.ok) {
       setCheckoutPending(false);
       setCheckoutError(result.message);
@@ -1718,6 +1720,18 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                     )}
                     {!busy && t("wizard.actions.previewDraft")}
                   </button>
+                )}
+                {currentStep === LAST_STEP && genState === "preview" && auth.mode === "dashboard" && (
+                  <input
+                    type="text"
+                    className="jw-input"
+                    aria-label="Code promo"
+                    placeholder="Code promo (facultatif)"
+                    autoComplete="off"
+                    value={promoCode}
+                    onChange={(e) => setPromoCode(e.target.value)}
+                    style={{ maxWidth: 220 }}
+                  />
                 )}
                 {currentStep === LAST_STEP && genState === "preview" && (
                   <button

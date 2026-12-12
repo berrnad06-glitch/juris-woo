@@ -209,11 +209,12 @@ export function ResumePaymentAction({
   const [error, setError] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [promoCode, setPromoCode] = useState('');
 
   async function handleResume() {
     setPending(true);
     setError('');
-    const result = await callCreateDocumentCheckout(doc.id);
+    const result = await callCreateDocumentCheckout(doc.id, promoCode.trim());
     if (!result.ok) {
       setError(result.message);
       setPending(false);
@@ -244,6 +245,17 @@ export function ResumePaymentAction({
 
   return (
     <div className="clt-doc-actions-group">
+      <input
+        type="text"
+        className="jw-input"
+        aria-label="Code promo"
+        placeholder="Code promo"
+        autoComplete="off"
+        value={promoCode}
+        onChange={(e) => setPromoCode(e.target.value)}
+        disabled={pending || deleting}
+        style={{ maxWidth: 130, padding: '4px 8px', fontSize: 13 }}
+      />
       <button
         type="button"
         className="jw-btn jw-btn-primary jw-btn-sm"

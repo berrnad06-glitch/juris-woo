@@ -8,9 +8,9 @@ export type DocumentCheckoutResult = { ok: true; url: string } | { ok: false; me
 // both right after the wizard's submit-insert and to resume/retry
 // checkout for a document still sitting at status 'pending_payment'
 // (e.g. the client abandoned the first Checkout session).
-export async function callCreateDocumentCheckout(documentId: string): Promise<DocumentCheckoutResult> {
+export async function callCreateDocumentCheckout(documentId: string, promoCode?: string): Promise<DocumentCheckoutResult> {
   const { data, error } = await supabase.functions.invoke('create-document-checkout', {
-    body: { documentId },
+    body: { documentId, ...(promoCode ? { promoCode } : {}) },
   });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };
   if (typeof data?.url !== 'string') return { ok: false, message: 'No checkout URL returned.' };

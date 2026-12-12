@@ -18,7 +18,7 @@ alter table public.promo_codes enable row level security;
 alter table public.company_incorporation_requests
   add column if not exists promo_code text references public.promo_codes(code);
 
--- Code de test : 0,50 € + 0,50 € = 1 €, 5 utilisations, jusqu'au 31/12/2026.
+-- Code de test : création 0,50 € + 0,50 €, document 1 €. 10 utilisations (créations + documents), jusqu'au 31/12/2026.
 insert into public.promo_codes (code, unit_cents, max_uses, expires_at, note)
-values ('JWTEST1EUR', 50, 5, '2026-12-31 23:59:59+01', 'Test du parcours création (résident et non-résident)')
+values ('JWTEST1EUR', 50, 10, '2026-12-31 23:59:59+01', 'Test création d''entreprise (résident, non-résident) et documents')
 on conflict (code) do nothing;
