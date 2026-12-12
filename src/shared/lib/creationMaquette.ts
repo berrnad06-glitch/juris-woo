@@ -330,7 +330,7 @@ export function priceBreakdown(st) {
   const frais = lines.reduce((a, l) => a + l[1], 0), half = Math.ceil(honoTotal / 2);
   return { nr, formule: f, honoHT, honoTotal, vat: honoTotal - honoHT, lines, frais, first: half + frais, second: honoTotal - half, total: honoTotal + frais };
 }
-function priceTable(full) { const P = priceBreakdown(); const row = (a, b, st = '') => `<div style="display:flex;justify-content:space-between;gap:12px;${st}"><span>${a}</span><b style="font-weight:${st.includes('teal') ? 700 : 600}">${b}</b></div>`;
+function priceTable(full) { const P = priceBreakdown(); const row = (a, b, st = '') => `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;${st}"><span style="flex:1 1 auto">${a}</span><b style="font-weight:${st.includes('teal') ? 700 : 600};text-align:right;${/€|HT$/.test(b) ? 'white-space:nowrap;flex:none' : 'flex:0 1 55%'}">${b}</b></div>`;
   return `<div class="card" style="max-width:560px;margin-top:16px;display:grid;gap:6px">${row(`Honoraires JurisWoo — ${esc(P.formule.n)}`, eur(P.honoHT / 100) + ' HT')}${P.nr ? row('TVA', 'Non applicable (client non-résident)', 'color:var(--mute)') : row('TVA 20 %', eur(P.vat / 100), 'color:var(--mute)')}
  <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-size:14px;color:var(--mute)">${P.nr ? 'Frais de création' : 'Frais légaux'} (réglés au nom de la société, à l’euro près)</div>${P.lines.map((l) => row(esc(l[0]), eur(l[1] / 100), 'font-size:14px')).join('')}
  ${row(P.nr ? 'Sous-total frais de création' : 'Sous-total frais légaux', eur(P.frais / 100), 'font-size:14px')}

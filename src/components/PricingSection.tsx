@@ -1,18 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { FRANCE_PLANS, ALGERIA_PACK } from "../shared/lib/companyIncorporation";
+import { FORM_RES } from "../shared/lib/creationMaquetteApi";
 
 // Teaser for the homepage — mirrors the 3 real products shown in full on
 // /pricing (src/routes/pricing.tsx), same jwp-plan card family, same
-// source-of-truth constants (FRANCE_PLANS/ALGERIA_PACK) so this can't
+// source-of-truth constants (FORM_RES, the same table the incorporation flow uses) so this can't
 // drift from the real prices. Kept intentionally light: one line per
 // product rather than the full feature lists shown on the pricing page.
 export function PricingSection() {
   const { t } = useTranslation();
-  const franceFrom = Math.min(...Object.values(FRANCE_PLANS).map((p) => p.priceCents)) / 100;
+  const franceFrom = Math.min(...FORM_RES.map((p) => p.p));
 
   return (
-    <section className="jw-section jwp-plans" id="pricing" style={{ paddingTop: 60, paddingBottom: 60 }}>
+    <section
+      className="jw-section jwp-plans"
+      id="pricing"
+      style={{ paddingTop: 60, paddingBottom: 60 }}
+    >
       <div className="jw-container">
         <div className="jw-section-head fade-up" style={{ marginBottom: 40 }}>
           <h2 className="jw-h2">{t("pricing.teaser.title")}</h2>
@@ -26,7 +30,15 @@ export function PricingSection() {
               <b>€{t("pricing.documents.price")}</b>
               <span>{t("pricing.documents.period")}</span>
             </div>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-muted)", marginTop: 2, marginBottom: 0 }}>
+            <p
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--jw-muted)",
+                marginTop: 2,
+                marginBottom: 0,
+              }}
+            >
               {t("pricing.excludingVat")}
             </p>
             <p className="jwp-plan-desc">{t("pricing.documents.desc")}</p>
@@ -43,12 +55,18 @@ export function PricingSection() {
               <b className="sm">€{franceFrom}</b>
               <span>{t("pricing.incorporation.france.title")}</span>
             </div>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-muted)", marginTop: 2, marginBottom: 0 }}>
+            <p
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--jw-muted)",
+                marginTop: 2,
+                marginBottom: 0,
+              }}
+            >
               {t("pricing.excludingVat")}
             </p>
-            <p className="jwp-plan-desc">
-              €{(ALGERIA_PACK.priceCents / 100).toLocaleString()} {t("pricing.incorporation.algeria.title")}
-            </p>
+            <p className="jwp-plan-desc">{t("pricing.incorporation.mk.france")}</p>
             <div className="jwp-cta-wrap">
               <Link to="/signup" className="jwp-cta jwp-cta-primary">
                 {t("pricing.incorporation.france.cta")}
@@ -62,7 +80,15 @@ export function PricingSection() {
               <b>€{t("pricing.monitoring.price")}</b>
               <span>{t("pricing.monitoring.period")}</span>
             </div>
-            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--jw-m uted)", marginTop: 2, marginBottom: 0 }}>
+            <p
+              style={{
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--jw-m uted)",
+                marginTop: 2,
+                marginBottom: 0,
+              }}
+            >
               {t("pricing.excludingVat")}
             </p>
             <p className="jwp-plan-desc">{t("pricing.monitoring.trialNote")}</p>

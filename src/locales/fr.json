@@ -1632,11 +1632,12 @@
     "incorporation": {
       "eyebrow": "CRÉATION D'ENTREPRISE",
       "title": "Création d'entreprise",
-      "subtitle": "Deux pays, deux modèles tarifaires — adaptés au fonctionnement réel de chaque procédure.",
+      "subtitle": "Création de SAS et SASU en France, pour les résidents comme pour les non-résidents.",
       "france": {
         "title": "France",
         "cta": "Démarrer ma création"
       },
+      "mk": {"subtitle": "Création de SAS et SASU en France, pour les résidents comme pour les non-résidents.", "france": "Choisissez votre formule à la fin du questionnaire. Paiement en deux fois : à la commande, les frais légaux et 50 % des honoraires ; à la remise du Kbis, les 50 % restants.", "resStd": "Résident — Standard", "resStdDesc": "Création clé en main, vérifiée par un juriste partenaire.", "resPre": "Résident — Premium", "resPreDesc": "Traitement prioritaire, rendez-vous avec un juriste et aide à l'ouverture du compte bancaire.", "nr": "Non-résident — Formule unique", "nrDesc": "Création complète à distance : notaire, annonce légale, greffe et domiciliation 12 mois compris.", "vat": "HT + TVA 20 %", "noVat": "Honoraires, sans TVA", "resFees": "+ frais légaux : 229,26 € (SASU) ou 297,66 € (SAS)", "nrFees": "+ 731,82 € de frais de création"},
       "algeria": {
         "title": "Algérie",
         "badge": "PACK FORFAITAIRE",

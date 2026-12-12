@@ -1670,11 +1670,12 @@
     "incorporation": {
       "eyebrow": "COSTITUZIONE SOCIETÀ",
       "title": "Costituzione società",
-      "subtitle": "Due paesi, due modelli di prezzo — adattati al reale funzionamento di ciascuna procedura.",
+      "subtitle": "Costituzione di SAS e SASU in Francia, per residenti e non residenti.",
       "france": {
         "title": "Francia",
         "cta": "Avvia la mia costituzione"
       },
+      "mk": {"subtitle": "Costituzione di SAS e SASU in Francia, per residenti e non residenti.", "france": "Scegli la formula alla fine del questionario. Pagamento in due rate: all'ordine, le spese legali e il 50 % degli onorari; alla consegna del Kbis, il restante 50 %.", "resStd": "Residente — Standard", "resStdDesc": "Costituzione chiavi in mano, verificata da un giurista partner.", "resPre": "Residente — Premium", "resPreDesc": "Gestione prioritaria, appuntamento con un giurista e aiuto per aprire il conto bancario.", "nr": "Non residente — Formula unica", "nrDesc": "Costituzione completa a distanza: notaio, annuncio legale, registro e domiciliazione 12 mesi inclusi.", "vat": "IVA esclusa + IVA 20 %", "noVat": "Onorari, senza IVA", "resFees": "+ spese legali: 229,26 € (SASU) o 297,66 € (SAS)", "nrFees": "+ 731,82 € di spese di costituzione"},
       "algeria": {
         "title": "Algeria",
         "badge": "PACCHETTO FORFETTARIO",

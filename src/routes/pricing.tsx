@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
-import { FRANCE_PLANS, FRANCE_TIER_DISPLAY, ALGERIA_PACK } from "../shared/lib/companyIncorporation";
+import { FORM_RES, FORM_NR } from "../shared/lib/creationMaquetteApi";
 import { DOCUMENT_CATEGORY_KEYS, DOCUMENT_DEFAULT_PRICES } from "../shared/lib/documentPricing";
 import "../i18n";
 
@@ -90,7 +90,9 @@ function PricingPage() {
                     <span>{t("pricing.documents.period")}</span>
                   </div>
                   <p className="jwp-tax-note">{t("pricing.excludingVat")}</p>
-                  <p className="jwp-plan-desc">{t(`pricing.documents.categories.${category}.desc`)}</p>
+                  <p className="jwp-plan-desc">
+                    {t(`pricing.documents.categories.${category}.desc`)}
+                  </p>
                   <div className="jwp-sep" />
                   <ul className="jwp-flist">
                     {documentFeatures.map((f) => (
@@ -118,50 +120,44 @@ function PricingPage() {
             </div>
 
             <h3 className="jwp-country-label">🇫🇷 {t("pricing.incorporation.france.title")}</h3>
-            <p className="jwp-country-sub">{t("incorporation.formule.subtitle")}</p>
+            <p className="jwp-country-sub">{t("pricing.incorporation.mk.france")}</p>
+            {/* Mêmes prix que le parcours « Créer mon entreprise » (FORM_RES / FORM_NR
+                dans creationMaquette.ts) et que create-incorporation-checkout. */}
             <div className="jwp-plans-grid jwp-france-plans">
-              {FRANCE_TIER_DISPLAY.map((tier, i) => {
-                const plan = FRANCE_PLANS[tier.plan];
-                return (
-                  <div
-                    key={tier.plan}
-                    className="jwp-plan fade-up"
-                    style={{ transitionDelay: `${i * 80}ms` }}
-                  >
-                    <h3>{t(`incorporation.formule.${tier.nameKey}`)}</h3>
-                    <div className="jwp-price">
-                      <b>€{plan.priceCents / 100}</b>
-                    </div>
-                    <p className="jwp-tax-note">{t("pricing.excludingVat")}</p>
-                    <p className="jwp-plan-desc">{t(`incorporation.formule.${tier.descKey}`)}</p>
-                    <div className="jwp-cta-wrap">
-                      <Link to="/signup" className="jwp-cta jwp-cta-secondary">
-                        {t("pricing.incorporation.france.cta")}
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="jwp-algeria-offer">
-              <h3 className="jwp-country-label">🇩🇿 {t("pricing.incorporation.algeria.title")}</h3>
-              <div className="jwp-plans-grid jwp-single-plan">
-                <div className="jwp-plan fade-up">
-                  <span className="jwp-reco">{t("pricing.incorporation.algeria.badge")}</span>
+              {[
+                {
+                  key: "resStd",
+                  price: FORM_RES.find((f) => f.id === "r-std")?.p ?? 99,
+                  tax: "vat",
+                  fees: "resFees",
+                },
+                {
+                  key: "resPre",
+                  price: FORM_RES.find((f) => f.id === "r-pre")?.p ?? 199,
+                  tax: "vat",
+                  fees: "resFees",
+                },
+                { key: "nr", price: FORM_NR[0]?.p ?? 400, tax: "noVat", fees: "nrFees" },
+              ].map((plan, i) => (
+                <div
+                  key={plan.key}
+                  className="jwp-plan fade-up"
+                  style={{ transitionDelay: `${i * 80}ms` }}
+                >
+                  <h3>{t(`pricing.incorporation.mk.${plan.key}`)}</h3>
                   <div className="jwp-price">
-                    <b>€{(ALGERIA_PACK.priceCents / 100).toLocaleString()}</b>
-                    <span>{t("pricing.incorporation.algeria.period")}</span>
+                    <b>€{plan.price}</b>
                   </div>
-                  <p className="jwp-tax-note">{t("pricing.excludingVat")}</p>
-                  <p className="jwp-plan-desc">{t("incorporation.formule.algeriaPackDesc")}</p>
+                  <p className="jwp-tax-note">{t(`pricing.incorporation.mk.${plan.tax}`)}</p>
+                  <p className="jwp-tax-note">{t(`pricing.incorporation.mk.${plan.fees}`)}</p>
+                  <p className="jwp-plan-desc">{t(`pricing.incorporation.mk.${plan.key}Desc`)}</p>
                   <div className="jwp-cta-wrap">
-                    <Link to="/signup" className="jwp-cta jwp-cta-primary">
-                      {t("pricing.incorporation.algeria.cta")}
+                    <Link to="/signup" className="jwp-cta jwp-cta-secondary">
+                      {t("pricing.incorporation.france.cta")}
                     </Link>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>

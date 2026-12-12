@@ -1641,11 +1641,12 @@
     "incorporation": {
       "eyebrow": "CREACIÓN DE EMPRESAS",
       "title": "Creación de empresas",
-      "subtitle": "Dos países, dos modelos de precios — adaptados al funcionamiento real de cada trámite.",
+      "subtitle": "Constitución de SAS y SASU en Francia, para residentes y no residentes.",
       "france": {
         "title": "Francia",
         "cta": "Empezar mi creación"
       },
+      "mk": {"subtitle": "Constitución de SAS y SASU en Francia, para residentes y no residentes.", "france": "Elija su fórmula al final del cuestionario. Pago en dos veces: al hacer el pedido, los gastos legales y el 50 % de los honorarios; a la entrega del Kbis, el 50 % restante.", "resStd": "Residente — Estándar", "resStdDesc": "Constitución llave en mano, revisada por un jurista colaborador.", "resPre": "Residente — Premium", "resPreDesc": "Tramitación prioritaria, cita con un jurista y ayuda para abrir la cuenta bancaria.", "nr": "No residente — Fórmula única", "nrDesc": "Constitución completa a distancia: notario, anuncio legal, registro y domiciliación 12 meses incluidos.", "vat": "sin IVA + IVA 20 %", "noVat": "Honorarios, sin IVA", "resFees": "+ gastos legales: 229,26 € (SASU) o 297,66 € (SAS)", "nrFees": "+ 731,82 € de gastos de constitución"},
       "algeria": {
         "title": "Argelia",
         "badge": "PAQUETE FIJO",
