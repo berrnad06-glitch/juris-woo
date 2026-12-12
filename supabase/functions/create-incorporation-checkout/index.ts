@@ -28,6 +28,30 @@ interface IncorporationRow {
   payment_status: string;
   status: string;
   answers: Record<string, string> | null;
+  promo_code: string | null;
+  deposit_paid_cents: number | null;
+}
+
+interface PromoRow {
+  code: string;
+  unit_cents: number;
+  active: boolean;
+  max_uses: number | null;
+  used_count: number;
+  expires_at: string | null;
+}
+
+// Code promo (12/12/2026) : remplace le montant de chaque versement par
+// promo.unit_cents. total_cents reste cohérent (2 versements).
+function applyPromo(price: PlanPrice, promo: PromoRow | null): PlanPrice {
+  if (!promo) return price;
+  return {
+    ...price,
+    productName: `${price.productName ?? "Création de société"} — code promo ${promo.code}`,
+    priceCents: promo.unit_cents * 2,
+    depositCents: promo.unit_cents,
+    balanceCents: promo.unit_cents,
+  };
 }
 
 // Same values as src/shared/lib/companyIncorporation.ts (FRANCE_PLANS /
@@ -152,9 +176,9 @@ function instalmentLineItem(
 // table above.
 async function createComplexTierCheckoutSession(
   stripe: Stripe,
-  params: { customerId: string; price: PlanPrice; origin: string; incorp: IncorporationRow; clientId: string; phase: PaymentPhase },
+  params: { customerId: string; price: PlanPrice; origin: string; incorp: IncorporationRow; clientId: string; phase: PaymentPhase; promo: PromoRow | null },
 ): Promise<Stripe.Checkout.Session> {
-  const { customerId, price, origin, incorp, clientId, phase } = params;
+  const { customerId, price, origin, incorp, clientId, phase, promo } = params;
   return await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
@@ -167,16 +191,16 @@ async function createComplexTierCheckoutSession(
     // total_cents is the dossier's FULL fee, not this instalment's: the
     // webhook needs it to record the price once, at deposit time, since
     // neither instalment's amount_total is the price of the dossier.
-    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents), tier: "complex" },
+    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents), tier: "complex", promo_code: promo?.code ?? "" },
     invoice_creation: { enabled: true },
   });
 }
 
 async function createStandardCheckoutSession(
   stripe: Stripe,
-  params: { customerId: string; price: PlanPrice; origin: string; incorp: IncorporationRow; clientId: string; phase: PaymentPhase },
+  params: { customerId: string; price: PlanPrice; origin: string; incorp: IncorporationRow; clientId: string; phase: PaymentPhase; promo: PromoRow | null },
 ): Promise<Stripe.Checkout.Session> {
-  const { customerId, price, origin, incorp, clientId, phase } = params;
+  const { customerId, price, origin, incorp, clientId, phase, promo } = params;
   return await stripe.checkout.sessions.create({
     mode: "payment",
     customer: customerId,
@@ -189,7 +213,7 @@ async function createStandardCheckoutSession(
     // total_cents is the dossier's FULL fee, not this instalment's: the
     // webhook needs it to record the price once, at deposit time, since
     // neither instalment's amount_total is the price of the dossier.
-    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents) },
+    metadata: { kind: "company_incorporation", request_id: incorp.id, client_id: clientId, phase, total_cents: String(price.priceCents), promo_code: promo?.code ?? "" },
     invoice_creation: { enabled: true },
   });
 }
@@ -215,7 +239,7 @@ Deno.serve(async (req: Request) => {
   if (userError || !userData?.user) return json({ error: "Invalid session" }, 401);
   const caller = userData.user;
 
-  let body: { requestId?: string; phase?: string };
+  let body: { requestId?: string; phase?: string; promoCode?: string };
   try {
     body = await req.json();
   } catch {
@@ -232,7 +256,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: incorp, error: incorpError } = await admin
     .from("company_incorporation_requests")
-    .select("id, client_id, country, legal_form, plan, payment_status, status, answers")
+    .select("id, client_id, country, legal_form, plan, payment_status, status, answers, promo_code, deposit_paid_cents")
     .eq("id", requestId)
     .maybeSingle<IncorporationRow>();
   if (incorpError) return json({ error: incorpError.message }, 500);
@@ -269,10 +293,40 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Complete the residency and legal form questions before checking out." }, 400);
   }
 
-  const price = resolvePrice(incorp);
-  if (!price) {
+  const basePrice = resolvePrice(incorp);
+  if (!basePrice) {
     return json({ error: `No Stripe price configured for ${incorp.country}${incorp.plan ? ` / ${incorp.plan}` : ""}.` }, 400);
   }
+
+  // ── Code promo ──
+  // Acompte : seul le code saisi par le client compte, vérifié ici (actif,
+  // non expiré, utilisations restantes). Solde : le code retenu sur le
+  // dossier ne vaut que si l'acompte a bien été payé au prix promo
+  // (deposit_paid_cents est écrit par le webhook Stripe, pas par le client).
+  let promo: PromoRow | null = null;
+  const promoSelect = "code, unit_cents, active, max_uses, used_count, expires_at";
+  if (phase === "deposit") {
+    const entered = (body.promoCode ?? "").trim().toUpperCase();
+    if (entered) {
+      const { data: p } = await admin.from("promo_codes").select(promoSelect).eq("code", entered).maybeSingle<PromoRow>();
+      const firstUse = incorp.promo_code !== entered;
+      const valid = !!p && p.active &&
+        (!p.expires_at || new Date(p.expires_at).getTime() > Date.now()) &&
+        (!firstUse || p.max_uses === null || p.used_count < p.max_uses);
+      if (!valid || !p) return json({ error: "Code promo invalide ou expiré." }, 400);
+      promo = p;
+      if (firstUse) {
+        await admin.from("promo_codes").update({ used_count: p.used_count + 1 }).eq("code", p.code);
+      }
+      await admin.from("company_incorporation_requests").update({ promo_code: p.code }).eq("id", incorp.id);
+    } else if (incorp.promo_code) {
+      await admin.from("company_incorporation_requests").update({ promo_code: null }).eq("id", incorp.id);
+    }
+  } else if (incorp.promo_code) {
+    const { data: p } = await admin.from("promo_codes").select(promoSelect).eq("code", incorp.promo_code).maybeSingle<PromoRow>();
+    if (p && incorp.deposit_paid_cents === p.unit_cents) promo = p;
+  }
+  const price = applyPromo(basePrice, promo);
 
   const { data: profile, error: profileError } = await admin
     .from("profiles")
@@ -294,7 +348,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const origin = req.headers.get("origin") || "https://www.juriswoo.my";
-  const sessionParams = { customerId, price, origin, incorp, clientId: profile.id, phase };
+  const sessionParams = { customerId, price, origin, incorp, clientId: profile.id, phase, promo };
   const session =
     incorp.country === "France" && incorp.plan === COMPLEX_FRANCE_PLAN_KEY
       ? await createComplexTierCheckoutSession(stripe, sessionParams)

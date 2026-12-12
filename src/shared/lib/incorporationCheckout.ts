@@ -14,9 +14,12 @@ export async function callCreateIncorporationCheckout(
   // that this instalment is actually due, so passing a phase here asks
   // for a payment rather than authorising one.
   phase: PaymentPhase = 'deposit',
+  // Code promo saisi à l'étape Paiement (acompte seulement ; le solde
+  // reprend celui retenu sur le dossier, côté serveur).
+  promoCode?: string,
 ): Promise<IncorporationCheckoutResult> {
   const { data, error } = await supabase.functions.invoke('create-incorporation-checkout', {
-    body: { requestId, phase },
+    body: { requestId, phase, ...(promoCode ? { promoCode } : {}) },
   });
   if (error) return { ok: false, message: await extractFunctionErrorMessage(error) };
   if (typeof data?.url !== 'string') return { ok: false, message: 'No checkout URL returned.' };

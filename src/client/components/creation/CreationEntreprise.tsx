@@ -267,13 +267,13 @@ export function CreationEntreprise() {
           const f = appRefServer()?.jwFiles[docId];
           if (f) openUrlLater(() => getIncorporationDocSignedUrl(f.path, download));
         },
-        async payDeposit(s: unknown) {
+        async payDeposit(s: unknown, promoCode?: string) {
           pending.current = JSON.parse(JSON.stringify(s));
           const ok = await flush();
           const id = rowRef.current?.id;
           if (!ok || !id)
             return "Votre dossier n’a pas pu être enregistré. Vérifiez votre connexion et réessayez.";
-          const res = await callCreateIncorporationCheckout(id, "deposit");
+          const res = await callCreateIncorporationCheckout(id, "deposit", promoCode);
           if (!res.ok) return res.message;
           window.location.href = res.url;
           return null;
