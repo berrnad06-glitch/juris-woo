@@ -85,6 +85,6 @@
 .mkc .paper .sig div,.mkc-paper .sig div{border-top:1px solid #999;padding-top:6px;font-size:14px}
 .mkc .paper .blank,.mkc-paper .blank{border-bottom:1px dotted #888;padding:0 40px}
 
-@media(max-width:900px){.mkc .wz{grid-template-columns:1fr}.mkc .steps{flex-direction:row;overflow-x:auto}.mkc .steps li button{white-space:nowrap}}
+@media(max-width:900px){.mkc .wz{grid-template-columns:1fr}.mkc .steps{flex-direction:row;overflow-x:auto}.mkc .steps li{flex:none}.mkc .steps li button{white-space:nowrap;width:auto}}
 @media(max-width:640px){.mkc .arow{grid-template-columns:1fr 1fr}.mkc .arow .x{grid-column:span 2}}
 @media (prefers-reduced-motion:reduce){.mkc *,.mkc *::before,.mkc *::after{animation:none!important;transition:none!important}}
