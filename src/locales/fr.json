@@ -775,10 +775,10 @@
     },
     "applyLawyer": {
       "title": "Postuler en tant qu'avocat",
-      "subtitle": "Rejoignez le réseau d'avocats certifiés de JurisWoo — soumettez vos qualifications pour examen.",
+      "subtitle": "Rejoignez le réseau d'avocats de JurisWoo — il suffit de votre nom, email, juridiction et numéro de barreau.",
       "submit": "Postuler",
       "successTitle": "Candidature lancée !",
-      "successSubtitle": "Vérifiez votre email pour confirmer votre adresse, puis connectez-vous pour soumettre vos qualifications et documents pour examen."
+      "successSubtitle": "Vérifiez votre email pour confirmer votre adresse, puis connectez-vous : votre candidature sera transmise automatiquement pour examen."
     },
     "fields": {
       "email": "Adresse e-mail",
@@ -2356,14 +2356,14 @@
     },
     "application": {
       "pendingTitle": "Votre candidature est en cours d'examen",
-      "pendingBody": "Merci pour votre candidature — notre équipe examine vos qualifications et documents. Vous pourrez vous connecter à votre espace dès qu'un administrateur aura approuvé votre candidature.",
+      "pendingBody": "Merci pour votre candidature — notre équipe l'examine. Vous pourrez vous connecter à votre espace dès qu'un administrateur l'aura approuvée.",
       "rejectedTitle": "Votre candidature n'a pas été approuvée",
       "rejectedBody": "Malheureusement, votre candidature pour rejoindre le réseau d'avocats de JurisWoo n'a pas été retenue cette fois-ci. Contactez-nous si vous pensez qu'il s'agit d'une erreur.",
       "approvedTitle": "Votre candidature a été approuvée",
       "approvedBody": "Votre espace est en cours d'activation — réessayez de vous connecter dans un instant.",
       "signOut": "Déconnexion",
       "formTitle": "Complétez votre candidature",
-      "formSubtitle": "Soumettez vos qualifications et documents pour examen par l'administrateur avant l'activation de votre espace.",
+      "formSubtitle": "Indiquez votre juridiction et votre numéro de barreau pour finaliser votre candidature.",
       "fields": {
         "fullName": "Nom complet",
         "barRegistrationNumber": "Numéro d'inscription au barreau",

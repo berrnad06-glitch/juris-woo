@@ -63,7 +63,13 @@ interface AuthContextValue {
   // state, not lawyer-profile data.
   mustChangePassword: boolean;
   login: (email: string, password: string) => Promise<LoginResult>;
-  signup: (email: string, password: string, name: string, role?: 'client' | 'lawyer') => Promise<SignupResult>;
+  signup: (
+    email: string,
+    password: string,
+    name: string,
+    role?: 'client' | 'lawyer',
+    extraMetadata?: Record<string, unknown>,
+  ) => Promise<SignupResult>;
   logout: () => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<ChangePasswordResult>;
   requestPasswordReset: (email: string) => Promise<RequestPasswordResetResult>;
@@ -223,7 +229,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { ok: true, role: resolvedRole };
   }
 
-  async function signup(email: string, password: string, name: string, role: 'client' | 'lawyer' = 'client'): Promise<SignupResult> {
+  async function signup(
+    email: string,
+    password: string,
+    name: string,
+    role: 'client' | 'lawyer' = 'client',
+    extraMetadata: Record<string, unknown> = {},
+  ): Promise<SignupResult> {
     // No manual profile insert here for a client — the `handle_new_user`
     // DB trigger creates the `profiles` row the instant this succeeds
     // (and, since the lawyer self-registration migration, correctly skips
@@ -240,7 +252,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email,
       password,
       options: {
-        data: { name, role },
+        // extraMetadata carries a lawyer applicant's bar number and
+        // jurisdictions, so LawyerApplicationGate can file the application
+        // on first sign-in without asking for them again.
+        data: { ...extraMetadata, name, role },
         ...(role === 'lawyer' ? { emailRedirectTo: `${window.location.origin}/lawyer` } : {}),
       },
     });

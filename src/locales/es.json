@@ -784,10 +784,10 @@
     },
     "applyLawyer": {
       "title": "Solicitar como abogado",
-      "subtitle": "Únete a la red de abogados certificados de JurisWoo — envía tus credenciales para revisión.",
+      "subtitle": "Únase a la red de abogados de JurisWoo: solo necesitamos su nombre, correo, jurisdicción y número de colegiado.",
       "submit": "Enviar solicitud",
       "successTitle": "¡Solicitud iniciada!",
-      "successSubtitle": "Revisa tu correo para confirmar tu dirección y luego inicia sesión para enviar tus credenciales y documentos para revisión."
+      "successSubtitle": "Revise su correo para confirmar su dirección y luego inicie sesión: su solicitud se enviará automáticamente para revisión."
     },
     "fields": {
       "email": "Correo electrónico",
@@ -2365,14 +2365,14 @@
     },
     "application": {
       "pendingTitle": "Tu solicitud está en revisión",
-      "pendingBody": "Gracias por postularte — nuestro equipo está revisando tus credenciales y documentos. Podrás iniciar sesión en tu espacio en cuanto un administrador apruebe tu solicitud.",
+      "pendingBody": "Gracias por su solicitud: nuestro equipo la está revisando. Podrá acceder a su espacio en cuanto un administrador la apruebe.",
       "rejectedTitle": "Tu solicitud no fue aprobada",
       "rejectedBody": "Lamentablemente tu solicitud para unirte a la red de abogados de JurisWoo no fue aprobada esta vez. Contáctanos si crees que se trata de un error.",
       "approvedTitle": "Tu solicitud fue aprobada",
       "approvedBody": "Tu espacio se está activando — intenta iniciar sesión de nuevo en un momento.",
       "signOut": "Cerrar sesión",
       "formTitle": "Completa tu solicitud",
-      "formSubtitle": "Envía tus credenciales y documentos para revisión del administrador antes de que se active tu espacio.",
+      "formSubtitle": "Indique su jurisdicción y su número de colegiado para completar su solicitud.",
       "fields": {
         "fullName": "Nombre completo",
         "barRegistrationNumber": "Número de colegiado",

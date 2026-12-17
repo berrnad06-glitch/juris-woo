@@ -6,9 +6,9 @@ import { JURISDICTIONS } from '../../constants/wizardOptions';
 import {
   fetchOwnApplication,
   submitApplication,
-  uploadLawyerCredentialDoc,
   type LawyerApplication,
 } from '../../shared/lib/lawyerApplication';
+import { supabase } from '../../lib/supabaseClient';
 
 // Rendered by routes/lawyer.tsx's LawyerGate in place of the whole portal
 // whenever there's a real session with sessionRole === 'lawyer' but no
@@ -17,15 +17,13 @@ import {
 // pre-portal-access state. Three states in one component rather than
 // separate routes, since they're really one screen reacting to whichever
 // lawyer_applications row (or lack of one) the session's owner has:
-//   1. no application row yet -> the credentials + document submission form
+//   1. no application row yet -> filed automatically from the details given
+//      at sign-up (bar number + jurisdictions); a short form only if missing
 //   2. status === 'pending'   -> "under review" message
 //   3. status === 'rejected'  -> rejection message
 // (status === 'approved' shouldn't reach here at all — that means a real
 // `lawyers` row exists, so LawyerGate's normal isAuthed path takes over —
 // kept as a defensive fallback only.)
-const DOCUMENT_TYPES = ['bar_certificate', 'id_document', 'qualifications'] as const;
-type DocumentType = (typeof DOCUMENT_TYPES)[number];
-
 export function LawyerApplicationGate({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const { logout } = useAuth();
@@ -109,17 +107,56 @@ function ApplicationForm({
   const { t } = useTranslation();
   const [fullName, setFullName] = useState('');
   const [barRegistrationNumber, setBarRegistrationNumber] = useState('');
-  const [specializations, setSpecializations] = useState('');
   const [jurisdictions, setJurisdictions] = useState<string[]>([]);
-  const [files, setFiles] = useState<Partial<Record<DocumentType, File>>>({});
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const fileInputRefs = useRef<Partial<Record<DocumentType, HTMLInputElement | null>>>({});
+  // True while we try to file the application straight from the details
+  // given at sign-up (apply-lawyer.tsx stores them in user_metadata) —
+  // the form below only shows if those details are missing, e.g. for an
+  // account created before this change.
+  const [autoSubmitting, setAutoSubmitting] = useState(true);
+  const autoTried = useRef(false);
 
-  function handleFileChange(docType: DocumentType, file: File | null) {
-    if (!file) return;
-    setFiles(f => ({ ...f, [docType]: file }));
+  async function send(fields: { fullName: string; barRegistrationNumber: string; jurisdictions: string[] }) {
+    const result = await submitApplication(userId, { ...fields, specializations: '' });
+    if (!result.ok) return result.message;
+    onSubmitted({
+      id: result.applicationId,
+      auth_user_id: userId,
+      full_name: fields.fullName.trim(),
+      bar_registration_number: fields.barRegistrationNumber.trim() || null,
+      specializations: null,
+      jurisdictions: fields.jurisdictions,
+      status: 'pending',
+      reviewed_by: null,
+      reviewed_at: null,
+      created_at: new Date().toISOString(),
+    });
+    return null;
   }
+
+  useEffect(() => {
+    if (autoTried.current) return;
+    autoTried.current = true;
+    void (async () => {
+      const { data } = await supabase.auth.getSession();
+      const meta = data.session?.user.user_metadata ?? {};
+      const name = typeof meta['name'] === 'string' ? meta['name'] : '';
+      const bar = typeof meta['bar_registration_number'] === 'string' ? meta['bar_registration_number'] : '';
+      const juris = Array.isArray(meta['jurisdictions'])
+        ? (meta['jurisdictions'] as unknown[]).filter((j): j is string => typeof j === 'string')
+        : [];
+      setFullName(name);
+      setBarRegistrationNumber(bar);
+      setJurisdictions(juris);
+      if (name.trim() && bar.trim() && juris.length > 0) {
+        const message = await send({ fullName: name, barRegistrationNumber: bar, jurisdictions: juris });
+        if (message) setError(message);
+      }
+      setAutoSubmitting(false);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function toggleJurisdiction(jurisdiction: string) {
     setJurisdictions(current =>
@@ -134,43 +171,17 @@ function ApplicationForm({
       setError(t('lawyer.application.errorNameRequired'));
       return;
     }
-
-    setSubmitting(true);
-    const result = await submitApplication(userId, { fullName, barRegistrationNumber, specializations, jurisdictions });
-    if (!result.ok) {
-      setSubmitting(false);
-      setError(result.message);
+    if (!barRegistrationNumber.trim() || jurisdictions.length === 0) {
+      setError(t('auth.errors.required'));
       return;
     }
-
-    // Document upload failures are surfaced but don't block the
-    // application itself — the row is already submitted (status
-    // 'pending'), and a missing document is something admin can flag
-    // during review rather than something that should trap the applicant
-    // in a half-submitted state.
-    const uploadErrors: string[] = [];
-    for (const docType of DOCUMENT_TYPES) {
-      const file = files[docType];
-      if (!file) continue;
-      const uploadResult = await uploadLawyerCredentialDoc(result.applicationId, docType, file);
-      if (!uploadResult.ok) uploadErrors.push(`${t(`lawyer.application.docTypes.${docType}`)}: ${uploadResult.message}`);
-    }
+    setSubmitting(true);
+    const message = await send({ fullName, barRegistrationNumber, jurisdictions });
     setSubmitting(false);
-    if (uploadErrors.length > 0) setError(uploadErrors.join(' — '));
-
-    onSubmitted({
-      id: result.applicationId,
-      auth_user_id: userId,
-      full_name: fullName.trim(),
-      bar_registration_number: barRegistrationNumber.trim() || null,
-      specializations: specializations.trim() || null,
-      jurisdictions,
-      status: 'pending',
-      reviewed_by: null,
-      reviewed_at: null,
-      created_at: new Date().toISOString(),
-    });
+    if (message) setError(message);
   }
+
+  if (autoSubmitting) return null;
 
   return (
     <AuthShell>
@@ -183,23 +194,6 @@ function ApplicationForm({
         <div className="jw-field">
           <label className="jw-label">{t('lawyer.application.fields.fullName')}</label>
           <input className="jw-input" value={fullName} onChange={e => setFullName(e.target.value)} />
-        </div>
-        <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.barRegistrationNumber')}</label>
-          <input
-            className="jw-input"
-            value={barRegistrationNumber}
-            onChange={e => setBarRegistrationNumber(e.target.value)}
-          />
-        </div>
-        <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.specializations')}</label>
-          <input
-            className="jw-input"
-            placeholder={t('lawyer.application.fields.specializationsPlaceholder')}
-            value={specializations}
-            onChange={e => setSpecializations(e.target.value)}
-          />
         </div>
 
         <div className="jw-field">
@@ -223,29 +217,12 @@ function ApplicationForm({
         </div>
 
         <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.documents')}</label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {DOCUMENT_TYPES.map(docType => (
-              <div key={docType} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <input
-                  ref={el => { fileInputRefs.current[docType] = el; }}
-                  type="file"
-                  style={{ display: 'none' }}
-                  onChange={e => handleFileChange(docType, e.target.files?.[0] ?? null)}
-                />
-                <button
-                  type="button"
-                  className="jw-btn jw-btn-outline jw-btn-sm"
-                  onClick={() => fileInputRefs.current[docType]?.click()}
-                >
-                  {t(`lawyer.application.docTypes.${docType}`)}
-                </button>
-                <span className="adm-muted" style={{ fontSize: 12.5 }}>
-                  {files[docType]?.name ?? t('lawyer.application.noFileChosen')}
-                </span>
-              </div>
-            ))}
-          </div>
+          <label className="jw-label">{t('lawyer.application.fields.barRegistrationNumber')}</label>
+          <input
+            className="jw-input"
+            value={barRegistrationNumber}
+            onChange={e => setBarRegistrationNumber(e.target.value)}
+          />
         </div>
 
         {error && <div className="jw-auth-error">{error}</div>}

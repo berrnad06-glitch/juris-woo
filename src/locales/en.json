@@ -796,10 +796,10 @@
     },
     "applyLawyer": {
       "title": "Apply as a Lawyer",
-      "subtitle": "Join JurisWoo's network of certified lawyers — submit your credentials for review.",
+      "subtitle": "Join JurisWoo's lawyer network — all we need is your name, email, jurisdiction and bar number.",
       "submit": "Apply now",
       "successTitle": "Application started!",
-      "successSubtitle": "Check your email to confirm your address, then sign in to submit your credentials and documents for review."
+      "successSubtitle": "Check your email to confirm your address, then sign in: your application will be sent for review automatically."
     },
     "fields": {
       "email": "Email address",
@@ -2377,14 +2377,14 @@
     },
     "application": {
       "pendingTitle": "Your application is under review",
-      "pendingBody": "Thanks for applying — our team is reviewing your credentials and documents. You'll be able to sign in to your workspace once an admin approves your application.",
+      "pendingBody": "Thanks for applying — our team is reviewing your application. You'll be able to sign in to your workspace once an admin approves it.",
       "rejectedTitle": "Your application was not approved",
       "rejectedBody": "Unfortunately your application to join JurisWoo's lawyer network wasn't approved this time. Contact us if you believe this is a mistake.",
       "approvedTitle": "Your application was approved",
       "approvedBody": "Your workspace is being activated — try signing in again in a moment.",
       "signOut": "Sign out",
       "formTitle": "Complete your application",
-      "formSubtitle": "Submit your credentials and documents for admin review before your workspace is activated.",
+      "formSubtitle": "Enter your jurisdiction and bar number to complete your application.",
       "fields": {
         "fullName": "Full name",
         "barRegistrationNumber": "Bar registration number",

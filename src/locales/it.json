@@ -801,10 +801,10 @@
     },
     "applyLawyer": {
       "title": "Candidati come avvocato",
-      "subtitle": "Entra a far parte della rete di avvocati certificati di JurisWoo — invia le tue credenziali per la revisione.",
+      "subtitle": "Unisciti alla rete di avvocati di JurisWoo: bastano nome, email, giurisdizione e numero di iscrizione all'albo.",
       "submit": "Invia candidatura",
       "successTitle": "Candidatura avviata!",
-      "successSubtitle": "Controlla la tua email per confermare il tuo indirizzo, poi accedi per inviare le tue credenziali e i documenti per la revisione."
+      "successSubtitle": "Controlla la tua email per confermare l'indirizzo, poi accedi: la tua candidatura verrà inviata automaticamente per la revisione."
     },
     "fields": {
       "email": "Indirizzo email",
@@ -2414,14 +2414,14 @@
     },
     "application": {
       "pendingTitle": "La tua candidatura è in fase di revisione",
-      "pendingBody": "Grazie per la candidatura — il nostro team sta esaminando le tue credenziali e i tuoi documenti. Potrai accedere al tuo spazio di lavoro non appena un amministratore approverà la tua candidatura.",
+      "pendingBody": "Grazie per la candidatura: il nostro team la sta esaminando. Potrai accedere al tuo spazio non appena un amministratore l'avrà approvata.",
       "rejectedTitle": "La tua candidatura non è stata approvata",
       "rejectedBody": "Purtroppo la tua candidatura per entrare a far parte della rete di avvocati di JurisWoo non è stata approvata questa volta. Contattaci se ritieni che si tratti di un errore.",
       "approvedTitle": "La tua candidatura è stata approvata",
       "approvedBody": "Il tuo spazio di lavoro è in fase di attivazione — riprova ad accedere tra un momento.",
       "signOut": "Esci",
       "formTitle": "Completa la tua candidatura",
-      "formSubtitle": "Invia le tue credenziali e i documenti per la revisione dell'amministratore prima che il tuo spazio venga attivato.",
+      "formSubtitle": "Indica la tua giurisdizione e il numero di iscrizione all'albo per completare la candidatura.",
       "fields": {
         "fullName": "Nome completo",
         "barRegistrationNumber": "Numero di iscrizione all'albo",

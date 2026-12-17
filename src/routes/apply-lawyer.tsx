@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { User, Mail, UserPlus, CheckCircle2, Circle } from "lucide-react";
+import { User, Mail, UserPlus, CheckCircle2, Circle, Scale } from "lucide-react";
 import {
   AuthShell,
   PasswordField,
@@ -11,6 +11,7 @@ import {
   passwordCriteria,
 } from "../components/auth/AuthShell";
 import { useAuth } from "../shared/context/AuthContext";
+import { JURISDICTIONS } from "../constants/wizardOptions";
 import "../i18n";
 
 const title = "Apply as a Lawyer — JurisWoo";
@@ -45,6 +46,8 @@ function ApplyLawyerPage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [jurisdictions, setJurisdictions] = useState<string[]>([]);
+  const [barNumber, setBarNumber] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -53,6 +56,8 @@ function ApplyLawyerPage() {
     firstName?: string;
     lastName?: string;
     email?: string;
+    jurisdictions?: string;
+    barNumber?: string;
     password?: string;
     confirm?: string;
   }>({});
@@ -68,6 +73,8 @@ function ApplyLawyerPage() {
     if (!firstName.trim()) next.firstName = t("auth.errors.required");
     if (!lastName.trim()) next.lastName = t("auth.errors.required");
     if (!isValidEmail(email)) next.email = t("auth.errors.email");
+    if (jurisdictions.length === 0) next.jurisdictions = t("auth.errors.required");
+    if (!barNumber.trim()) next.barNumber = t("auth.errors.required");
     if (password.length < 8) next.password = t("auth.errors.password");
     if (confirm !== password) next.confirm = t("auth.errors.confirmPassword");
     setErrors(next);
@@ -75,7 +82,13 @@ function ApplyLawyerPage() {
     if (Object.keys(next).length > 0) return;
 
     setLoading(true);
-    const result = await signup(email, password, `${firstName.trim()} ${lastName.trim()}`.trim(), "lawyer");
+    // Bar number + jurisdictions travel in the account metadata so the
+    // application is filed automatically on first sign-in
+    // (LawyerApplicationGate) — no second form, no document upload.
+    const result = await signup(email, password, `${firstName.trim()} ${lastName.trim()}`.trim(), "lawyer", {
+      bar_registration_number: barNumber.trim(),
+      jurisdictions,
+    });
     setLoading(false);
     if (!result.ok) {
       setFormError(
@@ -156,6 +169,44 @@ function ApplyLawyerPage() {
             />
           </div>
           {errors.email && <div className="jw-field-error">{errors.email}</div>}
+        </div>
+
+        <div className="jw-field">
+          <label className="jw-label">{t("lawyer.application.fields.jurisdictions")}</label>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {JURISDICTIONS.map((j) => {
+              const selected = jurisdictions.includes(j);
+              return (
+                <button
+                  key={j}
+                  type="button"
+                  aria-pressed={selected}
+                  className={`jw-btn jw-btn-sm ${selected ? "jw-btn-primary" : "jw-btn-outline"}`}
+                  onClick={() =>
+                    setJurisdictions((cur) => (cur.includes(j) ? cur.filter((x) => x !== j) : [...cur, j]))
+                  }
+                >
+                  {j}
+                </button>
+              );
+            })}
+          </div>
+          {errors.jurisdictions && <div className="jw-field-error">{errors.jurisdictions}</div>}
+        </div>
+
+        <div className="jw-field">
+          <label className="jw-label">{t("lawyer.application.fields.barRegistrationNumber")}</label>
+          <div className="jw-input-icon-wrap">
+            <div className="jw-input-icon">
+              <Scale size={15} aria-hidden="true" />
+            </div>
+            <input
+              className="jw-input jw-input--with-icon"
+              value={barNumber}
+              onChange={(e) => setBarNumber(e.target.value)}
+            />
+          </div>
+          {errors.barNumber && <div className="jw-field-error">{errors.barNumber}</div>}
         </div>
 
         <div>

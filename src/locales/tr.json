@@ -784,10 +784,10 @@
     },
     "applyLawyer": {
       "title": "Avukat Olarak Başvurun",
-      "subtitle": "JurisWoo'nun sertifikalı avukat ağına katılın — bilgilerinizi incelenmek üzere gönderin.",
+      "subtitle": "JurisWoo avukat ağına katılın — yalnızca adınız, e-postanız, yetki alanınız ve baro sicil numaranız yeterli.",
       "submit": "Şimdi başvur",
       "successTitle": "Başvuru başlatıldı!",
-      "successSubtitle": "Adresinizi onaylamak için e-postanızı kontrol edin, ardından belgelerinizi ve bilgilerinizi incelenmek üzere göndermek için giriş yapın."
+      "successSubtitle": "Adresinizi onaylamak için e-postanızı kontrol edin, ardından giriş yapın: başvurunuz otomatik olarak incelemeye gönderilecek."
     },
     "fields": {
       "email": "E-posta adresi",
@@ -2365,14 +2365,14 @@
     },
     "application": {
       "pendingTitle": "Başvurunuz inceleniyor",
-      "pendingBody": "Başvurduğunuz için teşekkürler — ekibimiz bilgilerinizi ve belgelerinizi inceliyor. Bir yönetici başvurunuzu onayladığında çalışma alanınıza giriş yapabileceksiniz.",
+      "pendingBody": "Başvurunuz için teşekkürler — ekibimiz başvurunuzu inceliyor. Bir yönetici onayladığında çalışma alanınıza giriş yapabileceksiniz.",
       "rejectedTitle": "Başvurunuz onaylanmadı",
       "rejectedBody": "Maalesef JurisWoo avukat ağına katılma başvurunuz bu sefer onaylanmadı. Bunun bir hata olduğunu düşünüyorsanız bizimle iletişime geçin.",
       "approvedTitle": "Başvurunuz onaylandı",
       "approvedBody": "Çalışma alanınız etkinleştiriliyor — bir süre sonra tekrar giriş yapmayı deneyin.",
       "signOut": "Çıkış yap",
       "formTitle": "Başvurunuzu tamamlayın",
-      "formSubtitle": "Çalışma alanınız etkinleştirilmeden önce bilgilerinizi ve belgelerinizi yönetici incelemesi için gönderin.",
+      "formSubtitle": "Başvurunuzu tamamlamak için yetki alanınızı ve baro sicil numaranızı girin.",
       "fields": {
         "fullName": "Ad soyad",
         "barRegistrationNumber": "Baro sicil numarası",
