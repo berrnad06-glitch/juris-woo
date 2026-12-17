@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../shared/context/AuthContext';
 import { AuthShell } from '../../components/auth/AuthShell';
-import { JURISDICTIONS } from '../../constants/wizardOptions';
+import { SUPPORTED_COUNTRIES } from '../../constants/wizardOptions';
 import {
   fetchOwnApplication,
   submitApplication,
@@ -255,7 +255,7 @@ function ApplicationForm({
         <div className="jw-field">
           <label className="jw-label">{t('lawyer.application.fields.jurisdictions')}</label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {JURISDICTIONS.map(jurisdiction => {
+            {SUPPORTED_COUNTRIES.map(({ country: jurisdiction }) => {
               const selected = jurisdictions.includes(jurisdiction);
               return (
                 <button
@@ -265,7 +265,7 @@ function ApplicationForm({
                   className={`jw-btn jw-btn-sm ${selected ? 'jw-btn-primary' : 'jw-btn-outline'}`}
                   onClick={() => toggleJurisdiction(jurisdiction)}
                 >
-                  {jurisdiction}
+                  {t(`wizard.countries.${jurisdiction}`, { defaultValue: jurisdiction })}
                 </button>
               );
             })}
