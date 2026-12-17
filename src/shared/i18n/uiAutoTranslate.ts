@@ -16,9 +16,22 @@
  */
 import i18n from "../../i18n";
 import en from "../../locales/ui/en.json";
+import es from "../../locales/ui/es.json";
+import it from "../../locales/ui/it.json";
+import tr from "../../locales/ui/tr.json";
+import ru from "../../locales/ui/ru.json";
+import ar from "../../locales/ui/ar.json";
 
 type Dict = Record<string, string>;
-const DICTS: Record<string, Dict> = { en: en as Dict };
+// Une entrée par langue proposée par le sélecteur (src/i18n.ts), français excepté (langue source).
+const DICTS: Record<string, Dict> = {
+  en: en as Dict,
+  es: es as Dict,
+  it: it as Dict,
+  tr: tr as Dict,
+  ru: ru as Dict,
+  ar: ar as Dict,
+};
 
 /** Ajoute (ou remplace) le dictionnaire d'une langue. */
 export function registerUiDictionary(lang: string, dict: Dict) {

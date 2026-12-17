@@ -1,4 +1,5 @@
 import { supabase } from '../../lib/supabaseClient';
+import { translateUiText } from '../i18n/uiAutoTranslate';
 import { resolveDocumentPrice } from './documentPricing';
 
 // Phase R (wizard document-type cards): same read-only, public-select
@@ -171,15 +172,19 @@ export function parseQuestionSchema(raw: unknown): QuestionSchema {
 
 export function getCatalogName(row: CatalogRow, lang: string): string {
   if (lang === 'fr') return row.name_fr || row.name;
-  if (lang === 'es') return row.name_es || row.name;
-  if (lang === 'ar') return row.name_ar || row.name;
+  if (lang === 'es' && row.name_es) return row.name_es;
+  if (lang === 'ar' && row.name_ar) return row.name_ar;
+  // Pas de colonne pour cette langue (it, tr, ru…) : on traduit le nom français
+  // avec le dictionnaire d'interface, sinon on garde le nom anglais.
+  if (lang !== 'en' && row.name_fr) return translateUiText(row.name_fr, lang) ?? row.name;
   return row.name;
 }
 
 export function getCatalogDescription(row: CatalogRow, lang: string): string | null {
   if (lang === 'fr') return row.description_fr || row.description;
-  if (lang === 'es') return row.description_es || row.description;
-  if (lang === 'ar') return row.description_ar || row.description;
+  if (lang === 'es' && row.description_es) return row.description_es;
+  if (lang === 'ar' && row.description_ar) return row.description_ar;
+  if (lang !== 'en' && row.description_fr) return translateUiText(row.description_fr, lang) ?? row.description;
   return row.description;
 }
 
