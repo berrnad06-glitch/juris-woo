@@ -191,16 +191,16 @@ Rendered conditionally (`canSetFee &&`) as a numeric input + "Set fee (€)" but
 `auth.users`:
 | email | role |
 |---|---|
-| `r3.admin.test@juriswoo-test.com` | admin |
-| `r3.client.test@juriswoo-test.com` | client |
-| `r3.lawyer.test@juriswoo-test.com` | lawyer |
-| `r3.other.lawyer.test@juriswoo-test.com` | lawyer |
+| `[email supprimé]` | admin |
+| `[email supprimé]` | client |
+| `[email supprimé]` | lawyer |
+| `[email supprimé]` | lawyer |
 
 `public.lawyers` (both reference the auth users above):
 | id | name | email | auth_user_id |
 |---|---|---|---|
-| `d02e3d30-6e9d-4ced-9813-63f51a410c52` | R3 Lawyer Test | r3.lawyer.test@juriswoo-test.com | `2321904c-...` |
-| `628497b5-8d93-48b7-82bd-92f32934bfe6` | R3 Other Lawyer (no auth) | r3.other.lawyer.test@juriswoo-test.com | `15ce838c-...` (note: name is stale — it says "no auth" but an auth user was attached to it later in the session for the "unassigned lawyer" rejection test) |
+| `d02e3d30-6e9d-4ced-9813-63f51a410c52` | R3 Lawyer Test | [email supprimé] | `2321904c-...` |
+| `628497b5-8d93-48b7-82bd-92f32934bfe6` | R3 Other Lawyer (no auth) | [email supprimé] | `15ce838c-...` (note: name is stale — it says "no auth" but an auth user was attached to it later in the session for the "unassigned lawyer" rejection test) |
 
 Plus the `r3.client.test` profile row (auto-created by the existing signup trigger) and the two `generated`-status document fixtures listed above.
 
