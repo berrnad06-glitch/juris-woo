@@ -2370,7 +2370,7 @@
         "barName": "Nom du barreau",
         "barNamePlaceholder": "ex. Barreau de Paris",
         "barCountry": "Pays du barreau",
-        "barCountryPlaceholder": "ex. France",
+        "barCountryPlaceholder": "Choisissez un pays",
         "barAdmissionDate": "Date d'intégration au barreau",
         "optional": "facultatif",
         "documentsHint": "Les documents sont facultatifs : vous pouvez les envoyer maintenant ou plus tard.",

@@ -2379,7 +2379,7 @@
         "barName": "اسم نقابة المحامين",
         "barNamePlaceholder": "مثال: نقابة محامي باريس",
         "barCountry": "بلد النقابة",
-        "barCountryPlaceholder": "مثال: فرنسا",
+        "barCountryPlaceholder": "اختر بلدًا",
         "barAdmissionDate": "تاريخ الانضمام إلى النقابة",
         "optional": "اختياري",
         "documentsHint": "الوثائق اختيارية: يمكنك إرسالها الآن أو لاحقًا.",

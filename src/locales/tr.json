@@ -2379,7 +2379,7 @@
         "barName": "Baro adı",
         "barNamePlaceholder": "ör. İstanbul Barosu",
         "barCountry": "Baronun ülkesi",
-        "barCountryPlaceholder": "ör. Türkiye",
+        "barCountryPlaceholder": "Bir ülke seçin",
         "barAdmissionDate": "Baroya kayıt tarihi",
         "optional": "isteğe bağlı",
         "documentsHint": "Belgeler isteğe bağlıdır: şimdi veya daha sonra gönderebilirsiniz.",

@@ -2379,7 +2379,7 @@
         "barName": "Nombre del colegio de abogados",
         "barNamePlaceholder": "p. ej. Colegio de Abogados de Barcelona",
         "barCountry": "País del colegio",
-        "barCountryPlaceholder": "p. ej. España",
+        "barCountryPlaceholder": "Seleccione un país",
         "barAdmissionDate": "Fecha de colegiación",
         "optional": "opcional",
         "documentsHint": "Los documentos son opcionales: puede enviarlos ahora o más tarde.",

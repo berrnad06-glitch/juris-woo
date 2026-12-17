@@ -2428,7 +2428,7 @@
         "barName": "Nome dell'Ordine degli avvocati",
         "barNamePlaceholder": "es. Ordine degli Avvocati di Milano",
         "barCountry": "Paese dell'Ordine",
-        "barCountryPlaceholder": "es. Italia",
+        "barCountryPlaceholder": "Selezioni un paese",
         "barAdmissionDate": "Data di iscrizione all'albo",
         "optional": "facoltativo",
         "documentsHint": "I documenti sono facoltativi: può inviarli ora o in seguito.",

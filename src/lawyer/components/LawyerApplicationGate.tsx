@@ -223,13 +223,21 @@ function ApplicationForm({
         </div>
         <div className="jw-field">
           <label className="jw-label">{t('lawyer.application.fields.barCountry')} *</label>
-          <input
+          <select
             className="jw-input"
             required
-            placeholder={t('lawyer.application.fields.barCountryPlaceholder')}
             value={barCountry}
             onChange={e => setBarCountry(e.target.value)}
-          />
+          >
+            <option value="" disabled>
+              {t('lawyer.application.fields.barCountryPlaceholder')}
+            </option>
+            {SUPPORTED_COUNTRIES.map(({ country }) => (
+              <option key={country} value={country}>
+                {t(`wizard.countries.${country}`, { defaultValue: country })}
+              </option>
+            ))}
+          </select>
         </div>
         <div className="jw-field">
           <label className="jw-label">{t('lawyer.application.fields.barAdmissionDate')} *</label>

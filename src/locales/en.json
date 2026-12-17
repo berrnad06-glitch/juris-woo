@@ -2391,7 +2391,7 @@
         "barName": "Bar name",
         "barNamePlaceholder": "e.g. Paris Bar",
         "barCountry": "Country of the bar",
-        "barCountryPlaceholder": "e.g. France",
+        "barCountryPlaceholder": "Select a country",
         "barAdmissionDate": "Date of admission to the bar",
         "optional": "optional",
         "documentsHint": "Documents are optional: you can send them now or later.",

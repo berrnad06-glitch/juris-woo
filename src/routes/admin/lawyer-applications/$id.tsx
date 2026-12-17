@@ -148,7 +148,7 @@ function AdminLawyerApplicationDetail() {
           </div>
           <div className="jw-summary-row">
             <span>{t('lawyer.application.fields.barCountry')}</span>
-            <div>{application.bar_country ?? '—'}</div>
+            <div>{application.bar_country ? t(`wizard.countries.${application.bar_country}`, { defaultValue: application.bar_country }) : '—'}</div>
           </div>
           <div className="jw-summary-row">
             <span>{t('lawyer.application.fields.barAdmissionDate')}</span>

@@ -2391,7 +2391,7 @@
         "barName": "Название коллегии адвокатов",
         "barNamePlaceholder": "напр. Парижская коллегия адвокатов",
         "barCountry": "Страна коллегии",
-        "barCountryPlaceholder": "напр. Франция",
+        "barCountryPlaceholder": "Выберите страну",
         "barAdmissionDate": "Дата вступления в коллегию",
         "optional": "необязательно",
         "documentsHint": "Документы необязательны: вы можете отправить их сейчас или позже.",
