@@ -79,14 +79,14 @@ const ALGERIA_PACK: PlanPrice = { priceCents: 249000, stripePriceId: "price_1UAX
 // Même calcul que priceBreakdown() dans src/shared/lib/creationMaquette.ts —
 // à garder identiques. Pas de prix Stripe préenregistré : montants portés par
 // price_data. Les anciennes clés (790/990/1290/1690) restent valables.
-//   Résidents (r-*) : honoraires HT + TVA 20 % ; frais légaux (annonce, RCS,
+//   Résidents (r-*) : honoraires TTC (99 € / 199 € TTC, TVA 20 % incluse — 17/12/2026) ; frais légaux (annonce, RCS,
 //     bénéficiaires effectifs) + domiciliation si demandée à JurisWoo.
 //   Non-résidents (n-uni) : honoraires 400 € HT sans TVA ; frais de création
 //     (notaire, annonce, RCS, bénéficiaires effectifs, domiciliation 12 mois).
 //   1er paiement : 50 % des honoraires + 100 % des frais ; solde : 50 % des honoraires.
 const MK_HONO_HT: Record<string, { cents: number; name: string }> = {
-  "r-std": { cents: 9900, name: "Formule Standard (résident)" },
-  "r-pre": { cents: 19900, name: "Formule Premium (résident)" },
+  "r-std": { cents: 9900, name: "Formule Standard (résident)" }, // TTC
+  "r-pre": { cents: 19900, name: "Formule Premium (résident)" }, // TTC
   "n-uni": { cents: 40000, name: "Formule non-résident" },
 };
 const FEES = { notaire: 36000, annonceSASU: 17040, annonceSAS: 23880, rcs: 3745, be: 2141, domic: 14256 };
@@ -98,7 +98,8 @@ function mkPrice(incorp: IncorporationRow): PlanPrice | null {
   let mk: { siege?: { type?: string }; files?: Record<string, string> } = {};
   try { mk = JSON.parse(incorp.answers?.["mk"] ?? "{}"); } catch { mk = {}; }
   const nr = plan.startsWith("n-");
-  const honoTotal = nr ? hono.cents : Math.round(hono.cents * 1.2);
+  // Résidents : montant déjà TTC ; non-résidents : HT sans TVA. Dans les deux cas, honoTotal = montant facturé.
+  const honoTotal = hono.cents;
   // Non-résidents : prix unique (731,82 € de frais), quelle que soit la forme (décision du 12/12/2026).
   let frais = (!nr && incorp.legal_form === "SAS" ? FEES.annonceSAS : FEES.annonceSASU) + FEES.rcs + FEES.be;
   if (nr) frais += FEES.notaire + FEES.domic;
