@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, Download } from 'lucide-react';
 import { supabase } from '../../../lib/supabaseClient';
+import { countryName } from '../../../constants/worldCountries';
 import {
   fetchApplicationDocuments,
   getLawyerCredentialSignedUrl,
@@ -31,7 +32,7 @@ function fileNameFromPath(path: string): string {
 // applicant's real email (needed to create the `lawyers` row) requires the
 // service role, since auth.users isn't exposed via the client API at all.
 function AdminLawyerApplicationDetail() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams({ from: '/admin/lawyer-applications/$id' });
   const [application, setApplication] = useState<LawyerApplication | null>(null);
   const [documents, setDocuments] = useState<LawyerApplicationDocument[]>([]);
@@ -148,7 +149,7 @@ function AdminLawyerApplicationDetail() {
           </div>
           <div className="jw-summary-row">
             <span>{t('lawyer.application.fields.barCountry')}</span>
-            <div>{application.bar_country ? t(`wizard.countries.${application.bar_country}`, { defaultValue: application.bar_country }) : '—'}</div>
+            <div>{application.bar_country ? countryName(application.bar_country, i18n.language) : '—'}</div>
           </div>
           <div className="jw-summary-row">
             <span>{t('lawyer.application.fields.barAdmissionDate')}</span>

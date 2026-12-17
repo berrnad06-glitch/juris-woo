@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../shared/context/AuthContext';
 import { AuthShell } from '../../components/auth/AuthShell';
 import { SUPPORTED_COUNTRIES } from '../../constants/wizardOptions';
+import { worldCountries } from '../../constants/worldCountries';
 import {
   fetchOwnApplication,
   submitApplication,
@@ -106,7 +107,7 @@ function ApplicationForm({
   onSubmitted: (app: LawyerApplication) => void;
   onSignOut: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [fullName, setFullName] = useState('');
   const [barRegistrationNumber, setBarRegistrationNumber] = useState('');
   const [barName, setBarName] = useState('');
@@ -232,9 +233,9 @@ function ApplicationForm({
             <option value="" disabled>
               {t('lawyer.application.fields.barCountryPlaceholder')}
             </option>
-            {SUPPORTED_COUNTRIES.map(({ country }) => (
-              <option key={country} value={country}>
-                {t(`wizard.countries.${country}`, { defaultValue: country })}
+            {worldCountries(i18n.language).map(({ code, name }) => (
+              <option key={code} value={code}>
+                {name}
               </option>
             ))}
           </select>
