@@ -1,6 +1,6 @@
 // Disabled: this was a one-off debug function used to manually re-fire
 // the E1 order-confirmation email for an existing, already-paid/
-// already-generated document (client necij86396@dd2car.com, document
+// already-generated document (client [email supprimé], document
 // 8a3818b8-51c3-4572-9c70-7ca965506414) using its real stored data —
 // no Stripe webhook event, no new payment, no new OpenAI generation,
 // and no table write (read-only select, no .update()/.rpc() calls).
