@@ -2,8 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../shared/context/AuthContext';
 import { AuthShell } from '../../components/auth/AuthShell';
-import { SUPPORTED_COUNTRIES } from '../../constants/wizardOptions';
-import { worldCountries } from '../../constants/worldCountries';
+import { jurisdictionFromCountryCode, worldCountries } from '../../constants/worldCountries';
 import {
   fetchOwnApplication,
   submitApplication,
@@ -114,7 +113,6 @@ function ApplicationForm({
   const [barCountry, setBarCountry] = useState('');
   const [barAdmissionDate, setBarAdmissionDate] = useState('');
   const [specializations, setSpecializations] = useState('');
-  const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const [files, setFiles] = useState<Partial<Record<DocumentType, File>>>({});
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -123,12 +121,6 @@ function ApplicationForm({
   function handleFileChange(docType: DocumentType, file: File | null) {
     if (!file) return;
     setFiles(f => ({ ...f, [docType]: file }));
-  }
-
-  function toggleJurisdiction(jurisdiction: string) {
-    setJurisdictions(current =>
-      current.includes(jurisdiction) ? current.filter(j => j !== jurisdiction) : [...current, jurisdiction],
-    );
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -142,6 +134,10 @@ function ApplicationForm({
       setError(t('lawyer.application.errorBarRequired'));
       return;
     }
+
+    // The bar's country doubles as the lawyer's jurisdiction, so admin can
+    // still match approved lawyers to files by country.
+    const jurisdictions = [jurisdictionFromCountryCode(barCountry)];
 
     setSubmitting(true);
     const result = await submitApplication(userId, {
@@ -259,26 +255,6 @@ function ApplicationForm({
             value={specializations}
             onChange={e => setSpecializations(e.target.value)}
           />
-        </div>
-
-        <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.jurisdictions')}</label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {SUPPORTED_COUNTRIES.map(({ country: jurisdiction }) => {
-              const selected = jurisdictions.includes(jurisdiction);
-              return (
-                <button
-                  key={jurisdiction}
-                  type="button"
-                  aria-pressed={selected}
-                  className={`jw-btn jw-btn-sm ${selected ? 'jw-btn-primary' : 'jw-btn-outline'}`}
-                  onClick={() => toggleJurisdiction(jurisdiction)}
-                >
-                  {t(`wizard.countries.${jurisdiction}`, { defaultValue: jurisdiction })}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         <div className="jw-field">

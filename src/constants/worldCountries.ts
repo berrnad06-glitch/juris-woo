@@ -27,3 +27,23 @@ export function worldCountries(language: string): { code: string; name: string }
     collator.compare(a.name, b.name),
   );
 }
+
+// The app stores jurisdictions by these English keys (see
+// SUPPORTED_COUNTRIES in wizardOptions); other countries use their
+// English name.
+const JURISDICTION_KEYS: Record<string, string> = {
+  FR: 'France',
+  GB: 'United Kingdom',
+  AE: 'UAE',
+  ES: 'Spain',
+  IT: 'Italy',
+  MC: 'Monaco',
+  TR: 'Turkey',
+  US: 'United States',
+  DZ: 'Algeria',
+  DE: 'Germany',
+};
+
+export function jurisdictionFromCountryCode(code: string): string {
+  return JURISDICTION_KEYS[code] ?? countryName(code, 'en');
+}
