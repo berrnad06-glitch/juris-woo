@@ -143,6 +143,18 @@ function AdminLawyerApplicationDetail() {
             <div>{application.bar_registration_number ?? '—'}</div>
           </div>
           <div className="jw-summary-row">
+            <span>{t('lawyer.application.fields.barName')}</span>
+            <div>{application.bar_name ?? '—'}</div>
+          </div>
+          <div className="jw-summary-row">
+            <span>{t('lawyer.application.fields.barCountry')}</span>
+            <div>{application.bar_country ?? '—'}</div>
+          </div>
+          <div className="jw-summary-row">
+            <span>{t('lawyer.application.fields.barAdmissionDate')}</span>
+            <div>{application.bar_admission_date ? new Date(application.bar_admission_date).toLocaleDateString() : '—'}</div>
+          </div>
+          <div className="jw-summary-row">
             <span>{t('admin.lawyerApplications.table.specializations')}</span>
             <div>{application.specializations ?? '—'}</div>
           </div>

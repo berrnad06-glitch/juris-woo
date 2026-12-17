@@ -2425,6 +2425,14 @@
       "fields": {
         "fullName": "Nome completo",
         "barRegistrationNumber": "Numero di iscrizione all'albo",
+        "barName": "Nome dell'Ordine degli avvocati",
+        "barNamePlaceholder": "es. Ordine degli Avvocati di Milano",
+        "barCountry": "Paese dell'Ordine",
+        "barCountryPlaceholder": "es. Italia",
+        "barAdmissionDate": "Data di iscrizione all'albo",
+        "optional": "facoltativo",
+        "documentsHint": "I documenti sono facoltativi: può inviarli ora o in seguito.",
+        "required": "obbligatorio",
         "specializations": "Specializzazioni",
         "specializationsPlaceholder": "es. Diritto commerciale, PI, Diritto del lavoro",
         "jurisdictions": "Giurisdizione/i in cui sei abilitato/a a esercitare",
@@ -2437,6 +2445,7 @@
       },
       "noFileChosen": "Nessun file scelto",
       "errorNameRequired": "Inserisci il tuo nome completo.",
+      "errorBarRequired": "Numero d'albo, nome dell'Ordine, paese e data di iscrizione sono obbligatori.",
       "submitting": "Invio in corso…",
       "submit": "Invia candidatura"
     },

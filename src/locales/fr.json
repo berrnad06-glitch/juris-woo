@@ -2367,6 +2367,14 @@
       "fields": {
         "fullName": "Nom complet",
         "barRegistrationNumber": "Numéro d'inscription au barreau",
+        "barName": "Nom du barreau",
+        "barNamePlaceholder": "ex. Barreau de Paris",
+        "barCountry": "Pays du barreau",
+        "barCountryPlaceholder": "ex. France",
+        "barAdmissionDate": "Date d'intégration au barreau",
+        "optional": "facultatif",
+        "documentsHint": "Les documents sont facultatifs : vous pouvez les envoyer maintenant ou plus tard.",
+        "required": "obligatoire",
         "specializations": "Spécialisations",
         "specializationsPlaceholder": "ex. Droit commercial, PI, Droit du travail",
         "jurisdictions": "Juridiction(s) où vous êtes habilité(e) à exercer",
@@ -2379,6 +2387,7 @@
       },
       "noFileChosen": "Aucun fichier choisi",
       "errorNameRequired": "Saisissez votre nom complet.",
+      "errorBarRequired": "Le numéro de barreau, le nom du barreau, le pays et la date d'intégration sont obligatoires.",
       "submitting": "Envoi…",
       "submit": "Soumettre la candidature"
     }

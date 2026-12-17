@@ -2376,6 +2376,14 @@
       "fields": {
         "fullName": "الاسم الكامل",
         "barRegistrationNumber": "رقم التسجيل في نقابة المحامين",
+        "barName": "اسم نقابة المحامين",
+        "barNamePlaceholder": "مثال: نقابة محامي باريس",
+        "barCountry": "بلد النقابة",
+        "barCountryPlaceholder": "مثال: فرنسا",
+        "barAdmissionDate": "تاريخ الانضمام إلى النقابة",
+        "optional": "اختياري",
+        "documentsHint": "الوثائق اختيارية: يمكنك إرسالها الآن أو لاحقًا.",
+        "required": "إلزامي",
         "specializations": "التخصصات",
         "specializationsPlaceholder": "مثال: القانون التجاري، الملكية الفكرية، قانون العمل",
         "jurisdictions": "الولاية (الولايات) القضائية المخوّل لك الممارسة فيها",
@@ -2388,6 +2396,7 @@
       },
       "noFileChosen": "لم يتم اختيار ملف",
       "errorNameRequired": "أدخل اسمك الكامل.",
+      "errorBarRequired": "رقم النقابة واسم النقابة والبلد وتاريخ الانضمام إلزامية.",
       "submitting": "جارٍ الإرسال…",
       "submit": "إرسال الطلب"
     }

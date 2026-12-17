@@ -2388,6 +2388,14 @@
       "fields": {
         "fullName": "Full name",
         "barRegistrationNumber": "Bar registration number",
+        "barName": "Bar name",
+        "barNamePlaceholder": "e.g. Paris Bar",
+        "barCountry": "Country of the bar",
+        "barCountryPlaceholder": "e.g. France",
+        "barAdmissionDate": "Date of admission to the bar",
+        "optional": "optional",
+        "documentsHint": "Documents are optional: you can send them now or later.",
+        "required": "required",
         "specializations": "Specializations",
         "specializationsPlaceholder": "e.g. Commercial law, IP, Employment law",
         "jurisdictions": "Jurisdiction(s) you're qualified to practice in",
@@ -2400,6 +2408,7 @@
       },
       "noFileChosen": "No file chosen",
       "errorNameRequired": "Enter your full name.",
+      "errorBarRequired": "Bar number, bar name, country and date of admission are required.",
       "submitting": "Submitting…",
       "submit": "Submit application"
     }

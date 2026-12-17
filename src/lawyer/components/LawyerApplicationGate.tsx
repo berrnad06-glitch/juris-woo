@@ -109,6 +109,9 @@ function ApplicationForm({
   const { t } = useTranslation();
   const [fullName, setFullName] = useState('');
   const [barRegistrationNumber, setBarRegistrationNumber] = useState('');
+  const [barName, setBarName] = useState('');
+  const [barCountry, setBarCountry] = useState('');
+  const [barAdmissionDate, setBarAdmissionDate] = useState('');
   const [specializations, setSpecializations] = useState('');
   const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const [files, setFiles] = useState<Partial<Record<DocumentType, File>>>({});
@@ -134,9 +137,21 @@ function ApplicationForm({
       setError(t('lawyer.application.errorNameRequired'));
       return;
     }
+    if (!barRegistrationNumber.trim() || !barName.trim() || !barCountry.trim() || !barAdmissionDate) {
+      setError(t('lawyer.application.errorBarRequired'));
+      return;
+    }
 
     setSubmitting(true);
-    const result = await submitApplication(userId, { fullName, barRegistrationNumber, specializations, jurisdictions });
+    const result = await submitApplication(userId, {
+      fullName,
+      barRegistrationNumber,
+      barName,
+      barCountry,
+      barAdmissionDate,
+      specializations,
+      jurisdictions,
+    });
     if (!result.ok) {
       setSubmitting(false);
       setError(result.message);
@@ -163,6 +178,9 @@ function ApplicationForm({
       auth_user_id: userId,
       full_name: fullName.trim(),
       bar_registration_number: barRegistrationNumber.trim() || null,
+      bar_name: barName.trim(),
+      bar_country: barCountry.trim(),
+      bar_admission_date: barAdmissionDate,
       specializations: specializations.trim() || null,
       jurisdictions,
       status: 'pending',
@@ -181,15 +199,47 @@ function ApplicationForm({
 
       <form className="jw-auth-form" onSubmit={handleSubmit} noValidate>
         <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.fullName')}</label>
-          <input className="jw-input" value={fullName} onChange={e => setFullName(e.target.value)} />
+          <label className="jw-label">{t('lawyer.application.fields.fullName')} *</label>
+          <input className="jw-input" required value={fullName} onChange={e => setFullName(e.target.value)} />
         </div>
         <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.barRegistrationNumber')}</label>
+          <label className="jw-label">{t('lawyer.application.fields.barRegistrationNumber')} *</label>
           <input
             className="jw-input"
+            required
             value={barRegistrationNumber}
             onChange={e => setBarRegistrationNumber(e.target.value)}
+          />
+        </div>
+        <div className="jw-field">
+          <label className="jw-label">{t('lawyer.application.fields.barName')} *</label>
+          <input
+            className="jw-input"
+            required
+            placeholder={t('lawyer.application.fields.barNamePlaceholder')}
+            value={barName}
+            onChange={e => setBarName(e.target.value)}
+          />
+        </div>
+        <div className="jw-field">
+          <label className="jw-label">{t('lawyer.application.fields.barCountry')} *</label>
+          <input
+            className="jw-input"
+            required
+            placeholder={t('lawyer.application.fields.barCountryPlaceholder')}
+            value={barCountry}
+            onChange={e => setBarCountry(e.target.value)}
+          />
+        </div>
+        <div className="jw-field">
+          <label className="jw-label">{t('lawyer.application.fields.barAdmissionDate')} *</label>
+          <input
+            className="jw-input"
+            type="date"
+            required
+            max={new Date().toISOString().slice(0, 10)}
+            value={barAdmissionDate}
+            onChange={e => setBarAdmissionDate(e.target.value)}
           />
         </div>
         <div className="jw-field">
@@ -223,7 +273,12 @@ function ApplicationForm({
         </div>
 
         <div className="jw-field">
-          <label className="jw-label">{t('lawyer.application.fields.documents')}</label>
+          <label className="jw-label">
+            {t('lawyer.application.fields.documents')} ({t('lawyer.application.fields.optional')})
+          </label>
+          <p className="adm-muted" style={{ fontSize: 12.5, margin: '0 0 8px' }}>
+            {t('lawyer.application.fields.documentsHint')}
+          </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {DOCUMENT_TYPES.map(docType => (
               <div key={docType} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -238,7 +293,7 @@ function ApplicationForm({
                   className="jw-btn jw-btn-outline jw-btn-sm"
                   onClick={() => fileInputRefs.current[docType]?.click()}
                 >
-                  {t(`lawyer.application.docTypes.${docType}`)}
+                  {t(`lawyer.application.docTypes.${docType}`)} ({t('lawyer.application.fields.optional')})
                 </button>
                 <span className="adm-muted" style={{ fontSize: 12.5 }}>
                   {files[docType]?.name ?? t('lawyer.application.noFileChosen')}

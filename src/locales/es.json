@@ -2376,6 +2376,14 @@
       "fields": {
         "fullName": "Nombre completo",
         "barRegistrationNumber": "Número de colegiado",
+        "barName": "Nombre del colegio de abogados",
+        "barNamePlaceholder": "p. ej. Colegio de Abogados de Barcelona",
+        "barCountry": "País del colegio",
+        "barCountryPlaceholder": "p. ej. España",
+        "barAdmissionDate": "Fecha de colegiación",
+        "optional": "opcional",
+        "documentsHint": "Los documentos son opcionales: puede enviarlos ahora o más tarde.",
+        "required": "obligatorio",
         "specializations": "Especializaciones",
         "specializationsPlaceholder": "ej. Derecho comercial, PI, Derecho laboral",
         "jurisdictions": "Jurisdicción(es) en las que está habilitado(a) para ejercer",
@@ -2388,6 +2396,7 @@
       },
       "noFileChosen": "Ningún archivo seleccionado",
       "errorNameRequired": "Introduce tu nombre completo.",
+      "errorBarRequired": "El número de colegiado, el nombre del colegio, el país y la fecha de colegiación son obligatorios.",
       "submitting": "Enviando…",
       "submit": "Enviar solicitud"
     }

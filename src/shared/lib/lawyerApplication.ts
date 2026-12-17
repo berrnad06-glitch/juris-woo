@@ -9,6 +9,9 @@ export interface LawyerApplication {
   auth_user_id: string;
   full_name: string;
   bar_registration_number: string | null;
+  bar_name: string | null;
+  bar_country: string | null;
+  bar_admission_date: string | null;
   specializations: string | null;
   jurisdictions: string[];
   status: ApplicationStatus;
@@ -41,7 +44,15 @@ export type SubmitApplicationResult = { ok: true; applicationId: string } | { ok
 
 export async function submitApplication(
   authUserId: string,
-  fields: { fullName: string; barRegistrationNumber: string; specializations: string; jurisdictions: string[] },
+  fields: {
+    fullName: string;
+    barRegistrationNumber: string;
+    barName: string;
+    barCountry: string;
+    barAdmissionDate: string;
+    specializations: string;
+    jurisdictions: string[];
+  },
 ): Promise<SubmitApplicationResult> {
   const { data, error } = await supabase
     .from('lawyer_applications')
@@ -49,6 +60,9 @@ export async function submitApplication(
       auth_user_id: authUserId,
       full_name: fields.fullName.trim(),
       bar_registration_number: fields.barRegistrationNumber.trim() || null,
+      bar_name: fields.barName.trim() || null,
+      bar_country: fields.barCountry.trim() || null,
+      bar_admission_date: fields.barAdmissionDate || null,
       specializations: fields.specializations.trim() || null,
       jurisdictions: fields.jurisdictions,
     })

@@ -2376,6 +2376,14 @@
       "fields": {
         "fullName": "Ad soyad",
         "barRegistrationNumber": "Baro sicil numarası",
+        "barName": "Baro adı",
+        "barNamePlaceholder": "ör. İstanbul Barosu",
+        "barCountry": "Baronun ülkesi",
+        "barCountryPlaceholder": "ör. Türkiye",
+        "barAdmissionDate": "Baroya kayıt tarihi",
+        "optional": "isteğe bağlı",
+        "documentsHint": "Belgeler isteğe bağlıdır: şimdi veya daha sonra gönderebilirsiniz.",
+        "required": "zorunlu",
         "specializations": "Uzmanlık alanları",
         "specializationsPlaceholder": "örn. Ticaret hukuku, Fikri mülkiyet, İş hukuku",
         "jurisdictions": "Uygulama yapmaya yetkili olduğunuz yargı bölge(ler)i",
@@ -2388,6 +2396,7 @@
       },
       "noFileChosen": "Dosya seçilmedi",
       "errorNameRequired": "Ad soyadınızı girin.",
+      "errorBarRequired": "Baro numarası, baro adı, ülke ve kayıt tarihi zorunludur.",
       "submitting": "Gönderiliyor…",
       "submit": "Başvuruyu gönder"
     }
