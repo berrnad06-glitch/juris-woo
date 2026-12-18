@@ -464,6 +464,21 @@
   font-size: 13px;
   padding: 0 0 0 8px;
 }
+.jwd .residence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--navy);
+}
+.jwd .residence label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
 .jwd .price {
   margin-top: 18px;
   background: var(--navy);

@@ -1487,5 +1487,8 @@
   "Facultatif — souvent demandé par la banque lors du dépôt du capital": "Opcional — a menudo lo solicita el banco al depositar el capital",
   "Facultatif — uniquement si l’activité est réglementée": "Opcional — solo si la actividad está regulada",
   "Signé par les deux parties": "Firmado por ambas partes",
-  "{n} {} {n}": "{n} de {} de {n}"
+  "{n} {} {n}": "{n} de {} de {n}",
+  "Votre résidence": "Su residencia",
+  "Je réside hors de France": "Resido fuera de Francia",
+  "{n} € TTC": "{n} € IVA incluido"
 }

@@ -1487,5 +1487,8 @@
   "Facultatif — souvent demandé par la banque lors du dépôt du capital": "Optional — often requested by the bank when the capital is deposited",
   "Facultatif — uniquement si l’activité est réglementée": "Optional — only if the activity is regulated",
   "Signé par les deux parties": "Signed by both parties",
-  "{n} {} {n}": "{n} {} {n}"
+  "{n} {} {n}": "{n} {} {n}",
+  "Votre résidence": "Your residence",
+  "Je réside hors de France": "I live outside France",
+  "{n} € TTC": "{n} € incl. VAT"
 }

@@ -1487,5 +1487,8 @@
   "Facultatif — souvent demandé par la banque lors du dépôt du capital": "Необязательно — часто запрашивается банком при внесении капитала",
   "Facultatif — uniquement si l’activité est réglementée": "Необязательно — только если деятельность регулируется",
   "Signé par les deux parties": "Подписано обеими сторонами",
-  "{n} {} {n}": "{n} {} {n} г."
+  "{n} {} {n}": "{n} {} {n} г.",
+  "Votre résidence": "Место проживания",
+  "Je réside hors de France": "Я проживаю за пределами Франции",
+  "{n} € TTC": "{n} € с НДС"
 }

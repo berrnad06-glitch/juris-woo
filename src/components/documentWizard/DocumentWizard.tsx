@@ -121,6 +121,8 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
   const [cgv, setCgv] = useState(false);
   const [cgvErr, setCgvErr] = useState(false);
   const [promoCode, setPromoCode] = useState("");
+  // Mentions légales : prix TTC pour les résidents, HT pour les non-résidents.
+  const [residesInFrance, setResidesInFrance] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submittedDocId, setSubmittedDocId] = useState<string | null>(null);
@@ -154,6 +156,7 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
     s.replace(/\{(\w+)\}/g, (m, k) => String((C() as unknown as Record<string, unknown>)[k] ?? m));
   const jurisdictionKey = law === "Autre pays" ? "Other" : C().key;
   const isQuote = law === "Autre pays";
+  const isLegalNotice = catalogId === FREE_LEGAL_NOTICE_CATALOG_ID;
   const freeLegalNotice =
     auth.mode === "dashboard" &&
     auth.hasFreeLegalNoticeCredit &&
@@ -613,7 +616,11 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
     setSubmitError("");
     const result = freeLegalNotice
       ? await callRedeemMonitoringDocumentCredit(id)
-      : await callCreateDocumentCheckout(id, promoCode.trim());
+      : await callCreateDocumentCheckout(
+          id,
+          promoCode.trim(),
+          isLegalNotice ? residesInFrance : undefined,
+        );
     if (!result.ok) {
       setSubmitting(false);
       setSubmitError(result.message);
@@ -632,7 +639,11 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
     : isQuote
       ? "Sur devis"
       : price
-        ? `${price} €`
+        ? isLegalNotice
+          ? residesInFrance
+            ? `${price} € TTC`
+            : `${price} € HT`
+          : `${price} €`
         : "—";
   const docCat = (r: CatalogRow) =>
     CATEGORY_MAP[r.category || ""] || DOCS.find((d) => d.catalogId === r.id)?.cat || "";
@@ -1105,6 +1116,29 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
                       </div>
                     ))}
                   </div>
+                  {isLegalNotice && !isQuote && !freeLegalNotice && (
+                    <div className="residence" role="radiogroup" aria-label="Votre résidence">
+                      <strong>Votre résidence</strong>
+                      <label>
+                        <input
+                          type="radio"
+                          name="residence"
+                          checked={residesInFrance}
+                          onChange={() => setResidesInFrance(true)}
+                        />
+                        <span>Je réside en France</span>
+                      </label>
+                      <label>
+                        <input
+                          type="radio"
+                          name="residence"
+                          checked={!residesInFrance}
+                          onChange={() => setResidesInFrance(false)}
+                        />
+                        <span>Je réside hors de France</span>
+                      </label>
+                    </div>
+                  )}
                   <div className="price">
                     <div>
                       <small>Total à régler</small>

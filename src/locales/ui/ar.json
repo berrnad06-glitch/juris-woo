@@ -1487,5 +1487,8 @@
   "Facultatif — souvent demandé par la banque lors du dépôt du capital": "اختياري — غالباً ما يطلبه البنك عند إيداع رأس المال",
   "Facultatif — uniquement si l’activité est réglementée": "اختياري — فقط إذا كان النشاط منظماً",
   "Signé par les deux parties": "موقَّع من الطرفين",
-  "{n} {} {n}": "{n} {} {n}"
+  "{n} {} {n}": "{n} {} {n}",
+  "Votre résidence": "مكان إقامتك",
+  "Je réside hors de France": "أقيم خارج فرنسا",
+  "{n} € TTC": "{n} € شامل الضريبة"
 }

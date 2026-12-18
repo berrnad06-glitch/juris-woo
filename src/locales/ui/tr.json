@@ -1487,5 +1487,8 @@
   "Facultatif — souvent demandé par la banque lors du dépôt du capital": "İsteğe bağlı — sermaye yatırılırken banka tarafından sık sık istenir",
   "Facultatif — uniquement si l’activité est réglementée": "İsteğe bağlı — yalnızca faaliyet düzenlemeye tabiyse",
   "Signé par les deux parties": "Her iki tarafça imzalandı",
-  "{n} {} {n}": "{n} {} {n}"
+  "{n} {} {n}": "{n} {} {n}",
+  "Votre résidence": "İkamet yeriniz",
+  "Je réside hors de France": "Fransa dışında ikamet ediyorum",
+  "{n} € TTC": "{n} € KDV dahil"
 }
