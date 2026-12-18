@@ -102,6 +102,19 @@ function PricingPage() {
                       ),
                     })}
                   </p>
+                  <p className="jwp-tax-note">
+                    {t("pricing.ukPriceNote", {
+                      ttc: withDocumentCurrency(
+                        String(DOCUMENT_UK_PRICES[category].priceCents / 100),
+                        "United Kingdom",
+                      ),
+                      ht: priceExclVat(
+                        DOCUMENT_UK_PRICES[category].priceCents / 100,
+                        i18n.language,
+                        "United Kingdom",
+                      ),
+                    })}
+                  </p>
                   <p className="jwp-plan-desc">
                     {t(`pricing.documents.categories.${category}.desc`)}
                   </p>

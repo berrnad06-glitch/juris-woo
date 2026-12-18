@@ -1485,6 +1485,7 @@
     },
     "viewFullPricing": "Voir tous les tarifs →",
     "excludingVat": "HT",
+    "ukPriceNote": "Documents de droit britannique : {{ttc}} TTC, soit {{ht}} HT.",
     "clientVatNote": "Prix TTC pour un client en France. Hors de France : {{price}} HT, TVA éventuelle calculée au paiement.",
     "documentsVatNote": "Documents de droit français. Autre pays : prix affiché avant le paiement.",
     "recommended": "★ RECOMMANDÉ",
