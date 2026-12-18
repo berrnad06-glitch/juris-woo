@@ -9,7 +9,9 @@ import { FORM_RES, FORM_NR } from "../shared/lib/creationMaquetteApi";
 import {
   DOCUMENT_CATEGORY_KEYS,
   DOCUMENT_COUNTRY_PRICES,
+  DOCUMENT_UK_PRICES,
   priceExclVat,
+  withDocumentCurrency,
 } from "../shared/lib/documentPricing";
 import "../i18n";
 
