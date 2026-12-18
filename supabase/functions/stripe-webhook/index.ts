@@ -48,6 +48,7 @@ interface DocumentRow {
   review_type: "included" | "extra_requested" | "none";
   document_type: string;
   jurisdiction: string;
+  price_paid_cents?: number | null;
   objective: string | null;
   party_a_name: string | null;
   party_a_country: string | null;
