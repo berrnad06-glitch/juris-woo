@@ -1485,6 +1485,7 @@
     },
     "viewFullPricing": "Voir tous les tarifs →",
     "excludingVat": "HT",
+    "documentsVatNote": "TTC pour la France (TVA 20 % incluse). Autres pays : prix affiché avant le paiement.",
     "recommended": "★ RECOMMANDÉ",
     "groups": {
       "monitoring": "SURVEILLANCE & CONSEIL",
@@ -1638,7 +1639,7 @@
         "title": "France",
         "cta": "Démarrer ma création"
       },
-      "mk": {"subtitle": "Création de SAS et SASU en France, pour les résidents comme pour les non-résidents.", "france": "Choisissez votre formule à la fin du questionnaire. Paiement en deux fois : à la commande, les frais légaux et 50 % des honoraires ; à la remise du Kbis, les 50 % restants.", "resStd": "Résident — Standard", "resStdDesc": "Création clé en main, vérifiée par un juriste partenaire.", "resPre": "Résident — Premium", "resPreDesc": "Traitement prioritaire, rendez-vous avec un juriste et aide à l'ouverture du compte bancaire.", "nr": "Non-résident — Formule unique", "nrDesc": "Création complète à distance : notaire, annonce légale, greffe et domiciliation 12 mois compris.", "vat": "HT + TVA 20 %", "noVat": "Honoraires, sans TVA", "resFees": "+ frais légaux : 229,26 € (SASU) ou 297,66 € (SAS)", "nrFees": "+ 731,82 € de frais de création"},
+      "mk": {"subtitle": "Création de SAS et SASU en France, pour les résidents comme pour les non-résidents.", "france": "Choisissez votre formule à la fin du questionnaire. Paiement en deux fois : à la commande, les frais légaux et 50 % des honoraires ; à la remise du Kbis, les 50 % restants.", "resStd": "Résident — Standard", "resStdDesc": "Création clé en main, vérifiée par un juriste partenaire.", "resPre": "Résident — Premium", "resPreDesc": "Traitement prioritaire, rendez-vous avec un juriste et aide à l'ouverture du compte bancaire.", "nr": "Non-résident — Formule unique", "nrDesc": "Création complète à distance : notaire, annonce légale, greffe et domiciliation 12 mois compris.", "vat": "TTC (TVA 20 % incluse)", "noVat": "Honoraires, sans TVA", "resFees": "+ frais légaux : 229,26 € (SASU) ou 297,66 € (SAS)", "nrFees": "+ 731,82 € de frais de création"},
       "algeria": {
         "title": "Algérie",
         "badge": "PACK FORFAITAIRE",
@@ -1666,15 +1667,11 @@
       "items": [
         [
           "Y a-t-il un abonnement pour la génération de documents ?",
-          "Non. Les documents sont facturés à l'unité, au tarif unique de 89€ — sans quota ni engagement mensuel."
+          "Non. Les documents sont facturés à l'unité, sans quota ni engagement mensuel. Pour la France : 179 € (Standard), 219 € (Personnalisé) ou 289 € (Complexe) TTC. Pour un autre pays, le prix s'affiche avant le paiement."
         ],
         [
-          "Qu'est-ce qui est inclus dans les 89€ ?",
+          "Qu'est-ce qui est inclus dans le prix d'un document ?",
           "Chaque document inclut une relecture par un expert avant d'être livré dans votre espace client."
-        ],
-        [
-          "Le pack Algérie propose-t-il des forfaits comme en France ?",
-          "Non — l'Algérie est un pack forfaitaire unique à 2 490€. Les trois forfaits (Essentiel, Accompagné, Premium) s'appliquent uniquement à la France."
         ],
         [
           "La surveillance juridique est-elle facturée mensuellement ?",
@@ -1694,7 +1691,7 @@
     },
     "meta": {
       "title": "Tarifs — JurisWoo",
-      "description": "Les tarifs réels et actuels de JurisWoo : 89€ par document, création d'entreprise dès 79€ en France ou pack forfaitaire à 2 490€ en Algérie, et surveillance juridique à 79€/mois avec 1 document offert (Mentions légales) inclus."
+      "description": "Les tarifs de JurisWoo : documents à partir de 179 € TTC pour la France, création de SAS ou SASU à partir de 99 € TTC hors frais légaux, et surveillance juridique à 79 € HT/mois."
     }
   },
   "admin": {

@@ -1494,6 +1494,7 @@
     },
     "viewFullPricing": "Ver todos los precios →",
     "excludingVat": "sin IVA",
+    "documentsVatNote": "IVA del 20 % incluido, para Francia. Otros países: precio indicado antes del pago.",
     "recommended": "★ RECOMENDADO",
     "groups": {
       "monitoring": "VIGILANCIA Y ASESORÍA",
@@ -1647,7 +1648,7 @@
         "title": "Francia",
         "cta": "Empezar mi creación"
       },
-      "mk": {"subtitle": "Constitución de SAS y SASU en Francia, para residentes y no residentes.", "france": "Elija su fórmula al final del cuestionario. Pago en dos veces: al hacer el pedido, los gastos legales y el 50 % de los honorarios; a la entrega del Kbis, el 50 % restante.", "resStd": "Residente — Estándar", "resStdDesc": "Constitución llave en mano, revisada por un jurista colaborador.", "resPre": "Residente — Premium", "resPreDesc": "Tramitación prioritaria, cita con un jurista y ayuda para abrir la cuenta bancaria.", "nr": "No residente — Fórmula única", "nrDesc": "Constitución completa a distancia: notario, anuncio legal, registro y domiciliación 12 meses incluidos.", "vat": "sin IVA + IVA 20 %", "noVat": "Honorarios, sin IVA", "resFees": "+ gastos legales: 229,26 € (SASU) o 297,66 € (SAS)", "nrFees": "+ 731,82 € de gastos de constitución"},
+      "mk": {"subtitle": "Constitución de SAS y SASU en Francia, para residentes y no residentes.", "france": "Elija su fórmula al final del cuestionario. Pago en dos veces: al hacer el pedido, los gastos legales y el 50 % de los honorarios; a la entrega del Kbis, el 50 % restante.", "resStd": "Residente — Estándar", "resStdDesc": "Constitución llave en mano, revisada por un jurista colaborador.", "resPre": "Residente — Premium", "resPreDesc": "Tramitación prioritaria, cita con un jurista y ayuda para abrir la cuenta bancaria.", "nr": "No residente — Fórmula única", "nrDesc": "Constitución completa a distancia: notario, anuncio legal, registro y domiciliación 12 meses incluidos.", "vat": "IVA del 20 % incluido", "noVat": "Honorarios, sin IVA", "resFees": "+ gastos legales: 229,26 € (SASU) o 297,66 € (SAS)", "nrFees": "+ 731,82 € de gastos de constitución"},
       "algeria": {
         "title": "Argelia",
         "badge": "PAQUETE FIJO",
@@ -1675,15 +1676,11 @@
       "items": [
         [
           "¿Hay una suscripción para la generación de documentos?",
-          "No. Los documentos se facturan por unidad a un precio único de 89€ — sin cuota ni compromiso mensual."
+          "No. Los documentos se pagan por unidad, sin cuota ni compromiso mensual. Para Francia: 179 € (Estándar), 219 € (Personalizado) o 289 € (Complejo), IVA incluido. Para otro país, el precio se muestra antes del pago."
         ],
         [
-          "¿Qué incluyen los 89€?",
+          "¿Qué incluye el precio de un documento?",
           "Cada documento incluye una revisión de experto antes de entregarse a tu panel."
-        ],
-        [
-          "¿El paquete de Argelia tiene planes como el de Francia?",
-          "No — Argelia es un paquete fijo único de 2.490€. Los tres planes (Essentiel, Accompagné, Premium) se aplican solo a Francia."
         ],
         [
           "¿La vigilancia legal se factura mensualmente?",
@@ -1703,7 +1700,7 @@
     },
     "meta": {
       "title": "Precios — JurisWoo",
-      "description": "Los precios reales y actuales de JurisWoo: 89€ por documento, creación de empresas desde 79€ en Francia o un paquete fijo de 2.490€ en Argelia, y vigilancia legal a 79€/mes con 1 documento gratis (Aviso legal) incluido."
+      "description": "Precios de JurisWoo: documentos desde 179 € IVA incluido para Francia, constitución de SAS o SASU desde 99 € IVA incluido más gastos legales, y vigilancia legal a 79 €/mes sin IVA."
     }
   },
   "admin": {

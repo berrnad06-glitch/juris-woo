@@ -6,7 +6,7 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
 import { FORM_RES, FORM_NR } from "../shared/lib/creationMaquetteApi";
-import { DOCUMENT_CATEGORY_KEYS, DOCUMENT_DEFAULT_PRICES } from "../shared/lib/documentPricing";
+import { DOCUMENT_CATEGORY_KEYS, DOCUMENT_COUNTRY_PRICES } from "../shared/lib/documentPricing";
 import "../i18n";
 
 export const Route = createFileRoute("/pricing")({
@@ -86,10 +86,10 @@ function PricingPage() {
                 <div className="jwp-plan fade-up" key={category}>
                   <h3>{t(`pricing.documents.categories.${category}.name`)}</h3>
                   <div className="jwp-price">
-                    <b>€{DOCUMENT_DEFAULT_PRICES[category].priceCents / 100}</b>
+                    <b>€{DOCUMENT_COUNTRY_PRICES[category].France.priceCents / 100}</b>
                     <span>{t("pricing.documents.period")}</span>
                   </div>
-                  <p className="jwp-tax-note">{t("pricing.excludingVat")}</p>
+                  <p className="jwp-tax-note">{t("pricing.documentsVatNote")}</p>
                   <p className="jwp-plan-desc">
                     {t(`pricing.documents.categories.${category}.desc`)}
                   </p>

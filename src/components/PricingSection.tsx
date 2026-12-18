@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { FORM_RES } from "../shared/lib/creationMaquetteApi";
+import { DOCUMENT_COUNTRY_PRICES } from "../shared/lib/documentPricing";
 
 // Teaser for the homepage — mirrors the 3 real products shown in full on
 // /pricing (src/routes/pricing.tsx), same jwp-plan card family, same
@@ -27,7 +28,7 @@ export function PricingSection() {
           <div className="jwp-plan fade-up">
             <h3>{t("pricing.documents.title")}</h3>
             <div className="jwp-price">
-              <b>€{t("pricing.documents.price")}</b>
+              <b>€{DOCUMENT_COUNTRY_PRICES.standard.France.priceCents / 100}</b>
               <span>{t("pricing.documents.period")}</span>
             </div>
             <p
@@ -39,7 +40,7 @@ export function PricingSection() {
                 marginBottom: 0,
               }}
             >
-              {t("pricing.excludingVat")}
+              {t("pricing.documentsVatNote")}
             </p>
             <p className="jwp-plan-desc">{t("pricing.documents.desc")}</p>
             <div className="jwp-cta-wrap">
@@ -64,7 +65,7 @@ export function PricingSection() {
                 marginBottom: 0,
               }}
             >
-              {t("pricing.excludingVat")}
+              {t("pricing.incorporation.mk.vat")}
             </p>
             <p className="jwp-plan-desc">{t("pricing.incorporation.mk.france")}</p>
             <div className="jwp-cta-wrap">

@@ -1506,6 +1506,7 @@
     },
     "viewFullPricing": "See full pricing →",
     "excludingVat": "excluding VAT",
+    "documentsVatNote": "Incl. 20% VAT, for France. Other countries: price shown before payment.",
     "recommended": "★ RECOMMENDED",
     "groups": {
       "monitoring": "MONITORING & ADVISORY",
@@ -1659,7 +1660,7 @@
         "title": "France",
         "cta": "Start my incorporation"
       },
-      "mk": {"subtitle": "SAS and SASU incorporation in France, for residents and non-residents alike.", "france": "Choose your plan at the end of the questionnaire. Payment in two instalments: legal fees and 50% of the fees when you order; the remaining 50% when the Kbis is delivered.", "resStd": "Resident — Standard", "resStdDesc": "Turnkey incorporation, checked by a partner jurist.", "resPre": "Resident — Premium", "resPreDesc": "Priority handling, a meeting with a jurist and help opening the business bank account.", "nr": "Non-resident — Single plan", "nrDesc": "Full remote incorporation: notary, legal notice, registry and 12-month domiciliation included.", "vat": "excl. VAT + 20% VAT", "noVat": "Fees, no VAT", "resFees": "+ legal fees: €229.26 (SASU) or €297.66 (SAS)", "nrFees": "+ €731.82 incorporation costs"},
+      "mk": {"subtitle": "SAS and SASU incorporation in France, for residents and non-residents alike.", "france": "Choose your plan at the end of the questionnaire. Payment in two instalments: legal fees and 50% of the fees when you order; the remaining 50% when the Kbis is delivered.", "resStd": "Resident — Standard", "resStdDesc": "Turnkey incorporation, checked by a partner jurist.", "resPre": "Resident — Premium", "resPreDesc": "Priority handling, a meeting with a jurist and help opening the business bank account.", "nr": "Non-resident — Single plan", "nrDesc": "Full remote incorporation: notary, legal notice, registry and 12-month domiciliation included.", "vat": "incl. 20% VAT", "noVat": "Fees, no VAT", "resFees": "+ legal fees: €229.26 (SASU) or €297.66 (SAS)", "nrFees": "+ €731.82 incorporation costs"},
       "algeria": {
         "title": "Algeria",
         "badge": "FLAT PACK",
@@ -1687,15 +1688,11 @@
       "items": [
         [
           "Is there a subscription for document generation?",
-          "No. Documents are priced per document at a flat €89 — there's no quota or monthly commitment."
+          "No. Documents are paid for individually, with no quota or monthly commitment. For France: €179 (Standard), €219 (Personalized) or €289 (Complex), VAT included. For another country, the price is shown before payment."
         ],
         [
-          "What's included in the €89?",
+          "What's included in the price of a document?",
           "Every document includes an expert review before it's delivered to your dashboard."
-        ],
-        [
-          "Does the Algeria incorporation pack have tiers like France?",
-          "No — Algeria is a single flat pack at €2,490. The three tiers (Essentiel, Accompagné, Premium) apply to France only."
         ],
         [
           "Is Legal Monitoring billed monthly?",
@@ -1715,7 +1712,7 @@
     },
     "meta": {
       "title": "Pricing — JurisWoo",
-      "description": "Real, current JurisWoo pricing: €89 per document, company incorporation from €79 in France or a €2,490 flat pack in Algeria, and Legal Monitoring at €79/month with 1 free Legal Notice document included."
+      "description": "JurisWoo pricing: documents from €179 incl. VAT for France, SAS or SASU incorporation from €99 incl. VAT plus legal fees, and Legal Monitoring at €79/month excl. VAT."
     }
   },
   "admin": {
