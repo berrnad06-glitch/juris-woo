@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { FORM_RES } from "../shared/lib/creationMaquetteApi";
-import { DOCUMENT_COUNTRY_PRICES } from "../shared/lib/documentPricing";
+import { DOCUMENT_COUNTRY_PRICES, priceExclVat } from "../shared/lib/documentPricing";
 
 // Teaser for the homepage — mirrors the 3 real products shown in full on
 // /pricing (src/routes/pricing.tsx), same jwp-plan card family, same
@@ -9,7 +9,7 @@ import { DOCUMENT_COUNTRY_PRICES } from "../shared/lib/documentPricing";
 // drift from the real prices. Kept intentionally light: one line per
 // product rather than the full feature lists shown on the pricing page.
 export function PricingSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const franceFrom = Math.min(...FORM_RES.map((p) => p.p));
 
   return (
@@ -40,7 +40,12 @@ export function PricingSection() {
                 marginBottom: 0,
               }}
             >
-              {t("pricing.documentsVatNote")}
+              {t("pricing.clientVatNote", {
+                price: priceExclVat(
+                  DOCUMENT_COUNTRY_PRICES.standard.France.priceCents / 100,
+                  i18n.language,
+                ),
+              })}
             </p>
             <p className="jwp-plan-desc">{t("pricing.documents.desc")}</p>
             <div className="jwp-cta-wrap">

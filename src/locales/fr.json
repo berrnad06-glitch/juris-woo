@@ -1485,7 +1485,8 @@
     },
     "viewFullPricing": "Voir tous les tarifs →",
     "excludingVat": "HT",
-    "documentsVatNote": "TTC pour la France (TVA 20 % incluse). Autres pays : prix affiché avant le paiement.",
+    "clientVatNote": "Prix TTC pour un client en France. Hors de France : {{price}} € HT, TVA éventuelle calculée au paiement.",
+    "documentsVatNote": "Documents de droit français. Autre pays : prix affiché avant le paiement.",
     "recommended": "★ RECOMMANDÉ",
     "groups": {
       "monitoring": "SURVEILLANCE & CONSEIL",

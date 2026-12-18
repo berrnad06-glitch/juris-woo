@@ -6,7 +6,11 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useFadeUp, scrollToId } from "../hooks/useFadeUp";
 import { FORM_RES, FORM_NR } from "../shared/lib/creationMaquetteApi";
-import { DOCUMENT_CATEGORY_KEYS, DOCUMENT_COUNTRY_PRICES } from "../shared/lib/documentPricing";
+import {
+  DOCUMENT_CATEGORY_KEYS,
+  DOCUMENT_COUNTRY_PRICES,
+  priceExclVat,
+} from "../shared/lib/documentPricing";
 import "../i18n";
 
 export const Route = createFileRoute("/pricing")({
@@ -26,7 +30,7 @@ function Feature({ text }: { text: string }) {
 
 function PricingPage() {
   useFadeUp();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const opts = { returnObjects: true } as const;
 
   const documentFeatures = t("pricing.documents.features", opts) as unknown as string[];
@@ -90,6 +94,14 @@ function PricingPage() {
                     <span>{t("pricing.documents.period")}</span>
                   </div>
                   <p className="jwp-tax-note">{t("pricing.documentsVatNote")}</p>
+                  <p className="jwp-tax-note">
+                    {t("pricing.clientVatNote", {
+                      price: priceExclVat(
+                        DOCUMENT_COUNTRY_PRICES[category].France.priceCents / 100,
+                        i18n.language,
+                      ),
+                    })}
+                  </p>
                   <p className="jwp-plan-desc">
                     {t(`pricing.documents.categories.${category}.desc`)}
                   </p>

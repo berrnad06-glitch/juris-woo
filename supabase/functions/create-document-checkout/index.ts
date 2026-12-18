@@ -220,20 +220,24 @@ Deno.serve(async (req: Request) => {
     await admin.from("promo_codes").update({ used_count: p.used_count + 1 }).eq("code", p.code);
     promo = { code: p.code, unit_cents: p.unit_cents };
   }
-  let lineItem: Stripe.Checkout.SessionCreateParams.LineItem = { price: price.stripePriceId, quantity: 1 };
-  if (promo) {
-    const stripePrice = await stripe.prices.retrieve(price.stripePriceId);
-    lineItem = {
-      quantity: 1,
-      price_data: {
-        currency: "eur",
-        product: typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id,
-        unit_amount: promo.unit_cents * 2,
-        // Prix promo TTC : 1 € tout compris, Stripe Tax en extrait la TVA.
-        tax_behavior: "inclusive",
-      },
-    };
+  // Le montant de référence reste celui du tarif Stripe (prix TTC France).
+  // Facturation en HT (18/12/2026) : Stripe Tax ajoute la TVA selon l'adresse du
+  // client. France : 149,17 € + 20 % = 179 €. Sans TVA due : 149,17 €.
+  // Un tarif « TTC » ferait payer 179 € à tout le monde, même sans TVA.
+  const stripePrice = await stripe.prices.retrieve(price.stripePriceId);
+  if (!stripePrice.active || stripePrice.unit_amount === null || stripePrice.currency !== "eur") {
+    return json({ error: "Stripe price is misconfigured for this document." }, 500);
   }
+  const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = {
+    quantity: 1,
+    price_data: {
+      currency: "eur",
+      product: typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id,
+      // Prix promo TTC : 1 € tout compris, Stripe Tax en extrait la TVA.
+      unit_amount: promo ? promo.unit_cents * 2 : Math.round(stripePrice.unit_amount / 1.2),
+      tax_behavior: promo ? "inclusive" : "exclusive",
+    },
+  };
 
   const origin = req.headers.get("origin") || "https://www.juriswoo.my";
   const session = await stripe.checkout.sessions.create({

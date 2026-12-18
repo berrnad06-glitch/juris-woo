@@ -21,6 +21,8 @@ import {
   type Field,
 } from "./config";
 import "./documentWizard.css";
+import { useTranslation } from "react-i18next";
+import { priceExclVat } from "../../shared/lib/documentPricing";
 import { UiTranslated } from "../../shared/i18n/UiTranslated";
 
 /* Parcours « Créer un document » v2 : 6 étapes, questions propres à chaque
@@ -111,6 +113,7 @@ const readableKey = (label: string) =>
   label.charAt(0) + label.slice(1).replace(/[A-Z]/g, (c) => c.toLowerCase());
 
 export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAuth }) {
+  const { t, i18n } = useTranslation();
   const [step, setStep] = useState(1);
   const [cat, setCat] = useState("all");
   const [search, setSearch] = useState("");
@@ -1109,6 +1112,16 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
                     <div>
                       <small>Total à régler</small>
                       <b>{priceLabel}</b>
+                      {price && !freeLegalNotice && !isQuote && (
+                        <div
+                          data-no-translate
+                          style={{ fontSize: 12, opacity: 0.9, maxWidth: 320 }}
+                        >
+                          {t("pricing.clientVatNote", {
+                            price: priceExclVat(Number(price), i18n.language),
+                          })}
+                        </div>
+                      )}
                     </div>
                     <div style={{ fontSize: 13, opacity: 0.9, maxWidth: 320 }}>
                       Rédaction selon le droit choisi, vérification par un professionnel du droit,

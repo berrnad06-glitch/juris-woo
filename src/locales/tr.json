@@ -1494,7 +1494,8 @@
     },
     "viewFullPricing": "Tüm fiyatlandırmayı görüntüle →",
     "excludingVat": "KDV hariç",
-    "documentsVatNote": "Fransa için, %20 KDV dahil. Diğer ülkeler: fiyat ödemeden önce gösterilir.",
+    "clientVatNote": "Fransa'daki müşteriler için KDV dahil fiyat. Fransa dışında: KDV hariç {{price}} €; varsa KDV ödeme sırasında hesaplanır.",
+    "documentsVatNote": "Fransız hukukuna tabi belgeler. Diğer ülkeler: fiyat ödemeden önce gösterilir.",
     "recommended": "★ ÖNERİLEN",
     "groups": {
       "monitoring": "İZLEME VE DANIŞMANLIK",

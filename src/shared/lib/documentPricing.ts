@@ -77,3 +77,10 @@ export function resolveDocumentPrice(
   if (isPricedCountry(jurisdiction)) return DOCUMENT_COUNTRY_PRICES[category][jurisdiction];
   return DOCUMENT_DEFAULT_PRICES[category];
 }
+
+// Montant HT facturé à un client hors de France (prix TTC ÷ 1,20). Même calcul
+// que create-document-checkout, où Stripe Tax ajoute la TVA éventuelle.
+export function priceExclVat(priceInclVat: number, lang = 'fr'): string {
+  const digits = (Math.round((priceInclVat * 100) / 1.2) / 100).toFixed(2);
+  return /^(en|ar)/.test(lang) ? digits : digits.replace('.', ',');
+}

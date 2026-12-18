@@ -1523,7 +1523,8 @@
     },
     "viewFullPricing": "Vedi tutti i prezzi →",
     "excludingVat": "IVA esclusa",
-    "documentsVatNote": "IVA 20 % inclusa, per la Francia. Altri paesi: prezzo indicato prima del pagamento.",
+    "clientVatNote": "Prezzo IVA inclusa per i clienti in Francia. Fuori dalla Francia: {{price}} € IVA esclusa; l'eventuale IVA è calcolata al pagamento.",
+    "documentsVatNote": "Documenti di diritto francese. Altro paese: prezzo indicato prima del pagamento.",
     "recommended": "★ CONSIGLIATO",
     "groups": {
       "monitoring": "MONITORAGGIO E CONSULENZA",
