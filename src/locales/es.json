@@ -1494,7 +1494,7 @@
     },
     "viewFullPricing": "Ver todos los precios →",
     "excludingVat": "sin IVA",
-    "clientVatNote": "Precio con IVA para clientes en Francia. Fuera de Francia: {{price}} € sin IVA; el IVA que corresponda se calcula al pagar.",
+    "clientVatNote": "Precio con IVA para clientes en Francia. Fuera de Francia: {{price}} sin IVA; el IVA que corresponda se calcula al pagar.",
     "documentsVatNote": "Documentos de derecho francés. Otro país: precio indicado antes del pago.",
     "recommended": "★ RECOMENDADO",
     "groups": {

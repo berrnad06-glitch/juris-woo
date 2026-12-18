@@ -8,8 +8,10 @@ export const DOCUMENT_CATEGORY_KEYS: DocumentCategory[] = ['standard', 'personal
 
 export interface DocumentPriceOption {
   priceCents: number;
-  stripePriceId: string;
-  stripeProductId: string;
+  // Absents pour le Royaume-Uni : montant fixé ici et dans create-document-checkout.
+  stripePriceId?: string;
+  stripeProductId?: string;
+  currency?: 'gbp';
 }
 
 // The 7 countries with their own category price. Any other jurisdiction —
@@ -56,6 +58,25 @@ export const DOCUMENT_DEFAULT_PRICES: Record<DocumentCategory, DocumentPriceOpti
   complex: { priceCents: 19900, stripePriceId: 'price_1UItcs3p35nLtrvwL7GVNsyv', stripeProductId: 'prod_VJWgjgyh16ppyo' },
 };
 
+// Royaume-Uni : prix en livres, TVA comprise. Prix France convertis le 18/12/2026
+// (1 € = 0,838 £) et arrondis à la livre. À garder identiques dans
+// supabase/functions/create-document-checkout.
+export const DOCUMENT_UK_PRICES: Record<DocumentCategory, DocumentPriceOption> = {
+  standard: { priceCents: 15000, currency: 'gbp' },
+  personalized: { priceCents: 18400, currency: 'gbp' },
+  complex: { priceCents: 24200, currency: 'gbp' },
+};
+
+// « £150 » pour le Royaume-Uni, « €179 » ou « 179 € » ailleurs selon la langue.
+export function withDocumentCurrency(
+  amount: string,
+  jurisdiction: string | null | undefined,
+  lang = 'fr',
+): string {
+  if (jurisdiction === 'United Kingdom') return `£${amount}`;
+  return /^en/.test(lang) ? `€${amount}` : `${amount} €`;
+}
+
 function isDocumentCategory(v: string | null | undefined): v is DocumentCategory {
   return v === 'standard' || v === 'personalized' || v === 'complex';
 }
@@ -74,13 +95,19 @@ export function resolveDocumentPrice(
   jurisdiction: string | null | undefined,
 ): DocumentPriceOption | null {
   if (!isDocumentCategory(category)) return null;
+  if (jurisdiction === 'United Kingdom') return DOCUMENT_UK_PRICES[category];
   if (isPricedCountry(jurisdiction)) return DOCUMENT_COUNTRY_PRICES[category][jurisdiction];
   return DOCUMENT_DEFAULT_PRICES[category];
 }
 
 // Montant HT facturé à un client hors de France (prix TTC ÷ 1,20). Même calcul
 // que create-document-checkout, où Stripe Tax ajoute la TVA éventuelle.
-export function priceExclVat(priceInclVat: number, lang = 'fr'): string {
+export function priceExclVat(
+  priceInclVat: number,
+  lang = 'fr',
+  jurisdiction: string | null = null,
+): string {
   const digits = (Math.round((priceInclVat * 100) / 1.2) / 100).toFixed(2);
-  return /^(en|ar)/.test(lang) ? digits : digits.replace('.', ',');
+  const local = /^(en|ar)/.test(lang) ? digits : digits.replace('.', ',');
+  return withDocumentCurrency(local, jurisdiction, lang);
 }

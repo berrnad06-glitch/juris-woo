@@ -84,6 +84,14 @@ const DOCUMENT_DEFAULT_PRICES: Record<DocumentCategory, DocumentPriceOption> = {
   complex: { priceCents: 19900, stripePriceId: "price_1UItcs3p35nLtrvwL7GVNsyv" },
 };
 
+// Royaume-Uni : prix en livres, TVA comprise, sans tarif Stripe. Mêmes montants
+// que DOCUMENT_UK_PRICES dans src/shared/lib/documentPricing.ts.
+const DOCUMENT_UK_PRICES: Record<DocumentCategory, { cents: number; name: string }> = {
+  standard: { cents: 15000, name: "Standard – United Kingdom" },
+  personalized: { cents: 18400, name: "Personalized – United Kingdom" },
+  complex: { cents: 24200, name: "Complex – United Kingdom" },
+};
+
 function isDocumentCategory(v: string | null | undefined): v is DocumentCategory {
   return v === "standard" || v === "personalized" || v === "complex";
 }
@@ -224,17 +232,31 @@ Deno.serve(async (req: Request) => {
   // Facturation en HT (18/12/2026) : Stripe Tax ajoute la TVA selon l'adresse du
   // client. France : 149,17 € + 20 % = 179 €. Sans TVA due : 149,17 €.
   // Un tarif « TTC » ferait payer 179 € à tout le monde, même sans TVA.
-  const stripePrice = await stripe.prices.retrieve(price.stripePriceId);
-  if (!stripePrice.active || stripePrice.unit_amount === null || stripePrice.currency !== "eur") {
-    return json({ error: "Stripe price is misconfigured for this document." }, 500);
+  // Royaume-Uni : montant en livres fixé dans DOCUMENT_UK_PRICES.
+  const uk = doc.jurisdiction === "United Kingdom" && isDocumentCategory(catalog.complexity_tier)
+    ? DOCUMENT_UK_PRICES[catalog.complexity_tier]
+    : null;
+  let currency = "gbp";
+  let inclVatCents = uk?.cents ?? 0;
+  let product: Pick<Stripe.Checkout.SessionCreateParams.LineItem.PriceData, "product" | "product_data"> = {
+    product_data: { name: uk?.name ?? "", tax_code: "txcd_10000000" },
+  };
+  if (!uk) {
+    const stripePrice = await stripe.prices.retrieve(price.stripePriceId);
+    if (!stripePrice.active || stripePrice.unit_amount === null || stripePrice.currency !== "eur") {
+      return json({ error: "Stripe price is misconfigured for this document." }, 500);
+    }
+    currency = "eur";
+    inclVatCents = stripePrice.unit_amount;
+    product = { product: typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id };
   }
   const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = {
     quantity: 1,
     price_data: {
-      currency: "eur",
-      product: typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id,
-      // Prix promo TTC : 1 € tout compris, Stripe Tax en extrait la TVA.
-      unit_amount: promo ? promo.unit_cents * 2 : Math.round(stripePrice.unit_amount / 1.2),
+      currency,
+      ...product,
+      // Prix promo TTC : 1 € (ou 1 £) tout compris, Stripe Tax en extrait la TVA.
+      unit_amount: promo ? promo.unit_cents * 2 : Math.round(inclVatCents / 1.2),
       tax_behavior: promo ? "inclusive" : "exclusive",
     },
   };

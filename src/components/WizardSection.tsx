@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { withDocumentCurrency } from "../shared/lib/documentPricing";
 import type { TFunction } from "i18next";
 import {
   CLAUSES,
@@ -938,7 +939,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                             {selectedIsFreeViaMonitoring
                               ? t("wizard.freeLegalNoticeBadge")
                               : selectedPrice !== null
-                                ? `€${selectedPrice}`
+                                ? withDocumentCurrency(selectedPrice ?? "", form.jurisdiction, "en")
                                 : "—"}
                           </span>
                         </>
@@ -994,7 +995,7 @@ export function WizardSection({ auth = { mode: "public" } }: { auth?: WizardAuth
                                       {t("wizard.freeLegalNoticeBadge")}
                                     </span>
                                   ) : (
-                                    price !== null && <span className="jw-doctype-card__price">€{price}</span>
+                                    price !== null && <span className="jw-doctype-card__price">{withDocumentCurrency(price, form.jurisdiction, "en")}</span>
                                   )}
                                 </button>
                               );

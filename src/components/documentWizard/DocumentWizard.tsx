@@ -22,7 +22,7 @@ import {
 } from "./config";
 import "./documentWizard.css";
 import { useTranslation } from "react-i18next";
-import { priceExclVat } from "../../shared/lib/documentPricing";
+import { priceExclVat, withDocumentCurrency } from "../../shared/lib/documentPricing";
 import { UiTranslated } from "../../shared/i18n/UiTranslated";
 
 /* Parcours « Créer un document » v2 : 6 étapes, questions propres à chaque
@@ -635,7 +635,7 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
     : isQuote
       ? "Sur devis"
       : price
-        ? `${price} €`
+        ? withDocumentCurrency(price, jurisdictionKey, i18n.language)
         : "—";
   const docCat = (r: CatalogRow) =>
     CATEGORY_MAP[r.category || ""] || DOCS.find((d) => d.catalogId === r.id)?.cat || "";
@@ -1118,7 +1118,7 @@ export function DocumentWizard({ auth = { mode: "public" } }: { auth?: WizardAut
                           style={{ fontSize: 12, opacity: 0.9, maxWidth: 320 }}
                         >
                           {t("pricing.clientVatNote", {
-                            price: priceExclVat(Number(price), i18n.language),
+                            price: priceExclVat(Number(price), i18n.language, jurisdictionKey),
                           })}
                         </div>
                       )}

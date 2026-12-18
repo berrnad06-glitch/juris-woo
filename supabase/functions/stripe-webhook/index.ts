@@ -212,7 +212,7 @@ function buildOrderConfirmationEmail(opts: {
       <div style="display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #E8E2D3;font-size:14.5px;color:#41506A;font-family:Arial,sans-serif;"><span>Document + génération technique</span><b style="color:#0A1C30;">Inclus</b></div>
       <div style="display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #E8E2D3;font-size:14.5px;color:#41506A;font-family:Arial,sans-serif;"><span>Livraison Word + PDF</span><b style="color:#0A1C30;">Incluse</b></div>
       <div style="display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #E8E2D3;font-size:14.5px;color:#41506A;font-family:Arial,sans-serif;"><span>1 modification mineure sous 7 jours</span><b style="color:#0A1C30;">Incluse</b></div>
-      <div style="background:#FBF9F4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Georgia,serif;color:#0A1C30;font-size:20px;border-top:2px solid #CAA368;"><span>Montant payé</span><b>${opts.priceTotal} €</b></div>
+      <div style="background:#FBF9F4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Georgia,serif;color:#0A1C30;font-size:20px;border-top:2px solid #CAA368;"><span>Montant payé</span><b>${opts.priceTotal}</b></div>
     </div>
     <h3 style="font-family:Georgia,serif;color:#0A1C30;font-size:17px;font-weight:600;margin:22px 0 8px;">Ce qui va se passer maintenant</h3>
     <ul style="list-style:none;padding:0;margin:16px 0;">
@@ -245,7 +245,10 @@ async function sendOrderConfirmationEmail(admin: ReturnType<typeof createClient>
     documentTitle: doc.document_type,
     jurisdiction: doc.jurisdiction,
     refDossier: buildRefDossier(doc.id, doc.created_at),
-    priceTotal: formatPriceEUR(doc.price_paid_cents),
+    // Documents de droit britannique : facturés en livres.
+    priceTotal: doc.price_paid_cents == null
+      ? "—"
+      : `${formatPriceEUR(doc.price_paid_cents)} ${doc.jurisdiction === "United Kingdom" ? "£" : "€"}`,
   });
   await sendEmail({ to: profile.email, subject, html });
 }
@@ -584,7 +587,7 @@ Deno.serve(async (req: Request) => {
         // failure), so a broken/misconfigured Resend key can never block
         // or roll back the payment confirmation that already succeeded
         // above.
-        await sendOrderConfirmationEmail(admin, { ...doc, payment_status: "paid" });
+        await sendOrderConfirmationEmail(admin, { ...doc, payment_status: "paid", price_paid_cents: session.amount_total ?? null });
 
         // Logged status transition (audited via status_history, same
         // path every prior phase uses) — separate from the generation

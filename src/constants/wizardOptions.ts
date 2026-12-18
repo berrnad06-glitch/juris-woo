@@ -61,9 +61,7 @@ export const SUPPORTED_COUNTRIES: { country: string; flag: string; short: string
 // count shown per card — document_catalog.jurisdictions is null for every row
 // today (Audit 11), so there's no real per-country count to display.
 //
-// NOTE — United Kingdom has no entry in DOCUMENT_COUNTRY_PRICES, so a UK
-// document currently charges the category default (€89/129/199) instead of a
-// UK country price. Needs Stripe price ids from the client.
+// United Kingdom is priced in GBP: see DOCUMENT_UK_PRICES (documentPricing.ts).
 export const JURISDICTION_CARDS: { country: string; flag: string }[] = SUPPORTED_COUNTRIES.map(
   ({ country, flag }) => ({ country, flag }),
 );

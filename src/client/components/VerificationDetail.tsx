@@ -1,3 +1,4 @@
+import { withDocumentCurrency } from '../../shared/lib/documentPricing';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabaseClient';
@@ -172,7 +173,7 @@ export function VerificationDetail({ doc }: Props) {
             {isPaid && doc.price_paid_cents !== null && (
               <span style={{ display: 'block' }}>
                 {t('dashboard.verification.timeline.stage1Amount', {
-                  amount: `€${(doc.price_paid_cents / 100).toFixed(2)}`,
+                  amount: withDocumentCurrency((doc.price_paid_cents / 100).toFixed(2), doc.jurisdiction, 'en'),
                 })}
               </span>
             )}
